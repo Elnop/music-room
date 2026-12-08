@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ErrorBoundary } from '@/features/shell/components/presenters/ErrorBoundary';
-import { logger } from '@/shared/logging/logger';
-import { Text } from '@/shared/theme/components/Text';
+import { LabelText as Text } from '@test-support/LabelText';
+import { silenceLogger } from '@test-support/silenceLogger';
 
 let shouldThrow = false;
 
@@ -30,7 +30,7 @@ describe('ErrorBoundary', () => {
 	});
 
 	it('shows the fallback with the message and recovers on Try Again', () => {
-		jest.spyOn(logger, 'error').mockImplementation(() => undefined);
+		silenceLogger();
 		const reactLog = jest.spyOn(console, 'error').mockImplementation(() => {});
 		shouldThrow = true;
 

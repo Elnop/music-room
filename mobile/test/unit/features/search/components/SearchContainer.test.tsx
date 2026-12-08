@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SearchContainer } from '@/features/search/components/SearchContainer';
-import { searchApi } from '@/features/search/searchApi';
 import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
 import { testPlayback } from '@test-support/testPlaybackConfig';
 
@@ -31,9 +30,9 @@ jest.mock('@/shared/theme/lib/toast', () => ({
 	showError: jest.fn(),
 }));
 
-const mockSearchTracks = searchApi.searchTracks as jest.MockedFunction<
-	typeof searchApi.searchTracks
->;
+const mockSearchTracks = jest.requireMock<{ searchApi: { searchTracks: jest.Mock } }>(
+	'@/features/search/searchApi',
+).searchApi.searchTracks;
 
 function track(overrides: Partial<SoundCloudTrack>): SoundCloudTrack {
 	return {

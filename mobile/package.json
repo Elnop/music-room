@@ -163,7 +163,7 @@
 	},
 	"check-exceptions": {
 		"newRules": {
-			"dependency-cruiser unit-test-own-source": 309,
+			"dependency-cruiser unit-test-own-source": 282,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
 			"oxlint-suppressions line-width/max-len": 1205,

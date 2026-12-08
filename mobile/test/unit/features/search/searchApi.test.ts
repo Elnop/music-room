@@ -1,5 +1,4 @@
 import { searchApi } from '@/features/search/searchApi';
-import { apiRequest } from '@/shared/backend/lib/apiRequest';
 import type {
 	SoundCloudSearchResult,
 	SoundCloudTrack,
@@ -9,7 +8,9 @@ jest.mock('@/shared/backend/lib/apiRequest', () => ({
 	apiRequest: jest.fn(),
 }));
 
-const mockApiRequest = apiRequest as jest.MockedFunction<typeof apiRequest>;
+const mockApiRequest = jest.requireMock<{ apiRequest: jest.Mock }>(
+	'@/shared/backend/lib/apiRequest',
+).apiRequest;
 
 const sampleTrack: SoundCloudTrack = {
 	id: 101,

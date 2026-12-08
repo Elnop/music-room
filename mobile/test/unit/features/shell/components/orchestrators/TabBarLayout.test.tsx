@@ -1,8 +1,8 @@
 import { useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { LabelText as Text } from '@test-support/LabelText';
 import { TabBarLayout } from '@/features/shell/components/orchestrators/TabBarLayout';
-import { Text } from '@/shared/theme/components/Text';
 
 const mockNavigate = jest.fn();
 
@@ -47,7 +47,7 @@ function setWidth(width: number) {
 }
 
 function texts() {
-	return screen.UNSAFE_getAllByType(Text).map((node) => node.props.children);
+	return screen.getAllByText(/.+/u).map((node) => node.props.children);
 }
 
 describe('TabBarLayout', () => {

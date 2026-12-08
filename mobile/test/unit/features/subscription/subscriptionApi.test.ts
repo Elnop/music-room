@@ -1,19 +1,22 @@
-import { apiRequest } from '@/shared/backend/lib/apiRequest';
 import { subscriptionApi } from '@/features/subscription/subscriptionApi';
 
 jest.mock('@/shared/backend/lib/apiRequest', () => ({ apiRequest: jest.fn() }));
+
+const apiRequest = jest.requireMock<{ apiRequest: jest.Mock }>(
+	'@/shared/backend/lib/apiRequest',
+).apiRequest;
 
 describe('subscriptionApi', () => {
 	beforeEach(() => jest.clearAllMocks());
 
 	it('getSubscription calls GET /api/subscription', async () => {
-		jest.mocked(apiRequest).mockResolvedValueOnce({ plan: 'free', premiumFeatures: [] });
+		apiRequest.mockResolvedValueOnce({ plan: 'free', premiumFeatures: [] });
 		await subscriptionApi.getSubscription();
 		expect(apiRequest).toHaveBeenCalledWith('/api/subscription');
 	});
 
 	it('changePlan calls PUT /api/subscription with the plan', async () => {
-		jest.mocked(apiRequest).mockResolvedValueOnce({ plan: 'premium', premiumFeatures: [] });
+		apiRequest.mockResolvedValueOnce({ plan: 'premium', premiumFeatures: [] });
 		await subscriptionApi.changePlan('premium');
 		expect(apiRequest).toHaveBeenCalledWith('/api/subscription', {
 			method: 'PUT',

@@ -2,10 +2,8 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { testTheme } from '@test-support/testThemeConfig';
-import { subscriptionApi } from '@/features/subscription/subscriptionApi';
 import type { Subscription } from '@/features/subscription/subscriptionTypes';
-import { SettingsContainer } from '@/features/user/features/settings/components/SettingsContainer';
-import { PlanContainer } from '@/features/subscription/PlanContainer';
+import { SettingsScreen } from '@/app/screens/SettingsScreen';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -39,6 +37,10 @@ jest.mock('@react-navigation/native', () => ({
 	useNavigation: () => ({ navigate: mockNavigate }),
 }));
 
+const subscriptionApi = jest.requireMock<{
+	subscriptionApi: { getSubscription: jest.Mock; changePlan: jest.Mock };
+}>('@/features/subscription/subscriptionApi').subscriptionApi;
+
 const FREE: Subscription = { plan: 'free', premiumFeatures: ['playlist_cover'] };
 const PREMIUM: Subscription = { ...FREE, plan: 'premium' };
 
@@ -47,9 +49,7 @@ let client: QueryClient;
 function renderSettings() {
 	render(
 		<QueryClientProvider client={client}>
-			<PlanContainer>
-				{(plan) => <SettingsContainer subscription={plan} backendUrlField={null} />}
-			</PlanContainer>
+			<SettingsScreen />
 		</QueryClientProvider>,
 	);
 }
@@ -57,7 +57,7 @@ function renderSettings() {
 beforeEach(() => {
 	jest.clearAllMocks();
 	client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-	jest.mocked(subscriptionApi.getSubscription).mockResolvedValue(FREE);
+	subscriptionApi.getSubscription.mockResolvedValue(FREE);
 });
 
 afterEach(() => client.clear());
@@ -73,7 +73,7 @@ describe('SettingsContainer', () => {
 	});
 
 	it('switches to Premium and back', async () => {
-		jest.mocked(subscriptionApi.changePlan).mockResolvedValueOnce(PREMIUM);
+		subscriptionApi.changePlan.mockResolvedValueOnce(PREMIUM);
 		renderSettings();
 		await screen.findByText('Offre actuelle : Gratuite');
 
@@ -81,7 +81,7 @@ describe('SettingsContainer', () => {
 		expect(await screen.findByText('Offre actuelle : Premium')).toBeTruthy();
 		expect(subscriptionApi.changePlan).toHaveBeenCalledWith('premium');
 
-		jest.mocked(subscriptionApi.changePlan).mockResolvedValueOnce(FREE);
+		subscriptionApi.changePlan.mockResolvedValueOnce(FREE);
 		await waitFor(() => expect(screen.getByLabelText('Premium').props.disabled).toBeFalsy());
 		fireEvent(screen.getByLabelText('Premium'), 'valueChange', false);
 		expect(await screen.findByText('Offre actuelle : Gratuite')).toBeTruthy();
@@ -89,7 +89,7 @@ describe('SettingsContainer', () => {
 	});
 
 	it('puts the switch back and shows an error when the request fails', async () => {
-		jest.mocked(subscriptionApi.changePlan).mockRejectedValueOnce(new Error('offline'));
+		subscriptionApi.changePlan.mockRejectedValueOnce(new Error('offline'));
 		renderSettings();
 		await screen.findByText('Offre actuelle : Gratuite');
 
