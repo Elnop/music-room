@@ -32,7 +32,7 @@ The rules block from day one; the violations that existed when a rule arrived ar
 
 | Tool | Exception list | Entry |
 | --- | --- | --- |
-| dependency-cruiser | `backend/.dependency-cruiser-known-violations.json` | a violation |
+| dependency-cruiser | `backend/.dependency-cruiser-known-violations.json`, `mobile/.dependency-cruiser-known-violations.json` (`unit-test-own-source`) | a violation |
 | oxlint | `mobile/oxlint-suppressions.json`, written by oxlint | a (file, rule) pair, with its count |
 | jscpd | the `ignore` globs of `<project>/.jscpd.json` | a glob (the first globs, tests and generated files, are permanent) |
 | semgrep | the `exclude` lists of `tools/semgrep/rules.yml` (backend) | a path (the test globs are permanent; a rule's `metadata.allowed-paths` globs are its definition, not exceptions) |
