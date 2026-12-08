@@ -16,6 +16,7 @@
 		"unused": "knip && knip --production",
 		"deps": "depcruise src test main.ts --config .dependency-cruiser.cjs --ignore-known --output-type err-long",
 		"tree": "check-tree src",
+		"agent-hook": "brutal-agent-hook --tree src",
 		"duplicates": "jscpd",
 		"secrets": "check-secrets",
 		"exceptions": "check-exceptions --base origin/develop",
@@ -92,6 +93,7 @@
 		"zustand": "5.0.15"
 	},
 	"devDependencies": {
+		"@brutalway/agent-hook": "0.6.1",
 		"@brutalway/check": "0.4.2",
 		"@brutalway/check-exceptions": "0.3.1",
 		"@brutalway/check-repo": "0.1.4",
@@ -116,6 +118,7 @@
 		"jscpd": "5.4.2",
 		"knip": "5.88.1",
 		"oxlint": "1.96.0",
+		"oxlint-tsgolint": "7.0.2009",
 		"patch-package": "8.0.1",
 		"prettier": "3.10.1",
 		"react-native-svg-transformer": "1.5.3",
