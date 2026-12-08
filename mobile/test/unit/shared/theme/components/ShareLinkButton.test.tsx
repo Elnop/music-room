@@ -4,7 +4,7 @@ import { ShareLinkButton } from '@/shared/theme/components/ShareLinkButton';
 import { showError, showSuccess } from '@/shared/theme/lib/toast';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 

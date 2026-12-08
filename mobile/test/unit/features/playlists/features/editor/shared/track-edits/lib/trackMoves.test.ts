@@ -1,7 +1,8 @@
-import { QueryClient, QueryObserver } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/shared/backend/configs/queryDefaultsConfig';
+import { QueryObserver } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
+import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { STALE } from '@/shared/backend/configs/staleQueryConfig';
+import { STALE } from '@/shared/query-cache/staleQueryConfig';
 import { ApiError } from '@/shared/backend/lib/ApiError';
 import * as playlistApi from '@/features/playlists/shared/playlist/lib/playlistApi';
 import * as tracksApi from '@/features/playlists/features/editor/shared/track-edits/lib/tracksApi';
@@ -76,7 +77,7 @@ function open() {
 
 beforeEach(() => {
 	jest.resetAllMocks();
-	client = new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+	client = createTestQueryClient();
 	client.setQueryData(queryKeys.playlists.detail('p'), start());
 	open();
 });

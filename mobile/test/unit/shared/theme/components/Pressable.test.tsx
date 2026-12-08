@@ -5,7 +5,7 @@ import { Pressable } from '@/shared/theme/components/Pressable';
 import { pressableStyle } from '@/shared/theme/lib/pressableStyle';
 import { hapticSelection, hapticTap } from '@/shared/theme/lib/haptics';
 import { Text } from '@/shared/theme/components/Text';
-import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';
+import { testTheme as originalTheme } from '@test-support/testThemeConfig';
 
 const MARGIN = originalTheme.spacing.xs;
 

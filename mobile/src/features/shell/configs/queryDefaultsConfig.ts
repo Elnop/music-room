@@ -1,6 +1,6 @@
 import type { DefaultOptions } from '@tanstack/react-query';
-import { STALE } from '@/shared/backend/configs/staleQueryConfig';
-import { shouldRetry } from '@/shared/backend/lib/shouldRetry';
+import { STALE } from '@/shared/query-cache/staleQueryConfig';
+import { shouldRetry } from '@/features/shell/lib/shouldRetry';
 
 export const QUERY_DEFAULTS: DefaultOptions = {
 	queries: { staleTime: STALE.short, retry: shouldRetry },

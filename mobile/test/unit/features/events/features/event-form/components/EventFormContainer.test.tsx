@@ -3,8 +3,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Location from 'expo-location';
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { EventFormContainer } from '@/features/events/features/event-form/components/EventFormContainer';
-import { QueryClient } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/shared/backend/configs/queryDefaultsConfig';
+import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
 import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
 import { showError } from '@/shared/theme/lib/toast';
@@ -23,7 +22,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 jest.mock('@/shared/theme/lib/toast', () => ({
@@ -51,7 +50,7 @@ let sent: Record<string, unknown> | undefined;
 let clear: () => void = noop;
 
 function renderForm(eventId?: string) {
-	const client = new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+	const client = createTestQueryClient();
 	client.setQueryData(
 		queryKeys.events.detail('e1'),
 		musicEvent({ organizer: { id: 'me', username: 'me' } }),

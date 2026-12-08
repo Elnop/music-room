@@ -6,7 +6,7 @@ import { openExternalUrl } from '@/shared/external-links/openExternalUrl';
 import { WelcomeContainer } from '@/features/user/features/auth/features/welcome/components/WelcomeContainer';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 jest.mock('@/shared/backend/deviceService', () => ({

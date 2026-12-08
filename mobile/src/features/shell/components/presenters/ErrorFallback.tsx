@@ -1,6 +1,6 @@
 import { View, StyleSheet } from 'react-native';
 import { Pressable } from '@/shared/theme/components/Pressable';
-import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';
+import { originalTheme } from '@/features/shell/configs/originalThemeConfig';
 import { Text } from '@/shared/theme/components/Text';
 import { FONT_FAMILIES } from '@/shared/theme/configs/fontsConfig';
 import { ErrorStack } from '@/features/shell/components/presenters/ErrorStack';

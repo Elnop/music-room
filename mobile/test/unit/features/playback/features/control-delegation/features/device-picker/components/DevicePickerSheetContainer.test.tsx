@@ -16,7 +16,7 @@ import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
 import { logger } from '@/shared/logging/logger';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 

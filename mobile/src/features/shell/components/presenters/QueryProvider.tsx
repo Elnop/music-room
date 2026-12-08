@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/shared/backend/configs/queryDefaultsConfig';
+import { QUERY_DEFAULTS } from '@/features/shell/configs/queryDefaultsConfig';
 import { onSessionEnd } from '@/shared/backend/lib/sessionEnd';
 
 type QueryProviderProps = {

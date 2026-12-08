@@ -3,7 +3,7 @@ import { SoundCloudTrackItem } from '@/features/search/components/presenters/Sou
 import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 

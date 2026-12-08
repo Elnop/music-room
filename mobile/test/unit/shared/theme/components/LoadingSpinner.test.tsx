@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react-native';
 import { LoadingSpinner } from '@/shared/theme/components/LoadingSpinner';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 

@@ -3,7 +3,7 @@ import type { Playlist } from '@/features/playlists/shared/playlist/playlistType
 import { PlaylistGridCard } from '@/features/playlists/features/browse/shared/playlist-grid/components/PlaylistGridCard';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 

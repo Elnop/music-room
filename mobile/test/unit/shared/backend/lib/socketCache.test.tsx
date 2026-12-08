@@ -1,6 +1,6 @@
 import type { Socket } from 'socket.io-client';
-import { QueryClient } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/shared/backend/configs/queryDefaultsConfig';
+import type { QueryClient } from '@tanstack/react-query';
+import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { bindSocketCache, socketCacheRule } from '@/shared/backend/lib/socketCache';
 import type { SocketCacheRule } from '@/shared/backend/types/socketCacheTypes';
 
@@ -56,7 +56,7 @@ function fakeSocket() {
 describe('socketCache', () => {
 	const clients: QueryClient[] = [];
 	function createClient(): QueryClient {
-		const client = new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+		const client = createTestQueryClient();
 		clients.push(client);
 		return client;
 	}

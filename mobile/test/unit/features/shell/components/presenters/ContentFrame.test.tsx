@@ -12,7 +12,9 @@ jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 }));
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme: theme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme: theme } = jest.requireActual(
+		'@/features/shell/configs/originalThemeConfig',
+	);
 	return { useTheme: () => ({ theme }) };
 });
 

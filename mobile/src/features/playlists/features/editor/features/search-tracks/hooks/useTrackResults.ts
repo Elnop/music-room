@@ -1,6 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { STALE } from '@/shared/backend/configs/staleQueryConfig';
+import { STALE } from '@/shared/query-cache/staleQueryConfig';
 import type { DebouncedText } from '@/features/playlists/features/editor/shared/debounced-text/debouncedTextTypes';
 import { searchTracks } from '@/features/playlists/features/editor/features/search-tracks/lib/searchTracks';
 import type { TrackResults } from '@/features/playlists/features/editor/features/search-tracks/searchTracksTypes';

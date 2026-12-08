@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { STALE } from '@/shared/backend/configs/staleQueryConfig';
+import { STALE } from '@/shared/query-cache/staleQueryConfig';
 import { useSession } from '@/shared/backend/hooks/useSession';
 import { subscriptionApi } from '@/features/subscription/subscriptionApi';
 import type { Plan, Subscription } from '@/features/subscription/subscriptionTypes';

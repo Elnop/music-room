@@ -19,7 +19,7 @@ Every query key is built by the factory `queryKeys` (`src/shared/query-keys/quer
 
 ## cache-profiles
 
-How long data stays fresh is one of the named profiles of `STALE` (`src/shared/backend/configs/staleQueryConfig.ts`): `none` (refetch on every mount), `short` (the default), `long` (data that rarely changes). A query picks one (`staleTime: STALE.long`) instead of a number of its own. The client retries a failed query on a network error or a 5xx, at most twice, never on a 4xx, and never retries a mutation.
+How long data stays fresh is one of the named profiles of `STALE` (`src/shared/query-cache/staleQueryConfig.ts`): `none` (refetch on every mount), `short` (the default), `long` (data that rarely changes). A query picks one (`staleTime: STALE.long`) instead of a number of its own. The client retries a failed query on a network error or a 5xx, at most twice, never on a 4xx, and never retries a mutation.
 
 ## socket-cache
 

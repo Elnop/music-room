@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react-native';
 import { FONT_FAMILIES } from '@/shared/theme/configs/fontsConfig';
 import { Text } from '@/shared/theme/components/Text';
 import { TextInput } from '@/shared/theme/components/TextInput';
-import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';
+import { testTheme as originalTheme } from '@test-support/testThemeConfig';
 
 const INPUT_SIZE = originalTheme.typography.sizes.lg;
 
