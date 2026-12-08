@@ -9,7 +9,3 @@ export function takePendingLink(): string | null {
 	pendingPath = null;
 	return path;
 }
-
-export function clearPendingLink(): void {
-	pendingPath = null;
-}

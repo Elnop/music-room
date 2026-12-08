@@ -115,7 +115,7 @@ The thresholds come from `backend/src/shared/config/rate-limit.config.ts` (envir
 - `backend/src/features/auth/services/session.service.test.ts`: "rejects a revoked token with 401 TOKEN_REVOKED without calling Supabase", "keeps the 503 REVOCATION_UNAVAILABLE from the denylist check", 401 / 503 cases of `refreshToken`.
 - `backend/src/features/auth/services/token-revocation.service.test.ts`: "stores a SHA-256 hash of the token, never the token".
 - `backend/src/features/auth/auth.middleware.test.ts`: "answers 401 TOKEN_REVOKED for a token revoked by a logout".
-- `mobile/src/features/user/features/auth/shared/sign-in/authStore.test.ts`: "still ends the session when the backend logout fails".
+- `mobile/test/unit/features/user/features/auth/shared/sign-in/authStore.test.ts`: "still ends the session when the backend logout fails".
 
 **Accepted risks.**
 - A stolen token stays valid until it is revoked or expires (lifetime set by Supabase Auth). The token is not bound to the device.
@@ -132,7 +132,7 @@ The thresholds come from `backend/src/shared/config/rate-limit.config.ts` (envir
 
 **Tests.**
 - `backend/src/realtime/socket-auth.int.test.ts`: "refuses a token revoked by logout with INVALID_TOKEN (#71)".
-- `mobile/src/features/user/features/auth/shared/sign-in/authStore.test.ts`: "revokes the session on the backend, disconnects the socket and clears the session".
+- `mobile/test/unit/features/user/features/auth/shared/sign-in/authStore.test.ts`: "revokes the session on the backend, disconnects the socket and clears the session".
 
 **Accepted risk.** The token is checked at the handshake only (documented in `backend/README.md`). A malicious client that keeps its socket open after logout, or past its token's expiry, stays connected until it disconnects or the server restarts. #70 covers the app, not a modified client. Reason: only the official app disconnects by itself; re-checking the token on every event, or disconnecting the user's sockets at logout, would be the fix (L6). Room rights are still re-checked on every change (M10), so such a socket gains no access.
 
@@ -269,8 +269,8 @@ Bonus V.1, the web client ([web-client.md](../features/web-client.md)).
 - CORS: the backend answers browsers only from `ALLOWED_ORIGINS` (M9), so another site cannot call the API with the user's tokens unless it holds them.
 
 **Tests.**
-- `mobile/src/features/user/features/auth/shared/sign-in/lib/loadScript.test.ts`: one load per URL, a failed load retried.
-- `mobile/src/features/user/features/auth/shared/sign-in/hooks/useProviderButtons.web.test.ts`: Google's button rendered by the screen, the app's button back when the script fails.
+- `mobile/test/unit/features/user/features/auth/shared/sign-in/lib/loadScript.test.ts`: one load per URL, a failed load retried.
+- `mobile/test/unit/features/user/features/auth/shared/sign-in/hooks/useProviderButtons.web.test.ts`: Google's button rendered by the screen, the app's button back when the script fails.
 - M5's logout tests apply unchanged (same endpoints).
 
 **Accepted risks.**

@@ -215,10 +215,11 @@ mobile/src/
 
 ### Imports
 
-A single alias, `@/` (to `src/`), for every import that leaves the current folder; never `../` (oxlint). Tests also import the helpers of `test-utils/` through `@test-utils/`:
+A single alias, `@/` (to `src/`), for every import that leaves the current folder; never `../` (oxlint). Tests, which live in `test/unit/` at the path of their source, also import the helpers of `test/support/` through `@test-support/`:
 
 ```typescript
 import { Button } from '@/shared/theme/components/Button';
+import { renderWithQuery } from '@test-support/renderWithQuery';
 ```
 
 ### Primitives and theme

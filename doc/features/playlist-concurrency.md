@@ -106,12 +106,12 @@ Concurrency is tested on the integration Postgres (story 1.10, see [testing.md](
 | `backend/src/features/playlists/services/track-ranks.int.test.ts` | `rank_between` and rank ordering |
 | `backend/src/features/playlists/services/track-operations.int.test.ts` | add, remove, move, concurrency, rebalancing |
 | `backend/src/realtime/playlist-updated.int.test.ts` | the `playlist:updated` deltas |
-| `mobile/src/features/playlists/shared/playlist/lib/playlistSync.test.ts` | sort by rank, event application (apply, ignore, reload) |
-| `mobile/src/shared/tracks/lib/moveTarget.test.ts` | `afterRank` for up / down and the list edges |
-| `mobile/src/features/playlists/features/editor/shared/track-edits/lib/trackMoves.test.ts` | move queue, `409` reload, loading, add and remove |
+| `mobile/test/unit/features/playlists/shared/playlist/lib/playlistSync.test.ts` | sort by rank, event application (apply, ignore, reload) |
+| `mobile/test/unit/shared/tracks/lib/moveTarget.test.ts` | `afterRank` for up / down and the list edges |
+| `mobile/test/unit/features/playlists/features/editor/shared/track-edits/lib/trackMoves.test.ts` | move queue, `409` reload, loading, add and remove |
 | `mobile/src/features/playlists/features/editor/features/detail/lib/playlistSocketRules.test.ts` | events applied to the cache, reload |
-| `mobile/src/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.test.tsx` | the screen: room, deletion, `409` message, moves |
-| `mobile/src/features/playlists/features/editor/shared/track-edits/lib/tracksApi.test.ts`, `mobile/src/features/playlists/features/editor/features/sharing/lib/membersApi.test.ts` | move request, collaborators and viewers |
+| `mobile/test/unit/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.test.tsx` | the screen: room, deletion, `409` message, moves |
+| `mobile/test/unit/features/playlists/features/editor/shared/track-edits/lib/tracksApi.test.ts`, `mobile/test/unit/features/playlists/features/editor/features/sharing/lib/membersApi.test.ts` | move request, collaborators and viewers |
 
 ## Alternatives not chosen
 

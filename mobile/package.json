@@ -11,7 +11,7 @@
 		"start:tunnel": "expo start --tunnel",
 		"start:clear": "expo start --clear",
 		"start:lan-clear": "expo start --lan --clear",
-		"lint": "oxlint -c oxlint.config.ts src test-utils main.ts",
+		"lint": "oxlint -c oxlint.config.ts src test main.ts",
 		"check": "brutal-check",
 		"unused": "knip && knip --production",
 		"deps": "depcruise src main.ts --config .dependency-cruiser.cjs --output-type err-long",
@@ -94,7 +94,7 @@
 		"@brutalway/check": "0.4.2",
 		"@brutalway/check-exceptions": "0.3.1",
 		"@brutalway/check-secrets": "0.1.3",
-		"@brutalway/check-tree": "0.14.1",
+		"@brutalway/check-tree": "0.18.2",
 		"@brutalway/dependency-cruiser-config": "0.13.0",
 		"@brutalway/oxlint-config-react-hook-form": "0.2.4",
 		"@brutalway/oxlint-config-react-native": "0.4.4",
@@ -132,19 +132,23 @@
 	"prettier": "@brutalway/prettier-config",
 	"jest": {
 		"preset": "jest-expo",
+		"testMatch": [
+			"<rootDir>/test/unit/**/*.test.{ts,tsx}"
+		],
 		"moduleNameMapper": {
-			"\\.svg$": "<rootDir>/test-utils/fixtures/SvgMock.tsx"
+			"\\.svg$": "<rootDir>/test/support/fixtures/SvgMock.tsx"
 		},
 		"testTimeout": 15000,
 		"maxWorkers": "50%",
 		"collectCoverageFrom": [
 			"src/**/*.{ts,tsx}",
-			"!src/**/*.test.{ts,tsx}",
 			"!src/**/*.d.ts"
 		]
 	},
 	"check-exceptions": {
 		"newRules": {
+			"check-tree orphan-test": 1,
+			"check-tree single-consumer": 3,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
 			"oxlint-suppressions line-width/max-len": 1205,

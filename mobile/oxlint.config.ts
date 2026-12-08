@@ -16,7 +16,7 @@ export default defineConfig({
 			components: ['Pressable', 'TouchableOpacity', 'Text', 'TextInput'],
 			files: ['src/shared/theme/**'],
 		}),
-		colorFiles(['src/shared/image-colors/**']),
+		colorFiles(['src/shared/image-colors/**', 'test/unit/shared/image-colors/**']),
 	],
 	rules: {
 		'line-width/max-len': ['error', { code: 100, tabWidth: 2 }],
