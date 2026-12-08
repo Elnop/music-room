@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { IconTile } from '@/shared/theme/components/IconTile';
 import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';

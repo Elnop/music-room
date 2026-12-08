@@ -1,4 +1,3 @@
-import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { openExternalUrl } from '@/shared/external-links/openExternalUrl';
 import { PrivacyPolicyContainer } from '@/features/legal/components/PrivacyPolicyContainer';

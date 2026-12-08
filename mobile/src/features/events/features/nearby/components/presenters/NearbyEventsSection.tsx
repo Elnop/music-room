@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { RadarScope } from '@/features/events/features/nearby/components/presenters/RadarScope';
 import { RadarBlip } from '@/features/events/features/nearby/components/presenters/RadarBlip';

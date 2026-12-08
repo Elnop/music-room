@@ -1,4 +1,3 @@
-import React from 'react';
 import { ProfileLogoutButton } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileLogoutButton';
 import { ProfileNavigationItem } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileNavigationItem';
 import { PROFILE_MENU_ENTRIES } from '@/features/user/features/profile/features/profile-screen/profileMenuConfig';

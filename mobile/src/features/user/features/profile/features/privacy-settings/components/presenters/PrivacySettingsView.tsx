@@ -1,4 +1,3 @@
-import React from 'react';
 import { ProfileScreenFrame } from '@/features/user/shared/profile-layout/ProfileScreenFrame';
 import { PrivacyToggles } from '@/features/user/features/profile/features/privacy-settings/components/presenters/PrivacyToggles';
 import type {

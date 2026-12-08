@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { useContentColumn } from '@/shared/content-column/useContentColumn';

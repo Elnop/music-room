@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { memberSinceLabel } from '@/features/user/shared/member-since/memberSinceLabel';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

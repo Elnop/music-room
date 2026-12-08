@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { AppProvidersContainer } from '@/features/shell/components/orchestrators/AppProvidersContainer';
 import { useAppFontsReady } from '@/features/shell/hooks/useAppFontsReady';
 import { startApp } from '@/features/shell/lib/startApp';

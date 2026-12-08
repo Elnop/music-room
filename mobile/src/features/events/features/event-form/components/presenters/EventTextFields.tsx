@@ -1,4 +1,3 @@
-import React from 'react';
 import { CappedInput } from '@/shared/theme/components/CappedInput';
 import { EventAddressField } from '@/features/events/features/event-form/components/presenters/EventAddressField';
 import type { EventForm } from '@/features/events/features/event-form/types/eventFormTypes';

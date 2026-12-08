@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { LANDING_SHOWN } from '@/shared/platform/platformConfig';

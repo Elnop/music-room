@@ -1,20 +1,11 @@
 {
 	"extends": "expo/tsconfig.base",
+	"files": [],
 	"compilerOptions": {
-		"strict": true,
-		"esModuleInterop": true,
-		"skipLibCheck": true,
-		"resolveJsonModule": true,
-		"moduleResolution": "bundler",
-		"allowSyntheticDefaultImports": true,
-		"jsx": "react-native",
-		"lib": ["esnext"],
-		"types": ["react-native", "jest"],
 		"paths": {
 			"@/*": ["./src/*"],
 			"@test-support/*": ["./test/support/*"]
 		}
 	},
-	"include": ["**/*.ts", "**/*.tsx"],
-	"exclude": ["node_modules"]
+	"references": [{ "path": "./tsconfig.app.json" }, { "path": "./tsconfig.test.json" }]
 }

@@ -1,4 +1,3 @@
-import React from 'react';
 import type { Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { HeaderIconButton } from '@/features/playlists/shared/header-button/HeaderIconButton';

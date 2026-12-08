@@ -1,4 +1,3 @@
-import React from 'react';
 import { OrDivider } from '@/features/user/features/auth/shared/sign-in/components/OrDivider';
 import { GoogleRenderedButton } from '@/features/user/features/auth/shared/sign-in/components/GoogleRenderedButton';
 import { ProviderSignInButton } from '@/features/user/features/auth/shared/sign-in/components/ProviderSignInButton';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { Control } from 'react-hook-form';
 import { useController } from 'react-hook-form';

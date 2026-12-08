@@ -1,4 +1,3 @@
-import React from 'react';
 import { RefreshControl, View } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { ThemedRefreshControl } from '@/shared/refresh-control/ThemedRefreshControl';

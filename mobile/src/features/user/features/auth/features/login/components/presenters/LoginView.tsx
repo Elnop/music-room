@@ -1,4 +1,3 @@
-import React from 'react';
 import { Button } from '@/shared/theme/components/Button';
 import { AuthFormFrame } from '@/features/user/features/auth/shared/auth-form/components/AuthFormFrame';
 import { BoundFields } from '@/features/user/features/auth/shared/field-binding/BoundFields';

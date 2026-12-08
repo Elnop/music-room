@@ -1,4 +1,3 @@
-import React from 'react';
 import { usePrivacySettingsScreen } from '@/features/user/features/profile/features/privacy-settings/hooks/usePrivacySettingsScreen';
 import { PrivacySettingsView } from '@/features/user/features/profile/features/privacy-settings/components/presenters/PrivacySettingsView';
 

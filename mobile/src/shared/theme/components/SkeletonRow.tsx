@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import { useMemo } from 'react';
 import { View } from 'react-native';
 import type { DimensionValue } from 'react-native';
 import { useTheme } from '@/shared/theme/hooks/useTheme';

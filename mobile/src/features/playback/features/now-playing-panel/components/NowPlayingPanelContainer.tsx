@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNowPlayingPanel } from '@/features/playback/features/now-playing-panel/hooks/useNowPlayingPanel';
 import { NowPlayingPanelView } from '@/features/playback/features/now-playing-panel/components/presenters/NowPlayingPanelView';
 import type { PanelSheetComponents } from '@/features/playback/features/now-playing-panel/nowPlayingPanelTypes';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { SectionHeader } from '@/shared/theme/components/SectionHeader';
 import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
 import type { HomeScreen } from '@/features/playlists/features/browse/features/home/homeTypes';

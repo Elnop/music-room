@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { NameWithHandle } from '@/shared/theme/components/NameWithHandle';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useEditProfile } from '@/features/user/features/profile/features/edit-profile/hooks/useEditProfile';
 import { EditProfileView } from '@/features/user/features/profile/features/edit-profile/components/presenters/EditProfileView';
 

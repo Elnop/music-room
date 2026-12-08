@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { ColorValue, ViewStyle } from 'react-native';
 import { getHeaderTitle, Header } from '@react-navigation/elements';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { ActionSheetRow } from '@/features/playlists/features/editor/shared/action-sheet/components/ActionSheetRow';
 import type { PlaylistActionsMenu } from '@/features/playlists/features/editor/shared/action-sheet/actionSheetTypes';
 import CameraSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/camera-solid.svg';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Pressable } from '@/shared/theme/components/Pressable';
 import { PixelIcon } from '@/shared/theme/components/PixelIcon';

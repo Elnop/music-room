@@ -1,4 +1,3 @@
-import React from 'react';
 import { Share } from 'react-native';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { ShareLinkButton } from '@/shared/theme/components/ShareLinkButton';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { FullScreenSheet } from '@/features/playback/shared/full-screen-sheet/FullScreenSheet';
 import { AppToast } from '@/shared/theme/components/AppToast';

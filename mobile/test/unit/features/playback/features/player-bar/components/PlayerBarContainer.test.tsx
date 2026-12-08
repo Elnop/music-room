@@ -1,4 +1,3 @@
-import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { PlayerBarContainer } from '@/features/playback/features/player-bar/components/PlayerBarContainer';
 import { playerStore } from '@/features/playback/shared/player/stores/playerStore';

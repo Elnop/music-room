@@ -1,4 +1,3 @@
-import React from 'react';
 import { SkeletonList, UserRowSkeleton } from '@/shared/theme/components/Skeleton';
 import { useContentColumn } from '@/shared/content-column/useContentColumn';
 import type {

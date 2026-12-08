@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import { MembersList } from '@/features/playlists/features/editor/features/sharing/components/presenters/MembersList';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { ReorderableList } from '@/shared/theme/components/ReorderableList';
 import { QueueListEmpty } from '@/features/playback/features/queue-modal/components/presenters/QueueListEmpty';
 import { QueueItemRow } from '@/features/playback/features/queue-modal/components/presenters/QueueItemRow';

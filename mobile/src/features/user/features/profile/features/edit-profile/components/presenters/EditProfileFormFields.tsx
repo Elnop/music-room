@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import type { Control, FieldErrors } from 'react-hook-form';
 import { EditProfileCappedField } from '@/features/user/features/profile/features/edit-profile/components/presenters/EditProfileCappedField';

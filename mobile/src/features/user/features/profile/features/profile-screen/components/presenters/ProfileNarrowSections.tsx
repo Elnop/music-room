@@ -1,4 +1,3 @@
-import React from 'react';
 import { ProfileBuildLabel } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileBuildLabel';
 import { ProfileHeader } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileHeader';
 import { ProfileInfoSection } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileInfoSection';

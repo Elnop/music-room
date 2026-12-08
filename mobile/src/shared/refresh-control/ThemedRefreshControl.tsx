@@ -1,4 +1,3 @@
-import React from 'react';
 import { RefreshControl } from 'react-native';
 import type { RefreshControlProps } from 'react-native';
 

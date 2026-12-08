@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/shared/theme/components/Avatar';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

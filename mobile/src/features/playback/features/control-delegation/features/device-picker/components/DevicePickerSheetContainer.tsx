@@ -1,4 +1,3 @@
-import React from 'react';
 import { useDevicePicker } from '@/features/playback/features/control-delegation/features/device-picker/hooks/useDevicePicker';
 import { DevicePickerSheetView } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerSheetView';
 

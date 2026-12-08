@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { Text } from '@/shared/theme/components/Text';
 import { QueueItemRow } from '@/features/playback/features/queue-modal/components/presenters/QueueItemRow';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { QueueModalContainer } from '@/features/playback/features/queue-modal/components/QueueModalContainer';
 import { TrackActionsSheet } from '@/app/TrackActionsSheet';
 

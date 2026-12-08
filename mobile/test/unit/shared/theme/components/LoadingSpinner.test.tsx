@@ -1,4 +1,3 @@
-import React from 'react';
 import { ActivityIndicator } from 'react-native';
 import { EqualizerBars } from '@/shared/theme/components/EqualizerBars';
 import { render, screen } from '@testing-library/react-native';

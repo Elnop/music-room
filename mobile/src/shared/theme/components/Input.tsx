@@ -1,4 +1,3 @@
-import React from 'react';
 import type { ViewStyle } from 'react-native';
 import { View, StyleSheet } from 'react-native';
 import { InputFrame } from '@/shared/theme/components/InputFrame';

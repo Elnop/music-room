@@ -119,7 +119,7 @@ To test the responsive layout, resize the browser window (or use the browser's d
 - `npm run check` - Every guardrail in parallel through `brutal-check` (format, types, lint, dead code, dependencies, folder layout, duplication, secrets, exception lists), also run at pre-commit: see [quality-and-ci.md](../doc/development/quality-and-ci.md)
 - `npm run lint` - Lint the code with oxlint
 - `npm run format` - Format with Prettier
-- `npm run typecheck` - Check the TypeScript types only
+- `npm run typecheck` - Check the TypeScript types only: `tsc -p tsconfig.app.json` (production code) then `tsc -p tsconfig.test.json` (tests and `oxlint.config.ts`)
 
 ### Maintenance and diagnosis
 

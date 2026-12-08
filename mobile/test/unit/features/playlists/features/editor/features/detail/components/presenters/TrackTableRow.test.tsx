@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { SwipeableTrackItem } from '@/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem';

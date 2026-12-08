@@ -1,0 +1,12 @@
+{
+	"extends": "./tsconfig.app.json",
+	"compilerOptions": {
+		"types": ["react-native", "node", "jest"],
+		"paths": {
+			"@/*": ["./src/*"],
+			"@test-support/*": ["./test/support/*"]
+		}
+	},
+	"include": ["src", "test", "main.ts", "oxlint.config.ts"],
+	"exclude": []
+}

@@ -1,4 +1,3 @@
-import React from 'react';
 import { SnapCarousel } from '@/shared/theme/components/SnapCarousel';
 import type { FriendPlaylists } from '@/features/playlists/shared/playlist/playlistTypes';
 import { FriendPlaylistCard } from '@/features/playlists/features/browse/features/home/components/presenters/FriendPlaylistCard';

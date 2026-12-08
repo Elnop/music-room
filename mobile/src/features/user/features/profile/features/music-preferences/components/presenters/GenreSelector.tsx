@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GenreGrid } from '@/features/user/features/profile/features/music-preferences/components/presenters/GenreGrid';
 import { GenreSelectorIntro } from '@/features/user/features/profile/features/music-preferences/components/presenters/GenreSelectorIntro';

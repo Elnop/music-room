@@ -1,4 +1,3 @@
-import React from 'react';
 import { Platform } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Input } from '@/shared/theme/components/Input';

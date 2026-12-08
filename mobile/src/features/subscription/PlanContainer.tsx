@@ -1,4 +1,3 @@
-import React from 'react';
 import type { ReactNode } from 'react';
 import { useChangePlan, usePlan } from '@/features/subscription/usePlan';
 import type { PlanState } from '@/features/subscription/subscriptionTypes';

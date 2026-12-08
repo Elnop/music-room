@@ -1,4 +1,3 @@
-import React from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { PlanContainer } from '@/features/subscription/PlanContainer';
 import { PlaylistPlaybackContainer } from '@/features/playback/components/PlaylistPlaybackContainer';

@@ -1,4 +1,3 @@
-import React from 'react';
 import Slider from '@react-native-community/slider';
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { SeekPosition } from '@/features/playback/shared/seek-bar/seekBarTypes';

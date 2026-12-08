@@ -1,4 +1,3 @@
-import React from 'react';
 import type { FlatListProps } from 'react-native';
 import { runOnJS } from 'react-native-reanimated';
 import LibReorderableList from 'react-native-reorderable-list';

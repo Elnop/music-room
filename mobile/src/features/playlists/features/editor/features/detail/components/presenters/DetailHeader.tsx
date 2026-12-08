@@ -1,4 +1,3 @@
-import React from 'react';
 import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
 import { PlaylistHeader } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeader';
 import { PlaylistWideHeader } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistWideHeader';

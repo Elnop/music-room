@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react-native';
 import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
 import { PlaylistGridCard } from '@/features/playlists/features/browse/shared/playlist-grid/components/PlaylistGridCard';

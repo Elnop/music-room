@@ -1,4 +1,3 @@
-import React from 'react';
 import { TabIcon } from '@/features/shell/components/presenters/TabIcon';
 
 type TabIconState = {

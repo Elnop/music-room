@@ -1,4 +1,3 @@
-import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';

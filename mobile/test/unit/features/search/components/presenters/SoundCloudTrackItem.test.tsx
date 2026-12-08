@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, fireEvent, screen, act } from '@testing-library/react-native';
 import { SoundCloudTrackItem } from '@/features/search/components/presenters/SoundCloudTrackItem';
 import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';

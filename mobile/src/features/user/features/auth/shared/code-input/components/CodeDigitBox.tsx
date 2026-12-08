@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import type { TextStyle } from 'react-native';
 import { TextInput } from '@/shared/theme/components/TextInput';

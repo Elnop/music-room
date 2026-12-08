@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ProfileStat } from '@/features/user/shared/profile-stat/ProfileStat';
 import type { UserStats } from '@/features/user/features/profile/profileTypes';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { PlaylistCardSkeleton, SkeletonList } from '@/shared/theme/components/Skeleton';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

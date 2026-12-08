@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@/shared/theme/components/Pressable';
 import { Artwork } from '@/shared/theme/components/Artwork';

@@ -12,7 +12,7 @@ module.exports = {
 	],
 	options: {
 		doNotFollow: { path: 'node_modules' },
-		tsConfig: { fileName: 'tsconfig.json' },
+		tsConfig: { fileName: 'tsconfig.test.json' },
 		tsPreCompilationDeps: false,
 		enhancedResolveOptions: {
 			exportsFields: ['exports'],

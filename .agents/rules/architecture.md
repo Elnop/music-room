@@ -25,7 +25,7 @@ An import that leaves the current folder goes through the `@/` alias (`@/feature
 
 ## no-legacy-aliases
 
-Mobile only: `@/` (to `src/`) and `@test-support/` (to `test/support/`, the helpers tests share) are the only aliases, in `tsconfig.json` and `babel.config.js` (`module-resolver`, which jest uses too). Production code never imports `test/support/` (dependency-cruiser `no-prod-to-tests`). The older aliases (`@api`, `@components`, `@contexts`, `@screens`, `@services`, `@store`, `@hooks`, `@utils`, `@themes`, `@constants`) were removed by #377: they resolve to nothing, so type-check and dependency-cruiser (`no-unresolvable`) refuse them. Write `@/shared/...`, not `@utils/...`.
+Mobile only: `@/` (to `src/`) and `@test-support/` (to `test/support/`, the helpers tests share) are the only aliases, in `tsconfig.json`, `tsconfig.app.json`, `tsconfig.test.json` and `babel.config.js` (`module-resolver`, which jest uses too). Production code never imports `test/support/` (dependency-cruiser `no-prod-to-tests`). The older aliases (`@api`, `@components`, `@contexts`, `@screens`, `@services`, `@store`, `@hooks`, `@utils`, `@themes`, `@constants`) were removed by #377: they resolve to nothing, so type-check and dependency-cruiser (`no-unresolvable`) refuse them. Write `@/shared/...`, not `@utils/...`.
 
 ## mobile-layers
 

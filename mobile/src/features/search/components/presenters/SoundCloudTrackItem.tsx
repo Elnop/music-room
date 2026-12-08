@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useContextMenu } from '@/shared/theme/hooks/useContextMenu';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

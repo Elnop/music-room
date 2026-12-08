@@ -1,4 +1,3 @@
-import React from 'react';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import { PlaylistCardSkeleton, SkeletonList } from '@/shared/theme/components/Skeleton';
 import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';

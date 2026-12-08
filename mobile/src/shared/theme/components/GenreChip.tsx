@@ -1,4 +1,3 @@
-import React from 'react';
 import { GenreChipBody } from '@/shared/theme/components/GenreChipBody';
 import { Pressable } from '@/shared/theme/components/Pressable';
 import { GENRE_INFO } from '@/shared/theme/configs/genresConfig';

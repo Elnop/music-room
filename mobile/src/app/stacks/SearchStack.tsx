@@ -1,4 +1,3 @@
-import React from 'react';
 import { TrackActionsSheet } from '@/app/TrackActionsSheet';
 import { playbackActions } from '@/features/playback/lib/playbackActions';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { FormError } from '@/shared/theme/components/FormError';
 import { GenreChip } from '@/shared/theme/components/GenreChip';

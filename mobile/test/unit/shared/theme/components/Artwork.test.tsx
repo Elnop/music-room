@@ -1,4 +1,3 @@
-import React from 'react';
 import { Image } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { Artwork } from '@/shared/theme/components/Artwork';

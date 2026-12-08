@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { LoadingSpinner } from '@/shared/theme/components/LoadingSpinner';
 import type { Theme } from '@/shared/theme/types/themeTypes';

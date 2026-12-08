@@ -1,4 +1,3 @@
-import React from 'react';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Platform } from 'react-native';
 import * as Location from 'expo-location';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ThemedSwitch } from '@/shared/theme/components/ThemedSwitch';
 import type { Plan } from '@/features/subscription/subscriptionTypes';

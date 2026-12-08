@@ -1,4 +1,3 @@
-import React from 'react';
 import type { TrackActions } from '@/features/playlists/features/editor/features/track-actions/trackActionsTypes';
 import { NewPlaylistForm } from '@/features/playlists/features/editor/features/track-actions/components/presenters/NewPlaylistForm';
 import { TrackActionRows } from '@/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionRows';

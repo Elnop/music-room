@@ -1,4 +1,3 @@
-import React from 'react';
 import { useBackendUrlField } from '@/features/shell/hooks/useBackendUrlField';
 import { BackendUrlField } from '@/features/shell/components/presenters/BackendUrlField';
 

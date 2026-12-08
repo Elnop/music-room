@@ -1,4 +1,3 @@
-import React from 'react';
 import { AccessibilityInfo, Animated } from 'react-native';
 import { act, render, screen } from '@testing-library/react-native';
 import { SkeletonBlock, SkeletonList, TrackRowSkeleton } from '@/shared/theme/components/Skeleton';

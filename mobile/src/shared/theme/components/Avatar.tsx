@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import type { ViewStyle, StyleProp } from 'react-native';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

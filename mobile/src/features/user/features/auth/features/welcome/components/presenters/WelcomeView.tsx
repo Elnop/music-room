@@ -1,4 +1,3 @@
-import React from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LANDING_SHOWN } from '@/shared/platform/platformConfig';

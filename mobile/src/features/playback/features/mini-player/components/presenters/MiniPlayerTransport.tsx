@@ -1,4 +1,3 @@
-import React from 'react';
 import { KeyButton } from '@/shared/theme/components/KeyButton';
 import { MiniPlayerNextButton } from '@/features/playback/features/mini-player/components/presenters/MiniPlayerNextButton';
 import type { MiniPlayerData } from '@/features/playback/features/mini-player/miniPlayerTypes';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Animated, StyleSheet } from 'react-native';
 import type { DimensionValue, StyleProp, ViewStyle } from 'react-native';
 import { useSkeletonPulse } from '@/shared/theme/hooks/useSkeletonPulse';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import { SectionHeader } from '@/shared/theme/components/SectionHeader';

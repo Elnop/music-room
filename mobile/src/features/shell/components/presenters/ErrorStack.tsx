@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';
 import { ERROR_STACK_MAX_HEIGHT } from '@/shared/theme/configs/layoutConfig';

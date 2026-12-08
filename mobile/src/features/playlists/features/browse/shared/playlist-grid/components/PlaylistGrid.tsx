@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
 import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';

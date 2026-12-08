@@ -1,4 +1,3 @@
-import React from 'react';
 import { ActionSheet } from '@/features/playlists/features/editor/shared/action-sheet/components/ActionSheet';
 import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
 import type { TrackActions } from '@/features/playlists/features/editor/features/track-actions/trackActionsTypes';

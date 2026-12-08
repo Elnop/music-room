@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { KeyButton } from '@/shared/theme/components/KeyButton';
 import { Text } from '@/shared/theme/components/Text';

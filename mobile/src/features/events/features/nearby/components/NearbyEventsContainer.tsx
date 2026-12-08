@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNearbyEvents } from '@/features/events/features/nearby/hooks/useNearbyEvents';
 import { NearbyEventsSection } from '@/features/events/features/nearby/components/presenters/NearbyEventsSection';
 

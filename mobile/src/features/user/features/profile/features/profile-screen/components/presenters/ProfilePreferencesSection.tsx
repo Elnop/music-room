@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ProfilePreferencesEmpty } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfilePreferencesEmpty';
 import { ProfileSection } from '@/features/user/shared/profile-section/ProfileSection';

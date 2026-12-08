@@ -1,4 +1,3 @@
-import React from 'react';
 import { CappedInput } from '@/shared/theme/components/CappedInput';
 import type { PlaylistForm } from '@/features/playlists/features/editor/features/playlist-form/playlistFormTypes';
 

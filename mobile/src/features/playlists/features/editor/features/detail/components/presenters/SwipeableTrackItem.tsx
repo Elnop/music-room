@@ -1,4 +1,3 @@
-import React from 'react';
 import { QueueSwipe } from '@/shared/theme/components/QueueSwipe';
 import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
 import { TrackDeleteAction } from '@/shared/theme/components/TrackDeleteAction';

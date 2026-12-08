@@ -1,4 +1,3 @@
-import React from 'react';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import { Text } from '@/shared/theme/components/Text';
 import { useQueueModalStyles } from '@/features/playback/features/queue-modal/hooks/useQueueModalStyles';

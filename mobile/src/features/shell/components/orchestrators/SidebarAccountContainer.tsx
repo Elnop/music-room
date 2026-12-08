@@ -1,4 +1,3 @@
-import React from 'react';
 import { useSession } from '@/shared/backend/hooks/useSession';
 import { SidebarAccount } from '@/features/shell/components/presenters/SidebarAccount';
 

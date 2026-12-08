@@ -1,4 +1,3 @@
-import React from 'react';
 import { ToggleCard } from '@/features/playlists/features/editor/features/playlist-form/components/presenters/ToggleCard';
 import type { PlaylistSettings } from '@/features/playlists/features/editor/features/playlist-form/playlistFormTypes';
 

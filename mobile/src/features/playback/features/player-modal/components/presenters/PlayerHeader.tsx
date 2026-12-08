@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { PlayerCloseKey } from '@/features/playback/features/player-modal/components/presenters/PlayerCloseKey';
 import { PlayerLoadingNotice } from '@/features/playback/features/player-modal/components/presenters/PlayerLoadingNotice';

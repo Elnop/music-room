@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { EditProfileFormState } from '@/features/user/features/profile/features/edit-profile/editProfileTypes';
 import { Button } from '@/shared/theme/components/Button';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { ProgressSegments } from '@/features/playback/shared/seek-bar/components/ProgressSegments';
 import { ProgressTimes } from '@/features/playback/shared/seek-bar/components/ProgressTimes';

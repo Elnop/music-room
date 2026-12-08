@@ -16,7 +16,7 @@ One command per project (`backend/`, `mobile/`) runs every guardrail in parallel
 
 | Check | Tool | Catches |
 |---|---|---|
-| `type-check` | `tsc --noEmit` | type errors (strict mode, no `any`) |
+| `type-check` | `tsc --noEmit` (mobile: `tsc -p tsconfig.app.json` then `tsc -p tsconfig.test.json`) | type errors (strict mode, no `any`) |
 | `lint` | ESLint 9 (backend), oxlint with the brutalway presets (mobile) | `@/` imports, no `console.*`; on mobile also component roles, UI primitives, theme tokens, Zustand selectors, `fetch` and AsyncStorage placement, `@ts-ignore`… |
 | `check:dead-code` | knip | unused files, exports, types and dependencies |
 | `check:deps` | dependency-cruiser (mobile: `@brutalway/dependency-cruiser-config`) | layer violations, imports between features or between shared features of `shared/`, impure presenters, cycles |

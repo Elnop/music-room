@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { IconTile } from '@/shared/theme/components/IconTile';
 import { TitleLines } from '@/shared/theme/components/TitleLines';

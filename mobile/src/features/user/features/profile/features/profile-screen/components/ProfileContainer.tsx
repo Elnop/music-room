@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { useProfileScreen } from '@/features/user/features/profile/features/profile-screen/hooks/useProfileScreen';
 import { ProfileHeaderButtons } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileHeaderButtons';
 import { ProfileView } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileView';

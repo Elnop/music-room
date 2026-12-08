@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { useContentColumn } from '@/shared/content-column/useContentColumn';
 import type { ViewedProfile } from '@/features/user/features/friends/features/user-profile/userProfileTypes';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 import type { AlertButton } from 'react-native';
 import { CenteredDialog } from '@/shared/theme/components/CenteredDialog';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import type { ProfilePlaylists } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 import { FriendPlaylistList } from '@/features/user/features/friends/features/user-profile/components/presenters/FriendPlaylistList';

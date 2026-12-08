@@ -1,4 +1,3 @@
-import React from 'react';
 import { fireEvent, screen } from '@testing-library/react-native';
 import { ApiError } from '@/shared/backend/lib/ApiError';
 import { friendsApi } from '@/features/user/features/friends/shared/follows/friendsApi';

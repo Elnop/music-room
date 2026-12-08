@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { AlertButton } from 'react-native';
 import { Button } from '@/shared/theme/components/Button';

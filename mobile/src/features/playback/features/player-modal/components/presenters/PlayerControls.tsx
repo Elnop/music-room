@@ -1,4 +1,3 @@
-import React from 'react';
 import { TransportRow } from '@/features/playback/shared/transport-row/TransportRow';
 import { KeyButton } from '@/shared/theme/components/KeyButton';
 import { PlayerPlayKey } from '@/features/playback/features/player-modal/components/presenters/PlayerPlayKey';
