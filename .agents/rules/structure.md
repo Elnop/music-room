@@ -48,7 +48,7 @@ The shape of a backend feature once migrated (epic #362; `src/features/auth/` is
 
 ## ui-primitives
 
-Mobile: every touchable element is a `Pressable` or a `Button` from `src/shared/theme/components/` (oxlint `design-system/no-restricted-syntax`, set in `oxlint.config.mjs` by `designSystemPrimitives` from `@brutalway/oxlint-config-react-native`). `TouchableOpacity` and `Pressable` from `react-native` are imported only under `src/shared/theme/`, tests included; a type-only import passes.
+Mobile: every touchable element is a `Pressable` or a `Button` from `src/shared/theme/components/` (oxlint `design-system/no-restricted-syntax`, set in `oxlint.config.ts` by `designSystemPrimitives` from `@brutalway/oxlint-config-react-native`). `TouchableOpacity` and `Pressable` from `react-native` are imported only under `src/shared/theme/`, tests included; a type-only import passes.
 
 - `Pressable` fixes the press opacity (`PRESSED_OPACITY`), sets the `button` role unless told otherwise, fires an optional haptic (`haptic="tap" | "selection" | "success"`, through `@/shared/theme/lib/haptics`) and requires an `accessibilityLabel` in its type, so no control is silent for a screen reader.
 - `Button` is built on it; its label (`title` or the text children) is its accessibility label unless one is given.
@@ -57,7 +57,7 @@ Mobile: every touchable element is a `Pressable` or a `Button` from `src/shared/
 
 ## theme-tokens
 
-Mobile: no colour literal outside a `*ThemeConfig.ts` file (`src/shared/theme/configs/originalThemeConfig.ts`, `tokensThemeConfig.ts`) (oxlint `theme-colors/no-restricted-syntax`, brutalway preset): no hex string (`'#FFF'`), no `rgb(`/`rgba(`/`hsl(` string, and no named colour (`'white'`) as a colour prop or style key. A template literal with expressions (`` `rgba(${r}, ${g}, ${b}, ${a})` ``) computes a colour and passes. Read the colour from the theme: `const { theme } = useTheme()`, then `theme.colors.primary`. A colour every theme lacks is added to `ThemeColors` (`src/shared/theme/types/themeTypes.ts`) and to the theme. `src/shared/image-colors/`, which computes colours from an image, is listed with `colorFiles` in `oxlint.config.mjs`. Tests are covered too.
+Mobile: no colour literal outside a `*ThemeConfig.ts` file (`src/shared/theme/configs/originalThemeConfig.ts`, `tokensThemeConfig.ts`) (oxlint `theme-colors/no-restricted-syntax`, brutalway preset): no hex string (`'#FFF'`), no `rgb(`/`rgba(`/`hsl(` string, and no named colour (`'white'`) as a colour prop or style key. A template literal with expressions (`` `rgba(${r}, ${g}, ${b}, ${a})` ``) computes a colour and passes. Read the colour from the theme: `const { theme } = useTheme()`, then `theme.colors.primary`. A colour every theme lacks is added to `ThemeColors` (`src/shared/theme/types/themeTypes.ts`) and to the theme. `src/shared/image-colors/`, which computes colours from an image, is listed with `colorFiles` in `oxlint.config.ts`. Tests are covered too.
 
 
 ## text-primitives

@@ -14,7 +14,7 @@ export function afterRankForDrop(
 	to: number,
 ): string | null | undefined {
 	const index = afterIndexForDrop(tracks.length, from, to);
-	return index == null ? index : tracks[index].rank;
+	return index === null || index === undefined ? index : tracks[index].rank;
 }
 
 export function afterItemIdForDrop(
@@ -23,5 +23,5 @@ export function afterItemIdForDrop(
 	to: number,
 ): string | null | undefined {
 	const index = afterIndexForDrop(upcoming.length, from, to);
-	return index == null ? index : upcoming[index].id;
+	return index === null || index === undefined ? index : upcoming[index].id;
 }

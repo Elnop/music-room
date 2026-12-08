@@ -33,7 +33,7 @@ function createStyles(theme: Theme) {
 			gap: theme.spacing.xs,
 		},
 		statusBadgeOnline: {
-			backgroundColor: theme.colors.success + '20',
+			backgroundColor: `${theme.colors.success}20`,
 		},
 		statusText: {
 			fontSize: theme.typography.sizes.xsm,

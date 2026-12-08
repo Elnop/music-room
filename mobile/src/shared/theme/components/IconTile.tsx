@@ -32,7 +32,7 @@ function createStyles(theme: Theme) {
 			marginRight: theme.spacing.md,
 		},
 		tinted: {
-			backgroundColor: theme.colors.primary + '15',
+			backgroundColor: `${theme.colors.primary}15`,
 		},
 		framed: {
 			...pixelFrame(theme),
