@@ -2,7 +2,6 @@ import { renderHook, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 import { useSoundCloudSearch } from '@/features/search/hooks/useSoundCloudSearch';
-import { searchApi } from '@/features/search/searchApi';
 import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -19,9 +18,9 @@ jest.mock('@/features/search/searchApi', () => ({
 	},
 }));
 
-const mockSearchTracks = searchApi.searchTracks as jest.MockedFunction<
-	typeof searchApi.searchTracks
->;
+const mockSearchTracks = jest.requireMock<{ searchApi: { searchTracks: jest.Mock } }>(
+	'@/features/search/searchApi',
+).searchApi.searchTracks;
 
 const sampleTracks: SoundCloudTrack[] = [
 	{

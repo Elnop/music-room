@@ -1,6 +1,6 @@
 import { Modal } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { alertStore } from '@/shared/alerts/alertStore';
+import { pushAlert as push, resetAlertQueue } from '@test-support/alertQueue';
 import { AlertHostContainer } from '@/features/shell/components/orchestrators/AlertHostContainer';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
@@ -10,13 +10,7 @@ jest.mock('@/shared/theme/hooks/useTheme', () => {
 	return { useTheme: () => ({ theme }) };
 });
 
-function push(buttons: Parameters<ReturnType<typeof alertStore.getState>['push']>[0]['buttons']) {
-	return act(() =>
-		alertStore.getState().push({ title: 'Supprimer ?', message: 'Définitif.', buttons }),
-	);
-}
-
-beforeEach(() => alertStore.setState({ queue: [] }));
+beforeEach(resetAlertQueue);
 
 describe('AlertHostContainer', () => {
 	it('renders nothing without an alert, as on native platforms', () => {
@@ -66,7 +60,7 @@ describe('AlertHostContainer', () => {
 	it('shows queued alerts one after the other', () => {
 		render(<AlertHostContainer />);
 		push([{ text: 'Premier' }]);
-		act(() => alertStore.getState().push({ title: 'Deuxième', message: '', buttons: [] }));
+		push([], 'Deuxième', '');
 		fireEvent.press(screen.getByRole('button', { name: 'Premier' }));
 		expect(screen.getByText('Deuxième')).toBeTruthy();
 	});

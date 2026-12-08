@@ -1,12 +1,10 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react-native';
-import { useQueryClient } from '@tanstack/react-query';
 import { AppProvidersContainer } from '@/features/shell/components/orchestrators/AppProvidersContainer';
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { notifySessionEnd } from '@/shared/backend/lib/sessionEnd';
-import { Text } from '@/shared/theme/components/Text';
+import { AppProvidersProbe as Probe } from '@test-support/AppProvidersProbe';
+import { readCachedEntry, seedCachedEntry } from '@test-support/cachedEntry';
+import { endSession } from '@test-support/endSession';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -19,12 +17,6 @@ jest.mock('react-native-safe-area-context', () => ({
 	SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children,
 }));
 jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
-
-function Probe({ onClient }: { onClient: (client: unknown) => void }) {
-	onClient(useQueryClient());
-	const { theme } = useTheme();
-	return <Text>{theme.name}</Text>;
-}
 
 describe('AppProvidersContainer', () => {
 	it('gives its children the query client and the theme', () => {
@@ -56,20 +48,20 @@ describe('AppProvidersContainer', () => {
 
 	it('clears the whole query cache when the session ends', () => {
 		const client = createTestQueryClient();
-		client.setQueryData(queryKeys.playlists.friends(), [{ id: 'p1' }]);
+		seedCachedEntry(client, [{ id: 'p1' }]);
 		const { unmount } = render(
 			<AppProvidersContainer queryClient={client}>
-				<Text>app</Text>
+				<Probe onClient={jest.fn()} />
 			</AppProvidersContainer>,
 		);
 
-		notifySessionEnd();
-		expect(client.getQueryData(queryKeys.playlists.friends())).toBeUndefined();
+		endSession();
+		expect(readCachedEntry(client)).toBeUndefined();
 
-		client.setQueryData(queryKeys.playlists.friends(), [{ id: 'p2' }]);
+		seedCachedEntry(client, [{ id: 'p2' }]);
 		unmount();
-		notifySessionEnd();
-		expect(client.getQueryData(queryKeys.playlists.friends())).toStrictEqual([{ id: 'p2' }]);
+		endSession();
+		expect(readCachedEntry(client)).toStrictEqual([{ id: 'p2' }]);
 		client.clear();
 	});
 });

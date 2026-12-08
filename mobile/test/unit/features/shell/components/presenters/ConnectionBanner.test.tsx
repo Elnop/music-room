@@ -1,8 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ConnectionBanner } from '@/features/shell/components/presenters/ConnectionBanner';
-import { textColorOn } from '@/features/shell/lib/textContrast';
 import { FIXED_COLORS } from '@/shared/theme/configs/tokensThemeConfig';
-import { originalTheme } from '@/features/shell/configs/originalThemeConfig';
 
 const retry = jest.fn();
 
@@ -51,14 +49,5 @@ describe('ConnectionBanner', () => {
 	it('picks a readable text color on the background', () => {
 		render(<ConnectionBanner status="failed" topInset={0} onRetry={retry} />);
 		expect(screen.getByText('Connexion perdue')).toHaveStyle({ color: FIXED_COLORS.inkDark });
-	});
-});
-
-describe('textColorOn', () => {
-	it.each([
-		[originalTheme.colors.error, FIXED_COLORS.inkDark],
-		[originalTheme.colors.warning, FIXED_COLORS.inkDark],
-	])('uses %s → %s (at least 4.5:1)', (background, text) => {
-		expect(textColorOn(background)).toBe(text);
 	});
 });

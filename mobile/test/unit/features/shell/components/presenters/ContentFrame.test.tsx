@@ -1,10 +1,8 @@
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
-import { useContentWidth } from '@/shared/theme/hooks/useContentWidth';
 import { NOW_PLAYING_PANEL_WIDTH, SIDEBAR_WIDTH } from '@/shared/theme/configs/layoutConfig';
 import { ContentFrame } from '@/features/shell/components/presenters/ContentFrame';
-import { Text } from '@/shared/theme/components/Text';
+import { ColumnProbe, WidthProbe } from '@test-support/contentProbes';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	__esModule: true,
@@ -22,14 +20,6 @@ function mockWidth(width: number) {
 	return jest
 		.mocked(useWindowDimensions)
 		.mockReturnValue({ width, height: 900, scale: 1, fontScale: 1 });
-}
-
-function WidthProbe() {
-	return <Text>{useContentWidth()}</Text>;
-}
-
-function ColumnProbe() {
-	return <Text>{JSON.stringify(useContentColumn())}</Text>;
 }
 
 describe('ContentFrame', () => {

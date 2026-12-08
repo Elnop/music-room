@@ -3,8 +3,13 @@ import { Linking } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, render, screen } from '@testing-library/react-native';
 import { RootNavigator } from '@/app/RootNavigator';
-import { authStore } from '@/features/user/features/auth/shared/sign-in/authStore';
-import { takePendingLink } from '@/features/shell/lib/pendingLink';
+import { discardPendingLink } from '@test-support/pendingLink';
+import {
+	getAuthState,
+	resetToSignedOut,
+	setAuthState,
+	stubSessionRestore,
+} from '@test-support/authSessionState';
 import { silenceLogger } from '@test-support/silenceLogger';
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
@@ -96,28 +101,22 @@ jest.mock('react-native-safe-area-context', () => {
 	};
 });
 
-const { loadFromStorage, isTokenExpiringSoon } = authStore.getState();
-
 function signIn() {
 	return act(() => {
-		authStore.setState({ isAuthenticated: true });
+		setAuthState({ isAuthenticated: true });
 	});
 }
 
 async function renderWithUrl(url: string | null, signedIn: boolean) {
 	jest.spyOn(Linking, 'getInitialURL').mockResolvedValue(url as string);
-	authStore.setState({
-		isAuthenticated: signedIn,
-		loadFromStorage: jest.fn(async () => {}),
-		isTokenExpiringSoon: () => false,
-	});
+	stubSessionRestore(signedIn);
 	render(<RootNavigator />);
 	await act(async () => {});
 }
 
 beforeEach(() => {
 	jest.restoreAllMocks();
-	takePendingLink();
+	discardPendingLink();
 });
 
 describe('RootNavigator share links', () => {
@@ -187,16 +186,7 @@ describe('RootNavigator session restore', () => {
 
 	async function renderColdStart(): Promise<void> {
 		jest.spyOn(Linking, 'getInitialURL').mockResolvedValue(null as unknown as string);
-		authStore.setState({
-			user: null,
-			accessToken: null,
-			refreshToken: null,
-			tokenExpiresAt: null,
-			isAuthenticated: false,
-			isRefreshing: false,
-			loadFromStorage,
-			isTokenExpiringSoon,
-		});
+		resetToSignedOut();
 		render(<RootNavigator />);
 		await act(async () => {});
 	}
@@ -206,16 +196,7 @@ describe('RootNavigator session restore', () => {
 	afterEach(() => {
 		globalThis.fetch = realFetch;
 		jest.restoreAllMocks();
-		authStore.setState({
-			user: null,
-			accessToken: null,
-			refreshToken: null,
-			tokenExpiresAt: null,
-			isAuthenticated: false,
-			isRefreshing: false,
-			loadFromStorage,
-			isTokenExpiringSoon,
-		});
+		resetToSignedOut();
 	});
 
 	beforeEach(async () => {
@@ -250,7 +231,7 @@ describe('RootNavigator session restore', () => {
 		const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
 		expect(url).toBe('http://backend.test/api/auth/refresh');
 		expect(JSON.parse(init.body as string)).toStrictEqual({ refreshToken: 'stored-refresh' });
-		expect(authStore.getState()).toMatchObject({
+		expect(getAuthState()).toMatchObject({
 			accessToken: 'new-access',
 			refreshToken: 'new-refresh',
 			tokenExpiresAt: expiresAt * 1000,
@@ -272,7 +253,7 @@ describe('RootNavigator session restore', () => {
 		expect(await screen.findByText('sign-in')).toBeTruthy();
 		expect(fetchMock).toHaveBeenCalledTimes(1);
 		expect(fetchMock.mock.calls[0][0]).toBe('http://backend.test/api/auth/refresh');
-		expect(authStore.getState()).toMatchObject({
+		expect(getAuthState()).toMatchObject({
 			user: null,
 			accessToken: null,
 			refreshToken: null,

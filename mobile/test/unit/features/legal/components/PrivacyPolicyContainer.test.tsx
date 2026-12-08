@@ -1,5 +1,4 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { openExternalUrl } from '@/shared/external-links/openExternalUrl';
 import { PrivacyPolicyContainer } from '@/features/legal/components/PrivacyPolicyContainer';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
@@ -7,6 +6,10 @@ jest.mock('@/shared/theme/hooks/useTheme', () => {
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 jest.mock('@/shared/external-links/openExternalUrl', () => ({ openExternalUrl: jest.fn() }));
+
+const openExternalUrl = jest.requireMock<{ openExternalUrl: jest.Mock }>(
+	'@/shared/external-links/openExternalUrl',
+).openExternalUrl;
 
 describe('PrivacyPolicyContainer', () => {
 	it('shows every section of the policy', () => {

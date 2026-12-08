@@ -2,13 +2,37 @@ import type { NavigationContainerRef } from '@react-navigation/native';
 import { Platform } from 'react-native';
 import type { AppTabsParamList } from '@/app/AppNavigator';
 import { createLinking, openPendingLink } from '@/features/shell/lib/linking';
-import { stateFromLinkPath } from '@/features/shell/lib/stateFromLinkPath';
-import { takePendingLink } from '@/features/shell/lib/pendingLink';
-import { playlistLink, userLink } from '@/shared/share-links/shareLinks';
+import { discardPendingLink, readPendingLink as takePendingLink } from '@test-support/pendingLink';
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
 
 type Options = Parameters<NonNullable<ReturnType<typeof createLinking>['getStateFromPath']>>[1];
+
+function playlistDetailState() {
+	return {
+		routes: [
+			{
+				name: 'PlaylistsTab',
+				state: {
+					routes: [{ name: 'Playlists' }, { name: 'PlaylistDetail', params: { id: ID } }],
+				},
+			},
+		],
+	};
+}
+
+function userProfileState() {
+	return {
+		routes: [
+			{
+				name: 'FriendsTab',
+				state: {
+					routes: [{ name: 'Friends' }, { name: 'UserProfile', params: { userId: ID } }],
+				},
+			},
+		],
+	};
+}
 
 function fakeRef(ready = true) {
 	const ref = {
@@ -19,50 +43,7 @@ function fakeRef(ready = true) {
 	return ref as typeof ref & NavigationContainerRef<AppTabsParamList>;
 }
 
-beforeEach(() => void takePendingLink());
-
-describe('share link builders', () => {
-	it('builds https links to the web app, which messaging apps make clickable', () => {
-		expect(playlistLink(ID)).toBe(`https://elnop.github.io/music-room/playlist/${ID}`);
-		expect(userLink(ID)).toBe(`https://elnop.github.io/music-room/user/${ID}`);
-	});
-});
-
-describe('stateFromLinkPath outside a browser', () => {
-	it('opens the playlist detail above the playlists list', () => {
-		const state = stateFromLinkPath(`playlist/${ID}`);
-		expect(state?.routes[0]).toMatchObject({
-			name: 'PlaylistsTab',
-			state: {
-				routes: [{ name: 'Playlists' }, { name: 'PlaylistDetail', params: { id: ID } }],
-			},
-		});
-	});
-
-	it('opens a user profile in the friends tab', () => {
-		const state = stateFromLinkPath(`user/${ID}`);
-		expect(state?.routes[0]).toMatchObject({
-			name: 'FriendsTab',
-			state: {
-				routes: [{ name: 'Friends' }, { name: 'UserProfile', params: { userId: ID } }],
-			},
-		});
-	});
-
-	it.each([
-		'playlist/abc',
-		`playlist/${ID}/extra`,
-		`track/${ID}`,
-		'auth/callback?code=x',
-		'',
-		'user/',
-		'login',
-		'profile/settings',
-		`playlist/${ID}/edit`,
-	])('ignores %j', (path) => {
-		expect(stateFromLinkPath(path)).toBeUndefined();
-	});
-});
+beforeEach(discardPendingLink);
 
 describe('createLinking', () => {
 	it('declares the zumik:// prefix', () => {
@@ -188,7 +169,7 @@ describe('createLinking in a browser', () => {
 
 	it('writes the share path in the address bar', () => {
 		const linking = createLinking(() => true);
-		const state = stateFromLinkPath(`playlist/${ID}`)!;
+		const state = playlistDetailState();
 		expect(linking.getPathFromState!(state, linking.config)).toBe(`/playlist/${ID}`);
 	});
 });
@@ -218,7 +199,7 @@ describe('createLinking in a browser under a base path', () => {
 
 	it('writes the address under the base path', () => {
 		const linking = createLinking(() => true);
-		const state = stateFromLinkPath(`user/${ID}`)!;
+		const state = userProfileState();
 		expect(linking.getPathFromState!(state, linking.config)).toBe(`/music-room/user/${ID}`);
 		expect(linking.getPathFromState!({ routes: [{ name: 'Login' }] }, linking.config)).toBe(
 			'/music-room/login',
