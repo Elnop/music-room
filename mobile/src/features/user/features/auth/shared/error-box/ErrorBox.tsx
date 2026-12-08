@@ -23,7 +23,7 @@ function createStyles(theme: Theme) {
 		errorBox: {
 			padding: theme.spacing.smd,
 			marginBottom: theme.spacing.md,
-			backgroundColor: theme.colors.error + '20',
+			backgroundColor: `${theme.colors.error}20`,
 		},
 		errorText: {
 			fontSize: theme.typography.sizes.md,

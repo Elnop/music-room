@@ -13,7 +13,7 @@ Read before changing a guardrail, an exception list, or when `npm run check` fai
 | --- | --- | --- | --- |
 | type-check | tsc | `tsconfig.json` | a type error |
 | lint | ESLint (backend, `eslint . --quiet`) | `eslint.config.*` | an ESLint error (warnings do not fail) |
-| oxlint | oxlint (mobile) | `oxlint.config.mjs`, `oxlint-suppressions.json` | a violation of the brutalway oxlint presets beyond the suppressions ([oxlint](#oxlint)) |
+| oxlint | oxlint (mobile) | `oxlint.config.ts`, `oxlint-suppressions.json` | a violation of the brutalway oxlint presets beyond the suppressions ([oxlint](#oxlint)) |
 | dead-code | knip | `knip.json` | an unused file, export, type or dependency |
 | deps | dependency-cruiser | `.dependency-cruiser.cjs` (mobile: preset `@brutalway/dependency-cruiser-config/layers`), backend: `.dependency-cruiser-known-violations.json` | a layer violation, a cross-feature import or a cycle ([architecture.md](architecture.md), mobile: [mobile-layers](architecture.md#mobile-layers)) |
 | tree | check-tree (mobile) | | a folder outside the layout, an empty folder, a kind folder with a single child ([structure.md](structure.md#check-tree)) |
@@ -58,7 +58,7 @@ Never add an entry or an inline escape to make new code pass: fix the code. A js
 
 ## oxlint
 
-Mobile only. `npm run lint` runs oxlint with `oxlint.config.mjs`, which extends three presets of [brutalway](https://brutalway.elnop.dev/): `@brutalway/oxlint-config-react-native` (itself built on `@brutalway/oxlint-config-react`, `-typescript` and `-zustand`), `@brutalway/oxlint-config-tanstack-query` and `@brutalway/oxlint-config-react-hook-form`. Two opt-in presets of the React Native package complete them: `designSystemPrimitives` ([ui-primitives](structure.md#ui-primitives)) and `colorFiles` ([theme-tokens](structure.md#theme-tokens)). It lints `src/`, `test-utils/` and `main.ts`. Each rule, what it rejects and how to fix it is described in the README of its preset, in `node_modules/@brutalway/oxlint-config-*/README.md`; the main ones:
+Mobile only. `npm run lint` runs oxlint with `oxlint.config.ts`, which extends three presets of [brutalway](https://brutalway.elnop.dev/): `@brutalway/oxlint-config-react-native` (itself built on `@brutalway/oxlint-config-react`, `-typescript` and `-zustand`), `@brutalway/oxlint-config-tanstack-query` and `@brutalway/oxlint-config-react-hook-form`. Two opt-in presets of the React Native package complete them: `designSystemPrimitives` ([ui-primitives](structure.md#ui-primitives)) and `colorFiles` ([theme-tokens](structure.md#theme-tokens)). It lints `src/`, `test-utils/` and `main.ts`. Each rule, what it rejects and how to fix it is described in the README of its preset, in `node_modules/@brutalway/oxlint-config-*/README.md`; the main ones:
 
 - styles: no colour literal outside `*ThemeConfig.ts`, no literal size, spacing, font, `fontWeight` or shadow in `StyleSheet.create`, no object written in a `style` prop, no unused style, no raw text outside `<Text>` (`theme-colors`, `theme-styles`, `react-native/*`);
 - design system and storage: `Pressable`, `TouchableOpacity`, `Text` and `TextInput` of `react-native` only under `src/shared/theme/`, AsyncStorage only in `*Storage.ts` (`design-system`, `storage-placement`);
@@ -68,7 +68,7 @@ Mobile only. `npm run lint` runs oxlint with `oxlint.config.mjs`, which extends 
 - TanStack Query: keys from a key factory, complete `queryKey` dependencies (`query-conventions`, `tanstack-query/*`);
 - tests: `it` inside `describe`, `toStrictEqual`, `toHaveBeenCalledWith` (`jest/*`).
 
-oxlint reads `oxlint-suppressions.json` itself: the file recorded the 5205 violations left when oxlint arrived (#629) and holds 4 today. A count above its suppression fails and prints the violations; a suppression that allows more than what is left fails too, until `npm run lint -- --prune-suppressions` lowers it. The list only shrinks ([exception-lists](#exception-lists)); `--suppress-all` rewrites it from scratch and is for the ticket that adds a rule, with its `newRules` entry.
+oxlint reads `oxlint-suppressions.json` itself: the file recorded the 5205 violations left when oxlint arrived (#629) and holds 1209 today, 1205 of them `line-width/max-len` (the width is 100 columns with a tab counted as 2, as in `.editorconfig`; recorded as known violations with #698, to shrink in later PRs). A count above its suppression fails and prints the violations; a suppression that allows more than what is left fails too, until `npm run lint -- --prune-suppressions` lowers it. The list only shrinks ([exception-lists](#exception-lists)); `--suppress-all` rewrites it from scratch and is for the ticket that adds a rule, with its `newRules` entry.
 
 ## pre-commit
 

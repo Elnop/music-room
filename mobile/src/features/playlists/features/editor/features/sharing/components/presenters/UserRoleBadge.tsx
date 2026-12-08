@@ -26,7 +26,7 @@ function createStyles(theme: Theme) {
 			paddingVertical: theme.spacing.xs,
 		},
 		collaborator: {
-			backgroundColor: theme.colors.primary + '30',
+			backgroundColor: `${theme.colors.primary}30`,
 		},
 		viewer: {
 			backgroundColor: theme.colors.border,

@@ -4,7 +4,9 @@ import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
 
 function currentPositionMs(): number {
 	const position = readPositionMs();
-	return position != null && Number.isFinite(position) ? Math.max(0, Math.round(position)) : 0;
+	return position !== null && position !== undefined && Number.isFinite(position)
+		? Math.max(0, Math.round(position))
+		: 0;
 }
 
 export function emitListeningStatus(
