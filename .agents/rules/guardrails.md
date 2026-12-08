@@ -24,6 +24,8 @@ Read before changing a guardrail, an exception list, or when `npm run check` fai
 | test | Vitest (backend only, see above) | | a failing unit test |
 | exceptions | `tools/guardrails/check-exceptions.mjs` (backend), `@brutalway/check-exceptions` (mobile) | | an exception list that grew ([exception-lists](#exception-lists)) |
 
+Claude Code hook: `.claude/settings.json` runs `@brutalway/agent-hook` (`--root mobile`) after each `Edit` or `Write` the agent makes under `mobile/`: type-aware oxlint on the edited `.ts`/`.tsx` file, plus `check-repo`, `check-tree` and `check-doc-links --local` when a file is created. Violations go back to the agent, which fixes them before going on; a backend edit triggers nothing, and the hook stays silent while `mobile/node_modules` is not installed.
+
 Every tool is a devDependency installed by `make install`, except the backend's semgrep and gitleaks, which run from Docker images pinned by digest in `tools/guardrails/docker-scan.mjs`: Docker must be running for the backend check (it already is for `make dev-docker`). The mobile check needs no Docker: `check-secrets` downloads the gitleaks binary on its first run and checks it against a pinned checksum. semgrep lists its files with git, so in a git worktree the script also mounts the main checkout's `.git`; a scan that reaches no file fails instead of passing. The CI job `check` runs the same command for both projects on every PR.
 
 ## exception-lists
