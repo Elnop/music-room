@@ -12,7 +12,7 @@
 		"types": ["react-native", "jest"],
 		"paths": {
 			"@/*": ["./src/*"],
-			"@test-utils/*": ["./test-utils/*"]
+			"@test-support/*": ["./test/support/*"]
 		}
 	},
 	"include": ["**/*.ts", "**/*.tsx"],

@@ -25,7 +25,7 @@ An import that leaves the current folder goes through the `@/` alias (`@/feature
 
 ## no-legacy-aliases
 
-Mobile only: `@/` (to `src/`) and `@test-utils/` (to `test-utils/`, the helpers tests share) are the only aliases, in `tsconfig.json` and `babel.config.js` (`module-resolver`, which jest uses too). Production code never imports `test-utils/` (dependency-cruiser `no-prod-to-tests`). The older aliases (`@api`, `@components`, `@contexts`, `@screens`, `@services`, `@store`, `@hooks`, `@utils`, `@themes`, `@constants`) were removed by #377: they resolve to nothing, so type-check and dependency-cruiser (`no-unresolvable`) refuse them. Write `@/shared/...`, not `@utils/...`.
+Mobile only: `@/` (to `src/`) and `@test-support/` (to `test/support/`, the helpers tests share) are the only aliases, in `tsconfig.json` and `babel.config.js` (`module-resolver`, which jest uses too). Production code never imports `test/support/` (dependency-cruiser `no-prod-to-tests`). The older aliases (`@api`, `@components`, `@contexts`, `@screens`, `@services`, `@store`, `@hooks`, `@utils`, `@themes`, `@constants`) were removed by #377: they resolve to nothing, so type-check and dependency-cruiser (`no-unresolvable`) refuse them. Write `@/shared/...`, not `@utils/...`.
 
 ## mobile-layers
 
@@ -46,7 +46,7 @@ The rules of `@brutalway/dependency-cruiser-config/layers` on the mobile (`npm r
 | `stores-hold-no-server-data` | an `xStore.ts` importing an `xClient.ts`, an `xKeys.ts`, a hook or TanStack Query | server data goes through a query hook, a store keeps UI state |
 | `stores-in-their-folder` | an `xStore.ts` outside the root or the `stores/` folder of its level | move it there |
 | `analytics-in-client` | an analytics SDK imported outside an `analyticsClient.ts` | call the client |
-| `no-prod-to-tests` | production code importing a test file, `test-utils/` or `e2e/` | keep test helpers for tests |
+| `no-prod-to-tests` | production code importing a test file, `test/support/` or `e2e/` | keep test helpers for tests |
 | `not-to-dev-dep` | code under `src/` importing a devDependency | move the package to `dependencies`, or the code out of `src/` |
 | `no-unresolvable` | an import that resolves to no file | fix the path or the alias |
 | `no-circular` | an import cycle | see [no-circular](#no-circular) |
