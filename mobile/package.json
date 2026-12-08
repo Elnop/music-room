@@ -37,7 +37,8 @@
 		"build:local": "npx expo run:android --app-id com.zumik.app.dev",
 		"dev:backend": "cd ../backend && npm run dev",
 		"postinstall": "patch-package",
-		"repo": "check-repo"
+		"repo": "check-repo",
+		"docs": "check-doc-length && check-doc-sources && check-doc-links"
 	},
 	"dependencies": {
 		"@expo-google-fonts/jersey-10": "0.4.1",
@@ -95,6 +96,9 @@
 	"devDependencies": {
 		"@brutalway/agent-hook": "0.6.1",
 		"@brutalway/check": "0.4.2",
+		"@brutalway/check-doc-length": "0.2.3",
+		"@brutalway/check-doc-links": "0.3.2",
+		"@brutalway/check-doc-sources": "0.2.3",
 		"@brutalway/check-exceptions": "0.3.1",
 		"@brutalway/check-repo": "0.1.4",
 		"@brutalway/check-secrets": "0.1.3",
@@ -136,6 +140,12 @@
 		"test-exclude": "^7.0.2"
 	},
 	"prettier": "@brutalway/prettier-config",
+	"docLinks": {
+		"pathPrefixes": [
+			"src/",
+			"scripts/"
+		]
+	},
 	"jest": {
 		"preset": "jest-expo",
 		"testMatch": [
