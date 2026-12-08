@@ -1,4 +1,3 @@
-import React from 'react';
 import { ProfileInfoRows } from '@/features/user/shared/profile-info-rows/ProfileInfoRows';
 import type { ProfileInfoRow } from '@/features/user/shared/profile-info-rows/profileInfoRowsTypes';
 import { memberSinceLabel } from '@/features/user/shared/member-since/memberSinceLabel';

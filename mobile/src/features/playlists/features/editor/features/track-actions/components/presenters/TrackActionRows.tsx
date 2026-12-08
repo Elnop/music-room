@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { ActionSheetRow } from '@/features/playlists/features/editor/shared/action-sheet/components/ActionSheetRow';
 import type { TrackActions } from '@/features/playlists/features/editor/features/track-actions/trackActionsTypes';

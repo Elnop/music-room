@@ -1,4 +1,3 @@
-import React from 'react';
 import { ScrollView } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { Button } from '@/shared/theme/components/Button';

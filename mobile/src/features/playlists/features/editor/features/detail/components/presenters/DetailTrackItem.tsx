@@ -1,4 +1,3 @@
-import React from 'react';
 import { SwipeableTrackItem } from '@/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem';
 import type { ReorderableRenderItemInfo } from '@/shared/theme/types/reorderableTypes';
 import type { TrackInPlaylist } from '@/shared/tracks/types/trackTypes';

@@ -1,11 +1,10 @@
-import React from 'react';
 import { Input } from '@/shared/theme/components/Input';
 import type { NewPassword } from '@/features/user/features/auth/features/reset-password/resetPasswordTypes';
 
 type NewPasswordFieldsProps = {
 	password: NewPassword;
 	disabled: boolean;
-	onEnter?: () => void;
+	onEnter?: (() => void) | undefined;
 };
 
 export function NewPasswordFields({ password, disabled, onEnter }: NewPasswordFieldsProps) {

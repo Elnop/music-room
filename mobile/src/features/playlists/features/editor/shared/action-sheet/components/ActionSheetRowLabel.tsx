@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/shared/theme/components/Text';
 import type { Theme } from '@/shared/theme/types/themeTypes';
@@ -6,7 +5,7 @@ import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
 
 type ActionSheetRowLabelProps = {
 	label: string;
-	detail?: string;
+	detail?: string | undefined;
 	destructive: boolean;
 };
 

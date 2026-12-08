@@ -1,4 +1,3 @@
-import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { testPlayback } from '@test-support/testPlaybackConfig';
 import { showInfo } from '@/shared/theme/lib/toast';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Animated, StyleSheet } from 'react-native';
 import { PixelIcon } from '@/shared/theme/components/PixelIcon';
 import { useTheme } from '@/shared/theme/hooks/useTheme';

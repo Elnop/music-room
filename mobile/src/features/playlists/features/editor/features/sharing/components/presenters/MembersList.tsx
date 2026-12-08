@@ -1,4 +1,3 @@
-import React from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import { SwipeableUserItem } from '@/features/playlists/features/editor/features/sharing/components/presenters/SwipeableUserItem';
 import type { PlaylistMember } from '@/features/playlists/shared/playlist/playlistTypes';

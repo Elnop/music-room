@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { Control } from 'react-hook-form';
 import { useController } from 'react-hook-form';
@@ -14,7 +13,7 @@ import type { Theme } from '@/shared/theme/types/themeTypes';
 type EditProfileCappedFieldProps = {
 	control: Control<UpdateProfileInput>;
 	name: keyof UpdateProfileInput;
-	error?: string;
+	error?: string | undefined;
 	config: EditProfileFieldConfig;
 };
 

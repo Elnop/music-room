@@ -1,9 +1,9 @@
 import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
 
 export type ActionSheetHeading = {
-	title?: string;
-	subtitle?: string;
-	onBack?: () => void;
+	title?: string | undefined;
+	subtitle?: string | undefined;
+	onBack?: (() => void) | undefined;
 };
 
 export type ActionSheetPlacement = {

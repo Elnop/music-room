@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ProfileBuildLabel } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileBuildLabel';
 import { ProfileInfoSection } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileInfoSection';

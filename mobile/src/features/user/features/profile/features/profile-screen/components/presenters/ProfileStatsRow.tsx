@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ProfileStat } from '@/features/user/shared/profile-stat/ProfileStat';
 import type { UserStats } from '@/features/user/features/profile/profileTypes';
@@ -6,7 +5,7 @@ import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type ProfileStatsRowProps = {
-	stats?: UserStats | null;
+	stats?: UserStats | null | undefined;
 };
 
 export function ProfileStatsRow({ stats }: ProfileStatsRowProps) {

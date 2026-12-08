@@ -1,4 +1,3 @@
-import React from 'react';
 import { DetailSkeleton } from '@/features/playlists/features/editor/features/detail/components/presenters/DetailSkeleton';
 import { LoadFailure } from '@/features/playlists/features/editor/features/detail/components/presenters/LoadFailure';
 import type { PlaylistDetailScreen } from '@/features/playlists/features/editor/features/detail/types/detailScreenTypes';

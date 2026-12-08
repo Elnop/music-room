@@ -1,4 +1,3 @@
-import React from 'react';
 import { Artwork } from '@/shared/theme/components/Artwork';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import { PanelTrackActions } from '@/features/playback/features/now-playing-panel/components/presenters/PanelTrackActions';

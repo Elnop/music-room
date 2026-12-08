@@ -1,4 +1,3 @@
-import React from 'react';
 import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
 import { openExternalUrl } from '@/shared/external-links/openExternalUrl';
 import { showError } from '@/shared/theme/lib/toast';

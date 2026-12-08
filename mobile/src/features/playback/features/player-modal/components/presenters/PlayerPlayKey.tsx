@@ -1,4 +1,3 @@
-import React from 'react';
 import { KeyButton } from '@/shared/theme/components/KeyButton';
 import type { PlayerTransportState } from '@/features/playback/features/player-modal/playerModalTypes';
 import PauseSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/pause-solid.svg';

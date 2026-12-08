@@ -1,4 +1,3 @@
-import React from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import type { Theme } from '@/shared/theme/types/themeTypes';

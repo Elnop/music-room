@@ -1,4 +1,3 @@
-import React from 'react';
 import { Platform, StyleSheet } from 'react-native';
 import type { StyleProp, TextStyle } from 'react-native';
 import { PasswordToggle } from '@/shared/theme/components/PasswordToggle';

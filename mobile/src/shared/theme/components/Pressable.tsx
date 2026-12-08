@@ -1,4 +1,3 @@
-import React from 'react';
 import { Pressable as NativePressable } from 'react-native';
 import type { PressableProps as NativePressableProps, StyleProp, ViewStyle } from 'react-native';
 import { useIconTooltip } from '@/shared/theme/hooks/useIconTooltip';

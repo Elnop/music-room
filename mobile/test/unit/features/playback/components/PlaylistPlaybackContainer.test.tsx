@@ -1,4 +1,3 @@
-import React from 'react';
 import { render } from '@testing-library/react-native';
 import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
 import { queueStore } from '@/features/playback/shared/player/stores/queueStore';

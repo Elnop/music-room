@@ -1,4 +1,3 @@
-import React from 'react';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import { PlaylistCardSkeleton, SkeletonList } from '@/shared/theme/components/Skeleton';
 import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
@@ -11,7 +10,7 @@ import GlobeSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/globe-sol
 
 type PublicPlaylistsBodyProps = {
 	screen: HomeScreen;
-	onPlaylistActions?: (playlist: Playlist) => (() => void) | undefined;
+	onPlaylistActions?: ((playlist: Playlist) => (() => void) | undefined) | undefined;
 };
 
 export function PublicPlaylistsBody({ screen, onPlaylistActions }: PublicPlaylistsBodyProps) {

@@ -27,8 +27,8 @@ export type EditProfileFieldConfig = {
 	max: number;
 	placeholder: string;
 	returnKeyType: 'next' | 'done';
-	autoCapitalize?: 'words';
-	multiline?: boolean;
-	numberOfLines?: number;
-	onEnter?: () => void;
+	autoCapitalize?: 'words' | undefined;
+	multiline?: boolean | undefined;
+	numberOfLines?: number | undefined;
+	onEnter?: (() => void) | undefined;
 };

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Input } from '@/shared/theme/components/Input';
 import type { Theme } from '@/shared/theme/types/themeTypes';
@@ -10,9 +9,9 @@ type CappedInputProps = {
 	field: CappedField;
 	label: string;
 	placeholder: string;
-	autoFocus?: boolean;
-	multiline?: boolean;
-	onEnter?: () => void;
+	autoFocus?: boolean | undefined;
+	multiline?: boolean | undefined;
+	onEnter?: (() => void) | undefined;
 };
 
 export function CappedInput({ field, label, ...options }: CappedInputProps) {

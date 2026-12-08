@@ -1,4 +1,3 @@
-import React from 'react';
 import { CodeInput } from '@/features/user/features/auth/shared/code-input/components/CodeInput';
 import { PasswordScreenFrame } from '@/features/user/features/auth/shared/password-screen/components/PasswordScreenFrame';
 import { NewPasswordFields } from '@/features/user/features/auth/features/reset-password/components/presenters/NewPasswordFields';

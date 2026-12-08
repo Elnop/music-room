@@ -1,4 +1,3 @@
-import React from 'react';
 import { Alert } from 'react-native';
 import type { AlertButton } from 'react-native';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';

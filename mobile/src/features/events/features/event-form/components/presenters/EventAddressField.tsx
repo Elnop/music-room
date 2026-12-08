@@ -1,4 +1,3 @@
-import React from 'react';
 import { Button } from '@/shared/theme/components/Button';
 import { CappedInput } from '@/shared/theme/components/CappedInput';
 import type { CappedField } from '@/shared/theme/types/cappedFieldTypes';

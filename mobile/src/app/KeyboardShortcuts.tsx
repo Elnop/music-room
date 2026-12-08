@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NavigationProp, ParamListBase } from '@react-navigation/native';
 import { usePlayerShortcuts } from '@/features/playback/hooks/usePlayerShortcuts';

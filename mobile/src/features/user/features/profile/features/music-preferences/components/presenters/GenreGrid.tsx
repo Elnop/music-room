@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { GenreSelection } from '@/features/user/features/profile/features/music-preferences/musicPreferencesTypes';
 import { GenreChip } from '@/shared/theme/components/GenreChip';

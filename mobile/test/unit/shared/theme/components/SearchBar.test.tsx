@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, Platform } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';

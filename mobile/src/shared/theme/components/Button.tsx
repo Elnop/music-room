@@ -12,14 +12,14 @@ type ButtonLabel = { title: string; children?: never } | { title?: never; childr
 
 type ButtonProps = ButtonLabel & {
 	onPress: () => void;
-	variant?: ButtonVariant;
-	size?: ButtonSize;
-	disabled?: boolean;
-	loading?: boolean;
-	fullWidth?: boolean;
-	icon?: React.ReactNode;
-	style?: ViewStyle;
-	accessibilityLabel?: string;
+	variant?: ButtonVariant | undefined;
+	size?: ButtonSize | undefined;
+	disabled?: boolean | undefined;
+	loading?: boolean | undefined;
+	fullWidth?: boolean | undefined;
+	icon?: React.ReactNode | undefined;
+	style?: ViewStyle | undefined;
+	accessibilityLabel?: string | undefined;
 };
 
 export function Button(props: ButtonProps) {

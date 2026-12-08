@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/shared/theme/components/Text';
 import { useInsetStyles } from '@/features/playback/features/player-modal/hooks/useInsetStyles';

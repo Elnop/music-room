@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ProfileIdentity } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileIdentity';
 import { ProfileStatsRow } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileStatsRow';
@@ -10,7 +9,7 @@ import type { UserStats } from '@/features/user/features/profile/profileTypes';
 
 type ProfileHeaderProps = {
 	user: UserProfile;
-	stats?: UserStats | null;
+	stats?: UserStats | null | undefined;
 };
 
 export function ProfileHeader({ user, stats }: ProfileHeaderProps) {

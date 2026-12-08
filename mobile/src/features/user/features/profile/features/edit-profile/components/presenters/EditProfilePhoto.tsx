@@ -1,4 +1,3 @@
-import React from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import type { EditProfilePhotoState } from '@/features/user/features/profile/features/edit-profile/editProfileTypes';
 import { Avatar } from '@/shared/theme/components/Avatar';

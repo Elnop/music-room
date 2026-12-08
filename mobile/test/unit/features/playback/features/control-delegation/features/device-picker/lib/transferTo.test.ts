@@ -208,7 +208,7 @@ describe('transferTo from this phone', () => {
 			deviceId: 'lea-tab',
 			ownerUsername: 'Léa',
 		});
-		expect(queueStore.getState().queues.lea?.currentItemId).toBe('L1');
+		expect(queueStore.getState().queues['lea']?.currentItemId).toBe('L1');
 	});
 
 	it('falls back to position 0 without a registered player', async () => {

@@ -14,7 +14,7 @@ type PlaylistHeaderActionsProps = {
 	playlist: PlaylistWithTracks;
 	facts: ReturnType<typeof headerFacts>;
 	playButton: React.ReactNode;
-	onAddTrack?: () => void;
+	onAddTrack?: (() => void) | undefined;
 };
 
 export function PlaylistHeaderActions({

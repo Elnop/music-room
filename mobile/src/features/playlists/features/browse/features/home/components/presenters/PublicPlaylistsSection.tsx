@@ -1,4 +1,3 @@
-import React from 'react';
 import { SectionHeader } from '@/shared/theme/components/SectionHeader';
 import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
 import type { HomeScreen } from '@/features/playlists/features/browse/features/home/homeTypes';
@@ -7,7 +6,7 @@ import GlobeSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/globe-sol
 
 type PublicPlaylistsSectionProps = {
 	screen: HomeScreen;
-	onPlaylistActions?: (playlist: Playlist) => (() => void) | undefined;
+	onPlaylistActions?: ((playlist: Playlist) => (() => void) | undefined) | undefined;
 };
 
 export function PublicPlaylistsSection({ screen, onPlaylistActions }: PublicPlaylistsSectionProps) {

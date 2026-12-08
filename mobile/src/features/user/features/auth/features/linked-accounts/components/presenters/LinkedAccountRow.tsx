@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/shared/theme/components/Text';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
@@ -13,7 +12,7 @@ import type {
 
 type LinkedAccountRowProps = {
 	method: SignInMethod;
-	linked?: LinkedProvider;
+	linked?: LinkedProvider | undefined;
 	actions: LinkActions;
 };
 

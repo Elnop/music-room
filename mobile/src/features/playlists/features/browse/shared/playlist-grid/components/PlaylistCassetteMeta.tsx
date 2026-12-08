@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/shared/theme/components/Avatar';
 import { PixelIcon } from '@/shared/theme/components/PixelIcon';
@@ -13,7 +12,7 @@ import PencilSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/pencil-s
 
 type PlaylistCassetteMetaProps = {
 	playlist: Playlist;
-	owner?: UserSummary;
+	owner?: UserSummary | undefined;
 };
 
 export function PlaylistCassetteMeta({ playlist, owner }: PlaylistCassetteMetaProps) {

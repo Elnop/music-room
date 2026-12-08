@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { SearchBar } from '@/shared/theme/components/SearchBar';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

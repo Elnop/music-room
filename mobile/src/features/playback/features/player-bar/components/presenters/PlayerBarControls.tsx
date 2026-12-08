@@ -1,4 +1,3 @@
-import React from 'react';
 import { TransportRow } from '@/features/playback/shared/transport-row/TransportRow';
 import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
 import { PlayerBarButton } from '@/features/playback/features/player-bar/components/presenters/PlayerBarButton';

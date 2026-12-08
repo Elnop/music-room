@@ -1,4 +1,3 @@
-import React from 'react';
 import { ActivityIndicator, StyleSheet } from 'react-native';
 import { Pressable } from '@/shared/theme/components/Pressable';
 import { Text } from '@/shared/theme/components/Text';

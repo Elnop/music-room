@@ -1,4 +1,3 @@
-import React from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { ProfileNarrowSections } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileNarrowSections';

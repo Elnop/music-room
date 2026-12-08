@@ -1,4 +1,3 @@
-import React from 'react';
 import { FlatList, RefreshControl, StyleSheet } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { useTheme } from '@/shared/theme/hooks/useTheme';

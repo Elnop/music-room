@@ -1,4 +1,3 @@
-import React from 'react';
 import { NowPlayingInline } from '@/features/user/features/friends/features/user-profile/components/presenters/NowPlayingInline';
 import type { ProfileListening } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 

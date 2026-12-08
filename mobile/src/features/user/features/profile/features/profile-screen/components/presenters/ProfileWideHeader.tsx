@@ -1,4 +1,3 @@
-import React from 'react';
 import { WideProfileHeader } from '@/features/user/shared/wide-profile-header/components/WideProfileHeader';
 import type { WideProfileIdentity } from '@/features/user/shared/wide-profile-header/wideProfileHeaderTypes';
 import { ProfileWideActions } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideActions';
@@ -8,7 +7,7 @@ import type { UserStats } from '@/features/user/features/profile/profileTypes';
 
 type ProfileWideHeaderProps = {
 	user: UserProfile;
-	stats?: UserStats | null;
+	stats?: UserStats | null | undefined;
 	actions: ProfileActions;
 };
 

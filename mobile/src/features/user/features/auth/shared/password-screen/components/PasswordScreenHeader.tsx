@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/shared/theme/components/Text';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
@@ -7,7 +6,7 @@ import type { Theme } from '@/shared/theme/types/themeTypes';
 type PasswordScreenHeaderProps = {
 	title: string;
 	subtitle: string;
-	emphasis?: string;
+	emphasis?: string | undefined;
 	compact: boolean;
 };
 

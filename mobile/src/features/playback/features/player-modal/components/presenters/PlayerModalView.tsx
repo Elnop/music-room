@@ -1,4 +1,3 @@
-import React from 'react';
 import { Modal } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import type { PlayerSheets } from '@/features/playback/shared/full-screen-sheet/playerSheetsTypes';

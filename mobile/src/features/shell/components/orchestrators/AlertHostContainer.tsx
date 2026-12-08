@@ -1,4 +1,3 @@
-import React from 'react';
 import type { AlertButton } from 'react-native';
 import { useAlertState } from '@/features/shell/hooks/useAlertState';
 import { AlertDialog } from '@/features/shell/components/presenters/AlertDialog';

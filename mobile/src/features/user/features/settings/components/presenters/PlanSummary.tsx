@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { Plan } from '@/features/subscription/subscriptionTypes';
 import type { Theme } from '@/shared/theme/types/themeTypes';

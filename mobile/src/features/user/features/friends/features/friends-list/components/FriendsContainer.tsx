@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import { useCallback } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { FriendsStackParamList } from '@/features/user/features/friends/friendsTypes';
 import { useFriendsListScreen } from '@/features/user/features/friends/features/friends-list/hooks/useFriendsListScreen';

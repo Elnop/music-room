@@ -1,4 +1,3 @@
-import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ErrorBoundary } from '@/features/shell/components/presenters/ErrorBoundary';
 import { logger } from '@/shared/logging/logger';

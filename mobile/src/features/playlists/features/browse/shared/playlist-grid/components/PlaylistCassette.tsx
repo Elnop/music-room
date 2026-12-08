@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Artwork } from '@/shared/theme/components/Artwork';
 import { Text } from '@/shared/theme/components/Text';
@@ -11,7 +10,7 @@ import { PlaylistCassetteMeta } from '@/features/playlists/features/browse/share
 
 type PlaylistCassetteProps = {
 	playlist: Playlist;
-	owner?: UserSummary;
+	owner?: UserSummary | undefined;
 	width: number;
 };
 

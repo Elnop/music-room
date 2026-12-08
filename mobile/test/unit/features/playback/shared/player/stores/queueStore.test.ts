@@ -135,7 +135,7 @@ function store() {
 	return queueStore.getState();
 }
 function mine() {
-	return store().queues.owner ?? EMPTY_QUEUE;
+	return store().queues['owner'] ?? EMPTY_QUEUE;
 }
 
 beforeEach(() => {
@@ -694,7 +694,7 @@ describe('queueStore versions (#285)', () => {
 	it('reset forgets the version', () => {
 		store().applyState(queueState('a'));
 		store().reset();
-		expect(store().queues.owner).toBeUndefined();
+		expect(store().queues['owner']).toBeUndefined();
 		store().applyState({ ownerId: 'owner', version: 0, currentItemId: null, items: [] });
 		expect(store().loaded).toBe(true);
 	});
@@ -722,13 +722,13 @@ describe('queueStore owners (#297)', () => {
 		store().applyState(ownedBy('owner', 5, 'a'));
 		store().applyState(ownedBy('friend', 2, 'b'));
 		store().applyState(ownedBy('owner', 4, 'c'));
-		expect(store().queues.owner).toMatchObject({ version: 5, currentItemId: 'a' });
-		expect(store().queues.friend).toMatchObject({ version: 2, currentItemId: 'b' });
+		expect(store().queues['owner']).toMatchObject({ version: 5, currentItemId: 'a' });
+		expect(store().queues['friend']).toMatchObject({ version: 2, currentItemId: 'b' });
 	});
 
 	it('ignores an owner that is neither me nor the remote owner', () => {
 		store().applyState(ownedBy('stranger', 1, 'a'));
-		expect(store().queues.stranger).toBeUndefined();
+		expect(store().queues['stranger']).toBeUndefined();
 	});
 
 	it('applies the new account state after a late state of the old one', () => {
@@ -738,8 +738,8 @@ describe('queueStore owners (#297)', () => {
 		setAuthUser({ id: 'B' } as UserProfile);
 		store().applyState(ownedBy('A', 57, 'b'));
 		store().applyState(ownedBy('B', 3, 'c'));
-		expect(store().queues.A).toBeUndefined();
-		expect(store().queues.B).toMatchObject({ version: 3, currentItemId: 'c' });
+		expect(store().queues['A']).toBeUndefined();
+		expect(store().queues['B']).toMatchObject({ version: 3, currentItemId: 'c' });
 	});
 
 	it("loads a friend's queue from their route, forgets it, and drops a late answer", async () => {
@@ -747,12 +747,12 @@ describe('queueStore owners (#297)', () => {
 		api.getQueue.mockResolvedValue(ownedBy('friend', 1, 'a'));
 		await store().load('friend');
 		expect(api.getQueue).toHaveBeenCalledWith({ ownerId: 'friend' });
-		expect(store().queues.friend).toBeDefined();
+		expect(store().queues['friend']).toBeDefined();
 
 		connectStore.setState({ target: { kind: 'local' } });
 		store().forget('friend');
 		store().applyState(ownedBy('friend', 2, 'b'));
-		expect(store().queues.friend).toBeUndefined();
+		expect(store().queues['friend']).toBeUndefined();
 	});
 
 	it('loads my own queue from /api/queue', async () => {
@@ -769,7 +769,7 @@ describe('queueStore owners (#297)', () => {
 		await expect(store().next()).resolves.toBe('played');
 
 		expect(api.next).toHaveBeenCalledWith({ ownerId: 'friend', deviceId: 'tablet' });
-		expect(store().queues.friend.currentItemId).toBe('b');
+		expect(store().queues['friend'].currentItemId).toBe('b');
 		expect(mockPlayer.currentTrack).toBeNull();
 		expect(mockPlayer.loadCounter).toBe(initialPlayer.loadCounter);
 	});
@@ -851,7 +851,7 @@ describe('queueStore owners (#297)', () => {
 					},
 				},
 			});
-			expect(store().queues.friend.currentItemId).toBe('b');
+			expect(store().queues['friend'].currentItemId).toBe('b');
 			expect(mockPlayer.currentTrack).toBeNull();
 		});
 

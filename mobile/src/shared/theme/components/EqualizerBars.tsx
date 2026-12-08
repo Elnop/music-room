@@ -1,4 +1,3 @@
-import React from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { useLoop } from '@/shared/theme/hooks/useLoop';

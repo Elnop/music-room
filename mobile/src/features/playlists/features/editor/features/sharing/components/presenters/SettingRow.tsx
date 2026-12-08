@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
 import { LoadingSpinner } from '@/shared/theme/components/LoadingSpinner';

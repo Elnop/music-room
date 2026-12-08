@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 import { squareStyle } from '@/shared/theme/lib/squareStyle';

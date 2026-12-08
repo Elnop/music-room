@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { PixelIcon } from '@/shared/theme/components/PixelIcon';
 import { ThemedSwitch } from '@/shared/theme/components/ThemedSwitch';

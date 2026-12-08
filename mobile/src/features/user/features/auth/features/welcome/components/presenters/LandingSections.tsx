@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { CONTENT_MAX_WIDTH } from '@/shared/theme/configs/layoutConfig';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { PixelWordmark } from '@/shared/theme/components/PixelWordmark';
 import { Text } from '@/shared/theme/components/Text';

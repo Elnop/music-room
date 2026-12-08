@@ -1,4 +1,3 @@
-import React from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { PixelIcon } from '@/shared/theme/components/PixelIcon';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
@@ -6,7 +5,7 @@ import type { Theme } from '@/shared/theme/types/themeTypes';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
 
 type TrackPhoneArtworkProps = {
-	uri?: string;
+	uri?: string | undefined;
 	unavailable: boolean;
 };
 

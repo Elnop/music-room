@@ -1,4 +1,3 @@
-import React from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import type { FlatListProps, ViewStyle } from 'react-native';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

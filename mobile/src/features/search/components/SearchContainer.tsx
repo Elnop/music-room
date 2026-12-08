@@ -1,4 +1,3 @@
-import React from 'react';
 import type { TrackActionsSheetComponent } from '@/shared/playback/types/trackActionsSheetTypes';
 import type { PlaybackActions } from '@/shared/playback/types/playbackActionsTypes';
 import { useSoundCloudSearchScreen } from '@/features/search/hooks/useSoundCloudSearchScreen';

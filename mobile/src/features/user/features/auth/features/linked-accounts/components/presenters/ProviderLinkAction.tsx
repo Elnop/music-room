@@ -1,4 +1,3 @@
-import React from 'react';
 import { GoogleLinkSlot } from '@/features/user/features/auth/features/linked-accounts/components/presenters/GoogleLinkSlot';
 import { LinkToggleButton } from '@/features/user/features/auth/features/linked-accounts/components/presenters/LinkToggleButton';
 import type { OAuthProvider } from '@/features/user/features/auth/authTypes';

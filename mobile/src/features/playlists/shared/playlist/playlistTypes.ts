@@ -6,11 +6,11 @@ export type EditMode = 'open' | 'restricted';
 export type Playlist = {
 	id: string;
 	name: string;
-	description?: string;
-	coverUrl?: string;
-	firstTrackCover?: string;
+	description?: string | undefined;
+	coverUrl?: string | undefined;
+	firstTrackCover?: string | undefined;
 	ownerId: string;
-	owner?: UserSummary;
+	owner?: UserSummary | undefined;
 	collaboratorIds: string[];
 	viewerIds: string[];
 	trackCount: number;
@@ -81,8 +81,8 @@ export type PlaylistDeletedEvent = {
 export type UserSummary = {
 	id: string;
 	username: string;
-	displayName?: string;
-	avatarUrl?: string;
+	displayName?: string | undefined;
+	avatarUrl?: string | undefined;
 };
 
 export type PlaylistMember = UserSummary & {

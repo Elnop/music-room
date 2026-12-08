@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SkeletonBlock } from '@/shared/theme/components/Skeleton';
 import type { Theme } from '@/shared/theme/types/themeTypes';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
 import { createTrackTableColumns } from '@/features/playlists/features/editor/features/detail/lib/createTrackTableColumns';

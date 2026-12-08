@@ -1,4 +1,3 @@
-import React from 'react';
 import type { ReactNode } from 'react';
 import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
 import { useActiveQueue } from '@/features/playback/shared/player/hooks/useActiveQueue';

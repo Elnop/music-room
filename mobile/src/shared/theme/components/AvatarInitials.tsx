@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { Text } from '@/shared/theme/components/Text';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
@@ -7,7 +6,7 @@ import { displayText } from '@/shared/theme/lib/pixelFrame';
 import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type AvatarInitialsProps = {
-	name?: string;
+	name?: string | undefined;
 	dimension: number;
 };
 

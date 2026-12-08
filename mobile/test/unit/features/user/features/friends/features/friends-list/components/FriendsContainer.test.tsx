@@ -1,4 +1,3 @@
-import React from 'react';
 import { act, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { createStore } from 'zustand';
 import { registerAuthSession } from '@/shared/backend/lib/authSession';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Modal, useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { FullScreenSheet } from '@/features/playback/shared/full-screen-sheet/FullScreenSheet';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { FriendsContainer } from '@/features/user/features/friends/features/friends-list/components/FriendsContainer';
 import { PlaylistDetailScreen } from '@/app/screens/PlaylistDetailScreen';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { HOVERED_OPACITY, PRESSED_OPACITY } from '@/shared/theme/configs/pressableConfig';

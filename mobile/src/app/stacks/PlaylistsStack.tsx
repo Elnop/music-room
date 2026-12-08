@@ -1,4 +1,3 @@
-import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import type { PlaylistStackParamList } from '@/features/playlists/shared/playlist/playlistTypes';
 import type { EventStackParamList } from '@/features/events/eventTypes';

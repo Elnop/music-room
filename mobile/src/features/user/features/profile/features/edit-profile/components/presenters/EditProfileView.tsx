@@ -1,4 +1,3 @@
-import React from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { EditProfileBody } from '@/features/user/features/profile/features/edit-profile/components/presenters/EditProfileBody';

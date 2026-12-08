@@ -1,4 +1,3 @@
-import React from 'react';
 import { Input } from '@/shared/theme/components/Input';
 import type {
 	FieldBinding,
@@ -8,7 +7,7 @@ import type {
 type BoundFieldsProps<K extends string> = {
 	fields: readonly FieldSpec<K>[];
 	bindings: Record<NoInfer<K>, FieldBinding>;
-	onEnter?: () => void;
+	onEnter?: (() => void) | undefined;
 };
 
 export function BoundFields<K extends string>({ fields, bindings, onEnter }: BoundFieldsProps<K>) {

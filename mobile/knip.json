@@ -7,7 +7,8 @@
 		"plugins/withDevVariant.js!",
 		"plugins/withMedia3Version.js!",
 		"plugins/withPodsDeploymentTarget.js!",
-		"src/**/*.{web,android,ios,native}.{ts,tsx}!"
+		"src/**/*.{web,android,ios,native}.{ts,tsx}!",
+		"src/**/*.d.ts!"
 	],
 	"project": ["src/**/*.{ts,tsx}!", "{,test/**/,plugins/**/}*.{ts,tsx,js,mjs,cjs}"],
 	"ignoreDependencies": [

@@ -1,4 +1,3 @@
-import React from 'react';
 import { act, render } from '@testing-library/react-native';
 import { PlayerProvider } from '@/features/playback/components/PlayerProvider';
 import { readPositionMs } from '@/features/playback/shared/player/lib/positionReader';

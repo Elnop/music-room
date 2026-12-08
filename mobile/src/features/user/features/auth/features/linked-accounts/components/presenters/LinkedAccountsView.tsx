@@ -1,4 +1,3 @@
-import React from 'react';
 import { ProfileScreenFrame } from '@/features/user/shared/profile-layout/ProfileScreenFrame';
 import { LinkedAccountsList } from '@/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountsList';
 import type { LinkedAccountsScreen } from '@/features/user/features/auth/features/linked-accounts/linkedAccountsTypes';

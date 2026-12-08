@@ -19,7 +19,7 @@ export type QueueRowActions = {
 };
 
 export type QueueRowDrag = {
-	onDragStart?: () => void;
+	onDragStart?: (() => void) | undefined;
 	isDragActive: boolean;
 };
 

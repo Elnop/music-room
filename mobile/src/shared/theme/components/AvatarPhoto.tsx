@@ -1,4 +1,3 @@
-import React from 'react';
 import { Image, StyleSheet } from 'react-native';
 import { squareStyle } from '@/shared/theme/lib/squareStyle';
 import type { AvatarPhotoProps } from '@/shared/theme/types/avatarPhotoTypes';

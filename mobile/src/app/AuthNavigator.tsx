@@ -1,4 +1,3 @@
-import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
 import { WelcomeScreen } from '@/app/screens/WelcomeScreen';

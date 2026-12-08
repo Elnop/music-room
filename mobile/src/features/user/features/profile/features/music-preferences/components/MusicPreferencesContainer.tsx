@@ -1,4 +1,3 @@
-import React from 'react';
 import { useMusicPreferences } from '@/features/user/features/profile/features/music-preferences/hooks/useMusicPreferences';
 import { MusicPreferencesView } from '@/features/user/features/profile/features/music-preferences/components/presenters/MusicPreferencesView';
 

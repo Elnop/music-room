@@ -1,4 +1,3 @@
-import React from 'react';
 import { QueueSwipe } from '@/shared/theme/components/QueueSwipe';
 import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
 import { TrackDeleteAction } from '@/shared/theme/components/TrackDeleteAction';
@@ -17,8 +16,8 @@ import type {
 type SwipeableTrackItemProps = {
 	track: Track;
 	handlers: TrackItemHandlers;
-	state?: TrackItemState;
-	position?: number;
+	state?: TrackItemState | undefined;
+	position?: number | undefined;
 };
 
 function deleteAction(track: Track, handlers: TrackItemHandlers) {

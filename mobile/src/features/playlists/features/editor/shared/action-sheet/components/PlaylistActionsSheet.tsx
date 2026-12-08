@@ -1,4 +1,3 @@
-import React from 'react';
 import { ActionSheet } from '@/features/playlists/features/editor/shared/action-sheet/components/ActionSheet';
 import { PlaylistActionRows } from '@/features/playlists/features/editor/shared/action-sheet/components/PlaylistActionRows';
 import { useDeferredSheetAction } from '@/features/playlists/features/editor/shared/action-sheet/useDeferredSheetAction';

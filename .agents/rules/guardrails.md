@@ -11,7 +11,7 @@ Read before changing a guardrail, an exception list, or when `npm run check` fai
 
 | Check | Tool | Config | What fails |
 | --- | --- | --- | --- |
-| type-check | tsc | `tsconfig.json` | a type error |
+| type-check | tsc | `tsconfig.json` (mobile: `tsconfig.app.json` then `tsconfig.test.json`) | a type error |
 | lint | ESLint (backend, `eslint . --quiet`) | `eslint.config.*` | an ESLint error (warnings do not fail) |
 | oxlint | oxlint (mobile) | `oxlint.config.ts`, `oxlint-suppressions.json` | a violation of the brutalway oxlint presets beyond the suppressions ([oxlint](#oxlint)) |
 | dead-code | knip | `knip.json` | an unused file, export, type or dependency |
@@ -23,6 +23,8 @@ Read before changing a guardrail, an exception list, or when `npm run check` fai
 | secrets | gitleaks: Docker image (backend), `@brutalway/check-secrets` (mobile) | `.gitleaks.toml` (backend), `mobile/.gitleaksignore` | a secret in a file git would commit ([no-secrets](#no-secrets)) |
 | test | Vitest (backend only, see above) | | a failing unit test |
 | exceptions | `tools/guardrails/check-exceptions.mjs` (backend), `@brutalway/check-exceptions` (mobile) | | an exception list that grew ([exception-lists](#exception-lists)) |
+
+Mobile TypeScript projects (as in the brutalway `react-native` template): `tsconfig.app.json` extends `@brutalway/tsconfig/base.json` (`strict`, `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noImplicitOverride`, `noPropertyAccessFromIndexSignature`, `exactOptionalPropertyTypes`, `erasableSyntaxOnly`, `verbatimModuleSyntax`) and checks `src/` and `main.ts` with `jsx: react-jsx` (no `React` import for JSX); `tsconfig.test.json` extends it and adds `test/`, `@test-support/` and `oxlint.config.ts`; the root `tsconfig.json` only extends `expo/tsconfig.base` and carries the aliases for Expo and Metro. An optional prop that callers fill with a possibly `undefined` value is typed `prop?: T | undefined`; an index signature is read with brackets (`process.env['EXPO_PUBLIC_X']`, which Babel inlines like the dotted form).
 
 Claude Code hook: `.claude/settings.json` runs `@brutalway/agent-hook` (`--root mobile`) after each `Edit` or `Write` the agent makes under `mobile/`: type-aware oxlint on the edited `.ts`/`.tsx` file, plus `check-repo`, `check-tree` and `check-doc-links --local` when a file is created. Violations go back to the agent, which fixes them before going on; a backend edit triggers nothing, and the hook stays silent while `mobile/node_modules` is not installed.
 

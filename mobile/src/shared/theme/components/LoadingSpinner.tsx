@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { LoadingIndicator } from '@/shared/theme/components/LoadingIndicator';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

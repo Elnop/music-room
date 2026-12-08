@@ -1,4 +1,3 @@
-import React from 'react';
 import { Share, useWindowDimensions } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { friendsApi } from '@/features/user/features/friends/shared/follows/friendsApi';

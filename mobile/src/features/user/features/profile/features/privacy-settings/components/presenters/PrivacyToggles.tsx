@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { VisibilityToggle } from '@/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityToggle';
 import type { PrivacyEditing } from '@/features/user/features/profile/features/privacy-settings/privacySettingsTypes';

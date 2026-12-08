@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import { SectionHeader } from '@/shared/theme/components/SectionHeader';
@@ -12,7 +11,7 @@ import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-sol
 
 type OwnedPlaylistsSectionProps = {
 	screen: LibraryScreen;
-	onPlaylistActions?: (playlist: Playlist) => (() => void) | undefined;
+	onPlaylistActions?: ((playlist: Playlist) => (() => void) | undefined) | undefined;
 };
 
 export function OwnedPlaylistsSection({ screen, onPlaylistActions }: OwnedPlaylistsSectionProps) {

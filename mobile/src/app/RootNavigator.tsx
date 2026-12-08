@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigationContainerRef } from '@react-navigation/native';
 import { AuthNavigator } from '@/app/AuthNavigator';
 import { AppNavigator } from '@/app/AppNavigator';

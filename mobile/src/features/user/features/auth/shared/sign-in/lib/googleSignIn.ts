@@ -14,16 +14,16 @@ const NO_ID_TOKEN = 'No ID token received from Google Sign-In. Please try again.
 function extractIdToken(response: unknown): string {
 	if (typeof response === 'object' && response !== null) {
 		const obj = response as Record<string, unknown>;
-		if (typeof obj.idToken === 'string' && obj.idToken.length > 0) return obj.idToken;
-		const data = obj.data as Record<string, unknown> | null | undefined;
-		if (typeof data?.idToken === 'string' && data.idToken.length > 0) return data.idToken;
+		if (typeof obj['idToken'] === 'string' && obj['idToken'].length > 0) return obj['idToken'];
+		const data = obj['data'] as Record<string, unknown> | null | undefined;
+		if (typeof data?.['idToken'] === 'string' && data['idToken'].length > 0) return data['idToken'];
 	}
 	throw new Error(NO_ID_TOKEN);
 }
 
 const WEB_CLIENT_ID =
-	Constants.expoConfig?.extra?.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ||
-	process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+	Constants.expoConfig?.extra?.['EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID'] ||
+	process.env['EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID'];
 
 if (!WEB_CLIENT_ID) {
 	logger.warn('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID is not defined. Google login will not work.');
@@ -31,7 +31,7 @@ if (!WEB_CLIENT_ID) {
 
 const IOS_CLIENT_ID =
 	Platform.OS === 'ios'
-		? googleIosClientId(Constants.expoConfig?.extra?.EXPO_PUBLIC_GOOGLE_IOS_URL_SCHEME)
+		? googleIosClientId(Constants.expoConfig?.extra?.['EXPO_PUBLIC_GOOGLE_IOS_URL_SCHEME'])
 		: undefined;
 
 export function configureGoogleSignIn(): void {

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { VisibilityOptions } from '@/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityOptions';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

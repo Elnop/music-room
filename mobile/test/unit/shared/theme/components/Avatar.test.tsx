@@ -1,4 +1,3 @@
-import React from 'react';
 import { Image } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Avatar } from '@/shared/theme/components/Avatar';

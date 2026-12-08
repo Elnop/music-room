@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { EditProfileActions } from '@/features/user/features/profile/features/edit-profile/components/presenters/EditProfileActions';
 import { EditProfileFormFields } from '@/features/user/features/profile/features/edit-profile/components/presenters/EditProfileFormFields';

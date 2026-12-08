@@ -1,4 +1,3 @@
-import React from 'react';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import type { SearchResults } from '@/features/search/searchTypes';
 import ExclamationTriangleSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/exclamation-triangle-solid.svg';

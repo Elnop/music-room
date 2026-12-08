@@ -26,7 +26,7 @@ export type EventPlace = {
 export type EventGenres = {
 	genres: MusicGenre[];
 	toggleGenre: (genre: MusicGenre) => void;
-	genresError?: string;
+	genresError?: string | undefined;
 	requireGenres: () => boolean;
 };
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Modal, StyleSheet, View } from 'react-native';
 import { CenteredDialog } from '@/shared/theme/components/CenteredDialog';
 import { dialogStyles } from '@/features/shell/lib/dialogStyles';

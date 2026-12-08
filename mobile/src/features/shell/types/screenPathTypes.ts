@@ -23,12 +23,12 @@ export type ScreenPathMatch = {
 
 export type RouteNode = {
 	name: string;
-	params?: object;
-	state?: StateNode;
+	params?: object | undefined;
+	state?: StateNode | undefined;
 };
 
 export type StateNode = {
-	index?: number;
+	index?: number | undefined;
 	routes: readonly RouteNode[];
 };
 

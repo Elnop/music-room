@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { Button } from '@/shared/theme/components/Button';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

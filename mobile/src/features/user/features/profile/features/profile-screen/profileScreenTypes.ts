@@ -14,7 +14,7 @@ export type ProfileActions = {
 };
 
 export type ProfileContent = {
-	stats?: UserStats | null;
+	stats?: UserStats | null | undefined;
 	genres: MusicGenre[];
 	buildLabel: string;
 };

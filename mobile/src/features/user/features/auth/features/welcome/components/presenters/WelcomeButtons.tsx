@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button } from '@/shared/theme/components/Button';
 import { CONTENT_MAX_WIDTH } from '@/shared/theme/configs/layoutConfig';

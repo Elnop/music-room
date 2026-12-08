@@ -4,8 +4,8 @@ import { logger } from '@/shared/logging/logger';
 import { SIGN_IN_CANCELLED } from '@/features/user/features/auth/shared/sign-in/configs/signInConfig';
 
 const FACEBOOK_APP_ID =
-	Constants.expoConfig?.extra?.EXPO_PUBLIC_FACEBOOK_APP_ID ||
-	process.env.EXPO_PUBLIC_FACEBOOK_APP_ID;
+	Constants.expoConfig?.extra?.['EXPO_PUBLIC_FACEBOOK_APP_ID'] ||
+	process.env['EXPO_PUBLIC_FACEBOOK_APP_ID'];
 
 if (!FACEBOOK_APP_ID) {
 	logger.warn('EXPO_PUBLIC_FACEBOOK_APP_ID is not defined. Facebook login will not work.');

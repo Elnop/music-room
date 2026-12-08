@@ -1,4 +1,3 @@
-import React from 'react';
 import type { ViewedProfile } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 import { FollowBackHint } from '@/features/user/features/friends/features/user-profile/components/presenters/FollowBackHint';
 import { HiddenFieldNote } from '@/features/user/features/friends/features/user-profile/components/presenters/HiddenFieldNote';

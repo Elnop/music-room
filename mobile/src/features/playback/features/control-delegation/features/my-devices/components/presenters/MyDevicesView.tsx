@@ -1,4 +1,3 @@
-import React from 'react';
 import { RefreshControl } from 'react-native';
 import { useTheme } from '@/shared/theme/hooks/useTheme';
 import type { UserDeviceWithLicenses } from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';

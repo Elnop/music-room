@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import { SectionHeader } from '@/shared/theme/components/SectionHeader';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

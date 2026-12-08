@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { Pressable } from '@/shared/theme/components/Pressable';
 import { useContextMenu } from '@/shared/theme/hooks/useContextMenu';
@@ -13,7 +12,7 @@ import { PlaylistCassette } from '@/features/playlists/features/browse/shared/pl
 type PlaylistGridCardProps = {
 	playlist: Playlist;
 	onPress: () => void;
-	onShowActions?: () => void;
+	onShowActions?: (() => void) | undefined;
 };
 
 export function PlaylistGridCard({ playlist, onPress, onShowActions }: PlaylistGridCardProps) {

@@ -17,8 +17,8 @@ type FacebookSdk = {
 };
 
 const FACEBOOK_APP_ID: string | undefined =
-	Constants.expoConfig?.extra?.EXPO_PUBLIC_FACEBOOK_APP_ID ||
-	process.env.EXPO_PUBLIC_FACEBOOK_APP_ID;
+	Constants.expoConfig?.extra?.['EXPO_PUBLIC_FACEBOOK_APP_ID'] ||
+	process.env['EXPO_PUBLIC_FACEBOOK_APP_ID'];
 
 let initialized = false;
 

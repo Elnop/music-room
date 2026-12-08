@@ -1,4 +1,3 @@
-import React from 'react';
 import { Share } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { TrackActionsSheetContainer } from '@/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer';

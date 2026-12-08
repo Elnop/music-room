@@ -1,4 +1,3 @@
-import React from 'react';
 import type { CSSProperties } from 'react';
 import type { AvatarPhotoProps } from '@/shared/theme/types/avatarPhotoTypes';
 

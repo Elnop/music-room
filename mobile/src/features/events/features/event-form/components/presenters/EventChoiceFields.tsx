@@ -1,4 +1,3 @@
-import React from 'react';
 import type { EventForm } from '@/features/events/features/event-form/types/eventFormTypes';
 import { DateTimeRow } from '@/features/events/features/event-form/components/presenters/DateTimeRow';
 import { GenreSelector } from '@/features/events/features/event-form/components/presenters/GenreSelector';

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { EqualizerBars } from '@/shared/theme/components/EqualizerBars';
 import { PixelIcon } from '@/shared/theme/components/PixelIcon';

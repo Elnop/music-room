@@ -15,13 +15,13 @@ export type LinkActions = {
 	pending: OAuthProvider | null;
 	onLink: (provider: OAuthProvider) => void;
 	onUnlink: (provider: OAuthProvider) => void;
-	googleButton?: GoogleButtonSlot;
+	googleButton?: GoogleButtonSlot | undefined;
 };
 
 export type LinkedAccountsScreen = {
 	bottomPadding: number;
 	isLoading: boolean;
-	linkedProviders?: LinkedProvider[];
+	linkedProviders?: LinkedProvider[] | undefined;
 	actions: LinkActions;
 };
 

@@ -1,4 +1,3 @@
-import React from 'react';
 import { View } from 'react-native';
 import type { TextStyle } from 'react-native';
 import { Text } from '@/shared/theme/components/Text';

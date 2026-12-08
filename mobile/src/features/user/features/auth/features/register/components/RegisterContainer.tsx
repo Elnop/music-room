@@ -1,4 +1,3 @@
-import React from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { showError } from '@/shared/theme/lib/toast';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';

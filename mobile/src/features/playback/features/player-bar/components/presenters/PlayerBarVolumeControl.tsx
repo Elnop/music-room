@@ -1,4 +1,3 @@
-import React from 'react';
 import { PlayerBarButton } from '@/features/playback/features/player-bar/components/presenters/PlayerBarButton';
 import { PlayerBarVolumeSlider } from '@/features/playback/features/player-bar/components/presenters/PlayerBarVolumeSlider';
 import type { PlayerBarVolume } from '@/features/playback/features/player-bar/playerBarTypes';

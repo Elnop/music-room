@@ -43,14 +43,14 @@ type User = {
 	id: string;
 	email: string;
 	username: string;
-	avatarUrl?: string;
+	avatarUrl?: string | undefined;
 	createdAt: string;
 };
 
 export type UserProfile = User & {
-	displayName?: string;
-	bio?: string;
-	favoriteArtist?: string;
+	displayName?: string | undefined;
+	bio?: string | undefined;
+	favoriteArtist?: string | undefined;
 	updatedAt: string;
 };
 

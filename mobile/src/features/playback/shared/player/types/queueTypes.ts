@@ -31,14 +31,14 @@ export type RemoteTarget = {
 	kind: 'remote';
 	ownerId: string;
 	deviceId: string;
-	ownerUsername?: string;
+	ownerUsername?: string | undefined;
 };
 
 export type ConnectTarget = { kind: 'local' } | RemoteTarget;
 
 export type QueueCallTarget = {
-	ownerId?: string;
-	deviceId?: string;
+	ownerId?: string | undefined;
+	deviceId?: string | undefined;
 };
 
 export type ActionScope = {

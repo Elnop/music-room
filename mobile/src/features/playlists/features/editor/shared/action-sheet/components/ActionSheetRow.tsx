@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { PixelIcon } from '@/shared/theme/components/PixelIcon';
 import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
@@ -12,9 +11,9 @@ type ActionSheetRowProps = {
 	icon: PixelIconSource;
 	label: string;
 	onPress: () => void;
-	detail?: string;
-	destructive?: boolean;
-	chevron?: boolean;
+	detail?: string | undefined;
+	destructive?: boolean | undefined;
+	chevron?: boolean | undefined;
 };
 
 export function ActionSheetRow({

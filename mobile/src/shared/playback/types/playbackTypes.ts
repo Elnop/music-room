@@ -20,10 +20,10 @@ export type AddQueueItemBody = {
 	trackUri: string;
 	title: string;
 	artist: string;
-	album?: string;
-	albumArt?: string;
+	album?: string | undefined;
+	albumArt?: string | undefined;
 	durationMs: number;
-	next?: boolean;
+	next?: boolean | undefined;
 };
 
 export type PlaybackState = 'idle' | 'loading' | 'ready' | 'playing' | 'paused';

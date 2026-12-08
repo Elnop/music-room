@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { ShareLinkButton } from '@/shared/theme/components/ShareLinkButton';
 import { userLink } from '@/shared/share-links/shareLinks';

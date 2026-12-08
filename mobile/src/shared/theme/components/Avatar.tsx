@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import type { ViewStyle, StyleProp } from 'react-native';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
@@ -10,10 +9,10 @@ import { AvatarInitials } from '@/shared/theme/components/AvatarInitials';
 import { AvatarPhoto } from '@/shared/theme/components/AvatarPhoto';
 
 type AvatarProps = {
-	uri?: string;
-	size?: 'sm' | 'md' | 'lg' | 'xl';
-	name?: string;
-	style?: StyleProp<ViewStyle>;
+	uri?: string | undefined;
+	size?: 'sm' | 'md' | 'lg' | 'xl' | undefined;
+	name?: string | undefined;
+	style?: StyleProp<ViewStyle> | undefined;
 };
 
 const SIZE_MAP = {

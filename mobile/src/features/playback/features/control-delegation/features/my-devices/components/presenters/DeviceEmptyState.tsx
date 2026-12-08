@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet } from 'react-native';
 import { EmptyState } from '@/shared/theme/components/EmptyState';
 import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';

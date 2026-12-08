@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { GoogleButtonSlot } from '@/features/user/features/auth/authTypes';
 

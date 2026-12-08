@@ -10,6 +10,20 @@ import { matchLink } from '@/features/shell/lib/matchLink';
 import { stateFromLinkPath } from '@/features/shell/lib/stateFromLinkPath';
 import { keepPendingLink, takePendingLink } from '@/features/shell/lib/pendingLink';
 
+type LinkAction = NonNullable<ReturnType<typeof getActionFromState>>;
+
+function dispatchLinkAction(
+	navigation: NavigationContainerRef<AppTabsParamList>,
+	action: LinkAction,
+) {
+	if (action.type !== 'RESET') {
+		navigation.dispatch(action);
+		return;
+	}
+	const { payload, ...rest } = action;
+	navigation.dispatch(payload === undefined ? rest : { ...rest, payload });
+}
+
 function webLinking(): Partial<LinkingOptions<AppTabsParamList>> {
 	const origin = (globalThis as { location?: { origin?: string } }).location?.origin;
 	if (Platform.OS !== 'web' || !origin) return {};
@@ -47,7 +61,7 @@ export function openPendingLink(navigation: NavigationContainerRef<AppTabsParamL
 	if (!state) return false;
 	try {
 		const action = getActionFromState(state);
-		if (action) navigation.dispatch(action);
+		if (action) dispatchLinkAction(navigation, action);
 		else navigation.resetRoot(state);
 		return true;
 	} catch (error) {

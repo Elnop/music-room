@@ -51,7 +51,7 @@ export type RenameState = {
 
 export type RenameForm = {
 	name: string;
-	error?: string;
+	error?: string | undefined;
 	onChangeName: (name: string) => void;
 	onSave: () => void;
 	onReset: () => void;

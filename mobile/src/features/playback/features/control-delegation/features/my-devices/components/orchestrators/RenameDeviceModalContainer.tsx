@@ -1,4 +1,3 @@
-import React from 'react';
 import { useRenameDeviceForm } from '@/features/playback/features/control-delegation/features/my-devices/hooks/useRenameDeviceForm';
 import { RenameDeviceModalView } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/RenameDeviceModalView';
 

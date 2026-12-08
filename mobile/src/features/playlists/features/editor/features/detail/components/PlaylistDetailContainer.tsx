@@ -1,4 +1,3 @@
-import React from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { PlaylistStackParamList } from '@/features/playlists/shared/playlist/playlistTypes';
 import { usePlaylistDetailPage } from '@/features/playlists/features/editor/features/detail/hooks/usePlaylistDetailPage';

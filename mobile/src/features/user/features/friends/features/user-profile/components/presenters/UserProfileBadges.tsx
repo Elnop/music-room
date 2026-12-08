@@ -1,4 +1,3 @@
-import React from 'react';
 import type { FollowStatus } from '@/features/user/features/friends/friendsTypes';
 import { FollowsYouBadge } from '@/features/user/features/friends/features/user-profile/components/presenters/FollowsYouBadge';
 import { OnlineStatusBadge } from '@/features/user/features/friends/features/user-profile/components/presenters/OnlineStatusBadge';

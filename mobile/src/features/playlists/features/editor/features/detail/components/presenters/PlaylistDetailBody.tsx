@@ -1,4 +1,3 @@
-import React from 'react';
 import { PlaylistActionsSheet } from '@/features/playlists/features/editor/shared/action-sheet/components/PlaylistActionsSheet';
 import { PlaylistDetailView } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistDetailView';
 import { DetailHeader } from '@/features/playlists/features/editor/features/detail/components/presenters/DetailHeader';
