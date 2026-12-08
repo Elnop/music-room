@@ -1,5 +1,5 @@
 import React from 'react';
-import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';
+import { originalTheme } from '@/features/shell/configs/originalThemeConfig';
 import { ThemeContext } from '@/shared/theme/configs/themeContextConfig';
 import type { ThemeContextValue } from '@/shared/theme/types/themeTypes';
 

@@ -2,10 +2,12 @@ import { StyleSheet } from 'react-native';
 import { act, render, screen } from '@testing-library/react-native';
 import Toast from 'react-native-toast-message';
 import { AppToast } from '@/shared/theme/components/AppToast';
-import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';
+import { testTheme as originalTheme } from '@test-support/testThemeConfig';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme: theme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme: theme } = jest.requireActual(
+		'@/features/shell/configs/originalThemeConfig',
+	);
 	return { useTheme: () => ({ theme }) };
 });
 

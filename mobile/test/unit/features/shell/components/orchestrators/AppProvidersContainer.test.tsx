@@ -1,8 +1,8 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react-native';
-import { QueryClient, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { AppProvidersContainer } from '@/features/shell/components/orchestrators/AppProvidersContainer';
-import { QUERY_DEFAULTS } from '@/shared/backend/configs/queryDefaultsConfig';
+import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
 import { useTheme } from '@/shared/theme/hooks/useTheme';
 import { notifySessionEnd } from '@/shared/backend/lib/sessionEnd';
@@ -28,7 +28,7 @@ function Probe({ onClient }: { onClient: (client: unknown) => void }) {
 
 describe('AppProvidersContainer', () => {
 	it('gives its children the query client and the theme', () => {
-		const client = new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+		const client = createTestQueryClient();
 		const onClient = jest.fn();
 
 		render(
@@ -55,7 +55,7 @@ describe('AppProvidersContainer', () => {
 	});
 
 	it('clears the whole query cache when the session ends', () => {
-		const client = new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+		const client = createTestQueryClient();
 		client.setQueryData(queryKeys.playlists.friends(), [{ id: 'p1' }]);
 		const { unmount } = render(
 			<AppProvidersContainer queryClient={client}>

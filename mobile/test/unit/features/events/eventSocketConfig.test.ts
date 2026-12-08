@@ -1,5 +1,4 @@
-import { QueryClient } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/shared/backend/configs/queryDefaultsConfig';
+import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
 import type { MusicEvent } from '@/features/events/eventTypes';
 import { musicEvent } from '@test-support/musicEvent';
@@ -10,7 +9,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 
-const client = new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+const client = createTestQueryClient();
 
 function emit(event: string, payload: unknown) {
 	for (const rule of EVENT_SOCKET_RULES.filter((current) => current.event === event)) {

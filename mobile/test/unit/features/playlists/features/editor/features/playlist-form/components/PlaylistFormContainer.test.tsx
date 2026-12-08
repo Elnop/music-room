@@ -2,8 +2,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { PlaylistFormContainer } from '@/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer';
 import { ThemedSwitch } from '@/shared/theme/components/ThemedSwitch';
-import { QueryClient } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/shared/backend/configs/queryDefaultsConfig';
+import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
 import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
 import { showError, showSuccess } from '@/shared/theme/lib/toast';
@@ -25,7 +24,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 jest.mock('@/shared/theme/lib/toast', () => ({
@@ -44,7 +43,7 @@ let sentBody: unknown;
 const created = { id: 'new-id', name: 'Les tubes du Crabe Croustillant' } as Playlist;
 
 function renderScreen(params?: { playlistId?: string }) {
-	const client = new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+	const client = createTestQueryClient();
 	client.setQueryData(
 		queryKeys.playlists.detail('p1'),
 		playlistWithTracks({ id: 'p1', name: 'Mix', description: 'Old description' }),

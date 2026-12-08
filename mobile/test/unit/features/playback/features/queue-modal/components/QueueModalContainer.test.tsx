@@ -10,7 +10,7 @@ import type { UserProfile } from '@/shared/users/userTypes';
 import type { QueueItem, QueueState } from '@/features/playback/shared/player/types/queueTypes';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 

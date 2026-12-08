@@ -1,6 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { STALE } from '@/shared/backend/configs/staleQueryConfig';
+import { STALE } from '@/shared/query-cache/staleQueryConfig';
 import * as playlistApi from '@/features/playlists/shared/playlist/lib/playlistApi';
 import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
 import { sortByRank } from '@/features/playlists/shared/playlist/lib/playlistSync';

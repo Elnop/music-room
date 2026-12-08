@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react-native';
-import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';
+import { originalTheme } from '@/features/shell/configs/originalThemeConfig';
 import { useFocusRing } from '@/features/shell/hooks/useFocusRing.web';
 
 const PRIMARY = originalTheme.colors.primary;

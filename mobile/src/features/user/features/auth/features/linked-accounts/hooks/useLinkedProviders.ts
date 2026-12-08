@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { STALE } from '@/shared/backend/configs/staleQueryConfig';
+import { STALE } from '@/shared/query-cache/staleQueryConfig';
 import { authStore } from '@/features/user/features/auth/shared/sign-in/authStore';
 import { useAuthState } from '@/features/user/features/auth/shared/sign-in/hooks/useAuthState';
 import * as providersApi from '@/features/user/features/auth/features/linked-accounts/providersApi';

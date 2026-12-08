@@ -1,9 +1,11 @@
 import { renderHook } from '@testing-library/react-native';
-import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';
+import { testTheme as originalTheme } from '@test-support/testThemeConfig';
 import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme: theme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme: theme } = jest.requireActual(
+		'@/features/shell/configs/originalThemeConfig',
+	);
 	return { useTheme: () => ({ theme }) };
 });
 

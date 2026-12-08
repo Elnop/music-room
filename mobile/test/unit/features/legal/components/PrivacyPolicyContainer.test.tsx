@@ -3,7 +3,7 @@ import { openExternalUrl } from '@/shared/external-links/openExternalUrl';
 import { PrivacyPolicyContainer } from '@/features/legal/components/PrivacyPolicyContainer';
 
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 jest.mock('@/shared/external-links/openExternalUrl', () => ({ openExternalUrl: jest.fn() }));

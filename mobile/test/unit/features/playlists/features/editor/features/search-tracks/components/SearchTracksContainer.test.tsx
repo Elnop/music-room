@@ -2,8 +2,7 @@ import { act, fireEvent, screen } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SearchTracksContainer } from '@/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer';
 import { Text } from '@/shared/theme/components/Text';
-import { QueryClient } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/shared/backend/configs/queryDefaultsConfig';
+import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/query-keys/queryKeys';
 import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
 import { showError } from '@/shared/theme/lib/toast';
@@ -23,7 +22,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 jest.mock('@/shared/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/shared/theme/configs/originalThemeConfig');
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 jest.mock('react-native-safe-area-context', () => ({
@@ -52,7 +51,7 @@ let routes: ReturnType<typeof mockFetchRoutes>;
 let clear: () => void = noop;
 
 async function renderScreen() {
-	const client = new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+	const client = createTestQueryClient();
 	client.setQueryData(
 		queryKeys.playlists.detail('p1'),
 		playlistWithTracks({ tracks: [playlistTrack('k', 'a', known.permalink_url)] }),

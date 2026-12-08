@@ -1,3 +1,3 @@
-import { originalTheme } from '@/shared/theme/configs/originalThemeConfig';
+import { originalTheme } from '@/features/shell/configs/originalThemeConfig';
 
 export const testTheme = originalTheme;

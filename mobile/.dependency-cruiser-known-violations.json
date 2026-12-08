@@ -815,39 +815,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.gestures.test.tsx",
-		"to": "src/features/playback/features/mini-player/components/MiniPlayerContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/mini-player/components/MiniPlayerContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.gestures.test.tsx",
-		"to": "src/features/playback/shared/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.gestures.test.tsx",
-		"to": "src/shared/theme/lib/haptics.ts",
-		"unresolvedTo": "@/shared/theme/lib/haptics",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
 		"to": "src/features/playback/shared/player/stores/connectStore.ts",
 		"unresolvedTo": "@/features/playback/shared/player/stores/connectStore",
@@ -3073,28 +3040,6 @@
 		"from": "test/unit/shared/alerts/showAlert.web.test.ts",
 		"to": "src/shared/alerts/alertStore.ts",
 		"unresolvedTo": "@/shared/alerts/alertStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/shared/backend/configs/queryDefaultsConfig.test.ts",
-		"to": "src/shared/backend/lib/ApiError.ts",
-		"unresolvedTo": "@/shared/backend/lib/ApiError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/shared/backend/configs/queryDefaultsConfig.test.ts",
-		"to": "src/shared/backend/lib/shouldRetry.ts",
-		"unresolvedTo": "@/shared/backend/lib/shouldRetry",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
