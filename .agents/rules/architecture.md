@@ -7,7 +7,7 @@ Read before adding an import that crosses folders, a feature, or a module in `sh
 Dependencies point one way. Enforced by dependency-cruiser (`.dependency-cruiser.cjs` in each project).
 
 - Backend: `routes -> controller -> services -> shared`. `src/shared/` never imports `src/features/` or `src/realtime/` (rule `shared-not-to-features`). `src/app/` is the composition root (the routes registry `app/routes.ts` and the OpenAPI document `app/openapi.ts`): it may import features and shared, and only `src/server.ts` imports it (rule `app-only-from-server`). Inside a feature, `services/` never imports a `*.controller.ts` or `*.routes.ts` file (rule `services-not-to-controller`).
-- Mobile: `app -> features -> shared`, the layers of [brutalway](https://brutalway.elnop.dev/), checked by the `layers` preset of `@brutalway/dependency-cruiser-config` (epic #616). `src/app/` composes the features (navigators, stacks, screens that join several features) and imports only `src/features/`; what it needs from `src/shared/` (theme, breakpoints, socket, startup) goes through the `features/shell` feature. `src/shared/` never imports `src/app/` (local rule `shared-not-to-app`), nor does a feature (`features-not-to-app`). Type-only imports (`import type`) do not count (`tsPreCompilationDeps: false`). The rules of the preset are listed in [mobile-layers](#mobile-layers); it has no exception list, so every violation fails `npm run check`.
+- Mobile: `app -> features -> shared`, the layers of [brutalway](https://brutalway.elnop.dev/), checked by the `layers` preset of `@brutalway/dependency-cruiser-config` (epic #616). `src/app/` composes the features (navigators, stacks, screens that join several features) and imports only `src/features/`; what it needs from `src/shared/` (theme, breakpoints, socket, startup) goes through the `features/shell` feature. `src/shared/` never imports `src/app/` (local rule `shared-not-to-app`), nor does a feature (`features-not-to-app`). Type-only imports (`import type`) do not count (`tsPreCompilationDeps: false`). The rules of the preset are listed in [mobile-layers](#mobile-layers); its only exception list is `mobile/.dependency-cruiser-known-violations.json` (rule `unit-test-own-source`, see [below](#unit-test-own-source)), so every other violation fails `npm run check`.
 
 Fix: move the code the lower layer needs down into it (usually `shared/`), or pass it in as a parameter.
 
@@ -29,7 +29,7 @@ Mobile only: `@/` (to `src/`) and `@test-support/` (to `test/support/`, the help
 
 ## mobile-layers
 
-The rules of `@brutalway/dependency-cruiser-config/layers` on the mobile (`npm run deps`). Each message says what to change; the README of the package has the details.
+The rules of `@brutalway/dependency-cruiser-config/layers` on the mobile (`npm run deps`, which cruises `src`, `test` and `main.ts`). Each message says what to change; the README of the package has the details.
 
 | Rule | Rejects | Fix |
 | --- | --- | --- |
@@ -47,7 +47,13 @@ The rules of `@brutalway/dependency-cruiser-config/layers` on the mobile (`npm r
 | `stores-in-their-folder` | an `xStore.ts` outside the root or the `stores/` folder of its level | move it there |
 | `analytics-in-client` | an analytics SDK imported outside an `analyticsClient.ts` | call the client |
 | `no-prod-to-tests` | production code importing a test file, `test/support/` or `e2e/` | keep test helpers for tests |
+| `unit-test-own-source` | a unit test of `test/unit/` importing from `src/` anything but its own source, a platform variant of it, and `xConfig.ts` or `xTypes.ts` files | see [unit-test-own-source](#unit-test-own-source) |
 | `not-to-dev-dep` | code under `src/` importing a devDependency | move the package to `dependencies`, or the code out of `src/` |
 | `no-unresolvable` | an import that resolves to no file | fix the path or the alias |
 | `no-circular` | an import cycle | see [no-circular](#no-circular) |
 
+## unit-test-own-source
+
+A unit test of `mobile/test/unit/` sits at the path of its source and imports from `src/` that file (`.ts`, `.tsx` or `.json`), a platform variant of it, and `xConfig.ts` or `xTypes.ts` files, nothing else; it also follows the layer rules of its source. A test that drives several files is not a unit test: split it, or move the setup it shares into `test/support/`. The rule is in [brutalway](https://brutalway.elnop.dev/) (`@brutalway/dependency-cruiser-config` 0.14.0).
+
+`mobile/.dependency-cruiser-known-violations.json` lists the 314 violations that existed when the rule arrived (#700), over 118 tests; `npm run deps` runs with `--ignore-known`, so a new violation fails. The count is under `check-exceptions.newRules` in `mobile/package.json` (`dependency-cruiser unit-test-own-source`). The list only shrinks: regenerate it after a fix with `npx depcruise src test main.ts --config .dependency-cruiser.cjs --output-type baseline > .dependency-cruiser-known-violations.json`, then `npx prettier --write` on it ([exception-lists](guardrails.md#exception-lists)).
