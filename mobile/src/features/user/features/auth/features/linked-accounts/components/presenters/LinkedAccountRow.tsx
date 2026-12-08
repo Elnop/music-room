@@ -13,7 +13,7 @@ import type {
 
 type LinkedAccountRowProps = {
 	method: SignInMethod;
-	linked?: LinkedProvider;
+	linked?: LinkedProvider | undefined;
 	actions: LinkActions;
 };
 

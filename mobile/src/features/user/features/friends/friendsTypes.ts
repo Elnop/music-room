@@ -13,8 +13,8 @@ export type FollowStatus = {
 export type FriendProfile = {
 	id: string;
 	username: string;
-	displayName?: string;
-	avatarUrl?: string;
+	displayName?: string | undefined;
+	avatarUrl?: string | undefined;
 };
 
 export type RecommendedProfile = {

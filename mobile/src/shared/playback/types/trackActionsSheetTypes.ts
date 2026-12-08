@@ -6,7 +6,7 @@ export type TrackActionsStart = 'actions' | 'playlists';
 export type TrackActionsSheetProps = {
 	track: AddQueueItemBody | null;
 	onClose: () => void;
-	start?: TrackActionsStart;
+	start?: TrackActionsStart | undefined;
 };
 
 export type TrackActionsSheetComponent = React.ComponentType<TrackActionsSheetProps>;

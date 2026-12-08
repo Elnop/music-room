@@ -13,7 +13,7 @@ import { PlaylistCassette } from '@/features/playlists/features/browse/shared/pl
 type PlaylistGridCardProps = {
 	playlist: Playlist;
 	onPress: () => void;
-	onShowActions?: () => void;
+	onShowActions?: (() => void) | undefined;
 };
 
 export function PlaylistGridCard({ playlist, onPress, onShowActions }: PlaylistGridCardProps) {

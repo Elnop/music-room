@@ -6,8 +6,8 @@ import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type UserNameLinesProps = {
 	username: string;
-	displayName?: string;
-	singleLine?: boolean;
+	displayName?: string | undefined;
+	singleLine?: boolean | undefined;
 };
 
 export function UserNameLines({ username, displayName, singleLine = false }: UserNameLinesProps) {

@@ -11,15 +11,16 @@ import { headerOptions } from '@/features/shell/lib/headerOptions';
 export function AlignedHeader({ options, back, route, navigation }: NativeStackHeaderProps) {
 	const column = SCREEN_WIDTHS[route.name];
 	const background = StyleSheet.flatten(options.headerStyle)?.backgroundColor;
+	const headerLeft = headerLeftFor(options, back, navigation.goBack);
 
 	return (
 		<View style={[styles.row, backgroundStyle(background)]}>
 			<View style={[styles.column, column && maxWidthStyle(CONTENT_MAX_WIDTH[column])]}>
 				<Header
 					{...headerOptions(options)}
-					back={back}
+					{...(back && { back })}
 					title={getHeaderTitle(options, route.name)}
-					headerLeft={headerLeftFor(options, back, navigation.goBack)}
+					{...(headerLeft && { headerLeft })}
 				/>
 			</View>
 		</View>

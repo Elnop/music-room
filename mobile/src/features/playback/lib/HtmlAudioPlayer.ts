@@ -27,12 +27,14 @@ export class HtmlAudioPlayer implements AudioPlayer {
 	private status: AudioPlayerStatus;
 	private readonly listeners = new Set<() => void>();
 	private readonly onFatal = () => this.handleMediaEvent('fatal');
+	private readonly source: string;
+	private readonly protocol: StreamProtocol;
+	private readonly events: PlaybackEvents;
 
-	constructor(
-		private readonly source: string,
-		private readonly protocol: StreamProtocol,
-		private readonly events: PlaybackEvents,
-	) {
+	constructor(source: string, protocol: StreamProtocol, events: PlaybackEvents) {
+		this.source = source;
+		this.protocol = protocol;
+		this.events = events;
 		this.status = this.readStatus();
 	}
 

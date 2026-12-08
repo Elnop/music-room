@@ -5,7 +5,7 @@ import type { NewPassword } from '@/features/user/features/auth/features/reset-p
 type NewPasswordFieldsProps = {
 	password: NewPassword;
 	disabled: boolean;
-	onEnter?: () => void;
+	onEnter?: (() => void) | undefined;
 };
 
 export function NewPasswordFields({ password, disabled, onEnter }: NewPasswordFieldsProps) {

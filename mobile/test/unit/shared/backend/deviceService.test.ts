@@ -3,9 +3,9 @@ jest.mock('expo-crypto', () => ({
 }));
 
 const mockConstants: {
-	expoConfig?: { version: string };
-	manifest?: { version: string };
-	manifest2?: { extra?: { expoClient?: { version: string } } };
+	expoConfig?: { version: string } | undefined;
+	manifest?: { version: string } | undefined;
+	manifest2?: { extra?: { expoClient?: { version: string } } } | undefined;
 } = { expoConfig: { version: '2.5.0' } };
 
 jest.mock('expo-constants', () => ({

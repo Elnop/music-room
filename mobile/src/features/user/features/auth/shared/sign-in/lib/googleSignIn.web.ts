@@ -22,8 +22,8 @@ type GoogleIdentity = {
 type Listener = () => void;
 
 const WEB_CLIENT_ID: string | undefined =
-	Constants.expoConfig?.extra?.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ||
-	process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+	Constants.expoConfig?.extra?.['EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID'] ||
+	process.env['EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID'];
 
 let initialized = false;
 let pendingCredential: string | null = null;

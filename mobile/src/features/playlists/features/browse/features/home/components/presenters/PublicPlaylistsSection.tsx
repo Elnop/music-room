@@ -7,7 +7,7 @@ import GlobeSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/globe-sol
 
 type PublicPlaylistsSectionProps = {
 	screen: HomeScreen;
-	onPlaylistActions?: (playlist: Playlist) => (() => void) | undefined;
+	onPlaylistActions?: ((playlist: Playlist) => (() => void) | undefined) | undefined;
 };
 
 export function PublicPlaylistsSection({ screen, onPlaylistActions }: PublicPlaylistsSectionProps) {

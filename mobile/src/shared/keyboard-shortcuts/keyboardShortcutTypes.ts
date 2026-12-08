@@ -1,6 +1,6 @@
 export type KeyboardShortcut = {
 	key: string;
-	shift?: boolean;
+	shift?: boolean | undefined;
 	keys: string;
 	description: string;
 	run: () => void;

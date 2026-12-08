@@ -12,9 +12,9 @@ type ActionSheetRowProps = {
 	icon: PixelIconSource;
 	label: string;
 	onPress: () => void;
-	detail?: string;
-	destructive?: boolean;
-	chevron?: boolean;
+	detail?: string | undefined;
+	destructive?: boolean | undefined;
+	chevron?: boolean | undefined;
 };
 
 export function ActionSheetRow({

@@ -13,8 +13,8 @@ type SwipeableUserItemProps = {
 	user: {
 		id: string;
 		username: string;
-		display_name?: string | null;
-		avatar_url?: string | null;
+		display_name?: string | null | undefined;
+		avatar_url?: string | null | undefined;
 	};
 	role: 'collaborator' | 'viewer';
 	onRemove: (userId: string) => Promise<void>;

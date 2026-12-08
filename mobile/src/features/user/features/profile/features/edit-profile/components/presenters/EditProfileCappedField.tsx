@@ -14,7 +14,7 @@ import type { Theme } from '@/shared/theme/types/themeTypes';
 type EditProfileCappedFieldProps = {
 	control: Control<UpdateProfileInput>;
 	name: keyof UpdateProfileInput;
-	error?: string;
+	error?: string | undefined;
 	config: EditProfileFieldConfig;
 };
 

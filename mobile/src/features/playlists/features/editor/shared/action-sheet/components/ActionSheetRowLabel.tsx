@@ -6,7 +6,7 @@ import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
 
 type ActionSheetRowLabelProps = {
 	label: string;
-	detail?: string;
+	detail?: string | undefined;
 	destructive: boolean;
 };
 

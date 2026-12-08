@@ -11,10 +11,10 @@ import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type EmptyStateProps = {
 	message: string;
-	icon?: PixelIconSource;
-	action?: EmptyStateAction;
-	compact?: boolean;
-	style?: StyleProp<ViewStyle>;
+	icon?: PixelIconSource | undefined;
+	action?: EmptyStateAction | undefined;
+	compact?: boolean | undefined;
+	style?: StyleProp<ViewStyle> | undefined;
 };
 
 export function EmptyState({ message, icon, action, compact = false, style }: EmptyStateProps) {

@@ -10,9 +10,9 @@ type CappedInputProps = {
 	field: CappedField;
 	label: string;
 	placeholder: string;
-	autoFocus?: boolean;
-	multiline?: boolean;
-	onEnter?: () => void;
+	autoFocus?: boolean | undefined;
+	multiline?: boolean | undefined;
+	onEnter?: (() => void) | undefined;
 };
 
 export function CappedInput({ field, label, ...options }: CappedInputProps) {

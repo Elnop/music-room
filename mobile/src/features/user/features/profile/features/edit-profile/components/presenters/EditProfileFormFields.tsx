@@ -14,7 +14,7 @@ import { Text } from '@/shared/theme/components/Text';
 type EditProfileFormFieldsProps = {
 	control: Control<UpdateProfileInput>;
 	errors: FieldErrors<UpdateProfileInput>;
-	onSubmit?: () => void;
+	onSubmit?: (() => void) | undefined;
 };
 
 export function EditProfileFormFields({ control, errors, onSubmit }: EditProfileFormFieldsProps) {

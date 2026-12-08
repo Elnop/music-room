@@ -13,7 +13,7 @@ import PencilSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/pencil-s
 
 type PlaylistCassetteMetaProps = {
 	playlist: Playlist;
-	owner?: UserSummary;
+	owner?: UserSummary | undefined;
 };
 
 export function PlaylistCassetteMeta({ playlist, owner }: PlaylistCassetteMetaProps) {

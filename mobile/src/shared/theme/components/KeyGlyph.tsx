@@ -7,7 +7,7 @@ type KeyGlyphProps = {
 	icon: PixelIconSource;
 	size: number;
 	color: string;
-	loading?: boolean;
+	loading?: boolean | undefined;
 };
 
 export function KeyGlyph({ icon, size, color, loading }: KeyGlyphProps) {

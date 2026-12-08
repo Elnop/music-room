@@ -7,7 +7,7 @@ import type { Theme } from '@/shared/theme/types/themeTypes';
 type PasswordScreenHeaderProps = {
 	title: string;
 	subtitle: string;
-	emphasis?: string;
+	emphasis?: string | undefined;
 	compact: boolean;
 };
 

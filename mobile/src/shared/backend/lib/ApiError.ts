@@ -1,9 +1,9 @@
 export class ApiError extends Error {
 	code: string;
 	details?: unknown;
-	status?: number;
-	why?: string;
-	fix?: string;
+	status?: number | undefined;
+	why?: string | undefined;
+	fix?: string | undefined;
 
 	constructor(message: string, code: string, details?: unknown, status?: number) {
 		super(message);

@@ -18,7 +18,7 @@ export function useMediaMetadata(nowPlaying: NowPlaying, sent: SentRef): void {
 
 	useEffect(() => {
 		if (trackId === undefined || title === undefined) return;
-		const metadata: MediaMetadata = { title, artist };
+		const metadata: MediaMetadata = { title, ...(artist !== undefined && { artist }) };
 		if (artworkUrl) metadata.artwork = { uri: artworkUrl };
 		if (durationSeconds !== null) metadata.duration = durationSeconds;
 		safely(updateMetadata(metadata));

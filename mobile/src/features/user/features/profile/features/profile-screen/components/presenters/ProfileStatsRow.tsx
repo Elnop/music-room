@@ -6,7 +6,7 @@ import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type ProfileStatsRowProps = {
-	stats?: UserStats | null;
+	stats?: UserStats | null | undefined;
 };
 
 export function ProfileStatsRow({ stats }: ProfileStatsRowProps) {

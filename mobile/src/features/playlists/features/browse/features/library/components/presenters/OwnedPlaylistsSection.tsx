@@ -12,7 +12,7 @@ import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-sol
 
 type OwnedPlaylistsSectionProps = {
 	screen: LibraryScreen;
-	onPlaylistActions?: (playlist: Playlist) => (() => void) | undefined;
+	onPlaylistActions?: ((playlist: Playlist) => (() => void) | undefined) | undefined;
 };
 
 export function OwnedPlaylistsSection({ screen, onPlaylistActions }: OwnedPlaylistsSectionProps) {

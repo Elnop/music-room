@@ -14,7 +14,7 @@ type ProfileSectionProps = {
 		label: string;
 		onPress: () => void;
 	};
-	prominent?: boolean;
+	prominent?: boolean | undefined;
 };
 
 export function ProfileSection({

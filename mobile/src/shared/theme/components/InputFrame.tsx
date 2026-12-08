@@ -5,9 +5,9 @@ import { focusedFieldStyle } from '@/shared/theme/lib/focusedFieldStyle';
 import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type InputFrameProps = {
-	error?: string;
+	error?: string | undefined;
 	focused: boolean;
-	leftIcon?: React.ReactNode;
+	leftIcon?: React.ReactNode | undefined;
 	children: React.ReactNode;
 };
 

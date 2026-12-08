@@ -10,7 +10,7 @@ import type { UserStats } from '@/features/user/features/profile/profileTypes';
 
 type ProfileHeaderProps = {
 	user: UserProfile;
-	stats?: UserStats | null;
+	stats?: UserStats | null | undefined;
 };
 
 export function ProfileHeader({ user, stats }: ProfileHeaderProps) {

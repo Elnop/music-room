@@ -9,7 +9,7 @@ type UseRenameDeviceFormOptions = {
 
 type FormState = {
 	name: string;
-	error?: string;
+	error?: string | undefined;
 	openedFor: string | null;
 };
 

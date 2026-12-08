@@ -8,7 +8,7 @@ import type { UserStats } from '@/features/user/features/profile/profileTypes';
 
 type ProfileWideHeaderProps = {
 	user: UserProfile;
-	stats?: UserStats | null;
+	stats?: UserStats | null | undefined;
 	actions: ProfileActions;
 };
 

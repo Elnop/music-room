@@ -7,7 +7,7 @@ import { useFieldFocus } from '@/shared/theme/hooks/useFieldFocus';
 const BASE_FONT = { fontFamily: FONT_FAMILIES.regular };
 
 type TextInputProps = React.ComponentPropsWithRef<typeof NativeTextInput> & {
-	focusedStyle?: StyleProp<TextStyle>;
+	focusedStyle?: StyleProp<TextStyle> | undefined;
 };
 
 export function TextInput({ style, focusedStyle, onFocus, onBlur, ...rest }: TextInputProps) {

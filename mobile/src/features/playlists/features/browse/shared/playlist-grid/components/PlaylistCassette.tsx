@@ -11,7 +11,7 @@ import { PlaylistCassetteMeta } from '@/features/playlists/features/browse/share
 
 type PlaylistCassetteProps = {
 	playlist: Playlist;
-	owner?: UserSummary;
+	owner?: UserSummary | undefined;
 	width: number;
 };
 

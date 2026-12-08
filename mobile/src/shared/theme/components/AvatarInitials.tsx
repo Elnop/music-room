@@ -7,7 +7,7 @@ import { displayText } from '@/shared/theme/lib/pixelFrame';
 import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type AvatarInitialsProps = {
-	name?: string;
+	name?: string | undefined;
 	dimension: number;
 };
 

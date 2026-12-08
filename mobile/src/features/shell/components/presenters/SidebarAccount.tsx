@@ -11,7 +11,7 @@ import { SidebarAccountName } from '@/features/shell/components/presenters/Sideb
 type SidebarAccountInfo = {
 	name: string;
 	username: string;
-	avatarUrl?: string;
+	avatarUrl?: string | undefined;
 };
 
 type SidebarAccountProps = {

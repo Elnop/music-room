@@ -10,8 +10,8 @@ import { displayText } from '@/shared/theme/lib/pixelFrame';
 type ButtonBodyProps = {
 	label: string;
 	look: ButtonLook;
-	icon?: React.ReactNode;
-	loading?: boolean;
+	icon?: React.ReactNode | undefined;
+	loading?: boolean | undefined;
 };
 
 export function ButtonBody({ label, look, icon, loading }: ButtonBodyProps) {

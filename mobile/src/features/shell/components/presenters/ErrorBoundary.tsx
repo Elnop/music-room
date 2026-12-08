@@ -14,13 +14,13 @@ type ErrorBoundaryState = {
 const NO_ERROR: ErrorBoundaryState = { error: null, componentStack: null };
 
 export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
-	state: ErrorBoundaryState = NO_ERROR;
+	override state: ErrorBoundaryState = NO_ERROR;
 
 	static getDerivedStateFromError(error: Error): Partial<ErrorBoundaryState> {
 		return { error };
 	}
 
-	componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+	override componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
 		logger.error('🔴 [ErrorBoundary] Caught error:', {
 			error: error.toString(),
 			message: error.message,
@@ -34,7 +34,7 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 		this.setState(NO_ERROR);
 	};
 
-	render() {
+	override render() {
 		const { error, componentStack } = this.state;
 		if (!error) return this.props.children;
 		return (

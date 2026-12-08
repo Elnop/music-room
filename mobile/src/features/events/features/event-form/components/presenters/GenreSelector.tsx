@@ -12,7 +12,7 @@ import { FieldLabel } from '@/features/events/features/event-form/components/pre
 type GenreSelectorProps = {
 	selected: MusicGenre[];
 	onToggle: (genre: MusicGenre) => void;
-	error?: string;
+	error?: string | undefined;
 };
 
 export function GenreSelector({ selected, onToggle, error }: GenreSelectorProps) {

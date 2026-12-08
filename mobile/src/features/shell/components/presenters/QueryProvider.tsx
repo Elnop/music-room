@@ -5,7 +5,7 @@ import { onSessionEnd } from '@/shared/backend/lib/sessionEnd';
 
 type QueryProviderProps = {
 	children: React.ReactNode;
-	client?: QueryClient;
+	client?: QueryClient | undefined;
 };
 
 export function QueryProvider({ children, client }: QueryProviderProps) {

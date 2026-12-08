@@ -4,8 +4,8 @@ import { QueueSwipeAction } from '@/shared/theme/components/QueueSwipeAction';
 
 type QueueSwipeProps = {
 	children: React.ReactNode;
-	onAddToQueue?: () => void;
-	rightActions?: React.ReactNode;
+	onAddToQueue?: (() => void) | undefined;
+	rightActions?: React.ReactNode | undefined;
 };
 
 function renderQueueAction() {
@@ -21,8 +21,8 @@ export function QueueSwipe({ children, onAddToQueue, rightActions }: QueueSwipeP
 
 	return (
 		<Swipeable
-			renderLeftActions={onAddToQueue ? renderQueueAction : undefined}
-			renderRightActions={rightActions ? () => rightActions : undefined}
+			{...(onAddToQueue && { renderLeftActions: renderQueueAction })}
+			{...(rightActions && { renderRightActions: () => rightActions })}
 			onSwipeableOpen={handleOpen}
 			overshootLeft={false}
 			overshootRight={false}

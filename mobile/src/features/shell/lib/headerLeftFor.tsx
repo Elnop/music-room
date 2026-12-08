@@ -17,11 +17,14 @@ export function headerLeftFor(
 ): HeaderLeft {
 	const { headerLeft, headerBackTitle } = options;
 	if (typeof headerLeft === 'function') {
-		return ({ label, ...props }: HeaderLeftProps) =>
-			headerLeft({ ...props, label: headerBackTitle ?? label });
+		return (props: HeaderLeftProps) => headerLeft(titled(props, headerBackTitle));
 	}
 	if (headerLeft !== undefined || !back) return headerLeft;
-	return ({ label, ...props }: HeaderLeftProps) => (
-		<HeaderBackButton {...props} label={headerBackTitle ?? label} onPress={goBack} />
+	return (props: HeaderLeftProps) => (
+		<HeaderBackButton {...titled(props, headerBackTitle)} onPress={goBack} />
 	);
+}
+
+function titled(props: HeaderLeftProps, title: string | undefined): HeaderLeftProps {
+	return title === undefined ? props : { ...props, label: title };
 }

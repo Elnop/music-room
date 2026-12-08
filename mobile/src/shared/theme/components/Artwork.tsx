@@ -8,10 +8,10 @@ import type { Theme } from '@/shared/theme/types/themeTypes';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
 
 type ArtworkProps = {
-	uri?: string | null;
+	uri?: string | null | undefined;
 	size: number;
-	style?: StyleProp<ViewStyle>;
-	iconSize?: number;
+	style?: StyleProp<ViewStyle> | undefined;
+	iconSize?: number | undefined;
 };
 
 export function Artwork({ uri, size, style, iconSize }: ArtworkProps) {

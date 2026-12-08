@@ -5,10 +5,10 @@ import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type TitleLinesProps = {
-	title?: string;
-	subtitle?: string;
+	title?: string | undefined;
+	subtitle?: string | undefined;
 	size: 'regular' | 'large';
-	singleLine?: boolean;
+	singleLine?: boolean | undefined;
 };
 
 export function TitleLines({ title, subtitle, size, singleLine = false }: TitleLinesProps) {

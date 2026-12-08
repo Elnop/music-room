@@ -4,8 +4,8 @@ import { Text } from '@/shared/theme/components/Text';
 import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type ToastTextsProps = {
-	text1?: string;
-	text2?: string;
+	text1?: string | undefined;
+	text2?: string | undefined;
 	theme: Theme;
 };
 

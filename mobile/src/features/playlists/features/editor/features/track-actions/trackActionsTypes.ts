@@ -6,7 +6,7 @@ export type TrackActionsStep = 'actions' | 'playlists' | 'newPlaylist';
 export type NewPlaylistDraft = {
 	name: string;
 	setName: (name: string) => void;
-	error?: string;
+	error?: string | undefined;
 	creating: boolean;
 	start: () => void;
 	submit: () => void;
@@ -14,7 +14,7 @@ export type NewPlaylistDraft = {
 
 export type DraftState = {
 	name: string;
-	error?: string;
+	error?: string | undefined;
 	creating: boolean;
 	rename: (name: string) => void;
 	reset: (name: string) => void;

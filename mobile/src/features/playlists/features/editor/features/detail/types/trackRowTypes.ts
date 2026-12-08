@@ -10,10 +10,10 @@ export type TrackItemState = {
 
 export type TrackItemHandlers = {
 	onDelete: (trackId: string) => Promise<void>;
-	onAddToQueue?: () => void;
-	onDragStart?: () => void;
-	onShowActions?: (anchor?: MenuAnchor) => void;
-	onPress?: () => void;
+	onAddToQueue?: (() => void) | undefined;
+	onDragStart?: (() => void) | undefined;
+	onShowActions?: ((anchor?: MenuAnchor) => void) | undefined;
+	onPress?: (() => void) | undefined;
 };
 
 export type TrackRowState = {
@@ -24,7 +24,7 @@ export type TrackRowState = {
 };
 
 export type TrackRowActions = {
-	onPress?: () => void;
-	onShowActions?: (anchor?: MenuAnchor) => void;
-	onDragStart?: () => void;
+	onPress?: (() => void) | undefined;
+	onShowActions?: ((anchor?: MenuAnchor) => void) | undefined;
+	onDragStart?: (() => void) | undefined;
 };

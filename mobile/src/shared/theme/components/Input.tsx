@@ -11,8 +11,8 @@ import type { Theme } from '@/shared/theme/types/themeTypes';
 
 type InputProps = InputFieldProps & {
 	label: string;
-	error?: string;
-	containerStyle?: ViewStyle;
+	error?: string | undefined;
+	containerStyle?: ViewStyle | undefined;
 };
 
 export function Input({ label, error, containerStyle, onFocus, onBlur, ...field }: InputProps) {

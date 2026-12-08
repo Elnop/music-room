@@ -31,7 +31,11 @@ const session = {
 let unsupportedSeek = false;
 
 class FakeMetadata {
-	constructor(readonly init: object) {}
+	readonly init: object;
+
+	constructor(init: object) {
+		this.init = init;
+	}
 }
 
 const globals = globalThis as unknown as { navigator: object; MediaMetadata?: unknown };

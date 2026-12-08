@@ -214,7 +214,7 @@ describe('logout', () => {
 		expect(calledUrls()).toHaveLength(1);
 		expect(calledUrls()[0]).toMatch(/\/api\/auth\/logout$/u);
 		const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-		expect((init.headers as Record<string, string>).Authorization).toBe('Bearer old-access');
+		expect((init.headers as Record<string, string>)['Authorization']).toBe('Bearer old-access');
 		await expectSignedOut();
 	});
 

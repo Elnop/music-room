@@ -17,8 +17,8 @@ import type {
 type SwipeableTrackItemProps = {
 	track: Track;
 	handlers: TrackItemHandlers;
-	state?: TrackItemState;
-	position?: number;
+	state?: TrackItemState | undefined;
+	position?: number | undefined;
 };
 
 function deleteAction(track: Track, handlers: TrackItemHandlers) {
