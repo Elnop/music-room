@@ -77,7 +77,7 @@ oxlint reads `oxlint-suppressions.json` itself: the file recorded the 5205 viola
 ## append-only-rules
 
 - Every rule has a section in `.agents/rules/<topic>.md`, and its error message ends with `See .agents/rules/<topic>.md#<section>`.
-- A rule is never disabled, downgraded to a warning, narrowed or given a new exception to let code through. Change the code instead.
+- A rule is never disabled, downgraded to a warning, narrowed or given a new exception to let code through. Change the code instead. The one exception is the alignment of `mobile/` with the latest brutalway releases (epic #616): a new brutalway rule may land with its existing violations recorded as known violations (`check-exceptions.newRules`, `--write-known-violations`, `--suppress-all`), which later PRs shrink.
 - A rule may be added. It lands with its section here and either matches no code or records today's violations in an exception list.
 - Changing or removing a rule takes a dedicated ticket explaining why.
 
