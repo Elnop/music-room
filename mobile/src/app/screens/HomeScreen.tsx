@@ -2,7 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { PlaylistStackParamList } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { HomeContainer } from '@/features/playlists/features/browse/features/home/components/HomeContainer';
 import { NearbyEventsContainer } from '@/features/events/features/nearby/components/NearbyEventsContainer';
-import { SimilarProfilesContainer } from '@/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer';
+import { SimilarProfilesContainer } from '@/domains/user/domains/friends/features/similar-profiles/components/SimilarProfilesContainer';
 import { PlanContainer } from '@/features/subscription/PlanContainer';
 import { PlaylistCardMenuContainer } from '@/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer';
 

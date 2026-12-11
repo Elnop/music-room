@@ -1,7 +1,7 @@
 {
   "src/app/App.tsx": {
     "line-width/max-len": {
-      "count": 3
+      "count": 2
     }
   },
   "src/app/AppNavigator.tsx": {
@@ -16,12 +16,12 @@
   },
   "src/app/AppTabs.tsx": {
     "line-width/max-len": {
-      "count": 2
+      "count": 3
     }
   },
   "src/app/AuthNavigator.tsx": {
     "line-width/max-len": {
-      "count": 5
+      "count": 6
     }
   },
   "src/app/QueueSheet.tsx": {
@@ -66,17 +66,17 @@
   },
   "src/app/screens/UserProfileScreen.tsx": {
     "line-width/max-len": {
-      "count": 2
+      "count": 3
     }
   },
   "src/app/screens/WelcomeScreen.tsx": {
     "line-width/max-len": {
-      "count": 2
+      "count": 3
     }
   },
   "src/app/stacks/FriendsStack.tsx": {
     "line-width/max-len": {
-      "count": 1
+      "count": 2
     }
   },
   "src/app/stacks/PlaylistsStack.tsx": {
@@ -86,7 +86,1032 @@
   },
   "src/app/stacks/ProfileStack.tsx": {
     "line-width/max-len": {
+      "count": 7
+    }
+  },
+  "src/domains/user/domains/auth/features/email-verification/components/EmailVerificationContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/email-verification/components/presenters/EmailVerificationView.tsx": {
+    "line-width/max-len": {
       "count": 6
+    }
+  },
+  "src/domains/user/domains/auth/features/email-verification/components/presenters/ResendCodeLink.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/email-verification/components/presenters/VerifyButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/email-verification/emailVerificationTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/email-verification/hooks/useEmailVerification.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/features/email-verification/hooks/useResendVerification.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/email-verification/hooks/useVerifyCode.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/forgot-password/components/ForgotPasswordContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/forgot-password/components/presenters/ForgotPasswordView.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/domains/user/domains/auth/features/forgot-password/components/presenters/ResetEmailInput.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/forgot-password/hooks/useEmailField.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/forgot-password/hooks/useForgotPassword.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/components/LinkedAccountsContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/components/presenters/GoogleLinkSlot.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/components/presenters/LinkToggleButton.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/components/presenters/LinkedAccountRow.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/components/presenters/LinkedAccountsList.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/components/presenters/LinkedAccountsView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/components/presenters/ProviderLinkAction.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/hooks/useAccountLinking.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedAccountsScreen.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedProviders.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/linked-accounts/linkedAccountsConfig.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/login/components/LoginContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/login/components/presenters/LoginView.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/features/login/hooks/useLoginForm.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/domains/user/domains/auth/features/login/loginFormConfig.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/login/loginTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/register/components/RegisterContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/register/components/presenters/RegisterView.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/features/register/registerFormConfig.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/register/registerTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/register/useRegisterForm.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/reset-password/components/ResetPasswordContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/reset-password/components/presenters/NewPasswordFields.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/reset-password/components/presenters/ResetPasswordActions.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/reset-password/components/presenters/ResetPasswordView.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/domains/user/domains/auth/features/reset-password/hooks/useNewPassword.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/reset-password/hooks/useResendResetCode.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/reset-password/hooks/useResetPassword.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/reset-password/hooks/useResetSubmission.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/reset-password/resetPasswordTypes.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/session/sessionLifecycle.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/session/useIsAuthenticated.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/components/WelcomeContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/components/presenters/DownloadSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/components/presenters/FeaturesSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/components/presenters/LandingFooter.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/components/presenters/LandingSections.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/components/presenters/WelcomeButtons.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/components/presenters/WelcomeHero.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/components/presenters/WelcomeView.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/landingContent.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/features/welcome/useFloatingIcons.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/auth-form/components/AuthFormBody.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/auth-form/components/AuthFormFrame.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/code-input/components/CodeDigitBox.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/code-input/components/CodeInput.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/code-input/fillCodeDigits.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/code-input/hooks/useCodeBoxes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/code-input/hooks/useCodeInput.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/field-binding/useFieldBinding.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/password-reset/usePasswordResetMutations.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/password-screen/components/PasswordScreenFrame.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/authStore.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/components/GoogleRenderedButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/components/ProviderSignInButton.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/components/SocialSignInButtons.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/configs/sessionConfig.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/hooks/useAuthState.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderSignIn.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/hooks/useSignInMutations.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/hooks/useSocialSignIn.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/authApi.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/createLogout.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/createSessionActions.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/createSessionWriter.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/createStoredSessionActions.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/createTokenRefresh.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/googleButtonConfiguration.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/isSignInCancelled.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/mountGoogleButton.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/oauthErrorMessage.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/providerAuthApi.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/lib/signIn.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/types/authStateTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/types/socialSignInTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/FriendsContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/ControlSwitch.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendCard.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendCardFooter.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendItemRow.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendListItem.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendsListEmpty.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendsListHeader.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendsListTab.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendsListView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendsTabsBar.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/RefreshableList.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/SearchUsersEmpty.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/SearchUsersTab.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/UserNames.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/components/presenters/UserRow.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/hooks/useDebouncedQuery.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/hooks/useDebouncedUserSearch.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/hooks/useFriendControl.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/hooks/useFriendsListScreen.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/hooks/useFriendsListState.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/hooks/useToggleControl.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/hooks/useUserSearchRequest.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/friends-list/runUserSearch.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/similar-profiles/components/SimilarProfilesContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/similar-profiles/components/presenters/SimilarProfileCard.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/similar-profiles/components/presenters/SimilarProfilesBody.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/similar-profiles/components/presenters/SimilarProfilesCarousel.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/similar-profiles/components/presenters/SimilarProfilesNotice.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/similar-profiles/components/presenters/SimilarProfilesSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/similar-profiles/similarProfilesTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/similar-profiles/useSimilarProfilesSection.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/UserProfileContainer.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/FollowBackHint.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/FollowButtons.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/FriendPlaylistCard.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/FriendPlaylistList.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/NowPlayingInline.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/NowPlayingTrackInfo.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileActions.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileBadges.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileBio.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileGenreChips.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileGenres.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileHeader.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileInfo.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileListening.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileNames.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileNarrowBody.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfilePlaylists.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileWideBody.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileWideHeader.tsx": {
+    "line-width/max-len": {
+      "count": 7
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileWideNotes.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileWidePlaylists.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileWideSections.tsx": {
+    "line-width/max-len": {
+      "count": 7
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/components/presenters/WideFollowButton.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/hooks/usePlaylistNavigation.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/hooks/useProfileFollow.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/hooks/useUserProfileQueries.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/friends/features/user-profile/hooks/useUserProfileScreen.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/domains/user/domains/friends/shared/features/follows/hooks/useFriendsQueries.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/components/EditProfileContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/components/presenters/EditProfileActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/components/presenters/EditProfileBody.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/components/presenters/EditProfileCappedField.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/components/presenters/EditProfileFormFields.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/components/presenters/EditProfilePhoto.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/components/presenters/EditProfileView.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/editProfileConfig.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/editProfileTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/hooks/useEditProfile.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/hooks/useEditProfileForm.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/hooks/usePhotoMenu.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/hooks/useProfileSubmit.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/edit-profile/profileSchemas.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/music-preferences/components/MusicPreferencesContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/music-preferences/components/presenters/GenreGrid.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/music-preferences/components/presenters/GenreSelector.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/profile/features/music-preferences/components/presenters/MusicPreferencesView.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/music-preferences/hooks/useMusicPreferences.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/profile/features/music-preferences/hooks/useSaveMusicPreferences.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/profile/features/privacy-settings/components/PrivacySettingsContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/privacy-settings/components/presenters/PrivacySettingsView.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/privacy-settings/components/presenters/PrivacyToggles.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/profile/features/privacy-settings/components/presenters/VisibilityOptions.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/privacy-settings/components/presenters/VisibilityToggle.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/privacy-settings/hooks/usePrivacySettingsScreen.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/profile/features/privacy-settings/hooks/useSavePrivacy.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/profile/features/privacy-settings/privacyTogglesConfig.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/components/ProfileContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileHeader.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileMenuItems.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileNarrowSections.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/components/presenters/ProfilePreferencesSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileWideActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileWideHeader.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileWideSections.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/hooks/useProfileData.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/hooks/useProfileNavigation.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/hooks/useProfileScreen.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/hooks/useRefreshing.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/profile/features/profile-screen/profileMenuConfig.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/features/settings/components/presenters/AboutSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/features/settings/components/presenters/SettingsView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/domains/user/features/settings/useSettingsScreen.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/shared/features/profile-info-rows/ProfileInfoRows.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/shared/features/profile-layout/ProfileScreenFrame.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/shared/features/wide-profile-header/components/WideProfileHeader.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/domains/user/shared/features/wide-profile-header/components/WideProfileStats.tsx": {
+    "line-width/max-len": {
+      "count": 1
     }
   },
   "src/features/events/features/detail/components/EventDetailContainer.tsx": {
@@ -1994,976 +3019,6 @@
       "count": 1
     }
   },
-  "src/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/email-verification/components/presenters/EmailVerificationView.tsx": {
-    "line-width/max-len": {
-      "count": 6
-    }
-  },
-  "src/features/user/features/auth/features/email-verification/components/presenters/ResendCodeLink.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/email-verification/components/presenters/VerifyButton.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/email-verification/emailVerificationTypes.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/email-verification/hooks/useEmailVerification.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/auth/features/email-verification/hooks/useResendVerification.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/email-verification/hooks/useVerifyCode.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/forgot-password/components/presenters/ForgotPasswordView.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/user/features/auth/features/forgot-password/components/presenters/ResetEmailInput.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/forgot-password/hooks/useEmailField.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/forgot-password/hooks/useForgotPassword.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/components/presenters/LinkToggleButton.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountRow.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountsList.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountsView.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/components/presenters/ProviderLinkAction.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/hooks/useAccountLinking.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/hooks/useLinkedAccountsScreen.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/hooks/useLinkedProviders.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/linked-accounts/linkedAccountsConfig.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/login/components/LoginContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/login/components/presenters/LoginView.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/user/features/auth/features/login/hooks/useLoginForm.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/auth/features/login/loginFormConfig.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/login/loginTypes.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/register/components/RegisterContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/register/components/presenters/RegisterView.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/user/features/auth/features/register/registerFormConfig.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/register/registerTypes.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/register/useRegisterForm.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/reset-password/components/presenters/NewPasswordFields.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/reset-password/components/presenters/ResetPasswordActions.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/reset-password/components/presenters/ResetPasswordView.tsx": {
-    "line-width/max-len": {
-      "count": 6
-    }
-  },
-  "src/features/user/features/auth/features/reset-password/hooks/useNewPassword.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/reset-password/hooks/useResendResetCode.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/reset-password/hooks/useResetPassword.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/reset-password/hooks/useResetSubmission.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/reset-password/resetPasswordTypes.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/welcome/components/WelcomeContainer.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/welcome/components/presenters/DownloadSection.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/welcome/components/presenters/FeaturesSection.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/welcome/components/presenters/FloatingIcon.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/welcome/components/presenters/LandingFooter.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/welcome/components/presenters/LandingSections.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/welcome/components/presenters/WelcomeButtons.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/welcome/components/presenters/WelcomeHero.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/features/welcome/components/presenters/WelcomeView.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/auth/features/welcome/landingContent.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/features/welcome/startFloatingLoops.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/features/welcome/useFloatingIcons.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/shared/features/auth-form/components/AuthFormBody.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/shared/features/auth-form/components/AuthFormFrame.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/shared/features/code-input/components/CodeDigitBox.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/code-input/components/CodeInput.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/shared/features/code-input/fillCodeDigits.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/code-input/hooks/useCodeBoxes.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/code-input/hooks/useCodeInput.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/auth/shared/features/field-binding/useFieldBinding.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/password-reset/usePasswordResetMutations.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/password-screen/components/PasswordScreenFrame.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/authStore.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/components/ProviderSignInButton.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/components/SocialSignInButtons.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/configs/sessionConfig.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/hooks/useAuthState.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/hooks/useProviderButtons.web.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/hooks/useProviderSignIn.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/hooks/useSignInMutations.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/hooks/useSocialSignIn.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/createLogout.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/createSessionActions.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/createSessionWriter.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/createStoredSessionActions.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/createTokenRefresh.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.web.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/googleButtonConfiguration.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.web.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/isSignInCancelled.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/mountGoogleButton.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/oauthErrorMessage.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/auth/shared/features/sign-in/lib/signIn.ts": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/FriendsContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/ControlSwitch.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/FriendCard.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/FriendCardFooter.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/FriendItemRow.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/FriendListItem.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsListEmpty.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsListHeader.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsListTab.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsListView.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsTabsBar.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/RefreshableList.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/SearchUsersEmpty.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/SearchUsersTab.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/components/presenters/UserRow.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/hooks/useDebouncedQuery.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/hooks/useDebouncedUserSearch.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/hooks/useFriendControl.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/hooks/useFriendsListScreen.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/hooks/useFriendsListState.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/hooks/useToggleControl.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/hooks/useUserSearchRequest.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/friends-list/runUserSearch.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfileCard.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesBody.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesCarousel.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesNotice.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesSection.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/similar-profiles/useSimilarProfilesSection.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/UserProfileContainer.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/FollowButtons.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/FriendPlaylistList.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/NowPlayingInline.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/NowPlayingTrackInfo.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileActions.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileBadges.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileBio.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileGenres.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileHeader.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileInfo.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileListening.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileNames.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileNarrowBody.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfilePlaylists.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileView.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideBody.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideHeader.tsx": {
-    "line-width/max-len": {
-      "count": 7
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideNotes.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWidePlaylists.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideSections.tsx": {
-    "line-width/max-len": {
-      "count": 6
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/components/presenters/WideFollowButton.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/hooks/useProfileFollow.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/hooks/useUserProfileQueries.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/friends/features/user-profile/hooks/useUserProfileScreen.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/friends/shared/features/follows/hooks/useFriendsQueries.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/components/EditProfileContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileActions.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileBody.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileCappedField.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileFormFields.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfilePhoto.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileView.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/editProfileConfig.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/editProfileTypes.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/hooks/useAvatarPicker.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/hooks/useEditProfile.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/hooks/useEditProfileForm.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/hooks/usePhotoMenu.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/hooks/useProfileSubmit.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/edit-profile/profileSchemas.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/music-preferences/components/presenters/GenreGrid.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/music-preferences/components/presenters/GenreSelector.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/features/music-preferences/components/presenters/MusicPreferencesView.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/music-preferences/hooks/useMusicPreferences.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/features/music-preferences/hooks/useSaveMusicPreferences.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/privacy-settings/components/presenters/PrivacySettingsView.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/privacy-settings/components/presenters/PrivacyToggles.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityOptions.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityToggle.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/privacy-settings/hooks/usePrivacySettingsScreen.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/features/privacy-settings/hooks/useSavePrivacy.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/profile/features/privacy-settings/privacyTogglesConfig.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/components/ProfileContainer.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileHeader.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileMenuItems.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileNarrowSections.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfilePreferencesSection.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileView.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideActions.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideHeader.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideSections.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/hooks/useConfirmLogout.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/hooks/useProfileData.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/hooks/useProfileScreen.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/hooks/useRefreshing.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/profile/features/profile-screen/profileMenuConfig.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/profile/shared/features/profile/hooks/useProfileMutations.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/features/profile/shared/features/profile/hooks/useProfileQueries.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/user/features/settings/components/presenters/AboutSection.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/features/settings/components/presenters/SettingsView.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "src/features/user/shared/features/profile-info-rows/ProfileInfoRows.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/shared/features/profile-layout/ProfileScreenFrame.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/user/shared/features/wide-profile-header/components/WideProfileHeader.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "src/features/user/shared/features/wide-profile-header/components/WideProfileStats.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
   "src/shared/features/backend/lib/socketCache.ts": {
     "query-conventions/query-key-factory": {
       "count": 3
@@ -2985,6 +3040,141 @@
     }
   },
   "test/support/playlistFixtures.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/email-verification/components/EmailVerificationContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/linked-accounts/components/LinkedAccountsContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/register/components/RegisterContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/reset-password/components/ResetPasswordContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/welcome/components/WelcomeContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/code-input/fillCodeDigits.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/authStore.test.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/components/SocialSignInButtons.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/googleIosClientId.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/signIn.test.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/unit/domains/user/domains/friends/features/friends-list/components/FriendsContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/friends/features/friends-list/components/presenters/FriendsListTab.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/friends/features/similar-profiles/components/SimilarProfilesContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/friends/features/user-profile/components/UserProfileContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/friends/shared/features/follows/friendsApi.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/features/edit-profile/components/EditProfileContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/features/music-preferences/components/MusicPreferencesContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/features/privacy-settings/components/PrivacySettingsContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/features/profile-screen/components/ProfileContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileMenuItems.test.tsx": {
     "line-width/max-len": {
       "count": 1
     }
@@ -3055,11 +3245,6 @@
     }
   },
   "test/unit/features/playback/features/media-session/hooks/useMediaSession.web.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.gestures.test.tsx": {
     "line-width/max-len": {
       "count": 1
     }
@@ -3290,146 +3475,6 @@
     }
   },
   "test/unit/features/shell/components/presenters/ContentFrame.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/features/login/components/LoginContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "test/unit/features/user/features/auth/features/register/components/RegisterContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/features/welcome/components/WelcomeContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/shared/features/code-input/fillCodeDigits.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/shared/features/sign-in/authStore.test.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "test/unit/features/user/features/auth/shared/features/sign-in/components/SocialSignInButtons.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "test/unit/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.web.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/shared/features/sign-in/lib/googleIosClientId.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.web.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/auth/shared/features/sign-in/lib/signIn.test.ts": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "test/unit/features/user/features/friends/features/friends-list/components/FriendsContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/user/features/friends/features/friends-list/components/presenters/FriendsListTab.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/friends/features/user-profile/components/UserProfileContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/user/features/profile/features/edit-profile/components/EditProfileContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/profile/features/edit-profile/hooks/useAvatarPicker.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/user/features/profile/features/profile-screen/components/ProfileContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/profile/features/profile-screen/components/presenters/ProfileMenuItems.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/profile/shared/features/profile/lib/privacyApi.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/user/features/profile/shared/features/profile/lib/profileApi.test.ts": {
     "line-width/max-len": {
       "count": 1
     }

@@ -1,7 +1,7 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { UserProfileContainer } from '@/features/user/features/friends/features/user-profile/components/UserProfileContainer';
+import { UserProfileContainer } from '@/domains/user/domains/friends/features/user-profile/components/UserProfileContainer';
 import { FriendListeningContainer } from '@/features/playback/features/control-delegation/FriendListeningContainer';
-import type { FriendsStackParamList } from '@/features/user/features/friends/friendsTypes';
+import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
 
 type UserProfileScreenProps = NativeStackScreenProps<FriendsStackParamList, 'UserProfile'>;
 
