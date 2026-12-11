@@ -153,25 +153,26 @@ The web client is published at `https://elnop.github.io/music-room/` by `../.git
 
 ## Architecture
 
-The code follows the layers of [brutalway](https://brutalway.elnop.dev/) (epic #616): `src/app/` composes the features, `src/features/` holds one folder per area of the subject, `src/domains/` holds the domains that group features around a private `shared/` (`src/domains/user/` with the nested domains `auth`, `friends` and `profile` and the member `settings`), and `src/shared/features/` holds leaf shared features. A feature has kind folders for its own files, its sub-features in `features/` and the shared features they share in `shared/features/`; two features never import each other, and what one passes to another goes through `app/` as props. dependency-cruiser, check-tree, oxlint and ESLint check these rules. More in [code-layout.md](../doc/architecture/code-layout.md).
+The code follows the layers of [brutalway](https://brutalway.elnop.dev/) (epic #616): `src/app/` composes the features, `src/features/` holds one folder per area of the subject, `src/domains/` holds the domains that group features around a private `shared/` (`src/domains/user/` with the nested domains `auth`, `friends` and `profile` and the member `settings`; `src/domains/playlists/` with the nested domains `browse` and `editor`), and `src/shared/features/` holds leaf shared features. A feature has kind folders for its own files, its sub-features in `features/` and the shared features they share in `shared/features/`; two features never import each other, and what one passes to another goes through `app/` as props. dependency-cruiser, check-tree, oxlint and ESLint check these rules. More in [code-layout.md](../doc/architecture/code-layout.md).
 
 ```
 mobile/src/
 ├── app/                        # RootNavigator, AuthNavigator, AppNavigator (tabs), stacks/, screens/ (HomeScreen, PlaylistDetailScreen),
 │                               # QueueSheet, TrackActionsSheet, KeyboardShortcuts; imports only features/
-├── features/
+├── domains/
 │   ├── user/                   # IV.1
-│   │   ├── features/auth/      # welcome, login, register, email-verification, forgot-password, reset-password, linked-accounts;
-│   │   │                       # shared/features/sign-in (session, authStore, Google and Facebook sign-in), password-reset, code-input…
-│   │   ├── features/profile/   # profile-screen, edit-profile, music-preferences, privacy-settings; shared/features/profile
-│   │   ├── features/friends/   # friends-list, user-profile, similar-profiles; shared/features/follows
+│   │   ├── domains/auth/       # members welcome, login, register, email-verification, forgot-password, reset-password, linked-accounts, session;
+│   │   │                       # shared/features/sign-in (authStore, Google and Facebook sign-in), password-reset, code-input…
+│   │   ├── domains/profile/    # profile-screen, edit-profile, music-preferences, privacy-settings
+│   │   ├── domains/friends/    # friends-list, user-profile, similar-profiles; shared/features/follows
 │   │   ├── features/settings/
-│   │   └── shared/features/    # profile-layout, profile-section, profile-info-rows, member-since, wide-profile-header
-│   ├── playlists/
-│   │   ├── features/browse/    # home, library; shared/features/playlist-grid
-│   │   ├── features/editor/    # IV.2.3: detail, playlist-form, search-tracks, sharing, track-actions, card-menu;
-│   │   │                       # shared/features/track-edits, action-sheet, playlist-mutations, permissions…
-│   │   └── shared/features/    # playlist (API, cache, real-time sync, types), header-button, refetch-on-focus
+│   │   └── shared/features/    # profile-layout, profile-section, profile-info-rows, member-since, wide-profile-header, profile-types
+│   └── playlists/
+│       ├── domains/browse/     # members home, library; shared/features/playlist-grid, manual-refresh
+│       ├── domains/editor/     # IV.2.3, members detail, playlist-form, search-tracks, sharing, track-actions, card-menu;
+│       │                       # shared/features/track-edits, action-sheet, playlist-mutations, permissions…
+│       └── shared/features/    # playlist (API, cache, real-time sync, types), header-button, refetch-on-focus
+├── features/
 │   ├── playback/
 │   │   ├── components/ hooks/ lib/   # PlayerProvider, PlaylistPlaybackContainer, playbackActions, what the provider mounts
 │   │   ├── features/           # mini-player, player-bar, player-modal, now-playing-panel, media-session, queue-modal,
@@ -191,7 +192,7 @@ mobile/src/
 - **RootNavigator** switches between `AuthNavigator` and `AppNavigator` depending on the auth state (persisted by `domains/user/domains/auth/shared/features/sign-in/authStore.ts`).
 - **AuthNavigator**: Welcome, Login, Register, EmailVerification, ForgotPassword, ResetPassword; each screen is the orchestrator of `domains/user/domains/auth/features/<screen>/`.
 - **AppNavigator** (tabs):
-  - Home and Playlists mount the same stack (`stacks/PlaylistsStack.tsx`): Home, Playlists, PlaylistDetail, CreatePlaylist, SearchTracks, PlaylistSharing, EventDetail, EventForm (the orchestrators of `features/playlists/<subject>/`). Home opens on `Home` (`app/screens/HomeScreen.tsx`: friends' and public playlists from `playlists/home`, plus the nearby events section of `features/events/`, passed in since features never import each other); Playlists opens on `Playlists` (`playlists/library`: the playlists I own or that are shared with me, and the create button). A `zumik://playlist/<id>` link opens in the Playlists tab.
+  - Home and Playlists mount the same stack (`stacks/PlaylistsStack.tsx`): Home, Playlists, PlaylistDetail, CreatePlaylist, SearchTracks, PlaylistSharing, EventDetail, EventForm (the orchestrators of `domains/playlists/domains/<browse|editor>/features/<subject>/`). Home opens on `Home` (`app/screens/HomeScreen.tsx`: friends' and public playlists from `playlists/home`, plus the nearby events section of `features/events/`, passed in since features never import each other); Playlists opens on `Playlists` (`playlists/library`: the playlists I own or that are shared with me, and the create button). A `zumik://playlist/<id>` link opens in the Playlists tab.
   - Search → Search (`features/search/components/SearchContainer.tsx`)
   - Friends → Friends, UserProfile, PlaylistDetail, SearchTracks
   - Profile → Profile, EditProfile, PrivacySettings, MusicPreferences, LinkedAccounts, MyDevices, Settings (the containers of `domains/user/domains/profile/features/<screen>/` and `features/playback/features/control-delegation/features/my-devices/`; Settings gets the plan from `features/subscription/PlanContainer.tsx`)
@@ -201,7 +202,7 @@ mobile/src/
 - **HTTP calls**: always through `shared/features/backend/lib/apiRequest.ts`, which adds the token and the `X-Platform`, `X-Device-Model`, `X-App-Version` headers the backend logs.
 - **Server data**: TanStack Query (`AppProvidersContainer` provides the client). A query key is built with `queryKeys` (`shared/features/query-keys/queryKeys.ts`), freshness is chosen among the `STALE` profiles (`shared/features/query-cache/staleQueryConfig.ts`), and a Socket.io event updates the cache (`setQueryData`) or invalidates it through `useSocketCache` (`shared/features/backend/hooks/useSocketCache.ts`). Zustand only keeps client state. Rules: `.agents/rules/state.md`.
 - **Session and shared layer**: `shared/` does not import auth; the session store registers itself in `shared/features/backend/lib/authSession.ts` (token, refresh) and announces each session end there (`onSessionEnd`), on which the socket closes and the player empties.
-- **Real time**: `shared/features/backend/socketStore.ts` manages the Socket.io connection; `features/playlists/features/editor/features/detail/hooks/usePlaylistRoom.ts` joins a playlist's room, whose events update the cache (`lib/playlistSocketRules.ts` next to it); `features/playback/features/control-delegation/hooks/` handles friends' listening and delegated control commands.
+- **Real time**: `shared/features/backend/socketStore.ts` manages the Socket.io connection; `domains/playlists/domains/editor/features/detail/hooks/usePlaylistRoom.ts` joins a playlist's room, whose events update the cache (`lib/playlistSocketRules.ts` next to it); `features/playback/features/control-delegation/hooks/` handles friends' listening and delegated control commands.
 - **Playback contract**: playlists and search start playback through the `PlaybackActions` they receive as a prop (`features/playback/lib/playbackActions.ts`), and the playlist screen gets what it plays from `features/playback/components/PlaylistPlaybackContainer.tsx`; the navigation passes both, so no feature imports the player or the queue.
 - **Audio playback**: expo-audio plays the SoundCloud HLS stream; `PlayerContext` manages the player's lifecycle, `playerStore` its state (current track, play/pause, modal), `MiniPlayer` and `PlayerModal` the display.
 - **Background playback (Android)**: React Native pauses JS timers once the app is in the background, and `fetch` resolves through `setTimeout`, so the next track's requests would wait for the app to come back. The local Expo module `modules/js-keep-alive/` runs a headless JS task while this device plays or loads a track (`features/playback/hooks/useBackgroundKeepAlive.ts`), which keeps the timers firing. Native code: reinstall the debug build (`npx expo prebuild --clean -p android`, then `npx expo run:android --app-id com.zumik.app.dev --no-bundler`) after pulling it.
@@ -248,7 +249,7 @@ Expo supports hot reload: change any file and the app updates within 1-2 seconds
 Types, validators and versions match the backend:
 
 - **TypeScript types** (`src/features/<feature>/types.ts`, and the shared ones in their shared feature, such as `src/shared/features/tracks/types/trackTypes.ts`) match the backend's schemas.
-- **Zod validators** (`src/features/playlists/features/editor/shared/features/playlist-mutations/playlistSchemas.ts`, `src/domains/user/domains/auth/shared/features/sign-in/authSchemas.ts`) use the same rules.
+- **Zod validators** (`src/domains/playlists/domains/editor/shared/features/playlist-mutations/playlistSchemas.ts`, `src/domains/user/domains/auth/shared/features/sign-in/authSchemas.ts`) use the same rules.
 - **Versions**: Socket.io and Zod are the same as the backend's.
 
 ## Tests

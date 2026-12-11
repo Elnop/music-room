@@ -1,13 +1,13 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import type { PlaylistStackParamList } from '@/features/playlists/shared/features/playlist/playlistTypes';
+import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import type { EventStackParamList } from '@/features/events/eventTypes';
 import { HomeScreen } from '@/app/screens/HomeScreen';
 import { LibraryScreen } from '@/app/screens/LibraryScreen';
 import { PlaylistDetailScreen } from '@/app/screens/PlaylistDetailScreen';
 import { playbackActions } from '@/features/playback/lib/playbackActions';
 import { SearchTracksScreen } from '@/app/screens/SearchTracksScreen';
-import { PlaylistFormContainer } from '@/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer';
-import { PlaylistSharingContainer } from '@/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer';
+import { PlaylistFormContainer } from '@/domains/playlists/domains/editor/features/playlist-form/components/PlaylistFormContainer';
+import { PlaylistSharingContainer } from '@/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer';
 import { EventDetailContainer } from '@/features/events/features/detail/components/EventDetailContainer';
 import { EventFormContainer } from '@/features/events/features/event-form/components/EventFormContainer';
 import { screenLayout } from '@/features/shell/screenLayout';

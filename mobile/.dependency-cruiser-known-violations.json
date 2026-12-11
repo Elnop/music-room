@@ -122,72 +122,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/screens/HomeScreen.tsx",
-		"to": "src/features/playlists/features/browse/features/home/components/HomeContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/browse/features/home/components/HomeContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/HomeScreen.tsx",
-		"to": "src/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/LibraryScreen.tsx",
-		"to": "src/features/playlists/features/browse/features/library/components/LibraryContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/browse/features/library/components/LibraryContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/LibraryScreen.tsx",
-		"to": "src/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/PlaylistDetailScreen.tsx",
-		"to": "src/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/SearchTracksScreen.tsx",
-		"to": "src/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/screens/UserProfileScreen.tsx",
 		"to": "src/features/playback/features/control-delegation/FriendListeningContainer.tsx",
 		"unresolvedTo": "@/features/playback/features/control-delegation/FriendListeningContainer",
@@ -221,42 +155,9 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/stacks/PlaylistsStack.tsx",
-		"to": "src/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/PlaylistsStack.tsx",
-		"to": "src/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/stacks/ProfileStack.tsx",
 		"to": "src/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.tsx",
 		"unresolvedTo": "@/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/TrackActionsSheet.tsx",
-		"to": "src/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
@@ -276,94 +177,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/screens/HomeScreen.tsx",
-		"to": "src/features/playlists/features/browse/features/home/components/HomeContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/browse/features/home/components/HomeContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/HomeScreen.tsx",
-		"to": "src/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/LibraryScreen.tsx",
-		"to": "src/features/playlists/features/browse/features/library/components/LibraryContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/browse/features/library/components/LibraryContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/LibraryScreen.tsx",
-		"to": "src/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/PlaylistDetailScreen.tsx",
-		"to": "src/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/SearchTracksScreen.tsx",
-		"to": "src/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/PlaylistsStack.tsx",
-		"to": "src/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/PlaylistsStack.tsx",
-		"to": "src/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/stacks/ProfileStack.tsx",
 		"to": "src/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.tsx",
 		"unresolvedTo": "@/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer",
@@ -375,13 +188,596 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/TrackActionsSheet.tsx",
-		"to": "src/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer",
+		"from": "test/unit/domains/playlists/domains/browse/features/home/components/HomeContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/browse/features/home/components/HomeContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/browse/features/home/components/HomeContainer.test.tsx",
+		"to": "src/shared/features/theme/components/Text.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/Text",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/browse/features/home/components/HomeContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/browse/features/library/components/LibraryContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/browse/features/library/components/LibraryContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/browse/features/library/components/LibraryContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts",
+		"to": "src/shared/features/query-keys/queryKeys.ts",
+		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/detail/components/PlaylistDetailContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/detail/components/PlaylistDetailContainer.test.tsx",
+		"to": "src/shared/features/backend/socketStore.ts",
+		"unresolvedTo": "@/shared/features/backend/socketStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/detail/components/PlaylistDetailContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/detail/components/PlaylistDetailContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/PlayPlaylistButton.test.tsx",
+		"to": "src/domains/playlists/domains/editor/features/detail/hooks/usePlayPlaylist.ts",
+		"unresolvedTo": "@/domains/playlists/domains/editor/features/detail/hooks/usePlayPlaylist",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/PlayPlaylistButton.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/TrackTableRow.test.tsx",
+		"to": "src/domains/playlists/domains/editor/features/detail/components/presenters/SwipeableTrackItem.tsx",
+		"unresolvedTo": "@/domains/playlists/domains/editor/features/detail/components/presenters/SwipeableTrackItem",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/detail/hooks/useAnchoredPress.test.ts",
+		"to": "src/shared/features/theme/menuAnchorStore.ts",
+		"unresolvedTo": "@/shared/features/theme/menuAnchorStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/detail/playlistSocketConfig.test.ts",
+		"to": "src/shared/features/query-keys/queryKeys.ts",
+		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
+		"to": "src/shared/features/query-keys/queryKeys.ts",
+		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
+		"to": "src/shared/features/theme/components/ThemedSwitch.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/ThemedSwitch",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/search-tracks/components/SearchTracksContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/search-tracks/components/SearchTracksContainer.test.tsx",
+		"to": "src/shared/features/query-keys/queryKeys.ts",
+		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/search-tracks/components/SearchTracksContainer.test.tsx",
+		"to": "src/shared/features/theme/components/Text.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/Text",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/search-tracks/components/SearchTracksContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/search-tracks/lib/searchTracks.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer.test.tsx",
+		"to": "src/shared/features/theme/components/ThemedSwitch.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/ThemedSwitch",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/sharing/lib/membersApi.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx",
+		"to": "src/shared/features/query-keys/queryKeys.ts",
+		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/action-sheet/components/ActionSheet.test.tsx",
+		"to": "src/shared/features/theme/components/Text.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/Text",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/menu-anchor/hooks/useMenuAnchor.test.ts",
+		"to": "src/shared/features/theme/menuAnchorStore.ts",
+		"unresolvedTo": "@/shared/features/theme/menuAnchorStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts",
+		"to": "src/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCacheEdits.ts",
+		"unresolvedTo": "@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCacheEdits",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts",
+		"to": "src/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCoverApi.ts",
+		"unresolvedTo": "@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCoverApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts",
+		"to": "src/shared/features/backend/lib/ApiError.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistEditsApi.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts",
+		"to": "src/domains/playlists/domains/editor/shared/features/track-edits/lib/trackEdits.ts",
+		"unresolvedTo": "@/domains/playlists/domains/editor/shared/features/track-edits/lib/trackEdits",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts",
+		"to": "src/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi.ts",
+		"unresolvedTo": "@/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts",
+		"to": "src/domains/playlists/domains/editor/shared/features/track-edits/pendingMovesStore.ts",
+		"unresolvedTo": "@/domains/playlists/domains/editor/shared/features/track-edits/pendingMovesStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts",
+		"to": "src/domains/playlists/shared/features/playlist/lib/playlistApi.ts",
+		"unresolvedTo": "@/domains/playlists/shared/features/playlist/lib/playlistApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts",
+		"to": "src/domains/playlists/shared/features/playlist/lib/playlistCache.ts",
+		"unresolvedTo": "@/domains/playlists/shared/features/playlist/lib/playlistCache",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts",
+		"to": "src/shared/features/backend/lib/ApiError.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts",
+		"to": "src/shared/features/query-keys/queryKeys.ts",
+		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi.test.ts",
+		"to": "src/domains/playlists/shared/features/playlist/lib/peopleApi.ts",
+		"unresolvedTo": "@/domains/playlists/shared/features/playlist/lib/peopleApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi.test.ts",
+		"to": "src/domains/playlists/shared/features/playlist/lib/playlistApi.ts",
+		"unresolvedTo": "@/domains/playlists/shared/features/playlist/lib/playlistApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
 		}
 	},
 	{
@@ -2523,600 +2919,6 @@
 		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
 		"to": "src/shared/features/theme/lib/toast.ts",
 		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/browse/features/home/components/HomeContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/browse/features/home/components/HomeContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/browse/features/home/components/HomeContainer.test.tsx",
-		"to": "src/shared/features/theme/components/Text.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/Text",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/browse/features/home/components/HomeContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/browse/features/library/components/LibraryContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/browse/features/library/components/LibraryContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/browse/features/library/components/LibraryContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts",
-		"to": "src/shared/features/query-keys/queryKeys.ts",
-		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.test.tsx",
-		"to": "src/shared/features/backend/socketStore.ts",
-		"unresolvedTo": "@/shared/features/backend/socketStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/detail/components/presenters/PlayPlaylistButton.test.tsx",
-		"to": "src/features/playlists/features/editor/features/detail/hooks/usePlayPlaylist.ts",
-		"unresolvedTo": "@/features/playlists/features/editor/features/detail/hooks/usePlayPlaylist",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/detail/components/presenters/PlayPlaylistButton.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/detail/components/presenters/TrackTableRow.test.tsx",
-		"to": "src/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem.tsx",
-		"unresolvedTo": "@/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/detail/hooks/useAnchoredPress.test.ts",
-		"to": "src/shared/features/theme/menuAnchorStore.ts",
-		"unresolvedTo": "@/shared/features/theme/menuAnchorStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/detail/playlistSocketConfig.test.ts",
-		"to": "src/shared/features/query-keys/queryKeys.ts",
-		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
-		"to": "src/shared/features/query-keys/queryKeys.ts",
-		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
-		"to": "src/shared/features/theme/components/ThemedSwitch.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/ThemedSwitch",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.test.tsx",
-		"to": "src/shared/features/query-keys/queryKeys.ts",
-		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.test.tsx",
-		"to": "src/shared/features/theme/components/Text.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/Text",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/search-tracks/lib/searchTracks.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.test.tsx",
-		"to": "src/shared/features/theme/components/ThemedSwitch.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/ThemedSwitch",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/sharing/lib/membersApi.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx",
-		"to": "src/shared/features/query-keys/queryKeys.ts",
-		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheet.test.tsx",
-		"to": "src/shared/features/theme/components/Text.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/Text",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/menu-anchor/hooks/useMenuAnchor.test.ts",
-		"to": "src/shared/features/theme/menuAnchorStore.ts",
-		"unresolvedTo": "@/shared/features/theme/menuAnchorStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts",
-		"to": "src/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistCacheEdits.ts",
-		"unresolvedTo": "@/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistCacheEdits",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts",
-		"to": "src/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistCoverApi.ts",
-		"unresolvedTo": "@/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistCoverApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts",
-		"to": "src/shared/features/backend/lib/ApiError.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistEditsApi.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.test.ts",
-		"to": "src/features/playlists/features/editor/shared/features/track-edits/lib/trackEdits.ts",
-		"unresolvedTo": "@/features/playlists/features/editor/shared/features/track-edits/lib/trackEdits",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.test.ts",
-		"to": "src/features/playlists/features/editor/shared/features/track-edits/lib/tracksApi.ts",
-		"unresolvedTo": "@/features/playlists/features/editor/shared/features/track-edits/lib/tracksApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.test.ts",
-		"to": "src/features/playlists/features/editor/shared/features/track-edits/pendingMovesStore.ts",
-		"unresolvedTo": "@/features/playlists/features/editor/shared/features/track-edits/pendingMovesStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.test.ts",
-		"to": "src/features/playlists/shared/features/playlist/lib/playlistApi.ts",
-		"unresolvedTo": "@/features/playlists/shared/features/playlist/lib/playlistApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.test.ts",
-		"to": "src/features/playlists/shared/features/playlist/lib/playlistCache.ts",
-		"unresolvedTo": "@/features/playlists/shared/features/playlist/lib/playlistCache",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.test.ts",
-		"to": "src/shared/features/backend/lib/ApiError.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.test.ts",
-		"to": "src/shared/features/query-keys/queryKeys.ts",
-		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/tracksApi.test.ts",
-		"to": "src/features/playlists/shared/features/playlist/lib/peopleApi.ts",
-		"unresolvedTo": "@/features/playlists/shared/features/playlist/lib/peopleApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/tracksApi.test.ts",
-		"to": "src/features/playlists/shared/features/playlist/lib/playlistApi.ts",
-		"unresolvedTo": "@/features/playlists/shared/features/playlist/lib/playlistApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/tracksApi.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
