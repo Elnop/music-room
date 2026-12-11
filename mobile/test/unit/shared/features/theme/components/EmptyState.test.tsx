@@ -1,8 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { PixelIcon } from '@test-support/mocks/shared/features/theme/components/PixelIcon';
 import { EmptyState } from '@/shared/features/theme/components/EmptyState';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
 import { provideTheme } from '@test-support/provideTheme';
+
+jest.mock('@/shared/features/theme/components/PixelIcon', () =>
+	require('@test-support/mocks/shared/features/theme/components/PixelIcon'),
+);
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
@@ -14,14 +18,13 @@ describe('EmptyState', () => {
 	it('shows the message without an icon by default', () => {
 		render(<EmptyState message="No playlists yet" />);
 		expect(screen.getByText('No playlists yet')).toBeTruthy();
-		expect(screen.UNSAFE_queryAllByType(PixelIcon)).toHaveLength(0);
+		expect(PixelIcon).not.toHaveBeenCalled();
 	});
 
 	it('renders the given icon', () => {
 		render(<EmptyState message="Nothing here" icon={MusicSolid} />);
-		const icons = screen.UNSAFE_queryAllByType(PixelIcon);
-		expect(icons).toHaveLength(1);
-		expect(icons[0].props.icon).toBe(MusicSolid);
+		expect(PixelIcon).toHaveBeenCalledTimes(1);
+		expect(jest.mocked(PixelIcon).mock.calls[0][0].icon).toBe(MusicSolid);
 	});
 
 	it('has no button without an action', () => {

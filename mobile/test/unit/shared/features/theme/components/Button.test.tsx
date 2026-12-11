@@ -1,7 +1,6 @@
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Button } from '@/shared/features/theme/components/Button';
-import { Text } from '@/shared/features/theme/components/Text';
 import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
@@ -60,8 +59,8 @@ describe('Button', () => {
 	});
 
 	it('renders the icon next to the text', () => {
-		render(<Button title="Add" onPress={jest.fn()} icon={<Text>icon</Text>} />);
-		expect(screen.getByText('icon')).toBeTruthy();
+		render(<Button title="Add" onPress={jest.fn()} icon={<View testID="icon" />} />);
+		expect(screen.getByTestId('icon')).toBeTruthy();
 		expect(screen.getByText('Add')).toBeTruthy();
 	});
 });

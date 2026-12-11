@@ -1,6 +1,5 @@
 import { afterItemIdForDrop, afterRankForDrop } from '@/shared/features/tracks/lib/moveTarget';
 import type { TrackInPlaylist } from '@/shared/features/tracks/types/trackTypes';
-import type { QueueItem } from '@/shared/features/playback/types/queueTypes';
 
 const tracks = ['a', 'h', 'p', 't'].map((rank, i) => ({ id: `${i}`, rank }) as TrackInPlaylist);
 
@@ -29,6 +28,8 @@ describe('afterRankForDrop', () => {
 		expect(afterRankForDrop([], 0, 1)).toBeUndefined();
 	});
 });
+
+type QueueItem = Parameters<typeof afterItemIdForDrop>[0][number];
 
 const upcoming = ['u1', 'u2', 'u3', 'u4'].map((id) => ({ id }) as QueueItem);
 
