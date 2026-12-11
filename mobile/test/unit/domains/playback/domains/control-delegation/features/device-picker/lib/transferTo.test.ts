@@ -8,7 +8,7 @@ import { queueApi } from '@/domains/playback/shared/features/player/lib/queueApi
 import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
-import { showError } from '@/shared/features/theme/lib/toast';
+import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { hapticSuccess } from '@/shared/features/theme/lib/haptics';
 import type { DevicePickerOwner } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/deviceTypes';
 import type { QueueItem, QueueState } from '@/shared/features/playback/types/queueTypes';
@@ -17,15 +17,12 @@ import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudT
 import type { UserProfile } from '@/shared/features/users/userTypes';
 import { hashStringToNumber } from '@/domains/playback/shared/features/player/lib/trackToSoundCloud';
 import { logger } from '@/shared/features/logging/logger';
+import { stubDeviceId } from '@test-support/stubDeviceId';
+import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-	deviceService: { getDeviceInfo: jest.fn(async () => ({ deviceId: 'phone' })) },
-}));
 
 jest.mock('@/domains/playback/shared/features/player/lib/queueApi', () => ({
 	queueApi: { getQueue: jest.fn(), transfer: jest.fn() },
@@ -33,11 +30,9 @@ jest.mock('@/domains/playback/shared/features/player/lib/queueApi', () => ({
 
 jest.mock('@/shared/features/theme/lib/haptics', () => ({ hapticSuccess: jest.fn() }));
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showSuccess: jest.fn(),
-	showError: jest.fn(),
-	showInfo: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const transfer = queueApi.transfer as jest.Mock;
 
@@ -145,6 +140,8 @@ const initialPlayerState = playerStore.getState();
 
 beforeEach(() => {
 	jest.clearAllMocks();
+	restoreAsyncStorageImplementations();
+	stubDeviceId('phone');
 	jest.spyOn(logger, 'error').mockImplementation(() => undefined);
 	testSessionStore.setState({ user: { id: 'me' } as UserProfile, isAuthenticated: true });
 	queueStore.getState().reset();

@@ -31,10 +31,6 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-}));
-
 const localTrack: SoundCloudTrack = {
 	id: 7,
 	title: 'Local',

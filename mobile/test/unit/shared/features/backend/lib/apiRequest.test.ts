@@ -10,8 +10,9 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
+jest.mock('expo-constants', () => ({
+	__esModule: true,
+	default: { expoConfig: { version: '1.2.3' } },
 }));
 
 const fetchMock = jest.fn();
@@ -170,14 +171,14 @@ const CLIENT_HEADERS = {
 
 describe('apiRequest with a signed-in session', () => {
 	let sessionToken = 'session-token';
-	const refreshAccessToken = jest.fn(async () => {
-		sessionToken = 'refreshed-token';
-		return true;
-	});
+	const refreshAccessToken = jest.fn<Promise<boolean>, []>();
 
 	beforeEach(() => {
 		sessionToken = 'session-token';
-		refreshAccessToken.mockClear();
+		refreshAccessToken.mockImplementation(async () => {
+			sessionToken = 'refreshed-token';
+			return true;
+		});
 		registerAuthSession({
 			store: {
 				...createStore<SessionView>(() => ({

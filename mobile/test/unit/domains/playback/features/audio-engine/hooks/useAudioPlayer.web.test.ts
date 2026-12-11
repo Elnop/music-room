@@ -24,16 +24,7 @@ const mockHls = {
 };
 
 jest.mock('hls.js', () => {
-	const Hls = jest.fn(() => {
-		const instance = {
-			loadSource: jest.fn(),
-			attachMedia: jest.fn(),
-			destroy: jest.fn(),
-			on: jest.fn(),
-		};
-		mockHls.instances.push(instance);
-		return instance;
-	});
+	const Hls = jest.fn();
 	Object.assign(Hls, { isSupported: () => mockHls.supported });
 	return { __esModule: true, default: Hls, Events: { ERROR: 'hlsError' } };
 });
@@ -69,6 +60,16 @@ function renderPlayer(source = STREAM, protocol: StreamProtocol = 'hls') {
 
 beforeEach(() => {
 	jest.clearAllMocks();
+	jest.requireMock<{ default: jest.Mock }>('hls.js').default.mockImplementation(() => {
+		const instance = {
+			loadSource: jest.fn(),
+			attachMedia: jest.fn(),
+			destroy: jest.fn(),
+			on: jest.fn(),
+		};
+		mockHls.instances.push(instance);
+		return instance;
+	});
 	mockHls.instances = [];
 	mockHls.supported = true;
 	Object.assign(media, {
@@ -81,6 +82,19 @@ beforeEach(() => {
 	media.currentTime = 0;
 	media.error = null;
 	media.playResult = () => Promise.resolve();
+	media.play.mockImplementation(() =>
+		media.playResult().then(() => {
+			media.paused = false;
+			media.ended = false;
+			media.emit('play');
+			media.emit('playing');
+		}),
+	);
+	media.pause.mockImplementation(() => {
+		if (media.paused) return;
+		media.paused = true;
+		media.emit('pause');
+	});
 	playerStore.setState(playerStore.getInitialState());
 	autoplayStore.setState({ blocked: false });
 });

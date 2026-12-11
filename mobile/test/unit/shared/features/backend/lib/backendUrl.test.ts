@@ -9,6 +9,7 @@ import {
 } from '@/shared/features/backend/lib/backendUrl';
 import { onBackendUrlChange } from '@/shared/features/backend/lib/backendUrlListeners';
 import { normalizeBackendUrl } from '@/shared/features/backend/lib/normalizeBackendUrl';
+import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -19,6 +20,7 @@ const STORAGE_KEY = 'zumik.backendUrl';
 const storage = AsyncStorage as jest.Mocked<typeof AsyncStorage>;
 
 beforeEach(async () => {
+	restoreAsyncStorageImplementations();
 	await resetBackendUrl();
 	await AsyncStorage.clear();
 	jest.clearAllMocks();

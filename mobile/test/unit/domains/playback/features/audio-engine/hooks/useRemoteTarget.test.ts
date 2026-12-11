@@ -4,7 +4,7 @@ import { useRemoteTarget } from '@/domains/playback/features/audio-engine/hooks/
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
-import { showError, showInfo } from '@/shared/features/theme/lib/toast';
+import { showError, showInfo } from '@test-support/mocks/shared/features/theme/lib/toast';
 import type {
 	ListeningStatus,
 	UserListeningStatus,
@@ -40,11 +40,9 @@ jest.mock('@/shared/features/backend/deviceService', () => ({
 	deviceService: { getDeviceInfo: jest.fn() },
 }));
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showInfo: jest.fn(),
-	showError: jest.fn(),
-	showSuccess: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const testSessionStore = createStore<SessionView>(() => ({
 	user: { id: 'me' } as UserProfile,

@@ -102,10 +102,6 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-}));
-
 const mockApiRequest = apiRequest as jest.Mock;
 
 const track: SoundCloudTrack = {

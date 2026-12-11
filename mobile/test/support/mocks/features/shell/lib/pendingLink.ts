@@ -1,16 +1,6 @@
+import { jest } from '@jest/globals';
 import type * as Real from '@/features/shell/lib/pendingLink';
 
-let pendingPath: string | null = null;
+export const keepPendingLink = jest.fn<typeof Real.keepPendingLink>();
 
-export function keepPendingLink(path: string): void {
-	pendingPath = path;
-}
-
-export function takePendingLink(): string | null {
-	const path = pendingPath;
-	pendingPath = null;
-	return path;
-}
-
-keepPendingLink satisfies typeof Real.keepPendingLink;
-takePendingLink satisfies typeof Real.takePendingLink;
+export const takePendingLink = jest.fn<typeof Real.takePendingLink>();

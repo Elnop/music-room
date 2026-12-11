@@ -1,10 +1,12 @@
 import { render, screen, fireEvent } from '@testing-library/react-native';
 import { RenameDeviceModalContainer } from '@/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/RenameDeviceModalContainer';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 describe('RenameDeviceModalContainer', () => {
 	const onClose = jest.fn();

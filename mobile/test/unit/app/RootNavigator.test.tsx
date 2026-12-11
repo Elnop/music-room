@@ -3,7 +3,10 @@ import { Linking } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, render, screen } from '@testing-library/react-native';
 import { RootNavigator } from '@/app/RootNavigator';
-import { takePendingLink } from '@test-support/mocks/features/shell/lib/pendingLink';
+import {
+	keepPendingLink,
+	takePendingLink,
+} from '@test-support/mocks/features/shell/lib/pendingLink';
 import {
 	getAuthState,
 	resetToSignedOut,
@@ -11,6 +14,8 @@ import {
 	stubSessionRestore,
 } from '@test-support/authSessionState';
 import { silenceLogger } from '@test-support/silenceLogger';
+import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
+import { provideTheme } from '@test-support/provideTheme';
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
 
@@ -30,14 +35,12 @@ jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn'
 jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn', () => ({
 	initializeFacebookSDK: jest.fn(),
 }));
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-}));
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('@/shared/features/backend/lib/backendUrl', () => ({
 	loadBackendUrl: () => Promise.resolve(),
@@ -128,7 +131,15 @@ async function renderWithUrl(url: string | null, signedIn: boolean) {
 
 beforeEach(() => {
 	jest.restoreAllMocks();
-	takePendingLink();
+	let pendingPath: string | null = null;
+	jest.mocked(keepPendingLink).mockImplementation((path) => {
+		pendingPath = path;
+	});
+	jest.mocked(takePendingLink).mockImplementation(() => {
+		const path = pendingPath;
+		pendingPath = null;
+		return path;
+	});
 });
 
 describe('RootNavigator share links', () => {
@@ -212,6 +223,7 @@ describe('RootNavigator session restore', () => {
 	});
 
 	beforeEach(async () => {
+		restoreAsyncStorageImplementations();
 		silenceLogger();
 		globalThis.fetch = fetchMock as unknown as typeof fetch;
 		fetchMock.mockReset();

@@ -4,7 +4,7 @@ import { connectStore } from '@/domains/playback/shared/features/player/stores/c
 import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
 import { notifySessionEnd } from '@/shared/features/backend/lib/sessionEnd';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
-import { showInfo } from '@/shared/features/theme/lib/toast';
+import { showInfo } from '@test-support/mocks/shared/features/theme/lib/toast';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
 import type { UserProfile } from '@/shared/features/users/userTypes';
 
@@ -16,11 +16,9 @@ jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 }));
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showInfo: jest.fn(),
-	showError: jest.fn(),
-	showSuccess: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const status: ListeningStatus = {
 	ownerId: 'friend',

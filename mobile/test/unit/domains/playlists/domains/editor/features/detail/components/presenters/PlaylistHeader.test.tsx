@@ -3,17 +3,17 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import { PlaylistHeader } from '@/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistHeader';
 import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import type { UserProfile } from '@/shared/features/users/userTypes';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showSuccess: jest.fn(),
-	showError: jest.fn(),
-	showInfo: jest.fn(),
-}));
+beforeEach(provideTheme);
+
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
 

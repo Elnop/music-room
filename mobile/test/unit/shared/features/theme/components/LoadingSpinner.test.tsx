@@ -2,11 +2,13 @@ import { ActivityIndicator } from 'react-native';
 import { EqualizerBars } from '@/shared/features/theme/components/EqualizerBars';
 import { render, screen } from '@testing-library/react-native';
 import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 describe('LoadingSpinner', () => {
 	it('bounces the pixel equalizer by default', () => {

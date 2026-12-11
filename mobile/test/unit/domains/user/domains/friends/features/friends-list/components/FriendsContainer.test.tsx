@@ -6,6 +6,7 @@ import { friendsApi } from '@/domains/user/domains/friends/shared/features/follo
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
 import { FriendsContainer } from '@/domains/user/domains/friends/features/friends-list/components/FriendsContainer';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -13,21 +14,16 @@ jest.mock('@/shared/features/backend/lib/authSession', () =>
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('@/shared/features/backend/lib/apiErrorMessage', () => ({
 	apiErrorMessage: (_error: unknown, fallback: string) => fallback,
-}));
-
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: jest.fn(),
-	showSuccess: jest.fn(),
 }));
 
 jest.mock('@react-navigation/native', () => {
@@ -40,13 +36,17 @@ jest.mock('@react-navigation/native', () => {
 	};
 });
 
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
+
 jest.mock('@/domains/user/domains/friends/shared/features/follows/friendsApi', () => ({
 	friendsApi: {
 		getFriends: jest.fn(),
-		getMyPermissions: jest.fn(() => Promise.resolve([])),
-		grantControl: jest.fn(() => Promise.resolve()),
-		revokeControl: jest.fn(() => Promise.resolve()),
-		searchUsers: jest.fn(() => Promise.resolve([])),
+		getMyPermissions: jest.fn(),
+		grantControl: jest.fn(),
+		revokeControl: jest.fn(),
+		searchUsers: jest.fn(),
 	},
 }));
 
@@ -70,6 +70,10 @@ function signedOutSession() {
 describe('FriendsContainer', () => {
 	beforeEach(() => {
 		jest.clearAllMocks();
+		jest.mocked(friendsApi.getMyPermissions).mockResolvedValue([]);
+		jest.mocked(friendsApi.grantControl).mockResolvedValue(undefined);
+		jest.mocked(friendsApi.revokeControl).mockResolvedValue(undefined);
+		jest.mocked(friendsApi.searchUsers).mockResolvedValue([]);
 		signIn('me');
 	});
 

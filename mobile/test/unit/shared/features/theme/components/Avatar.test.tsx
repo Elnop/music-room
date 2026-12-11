@@ -1,11 +1,13 @@
 import { Image } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Avatar } from '@/shared/features/theme/components/Avatar';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 describe('Avatar', () => {
 	it('shows the initials of the first two words', () => {

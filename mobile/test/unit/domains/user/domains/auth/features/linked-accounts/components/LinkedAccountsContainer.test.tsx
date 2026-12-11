@@ -1,8 +1,9 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { LinkedAccountsContainer } from '@/domains/user/domains/auth/features/linked-accounts/components/LinkedAccountsContainer';
 import type { LinkedProvider } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
-import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -10,15 +11,15 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 
 jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: jest.fn(),
-	showSuccess: jest.fn(),
-}));
+beforeEach(provideTheme);
+
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const password: LinkedProvider = {
 	type: 'password',

@@ -6,7 +6,11 @@ import { PlaylistDetailContainer } from '@/domains/playlists/domains/editor/feat
 import { testPlayback } from '@test-support/testPlaybackConfig';
 import { socketStore } from '@/shared/features/backend/socketStore';
 import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
-import { showError, showInfo, showSuccess } from '@/shared/features/theme/lib/toast';
+import {
+	showError,
+	showInfo,
+	showSuccess,
+} from '@test-support/mocks/shared/features/theme/lib/toast';
 import { logger } from '@/shared/features/logging/logger';
 import type {
 	PlaylistStackParamList,
@@ -18,6 +22,8 @@ import { fail, ok } from '@test-support/fetchResponses';
 import { signIn } from '@test-support/signIn';
 import { playlistTrack, playlistWithTracks } from '@test-support/playlistFixtures';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
+import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -25,12 +31,12 @@ jest.mock('@/shared/features/backend/lib/authSession', () =>
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 jest.mock('react-native-safe-area-context', () => ({
 	useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
@@ -42,11 +48,9 @@ jest.mock('@/shared/features/image-colors/useImageColors', () => ({
 	useImageColors: () => ({ dominantColor: null }),
 	hexToRgba: () => '',
 }));
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showSuccess: jest.fn(),
-	showError: jest.fn(),
-	showInfo: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 type MockListProps = {
 	data: { id: string }[];
@@ -113,7 +117,7 @@ const navigation = {
 	setOptions: jest.fn(),
 	goBack: jest.fn(),
 	popToTop: jest.fn(),
-	canGoBack: jest.fn(() => true),
+	canGoBack: jest.fn(),
 };
 const { addToQueue } = testPlayback;
 let routes: ReturnType<typeof mockFetchRoutes>;
@@ -162,6 +166,8 @@ function openOwnerSheet() {
 
 beforeEach(async () => {
 	jest.clearAllMocks();
+	restoreAsyncStorageImplementations();
+	navigation.canGoBack.mockReturnValue(true);
 	jest.spyOn(logger, 'error').mockImplementation(() => undefined);
 	await resetBackendUrl();
 	signIn('me');

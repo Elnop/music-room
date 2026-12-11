@@ -19,6 +19,8 @@ import type { PanGesture } from 'react-native-gesture-handler';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { hapticTap } from '@/shared/features/theme/lib/haptics';
 import { Text } from '@/shared/features/theme/components/Text';
+import { stubDeviceId } from '@test-support/stubDeviceId';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/theme/lib/haptics', () => ({
 	hapticTap: jest.fn(),
@@ -29,10 +31,11 @@ jest.mock('@/shared/features/theme/lib/haptics', () => ({
 const mockSeekTo = jest.fn();
 const mockProgress = { progress: 0, currentTime: 0, duration: 0 };
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('react-native-gesture-handler', () => ({
 	...jest.requireActual('react-native-gesture-handler'),
@@ -47,11 +50,6 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-	deviceService: { getDeviceInfo: jest.fn(async () => ({ deviceId: 'phone' })) },
-}));
-
 jest.mock('@/domains/playback/shared/features/player/hooks/usePlayer', () => ({
 	usePlayer: () => ({ player: { playing: false }, error: null, seekTo: mockSeekTo }),
 }));
@@ -61,7 +59,7 @@ jest.mock('@/domains/playback/shared/features/player/hooks/usePlayerProgress', (
 }));
 
 jest.mock('@/shared/features/image-colors/useImageColors', () => ({
-	useImageColors: jest.fn(() => ({ dominantColor: null })),
+	useImageColors: jest.fn(),
 	hexToRgba: (color: string) => color,
 	getAdaptiveColors: () => null,
 }));
@@ -111,8 +109,15 @@ registerAuthSession({
 	refreshAccessToken: async () => true,
 });
 
-let mockNext = jest.fn(async () => 'played' as const);
-const mockPrevious = jest.fn(async () => 'played' as const);
+let mockNext = jest.fn<Promise<'played'>, []>();
+const mockPrevious = jest.fn<Promise<'played'>, []>();
+
+beforeEach(() => {
+	mockNext = jest.fn(async () => 'played' as const);
+	mockPrevious.mockImplementation(async () => 'played' as const);
+	jest.mocked(useImageColors).mockReturnValue({ dominantColor: null, isLoading: false });
+	stubDeviceId('phone');
+});
 
 function activeOwner(): string {
 	const { target } = connectStore.getState();

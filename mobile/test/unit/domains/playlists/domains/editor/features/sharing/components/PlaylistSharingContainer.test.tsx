@@ -3,7 +3,11 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { PlaylistSharingContainer } from '@/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer';
 import { ThemedSwitch } from '@/shared/features/theme/components/ThemedSwitch';
 import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
-import { showError, showSuccess, showWarning } from '@/shared/features/theme/lib/toast';
+import {
+	showError,
+	showSuccess,
+	showWarning,
+} from '@test-support/mocks/shared/features/theme/lib/toast';
 import { logger } from '@/shared/features/logging/logger';
 import type {
 	PlaylistStackParamList,
@@ -15,6 +19,7 @@ import { fail, ok } from '@test-support/fetchResponses';
 import { signIn } from '@test-support/signIn';
 import { playlistWithTracks } from '@test-support/playlistFixtures';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -24,19 +29,18 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 jest.mock('@react-navigation/native', () => {
 	const { useEffect } = jest.requireActual('react');
 	return { useFocusEffect: (effect: () => void) => useEffect(effect, [effect]) };
 });
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: jest.fn(),
-	showSuccess: jest.fn(),
-	showWarning: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 jest.mock(
 	'@/domains/playlists/domains/editor/features/sharing/components/presenters/SwipeableUserItem',
 	() => {

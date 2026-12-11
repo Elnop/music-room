@@ -1,6 +1,6 @@
 import { Alert } from 'react-native';
 import { act, renderHook } from '@testing-library/react-native';
-import { showSuccess } from '@/shared/features/theme/lib/toast';
+import { showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { usePlaylistCardMenu } from '@/domains/playlists/domains/editor/features/card-menu/hooks/usePlaylistCardMenu';
@@ -36,10 +36,9 @@ jest.mock(
 		forgetPlaylist: jest.fn(),
 	}),
 );
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: jest.fn(),
-	showSuccess: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 function playlist(id: string, ownerId: string) {
 	return { id, ownerId, name: `Mix ${id}` } as Playlist;

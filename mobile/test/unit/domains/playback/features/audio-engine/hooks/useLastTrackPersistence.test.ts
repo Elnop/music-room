@@ -23,10 +23,6 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-}));
-
 const saved: LastTrackEntry = {
 	track: {
 		trackUri: 'https://soundcloud.com/artist/song',
@@ -85,8 +81,22 @@ function stored() {
 	return lastTrackStorage.load('me');
 }
 
-beforeEach(async () => {
-	await AsyncStorage.clear();
+function installInMemoryStorage() {
+	const items = new Map<string, string>();
+	jest.mocked(AsyncStorage.setItem).mockImplementation(async (key, value) => {
+		items.set(key, value);
+	});
+	jest.mocked(AsyncStorage.getItem).mockImplementation(async (key) => items.get(key) ?? null);
+	jest.mocked(AsyncStorage.removeItem).mockImplementation(async (key) => {
+		items.delete(key);
+	});
+	jest.mocked(AsyncStorage.clear).mockImplementation(async () => {
+		items.clear();
+	});
+}
+
+beforeEach(() => {
+	installInMemoryStorage();
 	position = 0;
 	appStateListener = null;
 	setPositionReader(() => position);

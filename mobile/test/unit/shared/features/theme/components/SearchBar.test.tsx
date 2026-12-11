@@ -2,11 +2,13 @@ import { StyleSheet, Platform } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { testTheme as originalTheme } from '@test-support/testThemeConfig';
 import { SearchBar } from '@/shared/features/theme/components/SearchBar';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 describe('SearchBar', () => {
 	it('shows the value and the default placeholder', () => {

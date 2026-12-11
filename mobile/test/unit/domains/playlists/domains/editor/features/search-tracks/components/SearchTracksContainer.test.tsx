@@ -5,7 +5,7 @@ import { Text } from '@/shared/features/theme/components/Text';
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
-import { showError } from '@/shared/features/theme/lib/toast';
+import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
 import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { deferred } from '@test-support/deferred';
 import { renderWithClient } from '@test-support/renderWithClient';
@@ -15,6 +15,7 @@ import { signIn } from '@test-support/signIn';
 import { playlistTrack, playlistWithTracks } from '@test-support/playlistFixtures';
 import { testPlayback } from '@test-support/testPlaybackConfig';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -24,18 +25,17 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 jest.mock('react-native-safe-area-context', () => ({
 	useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showSuccess: jest.fn(),
-	showError: jest.fn(),
-	showInfo: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 type Props = NativeStackScreenProps<PlaylistStackParamList, 'SearchTracks'>;
 

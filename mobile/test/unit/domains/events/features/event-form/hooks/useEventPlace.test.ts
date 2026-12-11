@@ -1,11 +1,13 @@
 import { act, renderHook } from '@testing-library/react-native';
 import * as Location from 'expo-location';
-import { showError } from '@/shared/features/theme/lib/toast';
+import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { logger } from '@/shared/features/logging/logger';
 import { geocode } from '@/domains/events/shared/features/location/lib/geocode';
 import { useEventPlace } from '@/domains/events/features/event-form/hooks/useEventPlace';
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({ showError: jest.fn() }));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 jest.mock('expo-location', () => ({
 	Accuracy: { Balanced: 3 },
 	requestForegroundPermissionsAsync: jest.fn(),

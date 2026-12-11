@@ -2,9 +2,9 @@ import * as Haptics from 'expo-haptics';
 import { hapticSelection, hapticSuccess, hapticTap } from '@/shared/features/theme/lib/haptics';
 
 jest.mock('expo-haptics', () => ({
-	impactAsync: jest.fn(() => Promise.resolve()),
-	selectionAsync: jest.fn(() => Promise.resolve()),
-	notificationAsync: jest.fn(() => Promise.resolve()),
+	impactAsync: jest.fn(),
+	selectionAsync: jest.fn(),
+	notificationAsync: jest.fn(),
 	ImpactFeedbackStyle: { Light: 'light' },
 	NotificationFeedbackType: { Success: 'success' },
 }));
@@ -14,7 +14,11 @@ function flush() {
 }
 
 describe('haptics', () => {
-	beforeEach(() => jest.clearAllMocks());
+	beforeEach(() => {
+		jest.mocked(Haptics.impactAsync).mockResolvedValue();
+		jest.mocked(Haptics.selectionAsync).mockResolvedValue();
+		jest.mocked(Haptics.notificationAsync).mockResolvedValue();
+	});
 
 	it('taps with a light impact', () => {
 		hapticTap();

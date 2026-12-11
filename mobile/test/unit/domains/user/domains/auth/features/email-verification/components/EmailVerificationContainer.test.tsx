@@ -4,13 +4,18 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { authStore } from '@/domains/user/domains/auth/shared/features/sign-in/authStore';
 import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
 import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
-import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { logger } from '@/shared/features/logging/logger';
 import { renderWithQuery } from '@test-support/renderWithQuery';
 import { fail, ok } from '@test-support/fetchResponses';
 import { EmailVerificationContainer } from '@/domains/user/domains/auth/features/email-verification/components/EmailVerificationContainer';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
+import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
@@ -20,16 +25,10 @@ jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn'
 jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn', () => ({
 	signInWithFacebook: jest.fn(),
 }));
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: jest.fn(),
-	showSuccess: jest.fn(),
-}));
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'EmailVerification'>;
 
@@ -51,6 +50,8 @@ function request(index = 0): { url: string; body: unknown } {
 }
 
 beforeEach(async () => {
+	restoreAsyncStorageImplementations();
+	provideTheme();
 	jest.spyOn(logger, 'error').mockImplementation(() => undefined);
 	globalThis.fetch = fetchMock as unknown as typeof fetch;
 	fetchMock.mockReset();

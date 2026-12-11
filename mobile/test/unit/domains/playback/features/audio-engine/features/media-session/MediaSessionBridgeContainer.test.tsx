@@ -18,14 +18,11 @@ jest.mock('expo-media-control', () => ({
 		SET_RATING: 'setRating',
 	},
 	PlaybackState: { NONE: 0, STOPPED: 1, PLAYING: 2, PAUSED: 3, BUFFERING: 4, ERROR: 5 },
-	enableMediaControls: jest.fn(() => Promise.resolve()),
-	disableMediaControls: jest.fn(() => Promise.resolve()),
-	updateMetadata: jest.fn(() => Promise.resolve()),
-	updatePlaybackState: jest.fn(() => Promise.resolve()),
-	addListener: jest.fn((listener: (event: MediaControlEvent) => void) => {
-		mockListeners.push(listener);
-		return mockRemoveListener;
-	}),
+	enableMediaControls: jest.fn(),
+	disableMediaControls: jest.fn(),
+	updateMetadata: jest.fn(),
+	updatePlaybackState: jest.fn(),
+	addListener: jest.fn(),
 }));
 
 const mockSeekTo = jest.fn();
@@ -84,6 +81,14 @@ beforeEach(() => {
 	jest.clearAllMocks();
 	mockListeners.length = 0;
 	mockNowPlaying = nowPlaying();
+	MediaControl.enableMediaControls.mockImplementation(() => Promise.resolve());
+	MediaControl.disableMediaControls.mockImplementation(() => Promise.resolve());
+	MediaControl.updateMetadata.mockImplementation(() => Promise.resolve());
+	MediaControl.updatePlaybackState.mockImplementation(() => Promise.resolve());
+	MediaControl.addListener.mockImplementation((listener: (event: MediaControlEvent) => void) => {
+		mockListeners.push(listener);
+		return mockRemoveListener;
+	});
 });
 
 afterEach(() => {

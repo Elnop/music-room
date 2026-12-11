@@ -13,6 +13,7 @@ import type { UserProfile } from '@/shared/features/users/userTypes';
 import type { NowPlaying } from '@/domains/playback/shared/features/player/types/playerTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { hapticTap } from '@/shared/features/theme/lib/haptics';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/theme/lib/haptics', () => ({
 	hapticTap: jest.fn(),
@@ -20,10 +21,11 @@ jest.mock('@/shared/features/theme/lib/haptics', () => ({
 	hapticSuccess: jest.fn(),
 }));
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('react-native-safe-area-context', () => ({
 	useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
@@ -32,10 +34,6 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-}));
 
 jest.mock('react-native-reanimated', () => jest.requireActual('react-native-reanimated/mock'));
 

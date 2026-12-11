@@ -2,6 +2,7 @@ import { View, useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { TabBarLayout } from '@/features/shell/components/orchestrators/TabBarLayout';
+import { provideTheme } from '@test-support/provideTheme';
 
 const mockNavigate = jest.fn();
 
@@ -15,10 +16,11 @@ jest.mock('react-native-safe-area-context', () => ({
 	useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: (selector: (s: { user: object }) => unknown) =>

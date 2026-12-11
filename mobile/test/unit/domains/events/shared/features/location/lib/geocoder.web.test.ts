@@ -13,7 +13,6 @@ jest.mock('@/shared/features/backend/lib/authSession', () =>
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 
 const ADDRESS = '96 bd Bessières, 75017 Paris';
 const ROUTE = `GET /api/events/geocode?q=${encodeURIComponent(ADDRESS)}`;

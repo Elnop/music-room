@@ -1,12 +1,11 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { useAvatarPicker } from '@/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
+import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
 const mockPicker = {
 	requestMediaLibraryPermissionsAsync: jest.fn(),
@@ -44,12 +43,9 @@ jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/sessionAct
 	setAvatarUrl: (url: string | null) => mockSetAvatarUrl(url),
 }));
 
-const mockShowError = jest.fn();
-const mockShowSuccess = jest.fn();
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: (message: string) => mockShowError(message),
-	showSuccess: (message: string) => mockShowSuccess(message),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const ASSET = { uri: 'file:///picked.jpg', width: 900, height: 900 };
 const NEW_URL = 'https://cdn.example.com/avatars/me/new.jpg';
@@ -84,7 +80,7 @@ describe('useAvatarPicker', () => {
 		expect(mockPrepareAvatar).toHaveBeenCalledWith(ASSET);
 		expect(mockUploadAvatar).toHaveBeenCalledWith('file:///cache/avatar-512.jpg');
 		expect(mockSetAvatarUrl).toHaveBeenCalledWith(NEW_URL);
-		expect(mockShowSuccess).toHaveBeenCalledWith('Photo de profil mise à jour');
+		expect(showSuccess).toHaveBeenCalledWith('Photo de profil mise à jour');
 		expect(result.current.isUploading).toBe(false);
 	});
 
@@ -105,7 +101,7 @@ describe('useAvatarPicker', () => {
 		await run((hook) => hook.pickAndUpload('library'));
 
 		expect(mockUploadAvatar).not.toHaveBeenCalled();
-		expect(mockShowError).not.toHaveBeenCalled();
+		expect(showError).not.toHaveBeenCalled();
 	});
 
 	it('shows a French message and sends nothing when the permission is refused', async () => {
@@ -115,7 +111,7 @@ describe('useAvatarPicker', () => {
 
 		expect(mockPicker.launchCameraAsync).not.toHaveBeenCalled();
 		expect(mockUploadAvatar).not.toHaveBeenCalled();
-		expect(mockShowError).toHaveBeenCalledWith(expect.stringContaining('appareil photo'));
+		expect(showError).toHaveBeenCalledWith(expect.stringContaining('appareil photo'));
 	});
 
 	it.each([
@@ -127,7 +123,7 @@ describe('useAvatarPicker', () => {
 
 		const result = await run((hook) => hook.pickAndUpload('library'));
 
-		expect(mockShowError).toHaveBeenCalledWith(message);
+		expect(showError).toHaveBeenCalledWith(message);
 		expect(mockSetAvatarUrl).not.toHaveBeenCalled();
 		expect(result.current.isUploading).toBe(false);
 	});

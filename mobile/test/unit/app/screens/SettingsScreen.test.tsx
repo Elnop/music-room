@@ -4,15 +4,18 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { testTheme } from '@test-support/testThemeConfig';
 import type { Subscription } from '@/features/subscription/subscriptionTypes';
 import { SettingsScreen } from '@/app/screens/SettingsScreen';
+import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('@/features/shell/components/orchestrators/BackendUrlFieldContainer', () => ({
 	BackendUrlFieldContainer: () => null,
@@ -29,7 +32,9 @@ jest.mock('@/features/subscription/subscriptionApi', () => ({
 	subscriptionApi: { getSubscription: jest.fn(), changePlan: jest.fn() },
 }));
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({ showError: jest.fn() }));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
@@ -95,11 +100,7 @@ describe('SettingsContainer', () => {
 
 		fireEvent(screen.getByLabelText('Premium'), 'valueChange', true);
 
-		await waitFor(() =>
-			expect(
-				jest.requireMock<{ showError: jest.Mock }>('@/shared/features/theme/lib/toast').showError,
-			).toHaveBeenCalledWith("Impossible de changer d'offre"),
-		);
+		await waitFor(() => expect(showError).toHaveBeenCalledWith("Impossible de changer d'offre"));
 		expect(screen.getByText('Offre actuelle : Gratuite')).toBeTruthy();
 		expect(screen.getByLabelText('Premium').props.value).toBe(false);
 	});

@@ -2,15 +2,17 @@ import type { ReactElement } from 'react';
 import { Alert, useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ProfileContainer } from '@/domains/user/domains/profile/features/profile-screen/components/ProfileContainer';
+import { provideTheme } from '@test-support/provideTheme';
 
 const mockLogout = jest.fn();
 const mockNavigate = jest.fn();
 const mockSetOptions = jest.fn();
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('@react-navigation/native', () => ({
 	useNavigation: () => ({ navigate: mockNavigate, setOptions: mockSetOptions }),
@@ -39,14 +41,30 @@ jest.mock('@/domains/user/domains/profile/shared/features/profile/hooks/useProfi
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	__esModule: true,
-	default: jest.fn(() => ({ width: 390, height: 844, scale: 1, fontScale: 1 })),
+	default: jest.fn(),
 }));
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getBuildLabel: () => 'Zumik 1.0.0 (build 42 · a1b2c3d)',
-}));
+jest.mock('@react-native-async-storage/async-storage', () =>
+	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
+beforeEach(() => {
+	process.env['EXPO_PUBLIC_BUILD_NUMBER'] = '42';
+	process.env['EXPO_PUBLIC_COMMIT_SHA'] = 'a1b2c3d';
+});
+
+afterEach(() => {
+	delete process.env['EXPO_PUBLIC_BUILD_NUMBER'];
+	delete process.env['EXPO_PUBLIC_COMMIT_SHA'];
+});
 
 type AlertButtons = Parameters<typeof Alert.alert>[2];
+
+beforeEach(() => {
+	jest
+		.mocked(useWindowDimensions)
+		.mockReturnValue({ width: 390, height: 844, scale: 1, fontScale: 1 });
+});
 
 describe('ProfileScreen logout', () => {
 	beforeEach(() => {

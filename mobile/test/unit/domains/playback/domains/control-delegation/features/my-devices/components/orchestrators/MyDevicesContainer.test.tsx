@@ -7,7 +7,7 @@ import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
 import { musicControlApi } from '@/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi';
-import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 import type {
 	FriendUserSummary,
 	UserDeviceWithLicenses,
@@ -16,28 +16,23 @@ import { MyDevicesContainer } from '@/domains/playback/domains/control-delegatio
 import { logger } from '@/shared/features/logging/logger';
 import { noop } from '@test-support/noop';
 import { fail, ok } from '@test-support/fetchResponses';
+import { stubDeviceId } from '@test-support/stubDeviceId';
+import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-const mockGetDeviceInfo = jest.fn();
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-	deviceService: { getDeviceInfo: () => mockGetDeviceInfo() },
-}));
-
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: jest.fn(),
-	showSuccess: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
@@ -127,17 +122,18 @@ async function pullToRefresh(): Promise<void> {
 }
 
 beforeEach(async () => {
+	restoreAsyncStorageImplementations();
+	provideTheme();
 	jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
 	jest.spyOn(logger, 'error').mockImplementation(() => undefined);
 	globalThis.fetch = fetchMock as unknown as typeof fetch;
 	fetchMock.mockReset();
-	mockGetDeviceInfo.mockReset();
-	mockGetDeviceInfo.mockResolvedValue({ deviceId: 'device-1' });
 	getPermissions = jest.spyOn(musicControlApi, 'getMyPermissions');
 	getFriends = jest.spyOn(musicControlApi, 'getFriends');
 	(showError as jest.Mock).mockReset();
 	(showSuccess as jest.Mock).mockReset();
 	await AsyncStorage.clear();
+	stubDeviceId('device-1');
 	await resetBackendUrl();
 
 	sessionStore = createStore<SessionView>(() => ({
@@ -315,7 +311,7 @@ describe('MyDevicesScreen', () => {
 	});
 
 	it('still lists the devices when the current device id is unavailable', async () => {
-		mockGetDeviceInfo.mockRejectedValue(new Error('storage down'));
+		stubDeviceId(new Error('storage down'));
 		await renderLoaded([phone], [alice]);
 
 		expect(screen.getByTestId('device-device-1')).not.toHaveTextContent(/Cet appareil/u);

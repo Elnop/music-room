@@ -3,7 +3,7 @@ import { act, renderHook } from '@testing-library/react-native';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCoverActions } from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
-import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 import * as playlistCoverApi from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCoverApi';
 import { patchPlaylist } from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCacheEdits';
 import type { DetailNavigation } from '@/domains/playlists/domains/editor/features/detail/types/detailScreenTypes';
@@ -36,10 +36,9 @@ jest.mock(
 		patchPlaylist: jest.fn(),
 	}),
 );
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: jest.fn(),
-	showSuccess: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const ID = 'p1';
 const COVER = 'https://x/storage/v1/object/public/playlist-covers/p1/c.jpg';

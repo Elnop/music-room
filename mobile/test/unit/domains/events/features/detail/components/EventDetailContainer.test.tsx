@@ -4,7 +4,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { EventDetailContainer } from '@/domains/events/features/detail/components/EventDetailContainer';
 import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
-import { showInfo, showSuccess } from '@/shared/features/theme/lib/toast';
+import { showInfo, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { logger } from '@/shared/features/logging/logger';
 import type { EventStackParamList } from '@/domains/events/shared/features/event-types/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
@@ -18,6 +18,7 @@ import {
 } from '@/domains/events/features/detail/lib/beaconAdvertiser';
 import { beaconActions, beaconStore } from '@/domains/events/features/detail/beaconStore';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -26,10 +27,11 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 jest.mock('@/domains/events/features/detail/lib/beaconAdvertiser', () => ({
 	startEventBeacon: jest.fn(() => Promise.resolve()),
 	stopEventBeacon: jest.fn(),
@@ -40,11 +42,9 @@ jest.mock('@/shared/features/platform/platformConfig', () => ({
 		return mockBroadcastAvailable;
 	},
 }));
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showSuccess: jest.fn(),
-	showError: jest.fn(),
-	showInfo: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 function pressDestructive(_title: string, _message?: string, buttons?: AlertButton[]) {
 	buttons?.find((button) => button.style === 'destructive')?.onPress?.();
