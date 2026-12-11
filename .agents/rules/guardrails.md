@@ -38,7 +38,7 @@ The rules block from day one; the violations that existed when a rule arrived ar
 
 | Tool | Exception list | Entry |
 | --- | --- | --- |
-| dependency-cruiser | `backend/.dependency-cruiser-known-violations.json`, `mobile/.dependency-cruiser-known-violations.json` (`unit-test-own-source`) | a violation |
+| dependency-cruiser | `backend/.dependency-cruiser-known-violations.json`, `mobile/.dependency-cruiser-known-violations.json` (`unit-test-own-source`, `value-kinds-are-leaves`, `test-support-no-src-runtime`) | a violation |
 | oxlint | `mobile/oxlint-suppressions.json`, written by oxlint | a (file, rule) pair, with its count |
 | jscpd | the `ignore` globs of `<project>/.jscpd.json` | a glob (the first globs, tests and generated files, are permanent) |
 | semgrep | the `exclude` lists of `tools/semgrep/rules.yml` (backend) | a path (the test globs are permanent; a rule's `metadata.allowed-paths` globs are its definition, not exceptions) |
@@ -64,7 +64,7 @@ Never add an entry or an inline escape to make new code pass: fix the code. A js
 
 ## oxlint
 
-Mobile only. `npm run lint` runs oxlint with `oxlint.config.ts`, which extends three presets of [brutalway](https://brutalway.elnop.dev/): `@brutalway/oxlint-config-react-native` (itself built on `@brutalway/oxlint-config-react`, `-typescript` and `-zustand`), `@brutalway/oxlint-config-tanstack-query` and `@brutalway/oxlint-config-react-hook-form`. Two opt-in presets of the React Native package complete them: `designSystemPrimitives` ([ui-primitives](structure.md#ui-primitives)) and `colorFiles` ([theme-tokens](structure.md#theme-tokens)). It lints `src/`, `test/` and `main.ts`. Each rule, what it rejects and how to fix it is described in the README of its preset, in `node_modules/@brutalway/oxlint-config-*/README.md`; the main ones:
+Mobile only. `npm run lint` runs oxlint with `oxlint.config.ts`, which extends three presets of [brutalway](https://brutalway.elnop.dev/): `@brutalway/oxlint-config-react-native` (itself built on `@brutalway/oxlint-config-react`, `-typescript` and `-zustand`), `@brutalway/oxlint-config-tanstack-query` and `@brutalway/oxlint-config-react-hook-form`. `@brutalway/oxlint-config-testing` (`testingConfig`) adds the [test doubles](#oxlint-testing) rules. Two opt-in presets of the React Native package complete them: `designSystemPrimitives` ([ui-primitives](structure.md#ui-primitives)) and `colorFiles` ([theme-tokens](structure.md#theme-tokens)). It lints `src/`, `test/` and `main.ts`. Each rule, what it rejects and how to fix it is described in the README of its preset, in `node_modules/@brutalway/oxlint-config-*/README.md`; the main ones:
 
 - styles: no colour literal outside `*ThemeConfig.ts`, no literal size, spacing, font, `fontWeight` or shadow in `StyleSheet.create`, no object written in a `style` prop, no unused style, no raw text outside `<Text>` (`theme-colors`, `theme-styles`, `react-native/*`);
 - design system and storage: `Pressable`, `TouchableOpacity`, `Text` and `TextInput` of `react-native` only under `src/shared/features/theme/`, AsyncStorage only in `*Storage.ts` (`design-system`, `storage-placement`);
@@ -75,6 +75,18 @@ Mobile only. `npm run lint` runs oxlint with `oxlint.config.ts`, which extends t
 - tests: `it` inside `describe`, `toStrictEqual`, `toHaveBeenCalledWith` (`jest/*`).
 
 oxlint reads `oxlint-suppressions.json` itself: the file recorded the 5205 violations left when oxlint arrived (#629) and holds 399 today, 395 of them `line-width/max-len` (brutalway's rule as is since #735: 100 columns, a tab counted as 4 until brutalway#194 settles the width, import lines exempt; recorded as known violations with #698, to shrink in later PRs). A count above its suppression fails and prints the violations; a suppression that allows more than what is left fails too, until `npm run lint -- --prune-suppressions` lowers it. The list only shrinks ([exception-lists](#exception-lists)); `--suppress-all` rewrites it from scratch and is for the ticket that adds a rule, with its `newRules` entry.
+
+### oxlint-testing
+
+`testingConfig` of `@brutalway/oxlint-config-testing` applies to `test/**` and `jest.setup.ts` ([upgrade guide](https://github.com/Elnop/brutalway/blob/main/docs/guides/upgrade.md#dependency-cruiser-config-0170-check-tree-0200-and-oxlint-config-testing-010-test-folders)). A mock of a `src/` module returns the double of `test/support/mocks/<same path>` and nothing else; the statuses of an import of `src/` from `test/` are in [architecture.md](architecture.md#test-model).
+
+| Rule | What it rejects | Fix |
+| --- | --- | --- |
+| `testing/mocked-source-uses-double` | `jest.mock('@/x')` of a `src/` module with no factory or an inline factory, or an `importOriginal` toward `src/` | `jest.mock('@/x', () => require('@test-support/mocks/x'))` |
+| `testing/no-partial-mock` | `jest.requireActual`, `jest.requireMock`, `jest.createMockFromModule` with a `src/` path or a non-literal argument | a complete double, or the real module; an npm package as argument stays allowed |
+| `testing/double-types-its-source` | a double of `test/support/mocks/` that does not `import type * as Real` from its source and type each export against it | `jest.fn<typeof Real.x>(impl)`, or `x satisfies typeof Real.x` |
+
+Known violations since #729: `oxlint-suppressions testing/mocked-source-uses-double` (318) and `testing/no-partial-mock` (85), under `check-exceptions.newRules`; they only shrink. The typed double format (`jest.fn<typeof Real.x>(impl)`) follows brutalway#195: `oxlint-config-testing` 0.2.0 already checks each export of a double against its source, and `oxlint-config-typescript` 0.13.0 lets `export-placement` accept an exported typed `jest.fn` with an implementation; `jest.fn<typeof Real.x>()` without an implementation is only in the unreleased `oxlint-config-testing` 0.3.0 and `oxlint-config-typescript` 0.14.0. `oxlint-config-react-native` 0.4.4 peers `oxlint-config-typescript` `^0.11.1 || ^0.12.0`, so the typescript preset stays at 0.12.5 until a react-native release accepts a newer one.
 
 ## pre-commit
 

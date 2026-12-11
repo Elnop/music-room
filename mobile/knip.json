@@ -8,7 +8,8 @@
 		"plugins/withMedia3Version.js!",
 		"plugins/withPodsDeploymentTarget.js!",
 		"src/**/*.{web,android,ios,native}.{ts,tsx}!",
-		"src/**/*.d.ts!"
+		"src/**/*.d.ts!",
+		"test/support/mocks/**/*.{ts,tsx}"
 	],
 	"project": ["src/**/*.{ts,tsx}!", "{,test/**/,plugins/**/}*.{ts,tsx,js,mjs,cjs}"],
 	"ignoreDependencies": [
