@@ -35,16 +35,12 @@ jest.mock('expo-device', () => ({
 
 import { deviceService, getAppVersion } from '@/shared/features/backend/deviceService';
 import { formatBuildLabel } from '@/shared/features/backend/lib/formatBuildLabel';
-import { deviceStorage } from '@/shared/features/backend/lib/deviceStorage';
+import { deviceStorage } from '@test-support/mocks/shared/features/backend/lib/deviceStorage';
 import { Platform } from 'react-native';
 
-jest.mock('@/shared/features/backend/lib/deviceStorage', () => ({
-	deviceStorage: {
-		getDeviceId: jest.fn(),
-		setDeviceId: jest.fn(),
-		clearDeviceId: jest.fn(),
-	},
-}));
+jest.mock('@/shared/features/backend/lib/deviceStorage', () =>
+	require('@test-support/mocks/shared/features/backend/lib/deviceStorage'),
+);
 
 describe('deviceService', () => {
 	beforeEach(() => {

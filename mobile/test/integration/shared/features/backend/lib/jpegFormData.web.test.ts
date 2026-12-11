@@ -1,7 +1,9 @@
-import { readLocalBlob } from '@/shared/features/backend/lib/apiClient';
+import { readLocalBlob } from '@test-support/mocks/shared/features/backend/lib/apiClient';
 import { jpegFormData } from '@/shared/features/backend/lib/jpegFormData.web';
 
-jest.mock('@/shared/features/backend/lib/apiClient', () => ({ readLocalBlob: jest.fn() }));
+jest.mock('@/shared/features/backend/lib/apiClient', () =>
+	require('@test-support/mocks/shared/features/backend/lib/apiClient'),
+);
 
 describe('jpegFormData (web)', () => {
 	it('appends the local image as a Blob, the only file part a browser FormData takes', async () => {

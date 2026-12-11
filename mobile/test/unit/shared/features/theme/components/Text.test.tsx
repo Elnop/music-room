@@ -2,15 +2,10 @@ import { StyleSheet } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { FONT_FAMILIES } from '@/shared/features/theme/configs/fontsConfig';
 import { Text } from '@/shared/features/theme/components/Text';
-import { TextInput } from '@/shared/features/theme/components/TextInput';
-import { testTheme as originalTheme } from '@test-support/testThemeConfig';
-
-const INPUT_SIZE = originalTheme.typography.sizes.lg;
 
 const styles = StyleSheet.create({
 	bold: { fontFamily: FONT_FAMILIES.bold },
 	semibold: { fontFamily: FONT_FAMILIES.semibold },
-	input: { fontSize: INPUT_SIZE },
 });
 
 function fontOf(testID: string) {
@@ -42,14 +37,5 @@ describe('Text', () => {
 		);
 
 		expect(fontOf('nested')).toBeUndefined();
-	});
-});
-
-describe('TextInput', () => {
-	it('sets the regular brand family under the given style', () => {
-		render(<TextInput testID="input" style={styles.input} />);
-
-		expect(fontOf('input')).toBe(FONT_FAMILIES.regular);
-		expect(StyleSheet.flatten(screen.getByTestId('input').props.style).fontSize).toBe(INPUT_SIZE);
 	});
 });

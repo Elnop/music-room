@@ -961,22 +961,16 @@
   "test/integration/shared/features/backend/deviceService.test.ts": {
     "line-width/max-len": {
       "count": 2
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/integration/shared/features/backend/hooks/useSocketCache.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
     }
   },
   "test/integration/shared/features/backend/lib/jpegFormData.web.test.ts": {
     "line-width/max-len": {
       "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
+    }
+  },
+  "test/integration/shared/features/backend/socketStore.test.ts": {
+    "line-width/max-len": {
+      "count": 3
     }
   },
   "test/integration/shared/features/image-colors/lib/adaptivePalette.test.ts": {
@@ -1646,18 +1640,8 @@
       "count": 1
     }
   },
-  "test/unit/shared/features/backend/socketStore.test.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
   "test/unit/shared/features/image-colors/useImageColors.web.test.ts": {
     "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/shared/features/platform/platformConfig.test.ts": {
-    "testing/no-partial-mock": {
       "count": 1
     }
   },
@@ -1689,14 +1673,6 @@
   "test/unit/shared/features/theme/components/Pressable.test.tsx": {
     "line-width/max-len": {
       "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/shared/features/theme/components/ReorderableList.test.tsx": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
     }
   },
   "test/unit/shared/features/theme/components/ShareLinkButton.test.tsx": {
@@ -1707,11 +1683,6 @@
   "test/unit/shared/features/theme/components/Skeleton.test.tsx": {
     "line-width/max-len": {
       "count": 2
-    }
-  },
-  "test/unit/shared/features/theme/components/Text.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
     }
   },
   "test/unit/shared/features/tracks/lib/isPreviewOnly.test.ts": {

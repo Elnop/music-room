@@ -5,13 +5,14 @@ import {
 } from '@/shared/features/backend/configs/socketConfig';
 import { socketStore } from '@/shared/features/backend/socketStore';
 import { API_CONFIG } from '@/shared/features/backend/configs/apiConfig';
-import { resetBackendUrl, setBackendUrl } from '@/shared/features/backend/lib/backendUrl';
-import { onBackendError } from '@/shared/features/backend/lib/backendErrors';
-import { createStore } from 'zustand';
-import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import { notifyBackendUrlChange } from '@/shared/features/backend/lib/backendUrlListeners';
 import { notifySessionEnd } from '@/shared/features/backend/lib/sessionEnd';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { Platform } from 'react-native';
+import { createStore } from 'zustand';
+import { reportBackendError } from '@test-support/mocks/shared/features/backend/lib/backendErrors';
+import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
+import { getBackendUrl } from '@test-support/mocks/shared/features/backend/lib/backendUrl';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { stubDeviceId } from '@test-support/stubDeviceId';
 
 type Handler = (...args: unknown[]) => void;
@@ -84,6 +85,18 @@ const mockAuthState = {
 
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
+
+jest.mock('@/shared/features/backend/lib/backendUrl', () =>
+	require('@test-support/mocks/shared/features/backend/lib/backendUrl'),
+);
+
+jest.mock('@/shared/features/backend/lib/backendErrors', () =>
+	require('@test-support/mocks/shared/features/backend/lib/backendErrors'),
+);
+
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
@@ -126,13 +139,11 @@ function readHandshake(): Promise<object> {
 function flush() {
 	return new Promise<void>((resolve) => setImmediate(resolve));
 }
-const backendError = jest.fn();
-onBackendError(backendError);
 
-beforeEach(async () => {
+beforeEach(() => {
 	socketStore.setState({ socket: null, isConnected: false, status: 'idle' });
-	await resetBackendUrl();
 	jest.clearAllMocks();
+	jest.mocked(getBackendUrl).mockReturnValue(API_CONFIG.BASE_URL);
 	stubDeviceId(mockDevice.deviceId);
 	jest.replaceProperty(Platform, 'OS', 'android');
 	mockAuthState.accessToken = 'token-1';
@@ -197,7 +208,7 @@ describe('socketStore connect_error', () => {
 		expect(socket.connect).toHaveBeenCalledTimes(1);
 		expect(socket.disconnect).toHaveBeenCalledWith();
 		expect(socketStore.getState().socket).toBeNull();
-		expect(backendError).toHaveBeenCalledWith(
+		expect(reportBackendError).toHaveBeenCalledWith(
 			'error',
 			'[Socket] Handshake refused, staying disconnected:',
 			'INVALID_TOKEN',
@@ -214,7 +225,7 @@ describe('socketStore connect_error', () => {
 			expect(socket.connect).not.toHaveBeenCalled();
 			expect(socket.disconnect).toHaveBeenCalledWith();
 			expect(socketStore.getState().socket).toBeNull();
-			expect(backendError).toHaveBeenCalledWith(
+			expect(reportBackendError).toHaveBeenCalledWith(
 				'error',
 				'[Socket] Handshake refused, staying disconnected:',
 				code,
@@ -260,7 +271,7 @@ describe('socketStore DEVICE_REGISTRATION_FAILED', () => {
 		expect(socket.connect).toHaveBeenCalledTimes(DEVICE_RETRY_MAX);
 		expect(socket.disconnect).toHaveBeenCalledWith();
 		expect(socketStore.getState().socket).toBeNull();
-		expect(backendError).toHaveBeenCalledWith(
+		expect(reportBackendError).toHaveBeenCalledWith(
 			'error',
 			'[Socket] Handshake refused, staying disconnected:',
 			'DEVICE_REGISTRATION_FAILED',
@@ -299,12 +310,13 @@ describe('socketStore backend address', () => {
 		expect(lastUrl()).toBe(API_CONFIG.BASE_URL);
 	});
 
-	it('disconnects and reconnects to the new address when a socket exists', async () => {
+	it('disconnects and reconnects to the new address when a socket exists', () => {
 		const oldSocket = socket;
 		const newSocket = createFakeSocket();
 		ioMock.mockReturnValue(newSocket);
 
-		await setBackendUrl('http://192.168.1.20:3000/');
+		jest.mocked(getBackendUrl).mockReturnValue('http://192.168.1.20:3000');
+		notifyBackendUrlChange('http://192.168.1.20:3000');
 
 		expect(oldSocket.disconnect).toHaveBeenCalledWith();
 		expect(ioMock).toHaveBeenCalledTimes(2);
@@ -312,11 +324,12 @@ describe('socketStore backend address', () => {
 		expect(socketStore.getState().socket).toBe(newSocket);
 	});
 
-	it('only records the address when no socket exists; the next connect uses it', async () => {
+	it('only records the address when no socket exists; the next connect uses it', () => {
 		socketStore.getState().disconnect();
 		ioMock.mockClear();
 
-		await setBackendUrl('http://192.168.1.20:3000');
+		jest.mocked(getBackendUrl).mockReturnValue('http://192.168.1.20:3000');
+		notifyBackendUrlChange('http://192.168.1.20:3000');
 		expect(ioMock).not.toHaveBeenCalled();
 
 		socketStore.getState().connect();

@@ -6,7 +6,7 @@ function loadFor(os: string): Constants {
 	let constants: Constants | undefined;
 	jest.isolateModules(() => {
 		jest.doMock('react-native', () => ({ Platform: { OS: os } }));
-		constants = jest.requireActual<Constants>('@/shared/features/platform/platformConfig');
+		constants = require('@/shared/features/platform/platformConfig') as Constants;
 	});
 	return constants as Constants;
 }

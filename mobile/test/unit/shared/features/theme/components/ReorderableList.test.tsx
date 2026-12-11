@@ -1,10 +1,12 @@
 import React from 'react';
+import { View } from 'react-native';
 import { act, render, screen } from '@testing-library/react-native';
 import { ReorderableList } from '@/shared/features/theme/components/ReorderableList';
-import { hapticSelection } from '@/shared/features/theme/lib/haptics';
-import { Text } from '@/shared/features/theme/components/Text';
+import { hapticSelection } from '@test-support/mocks/shared/features/theme/lib/haptics';
 
-jest.mock('@/shared/features/theme/lib/haptics', () => ({ hapticSelection: jest.fn() }));
+jest.mock('@/shared/features/theme/lib/haptics', () =>
+	require('@test-support/mocks/shared/features/theme/lib/haptics'),
+);
 jest.mock('react-native-reanimated', () => jest.requireActual('react-native-reanimated/mock'));
 
 type LibProps = {
@@ -44,7 +46,7 @@ jest.mock('react-native-reorderable-list', () => {
 
 const data = ['a', 'b', 'c'];
 function rows() {
-	return screen.getAllByTestId('row').map((row) => row.props.children);
+	return screen.getAllByTestId('row').map((row) => row.props['aria-label']);
 }
 
 function renderList(onReorder: (from: number, to: number) => Promise<unknown>) {
@@ -53,18 +55,12 @@ function renderList(onReorder: (from: number, to: number) => Promise<unknown>) {
 			data={data}
 			keyExtractor={(item) => item}
 			onReorder={onReorder}
-			renderItem={({ item }) => (
-				<Text key={item} testID="row">
-					{item}
-				</Text>
-			)}
+			renderItem={({ item }) => <View key={item} testID="row" aria-label={item} />}
 		/>,
 	);
 }
 
 describe('ReorderableList', () => {
-	beforeEach(() => jest.clearAllMocks());
-
 	it('ticks once at pick-up and once at drop, never while moving', () => {
 		renderList(() => Promise.resolve());
 		expect(hapticSelection).not.toHaveBeenCalled();
@@ -107,11 +103,7 @@ describe('ReorderableList', () => {
 				data={['c', 'a', 'b']}
 				keyExtractor={(item) => item}
 				onReorder={() => new Promise(() => {})}
-				renderItem={({ item }) => (
-					<Text key={item} testID="row">
-						{item}
-					</Text>
-				)}
+				renderItem={({ item }) => <View key={item} testID="row" aria-label={item} />}
 			/>,
 		);
 		expect(rows()).toStrictEqual(['c', 'a', 'b']);

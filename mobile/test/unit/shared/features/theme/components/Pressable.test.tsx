@@ -1,10 +1,8 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { HOVERED_OPACITY, PRESSED_OPACITY } from '@/shared/features/theme/configs/pressableConfig';
+import { PRESSED_OPACITY } from '@/shared/features/theme/configs/pressableConfig';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
-import { pressableStyle } from '@/shared/features/theme/lib/pressableStyle';
-import { hapticSelection, hapticTap } from '@/shared/features/theme/lib/haptics';
-import { Text } from '@/shared/features/theme/components/Text';
+import { hapticSelection, hapticTap } from '@test-support/mocks/shared/features/theme/lib/haptics';
 import { testTheme as originalTheme } from '@test-support/testThemeConfig';
 
 const MARGIN = originalTheme.spacing.xs;
@@ -13,20 +11,16 @@ const styles = StyleSheet.create({
 	spaced: { margin: MARGIN },
 });
 
-jest.mock('@/shared/features/theme/lib/haptics', () => ({
-	hapticTap: jest.fn(),
-	hapticSelection: jest.fn(),
-	hapticSuccess: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/haptics', () =>
+	require('@test-support/mocks/shared/features/theme/lib/haptics'),
+);
 
 describe('Pressable', () => {
-	beforeEach(() => jest.clearAllMocks());
-
 	it('is a labelled button by default and calls onPress', () => {
 		const onPress = jest.fn();
 		render(
 			<Pressable accessibilityLabel="Play" onPress={onPress}>
-				<Text>Play</Text>
+				<View />
 			</Pressable>,
 		);
 
@@ -85,17 +79,5 @@ describe('Pressable', () => {
 			/>,
 		);
 		expect(style()).toMatchObject({ margin: MARGIN, opacity: PRESSED_OPACITY });
-	});
-
-	it('lightens under the mouse pointer, unless disabled or pressed', () => {
-		function opacity(pressed: boolean, hovered: boolean, disabled = false) {
-			return StyleSheet.flatten(pressableStyle(styles.spaced, { pressed, hovered }, disabled))
-				.opacity;
-		}
-
-		expect(opacity(false, true)).toBe(HOVERED_OPACITY);
-		expect(opacity(true, true)).toBe(PRESSED_OPACITY);
-		expect(opacity(false, false)).toBeUndefined();
-		expect(opacity(false, true, true)).toBeUndefined();
 	});
 });

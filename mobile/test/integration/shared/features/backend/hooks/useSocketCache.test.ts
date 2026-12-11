@@ -5,13 +5,15 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import type { Socket } from 'socket.io-client';
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { useSocketCache } from '@/shared/features/backend/hooks/useSocketCache';
-import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
+import { useSocketState } from '@test-support/mocks/shared/features/backend/hooks/useSocketState';
 import { socketCacheRule } from '@/shared/features/backend/lib/socketCache';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/hooks/useSocketState', () => ({ useSocketState: jest.fn() }));
+jest.mock('@/shared/features/backend/hooks/useSocketState', () =>
+	require('@test-support/mocks/shared/features/backend/hooks/useSocketState'),
+);
 
 const queueKeys = {
 	detail: (ownerId: string) => ['queue', ownerId] as const,

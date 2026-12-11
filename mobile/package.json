@@ -176,19 +176,19 @@
 			"dependency-cruiser features-not-to-app": 3,
 			"dependency-cruiser no-circular": 4,
 			"dependency-cruiser no-cross-feature": 9,
-			"dependency-cruiser no-cross-shared": 10,
+			"dependency-cruiser no-cross-shared": 8,
 			"dependency-cruiser no-cross-sub-feature": 1,
 			"dependency-cruiser no-cross-sub-shared": 10,
 			"dependency-cruiser no-cross-sub-shared-level-2": 19,
 			"dependency-cruiser presenters-are-pure": 120,
-			"dependency-cruiser unit-test-own-source": 204,
+			"dependency-cruiser unit-test-own-source": 186,
 			"dependency-cruiser value-kinds-are-leaves": 5,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
-			"oxlint-suppressions line-width/max-len": 392,
+			"oxlint-suppressions line-width/max-len": 391,
 			"oxlint-suppressions query-conventions/query-key-factory": 3,
-			"oxlint-suppressions testing/mocked-source-uses-double": 177,
-			"oxlint-suppressions testing/no-partial-mock": 20
+			"oxlint-suppressions testing/mocked-source-uses-double": 172,
+			"oxlint-suppressions testing/no-partial-mock": 19
 		}
 	},
 	"private": true
