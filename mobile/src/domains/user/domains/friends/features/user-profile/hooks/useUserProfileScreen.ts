@@ -1,6 +1,6 @@
 import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import { useScreenTitle } from '@/shared/features/screen-title/useScreenTitle';
-import type { FriendListeningResult } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { FriendListeningResult } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
 import type { FriendPlaylistSummary } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
 import type { ProfileListening } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
 import {

@@ -49,10 +49,10 @@ mobile/src/
 ├── app/                      React Navigation: navigators, stacks, screens joining several features; imports only features/
 ├── domains/
 │   ├── user/                 IV.1: domains/ auth, profile, friends; features/ settings
-│   └── playlists/            domains/ browse (home, library), editor (IV.2.3: detail, playlist-form, search-tracks, sharing, track-actions, card-menu)
+│   ├── playlists/            domains/ browse (home, library), editor (IV.2.3: detail, playlist-form, search-tracks, sharing, track-actions, card-menu)
+│   └── playback/             player and queue; features/ audio-engine (with media-session), mini-player, player-bar, player-modal, now-playing-panel,
+│                             queue-modal, queue-sync, player-shortcuts, playlist-playback; domains/ control-delegation (IV.2.2: my-devices, device-picker, friend-listening)
 ├── features/
-│   ├── playback/             player and queue; features/ mini-player, player-bar, player-modal, now-playing-panel, media-session, queue-modal,
-│   │                         control-delegation (IV.2.2: my-devices, device-picker)
 │   ├── events/               bonus iBeacon: features/ nearby, detail, event-form
 │   ├── subscription/         bonus: the plan, PlanContainer
 │   ├── search/ · legal/

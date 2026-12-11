@@ -2,17 +2,17 @@ import { TrackActionsSheet } from '@/app/TrackActionsSheet';
 import { QueueSheet } from '@/app/QueueSheet';
 import { AppOverlays } from '@/app/AppOverlays';
 import { AppTabs } from '@/app/AppTabs';
-import { DevicePickerSheetContainer } from '@/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer';
-import { PlayerProvider } from '@/features/playback/components/PlayerProvider';
-import { useQueueSync } from '@/features/playback/hooks/useQueueSync';
-import { useRemoteTarget } from '@/features/playback/hooks/useRemoteTarget';
-import { MiniPlayerContainer } from '@/features/playback/features/mini-player/components/MiniPlayerContainer';
-import { PlayerBarContainer } from '@/features/playback/features/player-bar/components/PlayerBarContainer';
-import { NowPlayingPanelContainer } from '@/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer';
-import { useNowPlayingPanelState } from '@/features/playback/shared/features/panel/useNowPlayingPanelState';
+import { DevicePickerSheetContainer } from '@/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer';
+import { PlayerProvider } from '@/domains/playback/features/audio-engine/PlayerProvider';
+import { useQueueSync } from '@/domains/playback/features/queue-sync/hooks/useQueueSync';
+import { useRemoteTarget } from '@/domains/playback/features/audio-engine/hooks/useRemoteTarget';
+import { MiniPlayerContainer } from '@/domains/playback/features/mini-player/components/MiniPlayerContainer';
+import { PlayerBarContainer } from '@/domains/playback/features/player-bar/components/PlayerBarContainer';
+import { NowPlayingPanelContainer } from '@/domains/playback/features/now-playing-panel/components/NowPlayingPanelContainer';
+import { useIsPanelOpen } from '@/domains/playback/features/now-playing-panel/hooks/useIsPanelOpen';
 import { useEventsSync } from '@/features/events/useEventsSync';
 import { AppFrameLayout } from '@/features/shell/components/orchestrators/AppFrameLayout';
-import type { PlayerSheets } from '@/features/playback/shared/features/full-screen-sheet/playerSheetsTypes';
+import type { PlayerSheets } from '@/domains/playback/shared/features/full-screen-sheet/playerSheetsTypes';
 
 export type { AppTabsParamList } from '@/app/AppTabs';
 export type { FriendsStackParamList } from '@/app/stacks/FriendsStack';
@@ -23,7 +23,7 @@ const PLAYER_SHEETS: PlayerSheets = {
 };
 
 export function AppNavigator() {
-	const panelOpen = useNowPlayingPanelState((state) => state.isOpen);
+	const panelOpen = useIsPanelOpen();
 	useQueueSync();
 	useEventsSync();
 	useRemoteTarget();

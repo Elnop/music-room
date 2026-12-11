@@ -4,7 +4,7 @@ import type { EventStackParamList } from '@/features/events/eventTypes';
 import { HomeScreen } from '@/app/screens/HomeScreen';
 import { LibraryScreen } from '@/app/screens/LibraryScreen';
 import { PlaylistDetailScreen } from '@/app/screens/PlaylistDetailScreen';
-import { playbackActions } from '@/features/playback/lib/playbackActions';
+import { playbackActions } from '@/domains/playback/features/playlist-playback/playbackActions';
 import { SearchTracksScreen } from '@/app/screens/SearchTracksScreen';
 import { PlaylistFormContainer } from '@/domains/playlists/domains/editor/features/playlist-form/components/PlaylistFormContainer';
 import { PlaylistSharingContainer } from '@/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer';

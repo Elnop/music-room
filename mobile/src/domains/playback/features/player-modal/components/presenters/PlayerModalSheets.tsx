@@ -1,0 +1,25 @@
+import type { PlayerSheets } from '@/domains/playback/shared/features/full-screen-sheet/playerSheetsTypes';
+import type { PlayerSheetsState } from '@/domains/playback/features/player-modal/playerModalTypes';
+
+type PlayerModalSheetsProps = {
+	sheets: PlayerSheets;
+	state: PlayerSheetsState;
+	visible: boolean;
+};
+
+export function PlayerModalSheets({ sheets, state, visible }: PlayerModalSheetsProps) {
+	const { QueueModal, DevicePicker } = sheets;
+
+	return (
+		<>
+			<QueueModal
+				visible={visible && state.isQueueOpen}
+				onClose={() => state.setQueueOpen(false)}
+			/>
+			<DevicePicker
+				visible={visible && state.isDevicesOpen}
+				onClose={() => state.setDevicesOpen(false)}
+			/>
+		</>
+	);
+}

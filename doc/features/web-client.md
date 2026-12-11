@@ -19,10 +19,10 @@ Each native module was already isolated in one service or hook. That file gets a
 | `domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web.ts` | Native Google Sign-In: Google Identity Services, Google's rendered button in popup mode |
 | `domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web.ts` | Facebook Android SDK: Facebook JavaScript SDK, `FB.login` |
 | `domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web.ts` | Loads the two SDK scripts on the sign-in, sign-up and linked-accounts screens only, and mounts Google's button |
-| `features/playback/hooks/useAudioPlayer.web.ts`, `useAudioPlayerStatus.web.ts` | `expo-audio`: one `<audio>` element for the page, fed natively or by hls.js |
-| `features/playback/lib/configureAudioMode.web.ts` | The audio session setup: a tab has none (no-op) |
-| `features/playback/lib/jsKeepAlive.web.ts` | The Android headless task that keeps JavaScript running in the background: a tab keeps its timers (no-op) |
-| `features/playback/features/media-session/hooks/useMediaSession.web.ts` | `expo-media-control`: the browser's Media Session API |
+| `domains/playback/features/audio-engine/hooks/useAudioPlayer.web.ts`, `useAudioPlayerStatus.web.ts` | `expo-audio`: one `<audio>` element for the page, fed natively or by hls.js |
+| `domains/playback/features/audio-engine/lib/configureAudioMode.web.ts` | The audio session setup: a tab has none (no-op) |
+| `domains/playback/features/audio-engine/lib/jsKeepAlive.web.ts` | The Android headless task that keeps JavaScript running in the background: a tab keeps its timers (no-op) |
+| `domains/playback/features/audio-engine/features/media-session/hooks/useMediaSession.web.ts` | `expo-media-control`: the browser's Media Session API |
 | `features/events/shared/features/location/lib/geocoder.web.ts` | `expo-location` `geocodeAsync`, missing on the web: the backend route `GET /api/events/geocode` |
 | `features/events/features/event-form/lib/pickDateTime.web.ts` | The Android date and time pickers: a modal `<dialog>` with a `datetime-local` field |
 | `features/events/features/nearby/lib/beaconScanner.web.ts` | The BLE scan: always reports « unsupported » |

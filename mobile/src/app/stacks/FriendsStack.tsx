@@ -1,7 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { FriendsContainer } from '@/domains/user/domains/friends/features/friends-list/components/FriendsContainer';
 import { PlaylistDetailScreen } from '@/app/screens/PlaylistDetailScreen';
-import { playbackActions } from '@/features/playback/lib/playbackActions';
+import { playbackActions } from '@/domains/playback/features/playlist-playback/playbackActions';
 import { SearchTracksScreen } from '@/app/screens/SearchTracksScreen';
 import { UserProfileScreen } from '@/app/screens/UserProfileScreen';
 import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
