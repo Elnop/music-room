@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { SearchBar } from '@/shared/theme/components/SearchBar';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { SearchBar } from '@/shared/features/theme/components/SearchBar';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { OpenPlaylistInfo } from '@/features/playlists/features/editor/features/sharing/components/presenters/OpenPlaylistInfo';
 import { UserResults } from '@/features/playlists/features/editor/features/sharing/components/presenters/UserResults';
 import type { PlaylistSharing } from '@/features/playlists/features/editor/features/sharing/sharingTypes';

@@ -1,7 +1,7 @@
-import { canResendResetCode } from '@/features/user/features/auth/shared/password-reset/passwordApi';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
-import { useCountdown } from '@/features/user/features/auth/shared/countdown/useCountdown';
-import type { useForgotPasswordMutation } from '@/features/user/features/auth/shared/password-reset/usePasswordResetMutations';
+import { canResendResetCode } from '@/features/user/features/auth/shared/features/password-reset/passwordApi';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { useCountdown } from '@/features/user/features/auth/shared/features/countdown/useCountdown';
+import type { useForgotPasswordMutation } from '@/features/user/features/auth/shared/features/password-reset/usePasswordResetMutations';
 
 const RESEND_COOLDOWN_S = 60;
 

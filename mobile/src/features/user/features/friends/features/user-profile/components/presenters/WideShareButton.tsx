@@ -1,10 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { Button } from '@/shared/theme/components/Button';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { useShareLink } from '@/shared/theme/hooks/useShareLink';
-import { userLink } from '@/shared/share-links/shareLinks';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Button } from '@/shared/features/theme/components/Button';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { useShareLink } from '@/shared/features/theme/hooks/useShareLink';
+import { userLink } from '@/shared/features/share-links/shareLinks';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import ShareSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/share-solid.svg';
 
 type WideShareButtonProps = {

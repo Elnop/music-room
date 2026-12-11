@@ -1,6 +1,6 @@
 import { ActivityIndicator, StyleSheet } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
 
 type PlayerBarButtonIconProps = {
 	icon: PixelIconSource;

@@ -1,16 +1,16 @@
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import type {
 	Playlist,
 	PlaylistWithTracks,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { playlistTrack, playlistWithTracks } from '@test-support/playlistFixtures';
 import { PLAYLIST_SOCKET_RULES } from '@/features/playlists/features/editor/features/detail/playlistSocketConfig';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 
 const client = createTestQueryClient();
 

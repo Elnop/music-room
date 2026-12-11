@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { createListStyles } from '@/features/playlists/features/browse/shared/playlist-grid/lib/listStyles';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { createListStyles } from '@/features/playlists/features/browse/shared/features/playlist-grid/lib/listStyles';
 
 type HomeSectionProps = {
 	spacer?: 'before' | 'after';

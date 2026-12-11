@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SearchContainer } from '@/features/search/components/SearchContainer';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { testPlayback } from '@test-support/testPlaybackConfig';
 
 const mockPlayListTrack = testPlayback.playListTrack;
@@ -17,16 +17,16 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showError: jest.fn(),
 }));
 

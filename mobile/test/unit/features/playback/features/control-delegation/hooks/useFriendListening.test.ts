@@ -2,10 +2,10 @@ import { act, renderHook } from '@testing-library/react-native';
 import type * as Zustand from 'zustand';
 import { useFriendListening } from '@/features/playback/features/control-delegation/hooks/useFriendListening';
 import { useMusicControlEmitter } from '@/features/playback/features/control-delegation/hooks/useMusicControlEmitter';
-import { controlErrorMessage } from '@/shared/control-error/controlErrorMessage';
-import { musicControlApi } from '@/features/playback/features/control-delegation/shared/delegation/musicControlApi';
-import { logger } from '@/shared/logging/logger';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
+import { controlErrorMessage } from '@/shared/features/control-error/controlErrorMessage';
+import { musicControlApi } from '@/features/playback/features/control-delegation/shared/features/delegation/musicControlApi';
+import { logger } from '@/shared/features/logging/logger';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
 
 const mockSocket = {
 	connected: true,
@@ -24,19 +24,19 @@ const mockSetLocal = jest.fn();
 
 let mockReader: (() => number) | null = null;
 
-jest.mock('@/shared/backend/hooks/useSocketState', () => ({
+jest.mock('@/shared/features/backend/hooks/useSocketState', () => ({
 	useSocketState: (selector: (state: typeof mockSocketState) => unknown) =>
 		selector(mockSocketState),
 }));
 
-jest.mock('@/shared/backend/hooks/useSession', () => ({
+jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: (selector: (state: typeof mockAuthState) => unknown) => selector(mockAuthState),
 }));
-jest.mock('@/shared/backend/lib/authSession', () => ({
+jest.mock('@/shared/features/backend/lib/authSession', () => ({
 	getSession: () => mockAuthState,
 }));
 
-jest.mock('@/features/playback/shared/player/stores/playerStore', () => {
+jest.mock('@/features/playback/shared/features/player/stores/playerStore', () => {
 	const { createStore } = jest.requireActual<typeof Zustand>('zustand');
 	return {
 		playerStore: createStore(() => ({
@@ -50,19 +50,19 @@ jest.mock('@/features/playback/shared/player/stores/playerStore', () => {
 	};
 });
 
-jest.mock('@/features/playback/shared/player/lib/positionReader', () => ({
+jest.mock('@/features/playback/shared/features/player/lib/positionReader', () => ({
 	readPositionMs: () => (mockReader ? mockReader() : null),
 }));
 
-jest.mock('@/features/playback/shared/player/stores/queueStore', () => ({
+jest.mock('@/features/playback/shared/features/player/stores/queueStore', () => ({
 	queueStore: { getState: () => ({ setCurrentItem: mockSetCurrentItem }) },
 }));
 
-jest.mock('@/features/playback/shared/player/stores/connectStore', () => ({
+jest.mock('@/features/playback/shared/features/player/stores/connectStore', () => ({
 	connectStore: { getState: () => ({ setLocal: mockSetLocal }) },
 }));
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	deviceService: {
 		getDeviceInfo: jest.fn(() =>
 			Promise.resolve({
@@ -76,7 +76,7 @@ jest.mock('@/shared/backend/deviceService', () => ({
 }));
 
 jest.mock(
-	'@/features/playback/features/control-delegation/shared/delegation/musicControlApi',
+	'@/features/playback/features/control-delegation/shared/features/delegation/musicControlApi',
 	() => ({
 		musicControlApi: { getControllableDevices: jest.fn() },
 	}),

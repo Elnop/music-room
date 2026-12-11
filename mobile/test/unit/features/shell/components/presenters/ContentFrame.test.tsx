@@ -1,6 +1,9 @@
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
-import { NOW_PLAYING_PANEL_WIDTH, SIDEBAR_WIDTH } from '@/shared/theme/configs/layoutConfig';
+import {
+	NOW_PLAYING_PANEL_WIDTH,
+	SIDEBAR_WIDTH,
+} from '@/shared/features/theme/configs/layoutConfig';
 import { ContentFrame } from '@/features/shell/components/presenters/ContentFrame';
 import { ColumnProbe, WidthProbe } from '@test-support/contentProbes';
 
@@ -9,7 +12,7 @@ jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	default: jest.fn(),
 }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme: theme } = jest.requireActual(
 		'@/features/shell/configs/originalThemeConfig',
 	);

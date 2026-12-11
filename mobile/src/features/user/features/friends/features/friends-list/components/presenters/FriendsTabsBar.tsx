@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { pixelFrame } from '@/shared/theme/lib/pixelFrame';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { pixelFrame } from '@/shared/features/theme/lib/pixelFrame';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { FriendsTabs } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 import { FriendsTabButton } from '@/features/user/features/friends/features/friends-list/components/presenters/FriendsTabButton';
 

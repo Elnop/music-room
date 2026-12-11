@@ -1,10 +1,10 @@
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
-import { bottomPaddingStyle } from '@/features/user/shared/profile-layout/bottomPaddingStyle';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
+import { bottomPaddingStyle } from '@/features/user/shared/features/profile-layout/bottomPaddingStyle';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import type { Plan } from '@/features/subscription/subscriptionTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { SubscriptionSection } from '@/features/user/features/settings/components/presenters/SubscriptionSection';
 import { SettingsSection } from '@/features/user/features/settings/components/presenters/SettingsSection';
 import { AboutSection } from '@/features/user/features/settings/components/presenters/AboutSection';

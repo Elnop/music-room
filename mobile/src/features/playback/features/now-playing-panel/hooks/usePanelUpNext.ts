@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
-import { useActiveQueue } from '@/features/playback/shared/player/hooks/useActiveQueue';
-import { UP_NEXT_COUNT } from '@/features/playback/shared/player/configs/playerConfig';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
+import { useActiveQueue } from '@/features/playback/shared/features/player/hooks/useActiveQueue';
+import { UP_NEXT_COUNT } from '@/features/playback/shared/features/player/configs/playerConfig';
 import { upNext } from '@/features/playback/features/now-playing-panel/upNext';
 import type { PanelUpNext } from '@/features/playback/features/now-playing-panel/nowPlayingPanelTypes';
 

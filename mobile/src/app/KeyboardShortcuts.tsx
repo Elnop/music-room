@@ -3,7 +3,7 @@ import type { NavigationProp, ParamListBase } from '@react-navigation/native';
 import { usePlayerShortcuts } from '@/features/playback/hooks/usePlayerShortcuts';
 import { searchFocusActions } from '@/features/search/searchFocusStore';
 import { ShortcutsContainer } from '@/features/shell/components/orchestrators/ShortcutsContainer';
-import type { KeyboardShortcut } from '@/shared/keyboard-shortcuts/keyboardShortcutTypes';
+import type { KeyboardShortcut } from '@/shared/features/keyboard-shortcuts/keyboardShortcutTypes';
 
 export function KeyboardShortcuts() {
 	const navigation = useNavigation<NavigationProp<ParamListBase>>();

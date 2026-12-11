@@ -1,7 +1,7 @@
-import type { DebouncedText } from '@/features/playlists/features/editor/shared/debounced-text/debouncedTextTypes';
-import type { AddQueueItemBody } from '@/shared/playback/types/playbackTypes';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
+import type { DebouncedText } from '@/features/playlists/features/editor/shared/features/debounced-text/debouncedTextTypes';
+import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 
 export type TrackResults = {
 	results: SoundCloudTrack[];

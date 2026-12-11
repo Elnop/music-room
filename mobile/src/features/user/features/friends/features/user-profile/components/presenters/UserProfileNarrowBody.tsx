@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { memberSinceLabel } from '@/features/user/shared/member-since/memberSinceLabel';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { memberSinceLabel } from '@/features/user/shared/features/member-since/memberSinceLabel';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 import type { ViewedProfile } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 import { UserProfileHeader } from '@/features/user/features/friends/features/user-profile/components/presenters/UserProfileHeader';
 import { UserProfilePlaylists } from '@/features/user/features/friends/features/user-profile/components/presenters/UserProfilePlaylists';

@@ -1,6 +1,6 @@
-import { ProfileInfoRows } from '@/features/user/shared/profile-info-rows/ProfileInfoRows';
-import type { ProfileInfoRow } from '@/features/user/shared/profile-info-rows/profileInfoRowsTypes';
-import { memberSinceLabel } from '@/features/user/shared/member-since/memberSinceLabel';
+import { ProfileInfoRows } from '@/features/user/shared/features/profile-info-rows/ProfileInfoRows';
+import type { ProfileInfoRow } from '@/features/user/shared/features/profile-info-rows/profileInfoRowsTypes';
+import { memberSinceLabel } from '@/features/user/shared/features/member-since/memberSinceLabel';
 import type { FilteredProfile } from '@/features/user/features/friends/friendsTypes';
 import type { ViewedProfile } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 import { UserProfileGenres } from '@/features/user/features/friends/features/user-profile/components/presenters/UserProfileGenres';

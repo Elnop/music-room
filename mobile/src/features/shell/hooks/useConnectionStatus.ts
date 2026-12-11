@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNetworkState } from 'expo-network';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import type { ConnectionStatus } from '@/features/shell/types/connectionTypes';
 
 export function useConnectionStatus(): ConnectionStatus {

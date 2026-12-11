@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 import { useScreenActive } from '@/features/events/features/nearby/hooks/useScreenActive';
 import { watchForegroundPosition } from '@/features/events/features/nearby/lib/watchForegroundPosition';
-import { requestLocationPermission } from '@/features/events/shared/location/lib/eventLocation';
+import { requestLocationPermission } from '@/features/events/shared/features/location/lib/eventLocation';
 import type {
 	ForegroundPosition,
 	PositionState,

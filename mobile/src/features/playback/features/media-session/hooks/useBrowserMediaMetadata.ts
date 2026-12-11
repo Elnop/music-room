@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { largeArtwork } from '@/features/playback/shared/artwork/largeArtwork';
+import { largeArtwork } from '@/features/playback/shared/features/artwork/largeArtwork';
 import {
 	browserMediaSession,
 	browserMetadata,
 } from '@/features/playback/features/media-session/lib/browserMediaSession';
-import type { NowPlayingTrack } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlayingTrack } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function useBrowserMediaMetadata(track: NowPlayingTrack | null): void {
 	const session = browserMediaSession();

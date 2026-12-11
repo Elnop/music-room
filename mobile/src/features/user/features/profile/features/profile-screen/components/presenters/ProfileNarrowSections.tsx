@@ -7,7 +7,7 @@ import type {
 	ProfileActions,
 	ProfileContent,
 } from '@/features/user/features/profile/features/profile-screen/profileScreenTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
 type ProfileNarrowSectionsProps = {
 	user: UserProfile;

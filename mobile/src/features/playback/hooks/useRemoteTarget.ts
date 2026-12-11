@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { useConnectState } from '@/features/playback/shared/player/hooks/useConnectState';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { useConnectState } from '@/features/playback/shared/features/player/hooks/useConnectState';
 import { useRemoteQueue } from '@/features/playback/hooks/useRemoteQueue';
 import { bindControl, bindListening } from '@/features/playback/lib/remoteListening';
 

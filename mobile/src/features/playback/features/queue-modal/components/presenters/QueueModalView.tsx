@@ -1,7 +1,7 @@
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { FullScreenSheet } from '@/features/playback/shared/full-screen-sheet/FullScreenSheet';
-import { AppToast } from '@/shared/theme/components/AppToast';
-import type { TrackActionsSheetComponent } from '@/shared/playback/types/trackActionsSheetTypes';
+import { FullScreenSheet } from '@/features/playback/shared/features/full-screen-sheet/FullScreenSheet';
+import { AppToast } from '@/shared/features/theme/components/AppToast';
+import type { TrackActionsSheetComponent } from '@/shared/features/playback/types/trackActionsSheetTypes';
 import { QueueModalHeader } from '@/features/playback/features/queue-modal/components/presenters/QueueModalHeader';
 import { QueueList } from '@/features/playback/features/queue-modal/components/presenters/QueueList';
 import { useQueueModalStyles } from '@/features/playback/features/queue-modal/hooks/useQueueModalStyles';

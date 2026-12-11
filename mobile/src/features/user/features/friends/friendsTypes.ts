@@ -1,4 +1,4 @@
-import type { FilteredProfile, MusicGenre, UserProfile } from '@/shared/users/userTypes';
+import type { FilteredProfile, MusicGenre, UserProfile } from '@/shared/features/users/userTypes';
 
 export type { FilteredProfile, MusicGenre, UserProfile };
 

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 
 export function useSocketConnection(isAuthenticated: boolean): void {
 	const connect = useSocketState((state) => state.connect);

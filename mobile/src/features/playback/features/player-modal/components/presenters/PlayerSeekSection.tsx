@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { PlayerProgressSlider } from '@/features/playback/shared/seek-bar/components/PlayerProgressSlider';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { PlayerProgressSlider } from '@/features/playback/shared/features/seek-bar/components/PlayerProgressSlider';
 import { createSliderStyles } from '@/features/playback/features/player-modal/lib/createSliderStyles';
 import type { PlayerModalParts } from '@/features/playback/features/player-modal/playerModalTypes';
 

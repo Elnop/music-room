@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native';
-import { IconTile } from '@/shared/theme/components/IconTile';
-import { TitleLines } from '@/shared/theme/components/TitleLines';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { keycap } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { IconTile } from '@/shared/features/theme/components/IconTile';
+import { TitleLines } from '@/shared/features/theme/components/TitleLines';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { keycap } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import AngleRightSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/angle-right-solid.svg';
 
 type ProfileNavigationItemProps = {

@@ -1,8 +1,8 @@
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
-import { useDeletePlaylist } from '@/features/playlists/features/editor/shared/playlist-mutations/hooks/usePlaylistMutations';
-import { confirmPlaylistDelete } from '@/features/playlists/features/editor/shared/delete-confirmation/confirmPlaylistDelete';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { useDeletePlaylist } from '@/features/playlists/features/editor/shared/features/playlist-mutations/hooks/usePlaylistMutations';
+import { confirmPlaylistDelete } from '@/features/playlists/features/editor/shared/features/delete-confirmation/confirmPlaylistDelete';
 import type { PlaylistDetailScreen } from '@/features/playlists/features/editor/features/detail/types/detailScreenTypes';
 
 export function useDeleteFlow(screen: PlaylistDetailScreen): () => void {

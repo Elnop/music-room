@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { formatEventDate } from '@/features/events/shared/event-dates/eventDates';
+import { Text } from '@/shared/features/theme/components/Text';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { formatEventDate } from '@/features/events/shared/features/event-dates/eventDates';
 import { InfoRow } from '@/features/events/features/detail/components/presenters/InfoRow';
 import type { MusicEvent } from '@/features/events/eventTypes';
 import ClockSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/clock-solid.svg';

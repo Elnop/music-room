@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { GenreChip } from '@/shared/theme/components/GenreChip';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { GenreChip } from '@/shared/features/theme/components/GenreChip';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { MusicGenre } from '@/features/user/features/friends/friendsTypes';
 
 type UserProfileGenreChipsProps = {

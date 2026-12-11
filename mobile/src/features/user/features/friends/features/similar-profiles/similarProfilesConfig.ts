@@ -1,4 +1,4 @@
-import { SPACING } from '@/shared/theme/configs/tokensThemeConfig';
+import { SPACING } from '@/shared/features/theme/configs/tokensThemeConfig';
 
 const AVATAR_SIZE = 128;
 

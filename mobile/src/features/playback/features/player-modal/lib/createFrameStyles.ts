@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { PLAYER_DIALOG_WIDTH } from '@/shared/theme/configs/layoutConfig';
+import { PLAYER_DIALOG_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
 import { DIALOG_MAX_HEIGHT } from '@/features/playback/features/player-modal/playerModalConfig';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { ScreenInsets } from '@/features/playback/features/player-modal/playerModalTypes';
 
 export function createFrameStyles(theme: Theme, insets: ScreenInsets) {

@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import CassetteTapeSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/cassette-tape-solid.svg';
 import HomeSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/home-solid.svg';
 import SearchSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/search-solid.svg';

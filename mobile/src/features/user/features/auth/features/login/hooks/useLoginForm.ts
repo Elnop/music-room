@@ -1,15 +1,15 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { ApiError } from '@/shared/backend/lib/ApiError';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showWarning } from '@/shared/theme/lib/toast';
-import { logger } from '@/shared/logging/logger';
-import { loginSchema } from '@/features/user/features/auth/shared/sign-in/authSchemas';
-import type { LoginInput } from '@/features/user/features/auth/shared/sign-in/types/authInputTypes';
+import { ApiError } from '@/shared/features/backend/lib/ApiError';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showWarning } from '@/shared/features/theme/lib/toast';
+import { logger } from '@/shared/features/logging/logger';
+import { loginSchema } from '@/features/user/features/auth/shared/features/sign-in/authSchemas';
+import type { LoginInput } from '@/features/user/features/auth/shared/features/sign-in/types/authInputTypes';
 import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
-import { useLoginMutation } from '@/features/user/features/auth/shared/sign-in/hooks/useSignInMutations';
-import { useFieldBinding } from '@/features/user/features/auth/shared/field-binding/useFieldBinding';
+import { useLoginMutation } from '@/features/user/features/auth/shared/features/sign-in/hooks/useSignInMutations';
+import { useFieldBinding } from '@/features/user/features/auth/shared/features/field-binding/useFieldBinding';
 import { useFocusedErrorToast } from '@/features/user/features/auth/features/login/hooks/useFocusedErrorToast';
 import type {
 	EmailVerificationParams,

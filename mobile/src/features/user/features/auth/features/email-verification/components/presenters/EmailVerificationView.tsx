@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { CodeInput } from '@/features/user/features/auth/shared/code-input/components/CodeInput';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { CodeInput } from '@/features/user/features/auth/shared/features/code-input/components/CodeInput';
 import { EmailVerificationHeader } from '@/features/user/features/auth/features/email-verification/components/presenters/EmailVerificationHeader';
 import { VerifyButton } from '@/features/user/features/auth/features/email-verification/components/presenters/VerifyButton';
 import { ResendCodeLink } from '@/features/user/features/auth/features/email-verification/components/presenters/ResendCodeLink';

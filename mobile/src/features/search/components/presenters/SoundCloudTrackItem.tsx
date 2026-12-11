@@ -1,15 +1,15 @@
 import { View, StyleSheet } from 'react-native';
-import { useContextMenu } from '@/shared/theme/hooks/useContextMenu';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { QueueSwipe } from '@/shared/theme/components/QueueSwipe';
-import { Artwork } from '@/shared/theme/components/Artwork';
-import { TrackActionsButton } from '@/shared/theme/components/TrackActionsButton';
-import { formatDuration } from '@/shared/formatting/formatDuration';
-import { pixelRow } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { useContextMenu } from '@/shared/features/theme/hooks/useContextMenu';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { QueueSwipe } from '@/shared/features/theme/components/QueueSwipe';
+import { Artwork } from '@/shared/features/theme/components/Artwork';
+import { TrackActionsButton } from '@/shared/features/theme/components/TrackActionsButton';
+import { formatDuration } from '@/shared/features/formatting/formatDuration';
+import { pixelRow } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 import { SoundCloudTrackInfo } from '@/features/search/components/presenters/SoundCloudTrackInfo';
 import type { SearchTrackHandlers } from '@/features/search/searchTypes';
 

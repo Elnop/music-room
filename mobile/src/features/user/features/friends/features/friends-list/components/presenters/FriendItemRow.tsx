@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { FriendProfile } from '@/features/user/features/friends/friendsTypes';
 import type { FriendControl } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 import { ControlSwitch } from '@/features/user/features/friends/features/friends-list/components/presenters/ControlSwitch';

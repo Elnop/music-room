@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { PlaylistChoice } from '@/features/events/eventTypes';
 import { FieldLabel } from '@/features/events/features/event-form/components/presenters/FieldLabel';
 import { PlaylistOption } from '@/features/events/features/event-form/components/presenters/PlaylistOption';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type PlaylistSelectorProps = {
 	playlists: PlaylistChoice[];

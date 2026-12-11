@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Keyboard } from 'react-native';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { CODE_LENGTH } from '@/features/user/features/auth/shared/code-input/codeInputConfig';
-import { useVerifyEmailMutation } from '@/features/user/features/auth/shared/sign-in/hooks/useSignInMutations';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { CODE_LENGTH } from '@/features/user/features/auth/shared/features/code-input/codeInputConfig';
+import { useVerifyEmailMutation } from '@/features/user/features/auth/shared/features/sign-in/hooks/useSignInMutations';
 import type { VerificationRequest } from '@/features/user/features/auth/features/email-verification/emailVerificationTypes';
 
 type VerifyCode = {

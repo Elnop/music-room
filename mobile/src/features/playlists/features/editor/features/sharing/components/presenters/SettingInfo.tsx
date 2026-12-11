@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { IconTile } from '@/shared/theme/components/IconTile';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { Text } from '@/shared/theme/components/Text';
+import { IconTile } from '@/shared/features/theme/components/IconTile';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type SettingInfoProps = {
 	icon: PixelIconSource;

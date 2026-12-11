@@ -1,11 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { authStore } from '@/features/user/features/auth/shared/sign-in/authStore';
+import { authStore } from '@/features/user/features/auth/shared/features/sign-in/authStore';
 import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
-import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
-import { logger } from '@/shared/logging/logger';
+import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { logger } from '@/shared/features/logging/logger';
 import { renderWithQuery } from '@test-support/renderWithQuery';
 import { fail, ok } from '@test-support/fetchResponses';
 import { ForgotPasswordContainer } from '@/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer';
@@ -14,16 +14,19 @@ import { noop } from '@test-support/noop';
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/features/user/features/auth/shared/sign-in/lib/googleSignIn', () => ({
+jest.mock('@/features/user/features/auth/shared/features/sign-in/lib/googleSignIn', () => ({
 	signInWithGoogle: jest.fn(),
 }));
-jest.mock('@/features/user/features/auth/shared/sign-in/lib/facebookSignIn', () => ({
+jest.mock('@/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn', () => ({
 	signInWithFacebook: jest.fn(),
 }));
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
-jest.mock('@/shared/theme/lib/toast', () => ({ showError: jest.fn(), showSuccess: jest.fn() }));
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/lib/toast', () => ({
+	showError: jest.fn(),
+	showSuccess: jest.fn(),
+}));
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });

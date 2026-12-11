@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { NameLabel } from '@/shared/theme/components/NameLabel';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { NameLabel } from '@/shared/features/theme/components/NameLabel';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import BracketSquareOutline from '@hackernoon/pixel-icon-library/icons/SVG/regular/bracket-square.svg';
 import CheckBoxSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/check-box-solid.svg';
 

@@ -9,7 +9,7 @@ import type {
 	PlayerHeaderState,
 	ScreenInsets,
 } from '@/features/playback/features/player-modal/playerModalTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type PlayerHeaderProps = {
 	colors: Pick<PlayerColors, 'textSecondary'>;

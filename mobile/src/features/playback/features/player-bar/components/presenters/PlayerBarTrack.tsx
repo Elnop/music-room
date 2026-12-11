@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { Artwork } from '@/shared/theme/components/Artwork';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import { Artwork } from '@/shared/features/theme/components/Artwork';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 import { PlayerBarTrackText } from '@/features/playback/features/player-bar/components/presenters/PlayerBarTrackText';
 import type { PlayerBarPanel } from '@/features/playback/features/player-bar/playerBarTypes';
 

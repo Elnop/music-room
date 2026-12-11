@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import { ProfilePreferencesEmpty } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfilePreferencesEmpty';
-import { ProfileSection } from '@/features/user/shared/profile-section/ProfileSection';
-import { GenreChip } from '@/shared/theme/components/GenreChip';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { MusicGenre } from '@/shared/users/userTypes';
+import { ProfileSection } from '@/features/user/shared/features/profile-section/ProfileSection';
+import { GenreChip } from '@/shared/features/theme/components/GenreChip';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { MusicGenre } from '@/shared/features/users/userTypes';
 
 type ProfilePreferencesSectionProps = {
 	genres: MusicGenre[];

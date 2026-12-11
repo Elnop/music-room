@@ -1,13 +1,13 @@
 import { renderHook } from '@testing-library/react-native';
 import { useConnectionStatus } from '@/features/shell/hooks/useConnectionStatus';
-import type { SocketStatus } from '@/shared/backend/types/socketTypes';
+import type { SocketStatus } from '@/shared/features/backend/types/socketTypes';
 
 let mockNetwork: { isConnected?: boolean; isInternetReachable?: boolean } = {};
 const mockSocketState = { status: 'connected' as SocketStatus, retry: jest.fn() };
 
 jest.mock('expo-network', () => ({ useNetworkState: () => mockNetwork }));
 
-jest.mock('@/shared/backend/hooks/useSocketState', () => ({
+jest.mock('@/shared/features/backend/hooks/useSocketState', () => ({
 	useSocketState: (selector: (state: typeof mockSocketState) => unknown) =>
 		selector(mockSocketState),
 }));

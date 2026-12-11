@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { useCappedField } from '@/shared/theme/hooks/useCappedField';
+import { useCappedField } from '@/shared/features/theme/hooks/useCappedField';
 import { useEventPlace } from '@/features/events/features/event-form/hooks/useEventPlace';
 import { EVENT_LIMITS } from '@/features/events/features/event-form/eventFormConfig';
 import { eventFormSchema } from '@/features/events/features/event-form/eventFormSchemas';

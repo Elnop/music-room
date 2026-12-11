@@ -1,16 +1,16 @@
-import { getPlayerState } from '@/features/playback/shared/player/lib/getPlayerState';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import { selectQueue } from '@/features/playback/shared/player/lib/queueSelectors';
-import { estimatePositionMs } from '@/features/playback/shared/player/lib/estimatePositionMs';
-import { hashStringToNumber } from '@/features/playback/shared/player/lib/trackToSoundCloud';
-import { toTrackInput } from '@/shared/tracks/lib/toTrackInput';
+import { getPlayerState } from '@/features/playback/shared/features/player/lib/getPlayerState';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import { selectQueue } from '@/features/playback/shared/features/player/lib/queueSelectors';
+import { estimatePositionMs } from '@/features/playback/shared/features/player/lib/estimatePositionMs';
+import { hashStringToNumber } from '@/features/playback/shared/features/player/lib/trackToSoundCloud';
+import { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
 import type {
 	ConnectTarget,
 	RemoteTarget,
-} from '@/features/playback/shared/player/types/queueTypes';
-import type { QueueTrack } from '@/shared/playback/types/queueTypes';
-import type { AddQueueItemBody } from '@/shared/playback/types/playbackTypes';
+} from '@/features/playback/shared/features/player/types/queueTypes';
+import type { QueueTrack } from '@/shared/features/playback/types/queueTypes';
+import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
 import type { TransferPlayback } from '@/features/playback/features/control-delegation/features/device-picker/devicePickerTypes';
 
 function fromQueueTrack(track: QueueTrack): AddQueueItemBody {

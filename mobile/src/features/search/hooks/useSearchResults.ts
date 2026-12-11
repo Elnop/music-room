@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { showError } from '@/shared/theme/lib/toast';
+import { showError } from '@/shared/features/theme/lib/toast';
 import { useSoundCloudSearch } from '@/features/search/hooks/useSoundCloudSearch';
 import { useSearchRefresh } from '@/features/search/hooks/useSearchRefresh';
 import type { SearchQueryState, SearchResults } from '@/features/search/searchTypes';

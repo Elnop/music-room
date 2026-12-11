@@ -1,8 +1,8 @@
 import { useShallow } from 'zustand/shallow';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
 import { beaconActions } from '@/features/events/features/detail/beaconStore';
 import { useBeaconState } from '@/features/events/features/detail/hooks/useBeaconState';
-import { isOngoing } from '@/features/events/shared/event-dates/eventDates';
+import { isOngoing } from '@/features/events/shared/features/event-dates/eventDates';
 import type {
 	AdvertiseFailure,
 	BeaconBroadcast,

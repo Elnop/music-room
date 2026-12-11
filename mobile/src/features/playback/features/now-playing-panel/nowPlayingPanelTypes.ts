@@ -1,12 +1,12 @@
-import type { PlayerSheets } from '@/features/playback/shared/full-screen-sheet/playerSheetsTypes';
-import type { NowPlayingTrack } from '@/features/playback/shared/player/types/playerTypes';
-import type { AddQueueItemBody, QueueItem } from '@/shared/playback/types/playbackTypes';
+import type { PlayerSheets } from '@/features/playback/shared/features/full-screen-sheet/playerSheetsTypes';
+import type { NowPlayingTrack } from '@/features/playback/shared/features/player/types/playerTypes';
+import type { AddQueueItemBody, QueueItem } from '@/shared/features/playback/types/playbackTypes';
 import type {
 	TrackActionsSheetComponent,
 	TrackActionsStart,
-} from '@/shared/playback/types/trackActionsSheetTypes';
-import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
-import type { toTrackInput } from '@/shared/tracks/lib/toTrackInput';
+} from '@/shared/features/playback/types/trackActionsSheetTypes';
+import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
+import type { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
 
 export type PanelSheetComponents = PlayerSheets & {
 	TrackActionsSheet: TrackActionsSheetComponent;

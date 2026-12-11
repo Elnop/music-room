@@ -1,7 +1,7 @@
 import { View, StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { UserDeviceWithLicenses } from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { UserDeviceWithLicenses } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 import { DeviceFriendList } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceFriendList';
 import { DeviceHeader } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceHeader';
 import type {

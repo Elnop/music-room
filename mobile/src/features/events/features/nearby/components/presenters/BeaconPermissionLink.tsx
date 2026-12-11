@@ -1,8 +1,8 @@
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { Text } from '@/shared/theme/components/Text';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { Text } from '@/shared/features/theme/components/Text';
 import { createBeaconLineStyles } from '@/features/events/features/nearby/components/presenters/createBeaconLineStyles';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import WifiOutline from '@hackernoon/pixel-icon-library/icons/SVG/regular/wifi.svg';
 
 type BeaconPermissionLinkProps = {

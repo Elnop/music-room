@@ -3,7 +3,7 @@ import {
 	SLIDER_HEIGHT,
 	SLIDER_TIME_OFFSET,
 } from '@/features/playback/features/player-modal/playerModalConfig';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 export function createSliderStyles(theme: Theme) {
 	const styles = StyleSheet.create({

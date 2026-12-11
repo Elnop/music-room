@@ -3,7 +3,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import {
 	useUserMusicPreferences,
 	useUserStats,
-} from '@/features/user/features/profile/shared/profile/hooks/useProfileQueries';
+} from '@/features/user/features/profile/shared/features/profile/hooks/useProfileQueries';
 import { useRefreshing } from '@/features/user/features/profile/features/profile-screen/hooks/useRefreshing';
 
 export function useProfileData() {

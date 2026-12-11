@@ -1,11 +1,11 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { PlayerBarContainer } from '@/features/playback/features/player-bar/components/PlayerBarContainer';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import { nowPlayingPanelStore } from '@/features/playback/shared/panel/nowPlayingPanelStore';
-import { volumeStore } from '@/features/playback/shared/volume/volumeStore';
-import type { PlayerSheets } from '@/features/playback/shared/full-screen-sheet/playerSheetsTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import { nowPlayingPanelStore } from '@/features/playback/shared/features/panel/nowPlayingPanelStore';
+import { volumeStore } from '@/features/playback/shared/features/volume/volumeStore';
+import type { PlayerSheets } from '@/features/playback/shared/features/full-screen-sheet/playerSheetsTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 
 const mockSeekTo = jest.fn();
 const mockPrevious = jest.fn();
@@ -14,22 +14,22 @@ const mockToggle = jest.fn();
 
 let mockNowPlaying: NowPlaying;
 
-jest.mock('@/shared/theme/lib/haptics', () => ({
+jest.mock('@/shared/features/theme/lib/haptics', () => ({
 	hapticTap: jest.fn(),
 	hapticSelection: jest.fn(),
 	hapticSuccess: jest.fn(),
 }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/features/playback/shared/player/hooks/usePlayer', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/usePlayer', () => ({
 	usePlayer: () => ({ player: { volume: 1 }, seekTo: mockSeekTo, loading: false, error: null }),
 }));
 
-jest.mock('@/features/playback/shared/player/hooks/useNowPlaying', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/useNowPlaying', () => ({
 	useNowPlaying: () => mockNowPlaying,
 }));
 

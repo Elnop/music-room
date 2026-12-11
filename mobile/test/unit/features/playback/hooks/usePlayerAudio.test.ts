@@ -2,11 +2,11 @@ import { act, renderHook } from '@testing-library/react-native';
 import type { AlertButton } from 'react-native';
 import { usePlayerAudio } from '@/features/playback/hooks/usePlayerAudio';
 import { useAutoplayPrompt } from '@/features/playback/hooks/useAutoplayPrompt';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
 import { autoplayStore } from '@/features/playback/autoplayStore';
 import { useMusicControlEmitter } from '@/features/playback/features/control-delegation/hooks/useMusicControlEmitter';
-import { showAlert } from '@/shared/alerts/showAlert';
-import type { DeviceCommand } from '@/shared/playback/types/queueTypes';
+import { showAlert } from '@/shared/features/alerts/showAlert';
+import type { DeviceCommand } from '@/shared/features/playback/types/queueTypes';
 import {
 	FakeMediaElement,
 	autoplayRefusal,
@@ -24,7 +24,7 @@ jest.mock('@/features/playback/lib/fetchStreamUrl', () => ({
 	fetchStreamUrl: () =>
 		Promise.resolve({ streamUrl: 'https://cdn/stream.m3u8', expiresAt: Date.now() + 1_800_000 }),
 }));
-jest.mock('@/shared/alerts/showAlert', () => ({ showAlert: jest.fn() }));
+jest.mock('@/shared/features/alerts/showAlert', () => ({ showAlert: jest.fn() }));
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
@@ -32,20 +32,20 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 const mockSocket = { connected: true, on: jest.fn(), off: jest.fn(), emit: jest.fn() };
 const mockSession = { user: { id: 'owner' }, accessToken: 'token', isAuthenticated: true };
 
-jest.mock('@/shared/backend/hooks/useSocketState', () => ({
+jest.mock('@/shared/features/backend/hooks/useSocketState', () => ({
 	useSocketState: (selector: (state: object) => unknown) =>
 		selector({ socket: mockSocket, isConnected: true }),
 }));
-jest.mock('@/shared/backend/hooks/useSession', () => ({
+jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: (selector: (state: object) => unknown) => selector(mockSession),
 }));
-jest.mock('@/shared/backend/lib/authSession', () => ({
+jest.mock('@/shared/features/backend/lib/authSession', () => ({
 	getSession: () => mockSession,
 }));
-jest.mock('@/shared/backend/lib/sessionEnd', () => ({
+jest.mock('@/shared/features/backend/lib/sessionEnd', () => ({
 	onSessionEnd: () => () => undefined,
 }));
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	deviceService: {
 		getDeviceInfo: () =>
 			Promise.resolve({

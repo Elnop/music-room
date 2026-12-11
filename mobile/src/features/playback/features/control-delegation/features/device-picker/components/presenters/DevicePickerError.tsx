@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { keycap } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { keycap } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { DevicePickerCentered } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerCentered';
 
 type DevicePickerErrorProps = {

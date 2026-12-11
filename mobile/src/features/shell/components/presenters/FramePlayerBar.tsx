@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { useSeparatorColor } from '@/shared/theme/hooks/useSeparatorColor';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { Breakpoint } from '@/shared/theme/types/layoutTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { useSeparatorColor } from '@/shared/features/theme/hooks/useSeparatorColor';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { Breakpoint } from '@/shared/features/theme/types/layoutTypes';
 import type { FramePlayerBars } from '@/features/shell/types/frameTypes';
 
 type FramePlayerBarProps = {

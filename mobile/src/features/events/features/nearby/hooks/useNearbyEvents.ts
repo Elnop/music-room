@@ -1,10 +1,10 @@
 import { useEffect, useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { logger } from '@/shared/logging/logger';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { logger } from '@/shared/features/logging/logger';
 import { NEARBY_CLOCK_MS } from '@/features/events/features/nearby/configs/nearbyConfig';
-import { useEvents } from '@/features/events/shared/events/hooks/useEventQueries';
+import { useEvents } from '@/features/events/shared/features/events/hooks/useEventQueries';
 import { useNow } from '@/features/events/features/nearby/hooks/useNow';
 import { useForegroundPosition } from '@/features/events/features/nearby/hooks/useForegroundPosition';
 import { useBeaconScan } from '@/features/events/features/nearby/hooks/useBeaconScan';

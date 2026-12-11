@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
-import { showError } from '@/shared/theme/lib/toast';
-import { useUpdatePlaylist } from '@/features/playlists/features/editor/shared/playlist-mutations/hooks/usePlaylistMutations';
-import { refreshPlaylist } from '@/features/playlists/shared/playlist/lib/playlistCache';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { useUpdatePlaylist } from '@/features/playlists/features/editor/shared/features/playlist-mutations/hooks/usePlaylistMutations';
+import { refreshPlaylist } from '@/features/playlists/shared/features/playlist/lib/playlistCache';
 import { settingFailureMessage } from '@/features/playlists/features/editor/features/sharing/lib/sharingTexts';
-import type { PlaylistInput } from '@/features/playlists/features/editor/shared/playlist-mutations/types/playlistFormTypes';
+import type { PlaylistInput } from '@/features/playlists/features/editor/shared/features/playlist-mutations/types/playlistFormTypes';
 
 export function useSharingUpdate(id: string) {
 	const client = useQueryClient();

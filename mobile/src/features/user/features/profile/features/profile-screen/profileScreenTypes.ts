@@ -1,6 +1,6 @@
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
 import type { UserStats } from '@/features/user/features/profile/profileTypes';
-import type { MusicGenre } from '@/shared/users/userTypes';
+import type { MusicGenre } from '@/shared/features/users/userTypes';
 
 export type ProfileActions = {
 	isLoggingOut: boolean;

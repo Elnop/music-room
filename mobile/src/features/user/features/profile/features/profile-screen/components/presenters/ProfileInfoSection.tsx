@@ -1,7 +1,7 @@
-import { ProfileSection } from '@/features/user/shared/profile-section/ProfileSection';
-import { ProfileInfoRows } from '@/features/user/shared/profile-info-rows/ProfileInfoRows';
-import { memberSinceLabel } from '@/features/user/shared/member-since/memberSinceLabel';
-import type { UserProfile } from '@/shared/users/userTypes';
+import { ProfileSection } from '@/features/user/shared/features/profile-section/ProfileSection';
+import { ProfileInfoRows } from '@/features/user/shared/features/profile-info-rows/ProfileInfoRows';
+import { memberSinceLabel } from '@/features/user/shared/features/member-since/memberSinceLabel';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
 type ProfileInfoSectionProps = {
 	user: UserProfile;

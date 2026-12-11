@@ -3,9 +3,9 @@ import type { AlertButton } from 'react-native';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { EventDetailContainer } from '@/features/events/features/detail/components/EventDetailContainer';
-import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { showInfo, showSuccess } from '@/shared/theme/lib/toast';
-import { logger } from '@/shared/logging/logger';
+import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
+import { showInfo, showSuccess } from '@/shared/features/theme/lib/toast';
+import { logger } from '@/shared/features/logging/logger';
 import type { EventStackParamList } from '@/features/events/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
@@ -22,8 +22,8 @@ import { noop } from '@test-support/noop';
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -32,12 +32,12 @@ jest.mock('@/features/events/features/detail/lib/beaconAdvertiser', () => ({
 	stopEventBeacon: jest.fn(),
 }));
 let mockBroadcastAvailable = true;
-jest.mock('@/shared/platform/platformConfig', () => ({
+jest.mock('@/shared/features/platform/platformConfig', () => ({
 	get BEACON_BROADCAST_AVAILABLE() {
 		return mockBroadcastAvailable;
 	},
 }));
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showSuccess: jest.fn(),
 	showError: jest.fn(),
 	showInfo: jest.fn(),

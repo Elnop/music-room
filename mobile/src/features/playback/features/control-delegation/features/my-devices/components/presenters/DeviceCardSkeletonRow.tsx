@@ -1,8 +1,8 @@
 import { View, StyleSheet } from 'react-native';
-import { SkeletonBlock } from '@/shared/theme/components/Skeleton';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { SkeletonBlock } from '@/shared/features/theme/components/Skeleton';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { friendRowLayout } from '@/features/playback/features/control-delegation/features/my-devices/lib/friendRowLayout';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 function createStyles(theme: Theme) {
 	const styles = StyleSheet.create(friendRowLayout(theme));

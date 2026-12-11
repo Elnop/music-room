@@ -1,7 +1,7 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
-import { useForgotPasswordMutation } from '@/features/user/features/auth/shared/password-reset/usePasswordResetMutations';
+import { useForgotPasswordMutation } from '@/features/user/features/auth/shared/features/password-reset/usePasswordResetMutations';
 import { useEmailField } from '@/features/user/features/auth/features/forgot-password/hooks/useEmailField';
 import type { ForgotPassword } from '@/features/user/features/auth/features/forgot-password/forgotPasswordTypes';
 

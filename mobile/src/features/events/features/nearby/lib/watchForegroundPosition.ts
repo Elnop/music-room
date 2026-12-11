@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { Platform } from 'react-native';
 import * as Location from 'expo-location';
-import { logger } from '@/shared/logging/logger';
+import { logger } from '@/shared/features/logging/logger';
 import type { PositionState } from '@/features/events/features/nearby/nearbyTypes';
 
 type SetPosition = Dispatch<SetStateAction<PositionState>>;

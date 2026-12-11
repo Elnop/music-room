@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { formatDuration } from '@/shared/formatting/formatDuration';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { formatDuration } from '@/shared/features/formatting/formatDuration';
 import { createTrackTableColumns } from '@/features/playlists/features/editor/features/detail/lib/createTrackTableColumns';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { Track } from '@/shared/tracks/types/trackTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { Track } from '@/shared/features/tracks/types/trackTypes';
 
 type TrackTableDetailsProps = {
 	track: Track;

@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { keycap } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { keycap } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { MiniPlayerInfo } from '@/features/playback/features/mini-player/components/presenters/MiniPlayerInfo';
 import { MiniPlayerTransport } from '@/features/playback/features/mini-player/components/presenters/MiniPlayerTransport';
 import type { MiniPlayerData } from '@/features/playback/features/mini-player/miniPlayerTypes';

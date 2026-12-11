@@ -1,8 +1,8 @@
 import { Gesture } from 'react-native-gesture-handler';
 import { runOnJS, withSpring } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
-import { SWIPE_FLICK_VELOCITY } from '@/features/playback/shared/track-swipe/trackSwipeConfig';
-import { trackSwipeDirection } from '@/features/playback/shared/track-swipe/trackSwipeDirection';
+import { SWIPE_FLICK_VELOCITY } from '@/features/playback/shared/features/track-swipe/trackSwipeConfig';
+import { trackSwipeDirection } from '@/features/playback/shared/features/track-swipe/trackSwipeDirection';
 import type { MiniPlayerSwipe } from '@/features/playback/features/mini-player/miniPlayerTypes';
 
 const SWIPE_OPEN_THRESHOLD = 40;

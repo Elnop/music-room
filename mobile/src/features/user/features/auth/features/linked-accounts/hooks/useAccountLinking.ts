@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
-import { isSignInCancelled } from '@/features/user/features/auth/shared/sign-in/lib/isSignInCancelled';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { isSignInCancelled } from '@/features/user/features/auth/shared/features/sign-in/lib/isSignInCancelled';
 import {
 	useLinkProvider,
 	useUnlinkProvider,

@@ -1,6 +1,6 @@
-import type { usePlaybackControls } from '@/features/playback/shared/player/hooks/usePlaybackControls';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
-import type { SeekPosition } from '@/features/playback/shared/seek-bar/seekBarTypes';
+import type { usePlaybackControls } from '@/features/playback/shared/features/player/hooks/usePlaybackControls';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
+import type { SeekPosition } from '@/features/playback/shared/features/seek-bar/seekBarTypes';
 
 export type PlayerBarTransport = Omit<ReturnType<typeof usePlaybackControls>, 'nowPlaying'>;
 

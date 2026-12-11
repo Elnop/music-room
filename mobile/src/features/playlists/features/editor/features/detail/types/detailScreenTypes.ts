@@ -2,8 +2,8 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type {
 	PlaylistStackParamList,
 	PlaylistWithTracks,
-} from '@/features/playlists/shared/playlist/playlistTypes';
-import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
+import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 
 export type DetailNavigation = NativeStackNavigationProp<PlaylistStackParamList, 'PlaylistDetail'>;
 

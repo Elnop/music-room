@@ -1,9 +1,9 @@
 import { View, StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Input } from '@/shared/theme/components/Input';
-import { DEFAULT_BACKEND_URL } from '@/shared/backend/configs/backendUrlConfig';
-import { Text } from '@/shared/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Input } from '@/shared/features/theme/components/Input';
+import { DEFAULT_BACKEND_URL } from '@/shared/features/backend/configs/backendUrlConfig';
+import { Text } from '@/shared/features/theme/components/Text';
 import { BackendUrlActions } from '@/features/shell/components/presenters/BackendUrlActions';
 import type { BackendUrlFieldState } from '@/features/shell/types/backendUrlFieldTypes';
 

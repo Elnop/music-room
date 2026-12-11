@@ -1,8 +1,8 @@
 import { isLocalTarget } from '@/features/playback/lib/isLocalTarget';
 import { isStreamStale } from '@/features/playback/lib/streamPrefetch';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
-import type { PlaybackState } from '@/shared/playback/types/playbackTypes';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
+import type { PlaybackState } from '@/shared/features/playback/types/playbackTypes';
 
 export function syncPlayback(player: AudioPlayer, playbackState: PlaybackState): void {
 	if (!player || !player.isLoaded) return;

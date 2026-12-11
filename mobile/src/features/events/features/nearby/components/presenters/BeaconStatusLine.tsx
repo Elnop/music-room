@@ -1,10 +1,10 @@
 import { View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
 import { createBeaconLineStyles } from '@/features/events/features/nearby/components/presenters/createBeaconLineStyles';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { BeaconScanStatus } from '@/features/events/features/nearby/nearbyTypes';
 import { BeaconPermissionLink } from '@/features/events/features/nearby/components/presenters/BeaconPermissionLink';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 import WifiOutline from '@hackernoon/pixel-icon-library/icons/SVG/regular/wifi.svg';
 import WifiSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/wifi-solid.svg';
 

@@ -1,5 +1,5 @@
 import { View, StyleSheet } from 'react-native';
-import { NameWithHandle } from '@/shared/theme/components/NameWithHandle';
+import { NameWithHandle } from '@/shared/features/theme/components/NameWithHandle';
 
 type SidebarAccountNameProps = {
 	name: string;

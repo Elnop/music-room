@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { MusicGenre } from '@/shared/users/userTypes';
+import type { MusicGenre } from '@/shared/features/users/userTypes';
 import { EVENT_LIMITS } from '@/features/events/features/event-form/eventFormConfig';
 import type { EventGenres } from '@/features/events/features/event-form/types/eventFormTypes';
 

@@ -1,6 +1,6 @@
-import { ApiError } from '@/shared/backend/lib/ApiError';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
+import { ApiError } from '@/shared/features/backend/lib/ApiError';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
 
 export function streamFailureMessage(err: unknown, timedOut: boolean): string {
 	if (timedOut) {

@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { SearchBar } from '@/shared/theme/components/SearchBar';
-import { SkeletonList, TrackRowSkeleton } from '@/shared/theme/components/Skeleton';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { SearchBar } from '@/shared/features/theme/components/SearchBar';
+import { SkeletonList, TrackRowSkeleton } from '@/shared/features/theme/components/Skeleton';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { SearchTracks } from '@/features/playlists/features/editor/features/search-tracks/searchTracksTypes';
 import { SearchTracksResults } from '@/features/playlists/features/editor/features/search-tracks/components/presenters/SearchTracksResults';
 

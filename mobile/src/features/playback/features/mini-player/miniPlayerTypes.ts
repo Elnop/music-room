@@ -3,7 +3,7 @@ import type { PanGesture } from 'react-native-gesture-handler';
 import type {
 	NowPlaying,
 	NowPlayingTrack,
-} from '@/features/playback/shared/player/types/playerTypes';
+} from '@/features/playback/shared/features/player/types/playerTypes';
 
 export type MiniPlayerData = {
 	track: NowPlayingTrack | null;

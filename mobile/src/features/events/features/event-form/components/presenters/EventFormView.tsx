@@ -1,9 +1,9 @@
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import type { ViewStyle } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { Button } from '@/shared/theme/components/Button';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { Button } from '@/shared/features/theme/components/Button';
 import type { EventForm } from '@/features/events/features/event-form/types/eventFormTypes';
-import { createEventScreenStyles } from '@/features/events/shared/event-screen/createEventScreenStyles';
+import { createEventScreenStyles } from '@/features/events/shared/features/event-screen/createEventScreenStyles';
 import { EventChoiceFields } from '@/features/events/features/event-form/components/presenters/EventChoiceFields';
 import { EventTextFields } from '@/features/events/features/event-form/components/presenters/EventTextFields';
 

@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 import type { GenreSelection } from '@/features/user/features/profile/features/music-preferences/musicPreferencesTypes';
-import { GenreChip } from '@/shared/theme/components/GenreChip';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { MUSIC_GENRES } from '@/shared/users/userConfig';
+import { GenreChip } from '@/shared/features/theme/components/GenreChip';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { MUSIC_GENRES } from '@/shared/features/users/userConfig';
 
 type GenreGridProps = {
 	selection: GenreSelection;

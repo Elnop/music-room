@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useAudioPlayerStatus } from '@/features/playback/hooks/useAudioPlayerStatus';
 import { followNativePlaying, isSettled } from '@/features/playback/lib/nativeInterruption';
 import { isLocalTarget } from '@/features/playback/lib/isLocalTarget';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function useAudioInterruption(player: AudioPlayer): void {
 	const status = useAudioPlayerStatus(player);

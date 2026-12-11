@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react-native';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 import { useMediaSession } from '@/features/playback/features/media-session/hooks/useMediaSession.web';
 
 jest.mock('expo-media-control', () => {
@@ -9,10 +9,10 @@ jest.mock('expo-media-control', () => {
 let mockNowPlaying: NowPlaying;
 const mockSeekTo = jest.fn();
 
-jest.mock('@/features/playback/shared/player/hooks/useNowPlaying', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/useNowPlaying', () => ({
 	useNowPlaying: () => mockNowPlaying,
 }));
-jest.mock('@/features/playback/shared/player/hooks/usePlayer', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/usePlayer', () => ({
 	usePlayer: () => ({ seekTo: mockSeekTo }),
 }));
 

@@ -2,8 +2,8 @@ import {
 	APPLE_COMPANY_ID,
 	IBEACON_LENGTH,
 	IBEACON_TYPE,
-} from '@/features/events/shared/beacon/ibeaconConfig';
-import type { IBeaconFrame } from '@/features/events/shared/beacon/ibeaconTypes';
+} from '@/features/events/shared/features/beacon/ibeaconConfig';
+import type { IBeaconFrame } from '@/features/events/shared/features/beacon/ibeaconTypes';
 
 function hex(bytes: number[]) {
 	return bytes.map((byte) => byte.toString(16).padStart(2, '0')).join('');

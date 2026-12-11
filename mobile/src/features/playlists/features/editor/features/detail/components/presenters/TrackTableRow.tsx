@@ -1,13 +1,13 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTableRowPointer } from '@/features/playlists/features/editor/features/detail/hooks/useTableRowPointer';
-import { useSeparatorColor } from '@/shared/theme/hooks/useSeparatorColor';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
+import { useSeparatorColor } from '@/shared/features/theme/hooks/useSeparatorColor';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import { TrackTableButton } from '@/features/playlists/features/editor/features/detail/components/presenters/TrackTableButton';
 import { TrackTableTrailing } from '@/features/playlists/features/editor/features/detail/components/presenters/TrackTableTrailing';
 import { tableRowFrame } from '@/features/playlists/features/editor/features/detail/lib/tableRowFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { Track } from '@/shared/tracks/types/trackTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { Track } from '@/shared/features/tracks/types/trackTypes';
 import type {
 	TrackRowActions,
 	TrackRowState,

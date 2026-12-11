@@ -1,10 +1,10 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
-import type { PlaylistStackParamList } from '@/features/playlists/shared/playlist/playlistTypes';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
+import type { PlaylistStackParamList } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { useSearchTracks } from '@/features/playlists/features/editor/features/search-tracks/hooks/useSearchTracks';
 import { SearchTracksView } from '@/features/playlists/features/editor/features/search-tracks/components/presenters/SearchTracksView';
-import type { TrackActionsSheetComponent } from '@/shared/playback/types/trackActionsSheetTypes';
-import type { PlaybackActions } from '@/shared/playback/types/playbackActionsTypes';
+import type { TrackActionsSheetComponent } from '@/shared/features/playback/types/trackActionsSheetTypes';
+import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
 
 type SearchTracksOrchestratorProps = NativeStackScreenProps<
 	PlaylistStackParamList,

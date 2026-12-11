@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
-import { getBuildLabel } from '@/shared/backend/deviceService';
-import { openExternalUrl } from '@/shared/external-links/openExternalUrl';
-import { showError } from '@/shared/theme/lib/toast';
+import { getBuildLabel } from '@/shared/features/backend/deviceService';
+import { openExternalUrl } from '@/shared/features/external-links/openExternalUrl';
+import { showError } from '@/shared/features/theme/lib/toast';
 import { useFloatingIcons } from '@/features/user/features/auth/features/welcome/useFloatingIcons';
 import { WelcomeView } from '@/features/user/features/auth/features/welcome/components/presenters/WelcomeView';
 

@@ -1,21 +1,21 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { LinkedAccountsContainer } from '@/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer';
 import type { LinkedProvider } from '@/features/user/features/auth/authTypes';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
 import { noop } from '@test-support/noop';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showError: jest.fn(),
 	showSuccess: jest.fn(),
 }));
@@ -54,7 +54,7 @@ jest.mock(
 	}),
 );
 
-jest.mock('@/features/user/features/auth/shared/sign-in/hooks/useProviderButtons', () => ({
+jest.mock('@/features/user/features/auth/shared/features/sign-in/hooks/useProviderButtons', () => ({
 	useProviderButtons: (onCredential: () => void) => {
 		mockGoogleCredential = onCredential;
 		return mockGoogleButton;

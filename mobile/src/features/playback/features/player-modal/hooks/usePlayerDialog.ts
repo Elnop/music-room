@@ -1,4 +1,4 @@
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
 import { isPlayerDialog } from '@/features/playback/features/player-modal/lib/playerLayout';
 
 export function usePlayerDialog(isModalOpen: boolean) {

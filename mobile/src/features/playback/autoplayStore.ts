@@ -1,5 +1,5 @@
 import { createStore } from 'zustand';
-import type { AutoplayState } from '@/features/playback/shared/player/types/playerTypes';
+import type { AutoplayState } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export const autoplayStore = createStore<AutoplayState>((set) => ({
 	blocked: false,

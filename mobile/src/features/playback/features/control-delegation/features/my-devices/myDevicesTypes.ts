@@ -1,7 +1,7 @@
 import type {
 	FriendUserSummary,
 	UserDeviceWithLicenses,
-} from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+} from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 
 export type MyDevicesData = {
 	devices: UserDeviceWithLicenses[];

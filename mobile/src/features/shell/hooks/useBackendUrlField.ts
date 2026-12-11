@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import { showSuccess } from '@/shared/theme/lib/toast';
-import { getBackendUrl, resetBackendUrl, setBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { onBackendUrlChange } from '@/shared/backend/lib/backendUrlListeners';
+import { showSuccess } from '@/shared/features/theme/lib/toast';
+import {
+	getBackendUrl,
+	resetBackendUrl,
+	setBackendUrl,
+} from '@/shared/features/backend/lib/backendUrl';
+import { onBackendUrlChange } from '@/shared/features/backend/lib/backendUrlListeners';
 import type { BackendUrlFieldState } from '@/features/shell/types/backendUrlFieldTypes';
 
 type SetField = Dispatch<SetStateAction<BackendUrlFieldState>>;

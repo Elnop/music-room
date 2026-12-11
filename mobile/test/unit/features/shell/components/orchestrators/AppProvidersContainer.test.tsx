@@ -16,7 +16,7 @@ jest.mock('react-native-gesture-handler', () => ({
 jest.mock('react-native-safe-area-context', () => ({
 	SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children,
 }));
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
 describe('AppProvidersContainer', () => {
 	it('gives its children the query client and the theme', () => {

@@ -2,37 +2,37 @@ import { Alert } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PrivacySettingsContainer } from '@/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer';
-import { privacyApi } from '@/features/user/features/profile/shared/profile/lib/privacyApi';
-import { showError } from '@/shared/theme/lib/toast';
+import { privacyApi } from '@/features/user/features/profile/shared/features/profile/lib/privacyApi';
+import { showError } from '@/shared/features/theme/lib/toast';
 import { noop } from '@test-support/noop';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/shared/backend/hooks/useSession', () => ({
+jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: () => true,
 }));
-jest.mock('@/shared/backend/lib/authSession', () => ({
+jest.mock('@/shared/features/backend/lib/authSession', () => ({
 	getSession: () => ({ isAuthenticated: true, accessToken: 'token' }),
 }));
 
-jest.mock('@/shared/backend/lib/apiErrorMessage', () => ({
+jest.mock('@/shared/features/backend/lib/apiErrorMessage', () => ({
 	apiErrorMessage: (_error: unknown, fallback: string) => fallback,
 }));
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showError: jest.fn(),
 }));
 
-jest.mock('@/features/user/features/profile/shared/profile/lib/privacyApi', () => ({
+jest.mock('@/features/user/features/profile/shared/features/profile/lib/privacyApi', () => ({
 	privacyApi: {
 		getPrivacySettings: jest.fn(),
 		updatePrivacySettings: jest.fn(),

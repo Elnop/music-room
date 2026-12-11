@@ -1,14 +1,14 @@
 import { StyleSheet } from 'react-native';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { Artwork } from '@/shared/theme/components/Artwork';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { formatDuration } from '@/shared/formatting/formatDuration';
-import { TrackPlayingIndicator } from '@/shared/theme/components/TrackPlayingIndicator';
-import { TrackRowInfo } from '@/shared/theme/components/TrackRowInfo';
-import type { QueueItem } from '@/features/playback/shared/player/types/queueTypes';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { Artwork } from '@/shared/features/theme/components/Artwork';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { formatDuration } from '@/shared/features/formatting/formatDuration';
+import { TrackPlayingIndicator } from '@/shared/features/theme/components/TrackPlayingIndicator';
+import { TrackRowInfo } from '@/shared/features/theme/components/TrackRowInfo';
+import type { QueueItem } from '@/features/playback/shared/features/player/types/queueTypes';
 import type { QueueRowActions } from '@/features/playback/features/queue-modal/queueModalTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type QueueRowMainProps = {
 	item: QueueItem;

@@ -1,14 +1,14 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { testPlayback } from '@test-support/testPlaybackConfig';
-import { showInfo } from '@/shared/theme/lib/toast';
+import { showInfo } from '@/shared/features/theme/lib/toast';
 import { PlayPlaylistButton } from '@/features/playlists/features/editor/features/detail/components/presenters/PlayPlaylistButton';
 import { usePlayPlaylist } from '@/features/playlists/features/editor/features/detail/hooks/usePlayPlaylist';
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
-jest.mock('@/shared/theme/lib/toast', () => ({ showInfo: jest.fn() }));
+jest.mock('@/shared/features/theme/lib/toast', () => ({ showInfo: jest.fn() }));
 
 const { playPlaylist, pause, resume } = testPlayback;
 function setState(state: 'playing' | 'paused' | 'loading' | null) {

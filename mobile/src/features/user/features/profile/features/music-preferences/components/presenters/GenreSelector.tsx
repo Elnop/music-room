@@ -2,10 +2,10 @@ import { StyleSheet, View } from 'react-native';
 import { GenreGrid } from '@/features/user/features/profile/features/music-preferences/components/presenters/GenreGrid';
 import { GenreSelectorIntro } from '@/features/user/features/profile/features/music-preferences/components/presenters/GenreSelectorIntro';
 import type { GenreSelection } from '@/features/user/features/profile/features/music-preferences/musicPreferencesTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { MAX_GENRES } from '@/shared/users/userConfig';
-import { Text } from '@/shared/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { MAX_GENRES } from '@/shared/features/users/userConfig';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type GenreSelectorProps = {
 	selection: GenreSelection;

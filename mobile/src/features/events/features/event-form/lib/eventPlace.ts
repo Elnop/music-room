@@ -1,10 +1,10 @@
-import { logger } from '@/shared/logging/logger';
-import { showError } from '@/shared/theme/lib/toast';
+import { logger } from '@/shared/features/logging/logger';
+import { showError } from '@/shared/features/theme/lib/toast';
 import {
 	currentPlace,
 	requestLocationPermission,
-} from '@/features/events/shared/location/lib/eventLocation';
-import { geocodeAddress } from '@/features/events/shared/location/lib/geocoder';
+} from '@/features/events/shared/features/location/lib/eventLocation';
+import { geocodeAddress } from '@/features/events/shared/features/location/lib/geocoder';
 import { GEOCODER_NEEDS_LOCATION_PERMISSION } from '@/features/events/features/event-form/eventFormConfig';
 import type { Located } from '@/features/events/features/event-form/types/eventFormTypes';
 import type { Coordinates } from '@/features/events/eventTypes';

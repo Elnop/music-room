@@ -1,6 +1,6 @@
-import { usePlayer } from '@/features/playback/shared/player/hooks/usePlayer';
-import { usePlaybackControls } from '@/features/playback/shared/player/hooks/usePlaybackControls';
-import { largeArtwork } from '@/features/playback/shared/artwork/largeArtwork';
+import { usePlayer } from '@/features/playback/shared/features/player/hooks/usePlayer';
+import { usePlaybackControls } from '@/features/playback/shared/features/player/hooks/usePlaybackControls';
+import { largeArtwork } from '@/features/playback/shared/features/artwork/largeArtwork';
 import { useModalOpen } from '@/features/playback/features/player-modal/hooks/useModalOpen';
 import { usePlayerColors } from '@/features/playback/features/player-modal/hooks/usePlayerColors';
 import { usePlayerSheets } from '@/features/playback/features/player-modal/hooks/usePlayerSheets';

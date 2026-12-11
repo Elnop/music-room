@@ -1,8 +1,8 @@
 import { View, StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Button } from '@/shared/theme/components/Button';
-import { DEFAULT_BACKEND_URL } from '@/shared/backend/configs/backendUrlConfig';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Button } from '@/shared/features/theme/components/Button';
+import { DEFAULT_BACKEND_URL } from '@/shared/features/backend/configs/backendUrlConfig';
 import type { BackendUrlFieldState } from '@/features/shell/types/backendUrlFieldTypes';
 
 type BackendUrlActionsProps = {

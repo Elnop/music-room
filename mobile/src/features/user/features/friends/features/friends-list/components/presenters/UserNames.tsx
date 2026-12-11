@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { UserNameLines } from '@/shared/theme/components/UserNameLines';
+import { UserNameLines } from '@/shared/features/theme/components/UserNameLines';
 import type { FriendProfile } from '@/features/user/features/friends/friendsTypes';
 
 type UserNamesProps = {

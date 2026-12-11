@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { ThemedSwitch } from '@/shared/theme/components/ThemedSwitch';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { ThemedSwitch } from '@/shared/features/theme/components/ThemedSwitch';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { ToggleCardText } from '@/features/playlists/features/editor/features/playlist-form/components/presenters/ToggleCardText';
 
 type ToggleCardProps = {

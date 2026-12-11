@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { forgetPlaylist } from '@/features/playlists/features/editor/shared/playlist-mutations/lib/playlistCacheEdits';
+import { forgetPlaylist } from '@/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistCacheEdits';
 import type { DetailNavigation } from '@/features/playlists/features/editor/features/detail/types/detailScreenTypes';
 
 export function useLeavePlaylist(navigation: DetailNavigation, id: string) {

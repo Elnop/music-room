@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 import { useInsetStyles } from '@/features/playback/features/player-modal/hooks/useInsetStyles';
 import { textColor } from '@/features/playback/features/player-modal/lib/dynamicStyles';
 import {
@@ -7,7 +7,7 @@ import {
 	LOADING_INSET,
 } from '@/features/playback/features/player-modal/playerModalConfig';
 import type { ScreenInsets } from '@/features/playback/features/player-modal/playerModalTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type PlayerLoadingNoticeProps = {
 	color: string;

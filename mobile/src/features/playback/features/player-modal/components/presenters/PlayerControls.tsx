@@ -1,5 +1,5 @@
-import { TransportRow } from '@/features/playback/shared/transport-row/TransportRow';
-import { KeyButton } from '@/shared/theme/components/KeyButton';
+import { TransportRow } from '@/features/playback/shared/features/transport-row/TransportRow';
+import { KeyButton } from '@/shared/features/theme/components/KeyButton';
 import { PlayerPlayKey } from '@/features/playback/features/player-modal/components/presenters/PlayerPlayKey';
 import type {
 	PlayerTransportActions,

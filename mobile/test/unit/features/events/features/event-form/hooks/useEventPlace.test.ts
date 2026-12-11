@@ -1,11 +1,11 @@
 import { act, renderHook } from '@testing-library/react-native';
 import * as Location from 'expo-location';
-import { showError } from '@/shared/theme/lib/toast';
-import { logger } from '@/shared/logging/logger';
-import { geocode } from '@/features/events/shared/location/lib/geocode';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { logger } from '@/shared/features/logging/logger';
+import { geocode } from '@/features/events/shared/features/location/lib/geocode';
 import { useEventPlace } from '@/features/events/features/event-form/hooks/useEventPlace';
 
-jest.mock('@/shared/theme/lib/toast', () => ({ showError: jest.fn() }));
+jest.mock('@/shared/features/theme/lib/toast', () => ({ showError: jest.fn() }));
 jest.mock('expo-location', () => ({
 	Accuracy: { Balanced: 3 },
 	requestForegroundPermissionsAsync: jest.fn(),
@@ -13,9 +13,9 @@ jest.mock('expo-location', () => ({
 	reverseGeocodeAsync: jest.fn(),
 	geocodeAsync: jest.fn(),
 }));
-jest.mock('@/features/events/shared/location/lib/geocode', () => ({ geocode: jest.fn() }));
-jest.mock('@/features/events/shared/location/lib/geocoder', () =>
-	jest.requireActual('@/features/events/shared/location/lib/geocoder.web'),
+jest.mock('@/features/events/shared/features/location/lib/geocode', () => ({ geocode: jest.fn() }));
+jest.mock('@/features/events/shared/features/location/lib/geocoder', () =>
+	jest.requireActual('@/features/events/shared/features/location/lib/geocoder.web'),
 );
 jest.mock('@/features/events/features/event-form/eventFormConfig', () => ({
 	...jest.requireActual('@/features/events/features/event-form/eventFormConfig'),

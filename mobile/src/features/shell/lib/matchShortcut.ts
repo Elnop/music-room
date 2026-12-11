@@ -2,7 +2,7 @@ import type {
 	KeyboardShortcut,
 	ShortcutKeyEvent,
 	ShortcutTarget,
-} from '@/shared/keyboard-shortcuts/keyboardShortcutTypes';
+} from '@/shared/features/keyboard-shortcuts/keyboardShortcutTypes';
 
 const TEXT_FIELDS = ['INPUT', 'TEXTAREA', 'SELECT'];
 

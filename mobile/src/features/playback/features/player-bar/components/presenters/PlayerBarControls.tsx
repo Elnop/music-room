@@ -1,5 +1,5 @@
-import { TransportRow } from '@/features/playback/shared/transport-row/TransportRow';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import { TransportRow } from '@/features/playback/shared/features/transport-row/TransportRow';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 import { PlayerBarButton } from '@/features/playback/features/player-bar/components/presenters/PlayerBarButton';
 import { PlayerBarPlayButton } from '@/features/playback/features/player-bar/components/presenters/PlayerBarPlayButton';
 import type { PlayerBarTransport } from '@/features/playback/features/player-bar/playerBarTypes';

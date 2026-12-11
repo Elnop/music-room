@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import { logger } from '@/shared/logging/logger';
-import { useFollowMutation } from '@/features/user/features/friends/shared/follows/hooks/useFriendsMutations';
+import { logger } from '@/shared/features/logging/logger';
+import { useFollowMutation } from '@/features/user/features/friends/shared/features/follows/hooks/useFriendsMutations';
 import type { FollowStatus } from '@/features/user/features/friends/friendsTypes';
 import type { ProfileFollow } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 

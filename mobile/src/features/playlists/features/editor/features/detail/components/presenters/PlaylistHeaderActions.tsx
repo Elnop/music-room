@@ -1,12 +1,12 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { KeyButton } from '@/shared/theme/components/KeyButton';
-import { ShareLinkButton } from '@/shared/theme/components/ShareLinkButton';
-import { Text } from '@/shared/theme/components/Text';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { playlistLink } from '@/shared/share-links/shareLinks';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import { KeyButton } from '@/shared/features/theme/components/KeyButton';
+import { ShareLinkButton } from '@/shared/features/theme/components/ShareLinkButton';
+import { Text } from '@/shared/features/theme/components/Text';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { playlistLink } from '@/shared/features/share-links/shareLinks';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import type { headerFacts } from '@/features/playlists/features/editor/features/detail/lib/headerFacts';
 import PlusSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/plus-solid.svg';
 

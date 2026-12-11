@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import { BREAKPOINTS, PLAYER_DIALOG_WIDTH } from '@/shared/theme/configs/layoutConfig';
+import { BREAKPOINTS, PLAYER_DIALOG_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
 import { ARTWORK_GAP } from '@/features/playback/features/player-modal/playerModalConfig';
 
 export function isPlayerDialog(windowWidth: number): boolean {

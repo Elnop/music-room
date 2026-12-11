@@ -1,6 +1,6 @@
-import { musicControlApi } from '@/features/playback/features/control-delegation/shared/delegation/musicControlApi';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
+import { musicControlApi } from '@/features/playback/features/control-delegation/shared/features/delegation/musicControlApi';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 
 export async function saveDeviceName(deviceId: string, name: string | null): Promise<boolean> {
 	try {

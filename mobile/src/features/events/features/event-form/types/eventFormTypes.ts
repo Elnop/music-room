@@ -1,7 +1,7 @@
 import type { z } from 'zod';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { CappedField } from '@/shared/theme/types/cappedFieldTypes';
-import type { MusicGenre } from '@/shared/users/userTypes';
+import type { CappedField } from '@/shared/features/theme/types/cappedFieldTypes';
+import type { MusicGenre } from '@/shared/features/users/userTypes';
 import type { eventFormSchema } from '@/features/events/features/event-form/eventFormSchemas';
 import type {
 	Coordinates,

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showError } from '@/shared/theme/lib/toast';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showError } from '@/shared/features/theme/lib/toast';
 
 type LoadState = {
 	error: Error | null;

@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react-native';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
 import { jsKeepAlive } from '@/features/playback/lib/jsKeepAlive';
 import { useBackgroundKeepAlive } from '@/features/playback/hooks/useBackgroundKeepAlive';
 

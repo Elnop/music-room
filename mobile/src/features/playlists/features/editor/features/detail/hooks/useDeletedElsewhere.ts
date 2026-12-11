@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import type { RefObject } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { showInfo } from '@/shared/theme/lib/toast';
-import { forgetPlaylist } from '@/features/playlists/features/editor/shared/playlist-mutations/lib/playlistCacheEdits';
+import { showInfo } from '@/shared/features/theme/lib/toast';
+import { forgetPlaylist } from '@/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistCacheEdits';
 import { usePlaylistRoom } from '@/features/playlists/features/editor/features/detail/hooks/usePlaylistRoom';
 import type { DetailNavigation } from '@/features/playlists/features/editor/features/detail/types/detailScreenTypes';
 

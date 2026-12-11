@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { Artwork } from '@/shared/theme/components/Artwork';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { pixelFrame } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { NowPlayingTrack } from '@/features/playback/shared/player/types/playerTypes';
+import { Artwork } from '@/shared/features/theme/components/Artwork';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { pixelFrame } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { NowPlayingTrack } from '@/features/playback/shared/features/player/types/playerTypes';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
 
 type MiniPlayerArtworkProps = {

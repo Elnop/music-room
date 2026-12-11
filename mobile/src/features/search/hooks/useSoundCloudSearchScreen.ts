@@ -1,5 +1,5 @@
-import type { PlaybackActions } from '@/shared/playback/types/playbackActionsTypes';
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
+import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import { useSearchInputFocus } from '@/features/search/hooks/useSearchInputFocus';
 import { useSearchQuery } from '@/features/search/hooks/useSearchQuery';
 import { useSearchResults } from '@/features/search/hooks/useSearchResults';

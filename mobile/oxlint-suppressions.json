@@ -1,3012 +1,3447 @@
 {
-	"src/app/App.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/app/AppNavigator.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/app/AppOverlays.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/app/AppTabs.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/app/AuthNavigator.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/app/QueueSheet.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/app/RootNavigator.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/app/TrackActionsSheet.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/app/screens/HomeScreen.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/app/screens/LibraryScreen.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/app/screens/PlaylistDetailScreen.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/app/screens/SearchTracksScreen.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/app/screens/SettingsScreen.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/app/screens/UserProfileScreen.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/app/screens/WelcomeScreen.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/app/stacks/FriendsStack.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/app/stacks/PlaylistsStack.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/app/stacks/ProfileStack.tsx": {
-		"line-width/max-len": {
-			"count": 6
-		}
-	},
-	"test/unit/features/events/features/detail/components/EventDetailContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/detail/components/EventDetailContainer.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/detail/components/presenters/BeaconCard.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/detail/components/presenters/BeaconUnavailableCard.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/detail/components/presenters/EventDetailFallback.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/detail/components/presenters/EventDetailView.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/events/features/detail/components/presenters/EventOrganizerActions.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/events/features/detail/lib/beaconAdvertiser.android.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/detail/lib/beaconAdvertiser.android.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/events/features/event-form/components/EventFormContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/event-form/components/EventFormContainer.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/event-form/components/presenters/EventChoiceFields.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/events/features/event-form/components/presenters/EventFormView.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/events/features/event-form/components/presenters/EventTextFields.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/event-form/components/presenters/PlaylistOption.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/event-form/components/presenters/PlaylistSelector.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/event-form/hooks/useSaveEvent.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/event-form/lib/eventPlace.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/events/features/nearby/components/NearbyEventsContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/nearby/components/NearbyEventsContainer.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/nearby/components/presenters/BeaconPermissionLink.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/nearby/components/presenters/BeaconStatusLine.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/events/features/nearby/components/presenters/NearbyEventsSection.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/nearby/components/presenters/RadarBlip.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/nearby/hooks/useForegroundPosition.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/nearby/hooks/useNearbyEvents.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/events/features/nearby/lib/nearbyNotice.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/legal/privacyPolicyContent.ts": {
-		"line-width/max-len": {
-			"count": 14
-		}
-	},
-	"src/features/playback/components/PlayerProvider.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/components/PlaylistPlaybackContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/FriendListeningContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerBody.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerError.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerHeader.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerList.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerSheetView.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/components/presenters/DeviceRow.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/components/presenters/DeviceRowLabel.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/components/presenters/PickerFriendDevices.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/devicePickerTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/hooks/useDeviceList.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/hooks/useDevicePicker.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/hooks/usePickTransfer.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/lib/currentPlayback.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/lib/loadDevices.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/lib/pickerSections.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/lib/transferTarget.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/device-picker/lib/transferTo.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/playback/features/control-delegation/features/my-devices/components/orchestrators/RenameDeviceModalContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/orchestrators/RenameDeviceModalContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCard.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCardList.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCardSkeleton.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCardSkeletonRow.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceFriendList.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceFriendRow.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceHeader.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceHeaderText.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesErrorView.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesList.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesLoadingView.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesView.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/RenameDeviceActions.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/RenameDeviceForm.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/components/presenters/RenameDeviceModalView.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/hooks/useLicenseToggle.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/hooks/useMyDevicesScreen.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/hooks/useRenameDevice.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/hooks/useRenameDeviceForm.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/lib/deviceFormatters.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/lib/fetchMyDevices.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/lib/loadMyDevices.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/lib/myDevicesModel.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/lib/requestLicense.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/features/my-devices/lib/saveDeviceName.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/hooks/useControlCommands.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/hooks/useControlErrors.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/hooks/useControllableDevices.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/control-delegation/hooks/useControllableIds.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playback/features/control-delegation/hooks/useFriendListening.test.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/control-delegation/hooks/useFriendListening.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/control-delegation/hooks/useListeningStatuses.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/hooks/useMusicControlEmitter.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/lib/controlEventHandlers.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/lib/fetchControllable.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/lib/friendDevices.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/lib/handleControlCommand.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/lib/listeningHandlers.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/lib/subscribeListening.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/control-delegation/lib/watchListeningStatus.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/features/control-delegation/shared/delegation/musicControlApi.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/control-delegation/shared/delegation/musicControlApi.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/features/media-session/MediaSessionBridgeContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/media-session/hooks/useBrowserMediaHandlers.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/media-session/hooks/useBrowserPlaybackState.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/media-session/hooks/useMediaSession.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"test/unit/features/playback/features/media-session/hooks/useMediaSession.web.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/media-session/hooks/useMediaSession.web.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.gestures.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/mini-player/components/MiniPlayerContainer.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/mini-player/components/presenters/MiniPlayerInfo.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/mini-player/components/presenters/MiniPlayerRemoteLine.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/mini-player/components/presenters/MiniPlayerTransport.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/mini-player/components/presenters/MiniPlayerView.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/mini-player/hooks/useMiniPlayer.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/mini-player/hooks/useMiniPlayerSwipe.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/now-playing-panel/components/presenters/NowPlayingPanelView.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/now-playing-panel/components/presenters/PanelBody.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/now-playing-panel/components/presenters/PanelDeviceCard.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/now-playing-panel/components/presenters/PanelDeviceIcon.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/now-playing-panel/components/presenters/PanelTrackActions.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/now-playing-panel/components/presenters/PanelTrackDetails.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/now-playing-panel/components/presenters/UpNextRow.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/now-playing-panel/components/presenters/UpNextSection.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/now-playing-panel/hooks/useNowPlayingPanel.ts": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playback/features/now-playing-panel/hooks/usePanelArtwork.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/features/now-playing-panel/hooks/usePanelFocus.web.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/now-playing-panel/hooks/usePanelNavigation.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/now-playing-panel/hooks/usePanelUpNext.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/features/player-bar/components/PlayerBarContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-bar/components/PlayerBarContainer.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-bar/components/presenters/PlayerBarActions.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/player-bar/components/presenters/PlayerBarButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-bar/components/presenters/PlayerBarControls.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/player-bar/components/presenters/PlayerBarPlayButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-bar/components/presenters/PlayerBarProgress.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/player-bar/components/presenters/PlayerBarTrack.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-bar/components/presenters/PlayerBarView.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/player-bar/components/presenters/PlayerBarVolumeControl.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/player-bar/hooks/usePlayerBar.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/player-bar/playerBarTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerArtworkCarousel.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerBottomBar.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerCarouselCaption.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerCarouselEmpty.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerCarouselSlot.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerCloseKey.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerControls.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerDeviceKey.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerHeader.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerModalBody.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerModalPanel.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerModalView.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerPlayKey.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerSeekSection.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/player-modal/components/presenters/PlayerTrackError.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/hooks/useArtworkCarousel.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/lib/carouselView.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/features/player-modal/lib/displayedQueueIndex.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/lib/playerTransport.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/player-modal/playerModalTypes.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playback/features/queue-modal/components/QueueModalContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/queue-modal/components/QueueModalContainer.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/queue-modal/components/presenters/QueueCurrentSection.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/queue-modal/components/presenters/QueueItemRow.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/queue-modal/components/presenters/QueueList.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playback/features/queue-modal/components/presenters/QueueListEmpty.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/features/queue-modal/components/presenters/QueueModalHeader.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playback/features/queue-modal/components/presenters/QueueModalView.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playback/features/queue-modal/hooks/useQueueModal.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playback/hooks/useLastTrackPersistence.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playback/hooks/usePlayerAudio.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/lib/attachStream.ts": {
-		"import/no-named-as-default-member": {
-			"count": 1
-		}
-	},
-	"src/features/playback/lib/remoteListening.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playback/shared/player/stores/playerStore.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/browse/features/home/components/HomeContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/HomeContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/FriendCardSkeleton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/FriendPlaylistCard.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/FriendPlaylistCarousel.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/FriendsPlaylistsSection.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/HomeSection.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/HomeSkeleton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/HomeSkeletonHeader.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/HomeView.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/PublicPlaylistsBody.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/browse/features/home/components/presenters/PublicPlaylistsSection.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/browse/features/home/hooks/useHomeQueries.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/browse/features/home/hooks/useHomeScreen.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playlists/features/browse/features/library/components/LibraryContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/browse/features/library/components/LibraryContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/browse/features/library/components/presenters/LibraryView.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playlists/features/browse/features/library/components/presenters/OwnedPlaylistsSection.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/browse/features/library/components/presenters/SharedPlaylistsSection.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/browse/features/library/useLibraryScreen.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/browse/shared/playlist-grid/components/PlaylistCassette.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/browse/shared/playlist-grid/components/PlaylistCassetteMeta.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/browse/shared/playlist-grid/components/PlaylistGrid.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playlists/features/browse/shared/playlist-grid/components/PlaylistGridCard.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/browse/shared/playlist-grid/components/PlaylistGridCard.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/browse/shared/playlist-grid/components/RefreshableScroll.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/card-menu/cardMenuTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/card-menu/hooks/useCardMenuDelete.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/card-menu/hooks/useCardMenuSelection.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/card-menu/hooks/usePlaylistCardMenu.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.tsx": {
-		"line-width/max-len": {
-			"count": 7
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/DetailFallback.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/DetailHeader.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/DetailHeaderButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/DetailListHeader.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/DetailSkeleton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/DetailTrackItem.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/DetailTrackList.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/LoadFailure.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/detail/components/presenters/PlayPlaylistButton.test.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/PlayPlaylistButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/PlaylistByline.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/PlaylistDetailBody.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/PlaylistDetailView.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeader.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeader.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeaderActions.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/PlaylistPeople.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/PlaylistWideDetails.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/PlaylistWideHeader.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackPhoneButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackPhoneRow.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackPositionCell.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackPositionMark.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackTableButton.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackTableDetails.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackTableHeader.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/detail/components/presenters/TrackTableRow.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackTableRow.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackTableTrailing.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/components/presenters/TrackTitleCell.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/detail/hooks/useAnchoredPress.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useCoverGradient.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useDeleteFlow.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useDeletedElsewhere.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useDeletedPlaylist.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useDetailHeader.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useHeaderSheetButton.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useLeavePlaylist.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useOwnerActions.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/usePendingMovesState.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/usePlayPlaylist.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/usePlaylistDetailPage.ts": {
-		"line-width/max-len": {
-			"count": 8
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/usePlaylistDetailScreen.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/usePlaylistRoom.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/usePlaylistTracks.ts": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useTrackDelete.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/hooks/useTrackReorder.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/lib/loadFailure.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/lib/ownerMenu.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/detail/playlistSocketConfig.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/playlistSocketConfig.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/detail/types/detailPageTypes.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistFormFields.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistFormView.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistSettingsToggles.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistTextFields.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/components/presenters/ToggleCard.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/hooks/usePlaylistForm.ts": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/hooks/usePlaylistSettings.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/hooks/useSubmitPlaylist.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/playlistFormTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/playlist-form/playlistSubmit.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/components/presenters/AddableTrackItem.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/components/presenters/AddableTrackRow.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/components/presenters/SearchTracksResults.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/components/presenters/SearchTracksView.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/hooks/useAddedUris.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/hooks/usePlaylistAdds.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/hooks/useResultActions.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/hooks/useSearchTracks.ts": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/hooks/useTrackResults.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/search-tracks/lib/searchTracks.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/lib/sendAdd.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/search-tracks/searchTracksTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/MembersList.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/MembersSection.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/OpenPlaylistInfo.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/SettingRow.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/SettingsSection.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/SharingBody.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/SharingHeader.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/SharingSearch.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/SharingView.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/SwipeableUserItem.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/UserResultRow.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/UserResults.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/components/presenters/UserResultsList.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/hooks/useMembersQuery.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/hooks/usePlaylistSharing.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/hooks/useSharingMembers.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/hooks/useSharingSettings.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/hooks/useSharingUpdate.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/hooks/useUserSearch.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/lib/memberEdits.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/lib/sharingMode.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/lib/sharingTexts.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/sharing/sharingTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/components/presenters/NewPlaylistForm.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/components/presenters/PlaylistPicker.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/components/presenters/PlaylistPickerList.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/components/presenters/PlaylistPickerRows.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionRows.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionsBody.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionsView.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/hooks/useDraftState.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/hooks/useEditablePlaylists.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/hooks/useNewPlaylistContext.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/hooks/useNewPlaylistFromTrack.ts": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/hooks/useTrackActions.ts": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/hooks/useTrackRunners.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/lib/submitNewPlaylist.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/lib/trackActionsHeading.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/features/track-actions/lib/trackTasks.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/shared/action-sheet/components/ActionSheet.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/action-sheet/components/ActionSheet.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/shared/action-sheet/components/ActionSheetBackdrop.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/shared/action-sheet/components/ActionSheetHeader.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/action-sheet/components/ActionSheetPanel.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/action-sheet/components/ActionSheetRow.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/action-sheet/components/AnchoredMenu.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/action-sheet/components/PlaylistActionRows.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/playlists/features/editor/shared/action-sheet/components/PlaylistActionsSheet.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/action-sheet/components/PlaylistActionsSheet.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/playlists/features/editor/shared/action-sheet/components/PlaylistCoverRows.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playlists/features/editor/shared/action-sheet/menuPlacement.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/debounced-text/useDebouncedText.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/shared/menu-anchor/hooks/useMenuAnchor.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/menu-anchor/hooks/useMenuAnchor.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/shared/permissions/canEditPlaylist.test.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/shared/permissions/canEditPlaylist.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/shared/playlist-mutations/hooks/useCoverActions.test.ts": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/playlists/features/editor/shared/playlist-mutations/hooks/useCoverActions.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/shared/playlist-mutations/hooks/useCoverTask.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/playlist-mutations/hooks/usePlaylistMutations.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/shared/playlist-mutations/lib/coverTasks.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playlists/features/editor/shared/playlist-mutations/lib/playlistEditsApi.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/playlist-mutations/lib/playlistEditsApi.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/playlist-mutations/lib/runCoverTask.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/playlists/features/editor/shared/playlist-mutations/lib/showCoverLocked.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/playlists/features/editor/shared/playlist-mutations/playlistSchemas.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/playlist-mutations/types/playlistFormTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/track-edits/lib/trackEdits.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/playlists/features/editor/shared/track-edits/lib/trackMoves.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/features/editor/shared/track-edits/lib/trackMoves.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/playlists/features/editor/shared/track-edits/useTrackEdits.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/playlists/shared/playlist/usePlaylistQueries.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/search/components/presenters/SearchEmptyState.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/shell/components/orchestrators/AppProvidersContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/shell/components/orchestrators/TabBarLayout.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/shell/components/orchestrators/TabBarLayout.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/shell/components/presenters/ConnectionBanner.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/shell/components/presenters/ContentFrame.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/shell/components/presenters/TabIcon.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/shell/hooks/useFocusRing.web.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/shell/screenLayout.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/email-verification/components/presenters/EmailVerificationView.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/user/features/auth/features/email-verification/components/presenters/ResendCodeLink.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/email-verification/components/presenters/VerifyButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/email-verification/emailVerificationTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/email-verification/hooks/useEmailVerification.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/features/email-verification/hooks/useResendVerification.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/email-verification/hooks/useVerifyCode.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/forgot-password/components/presenters/ForgotPasswordView.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/user/features/auth/features/forgot-password/components/presenters/ResetEmailInput.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/forgot-password/hooks/useEmailField.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/forgot-password/hooks/useForgotPassword.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/components/presenters/LinkToggleButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountRow.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountsList.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountsView.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/components/presenters/ProviderLinkAction.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/hooks/useAccountLinking.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/hooks/useLinkedAccountsScreen.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/hooks/useLinkedProviders.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/linked-accounts/linkedAccountsConfig.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/auth/features/login/components/LoginContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/login/components/LoginContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/login/components/presenters/LoginView.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/auth/features/login/hooks/useLoginForm.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/features/login/loginFormConfig.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/login/loginTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/auth/features/register/components/RegisterContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/register/components/RegisterContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/register/components/presenters/RegisterView.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/auth/features/register/registerFormConfig.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/register/registerTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/register/useRegisterForm.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/reset-password/components/presenters/NewPasswordFields.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/reset-password/components/presenters/ResetPasswordActions.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/reset-password/components/presenters/ResetPasswordView.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/user/features/auth/features/reset-password/hooks/useNewPassword.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/reset-password/hooks/useResendResetCode.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/reset-password/hooks/useResetPassword.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/reset-password/hooks/useResetSubmission.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/reset-password/resetPasswordTypes.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/user/features/auth/features/welcome/components/WelcomeContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/welcome/components/WelcomeContainer.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/welcome/components/presenters/DownloadSection.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/welcome/components/presenters/FeaturesSection.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/welcome/components/presenters/FloatingIcon.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/welcome/components/presenters/LandingFooter.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/welcome/components/presenters/LandingSections.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/features/welcome/components/presenters/WelcomeButtons.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/welcome/components/presenters/WelcomeHero.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/features/welcome/components/presenters/WelcomeView.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/auth/features/welcome/landingContent.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/features/welcome/startFloatingLoops.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/features/welcome/useFloatingIcons.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/shared/auth-form/components/AuthFormBody.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/auth-form/components/AuthFormFrame.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/code-input/components/CodeDigitBox.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/code-input/components/CodeInput.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/code-input/hooks/useCodeInput.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/field-binding/useFieldBinding.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/password-screen/components/PasswordScreenFrame.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/auth/shared/sign-in/authStore.test.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/authStore.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/components/ProviderSignInButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/auth/shared/sign-in/components/SocialSignInButtons.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/components/SocialSignInButtons.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/configs/sessionConfig.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/auth/shared/sign-in/hooks/useProviderButtons.web.test.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/hooks/useProviderButtons.web.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/hooks/useProviderSignIn.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/hooks/useSignInMutations.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/hooks/useSocialSignIn.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/createLogout.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/createSessionActions.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/createTokenRefresh.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/facebookSignIn.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/auth/shared/sign-in/lib/facebookSignIn.web.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/facebookSignIn.web.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/googleButtonConfiguration.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/auth/shared/sign-in/lib/googleIosClientId.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/googleSignIn.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/user/features/auth/shared/sign-in/lib/googleSignIn.web.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/googleSignIn.web.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/isSignInCancelled.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/mountGoogleButton.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/oauthErrorMessage.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/auth/shared/sign-in/lib/signIn.test.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/auth/shared/sign-in/lib/signIn.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/user/features/friends/features/friends-list/components/FriendsContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/FriendsContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/ControlSwitch.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/FriendCard.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/FriendCardFooter.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/FriendItemRow.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/FriendListItem.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/FriendsListEmpty.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/FriendsListHeader.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/friends/features/friends-list/components/presenters/FriendsListTab.test.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/FriendsListTab.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/FriendsListView.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/FriendsTabsBar.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/RefreshableList.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/SearchUsersEmpty.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/SearchUsersTab.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/components/presenters/UserRow.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/hooks/useDebouncedQuery.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/hooks/useDebouncedUserSearch.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/hooks/useFriendControl.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/hooks/useFriendsListScreen.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/hooks/useFriendsListState.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/hooks/useToggleControl.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/hooks/useUserSearchRequest.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/friends-list/runUserSearch.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfileCard.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesBody.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesCarousel.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesNotice.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesSection.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/similar-profiles/useSimilarProfilesSection.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/friends/features/user-profile/components/UserProfileContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/UserProfileContainer.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/FollowButtons.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/FriendPlaylistList.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/NowPlayingInline.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/NowPlayingTrackInfo.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileActions.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileBadges.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileBio.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileGenres.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileHeader.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileInfo.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileListening.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileNames.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileNarrowBody.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfilePlaylists.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileView.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideBody.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideHeader.tsx": {
-		"line-width/max-len": {
-			"count": 7
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideNotes.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWidePlaylists.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideSections.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/components/presenters/WideFollowButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/hooks/useProfileFollow.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/friends/features/user-profile/hooks/useUserProfileScreen.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"test/unit/features/user/features/profile/features/edit-profile/components/EditProfileContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/components/EditProfileContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileActions.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileBody.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileCappedField.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileFormFields.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/components/presenters/EditProfilePhoto.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileView.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/editProfileConfig.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/editProfileTypes.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/profile/features/edit-profile/hooks/useAvatarPicker.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/hooks/useEditProfile.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/hooks/useEditProfileForm.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/hooks/usePhotoMenu.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/hooks/useProfileSubmit.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/profile/features/edit-profile/profileSchemas.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/profile/features/music-preferences/components/presenters/GenreGrid.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/music-preferences/components/presenters/GenreSelector.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/profile/features/music-preferences/components/presenters/MusicPreferencesView.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/music-preferences/hooks/useMusicPreferences.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/profile/features/music-preferences/hooks/useSaveMusicPreferences.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"test/unit/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/profile/features/privacy-settings/components/presenters/PrivacySettingsView.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/privacy-settings/components/presenters/PrivacyToggles.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityOptions.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityToggle.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/privacy-settings/hooks/usePrivacySettingsScreen.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/profile/features/privacy-settings/hooks/useSavePrivacy.ts": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/profile/features/privacy-settings/privacyTogglesConfig.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/features/user/features/profile/features/profile-screen/components/ProfileContainer.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/components/ProfileContainer.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/components/presenters/ProfileHeader.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"test/unit/features/user/features/profile/features/profile-screen/components/presenters/ProfileMenuItems.test.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/components/presenters/ProfileMenuItems.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/components/presenters/ProfileNarrowSections.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/components/presenters/ProfilePreferencesSection.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/components/presenters/ProfileView.tsx": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideActions.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideHeader.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideSections.tsx": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/hooks/useProfileData.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/hooks/useProfileScreen.ts": {
-		"line-width/max-len": {
-			"count": 3
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/hooks/useRefreshing.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/profile/features/profile-screen/profileMenuConfig.ts": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/features/settings/components/presenters/AboutSection.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/features/user/features/settings/components/presenters/SettingsView.tsx": {
-		"line-width/max-len": {
-			"count": 2
-		}
-	},
-	"src/features/user/shared/wide-profile-header/components/WideProfileHeader.tsx": {
-		"line-width/max-len": {
-			"count": 4
-		}
-	},
-	"src/features/user/shared/wide-profile-header/components/WideProfileStats.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/shared/backend/lib/apiRequest.test.ts": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"test/unit/shared/backend/lib/deviceIdentity.web.test.ts": {
-		"line-width/max-len": {
-			"count": 5
-		}
-	},
-	"src/shared/backend/lib/socketCache.ts": {
-		"query-conventions/query-key-factory": {
-			"count": 3
-		}
-	},
-	"src/shared/theme/components/SectionHeader.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/shared/theme/components/ThemedToast.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	},
-	"src/shared/theme/components/TrackActionsButton.tsx": {
-		"line-width/max-len": {
-			"count": 1
-		}
-	}
+  "src/app/App.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/app/AppNavigator.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/app/AppOverlays.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/app/AppTabs.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/app/AuthNavigator.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/app/QueueSheet.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/app/RootNavigator.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/app/TrackActionsSheet.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/app/screens/HomeScreen.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/app/screens/LibraryScreen.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/app/screens/PlaylistDetailScreen.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/app/screens/SearchTracksScreen.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/app/screens/SettingsScreen.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/app/screens/UserProfileScreen.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/app/screens/WelcomeScreen.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/app/stacks/FriendsStack.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/app/stacks/PlaylistsStack.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/app/stacks/ProfileStack.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/features/events/features/detail/components/EventDetailContainer.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/detail/components/presenters/BeaconCard.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/detail/components/presenters/BeaconUnavailableCard.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/detail/components/presenters/EventDetailFallback.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/detail/components/presenters/EventDetailView.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/events/features/detail/components/presenters/EventOrganizerActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/detail/lib/beaconAdvertiser.android.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/event-form/components/EventFormContainer.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/event-form/components/presenters/EventChoiceFields.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/events/features/event-form/components/presenters/EventFormView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/events/features/event-form/components/presenters/EventTextFields.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/event-form/components/presenters/PlaylistOption.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/event-form/components/presenters/PlaylistSelector.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/event-form/hooks/useSaveEvent.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/event-form/lib/eventPlace.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/nearby/components/NearbyEventsContainer.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/nearby/components/presenters/BeaconPermissionLink.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/nearby/components/presenters/BeaconStatusLine.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/events/features/nearby/components/presenters/NearbyEventsSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/nearby/components/presenters/RadarBlip.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/nearby/hooks/useForegroundPosition.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/events/features/nearby/hooks/useNearbyEvents.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/events/features/nearby/lib/nearbyNotice.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/events/shared/features/events/hooks/useEventQueries.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/legal/privacyPolicyContent.ts": {
+    "line-width/max-len": {
+      "count": 14
+    }
+  },
+  "src/features/playback/components/PlayerProvider.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/FriendListeningContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/controlDelegationTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerBody.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerError.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerHeader.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerList.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerSheetView.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/components/presenters/DeviceRow.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/components/presenters/DeviceRowLabel.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/components/presenters/PickerFriendDevices.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/devicePickerTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/hooks/useDeviceList.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/hooks/useDevicePicker.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/hooks/usePickTransfer.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/lib/currentPlayback.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/lib/loadDevices.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/lib/pickerSections.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/lib/transferTarget.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/device-picker/lib/transferTo.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/orchestrators/RenameDeviceModalContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCard.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCardList.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCardSkeleton.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCardSkeletonRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceFriendList.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceFriendRow.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceHeader.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceHeaderText.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesErrorView.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesList.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesLoadingView.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesView.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/RenameDeviceActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/RenameDeviceForm.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/components/presenters/RenameDeviceModalView.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/hooks/useLicenseToggle.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/hooks/useMyDevicesScreen.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/hooks/useRenameDevice.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/hooks/useRenameDeviceForm.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/lib/deviceFormatters.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/lib/devicePermissions.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/lib/fetchMyDevices.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/lib/loadMyDevices.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/lib/myDevicesModel.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/lib/requestLicense.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/lib/saveDeviceName.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/features/my-devices/myDevicesTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/hooks/useControlCommands.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/hooks/useControlErrors.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/hooks/useControllableDevices.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/control-delegation/hooks/useControllableIds.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/hooks/useFriendListening.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/control-delegation/hooks/useListeningStatuses.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/hooks/useMusicControlEmitter.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/lib/controlEventHandlers.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/lib/fetchControllable.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/lib/friendDevices.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/lib/handleControlCommand.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/control-delegation/lib/listeningHandlers.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/lib/subscribeListening.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/lib/watchListeningStatus.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/shared/features/delegation/musicControlApi.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/media-session/hooks/useBrowserMediaHandlers.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/media-session/hooks/useBrowserPlaybackState.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/media-session/hooks/useMediaSession.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/media-session/hooks/useMediaSession.web.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/mini-player/components/MiniPlayerContainer.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/mini-player/components/presenters/MiniPlayerInfo.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/mini-player/components/presenters/MiniPlayerRemoteLine.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/mini-player/components/presenters/MiniPlayerTransport.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/mini-player/components/presenters/MiniPlayerView.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/mini-player/hooks/useMiniPlayer.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/mini-player/hooks/useMiniPlayerControls.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/mini-player/hooks/useMiniPlayerSwipe.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/mini-player/lib/miniPlayerPanGesture.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/now-playing-panel/components/presenters/NowPlayingPanelView.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/now-playing-panel/components/presenters/PanelBody.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/now-playing-panel/components/presenters/PanelDeviceCard.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/now-playing-panel/components/presenters/PanelDeviceIcon.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/now-playing-panel/components/presenters/PanelTrackActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/now-playing-panel/components/presenters/PanelTrackDetails.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/now-playing-panel/components/presenters/UpNextRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/now-playing-panel/components/presenters/UpNextSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/now-playing-panel/hooks/useNowPlayingPanel.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playback/features/now-playing-panel/hooks/usePanelArtwork.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/now-playing-panel/hooks/usePanelNavigation.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/now-playing-panel/hooks/usePanelUpNext.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/now-playing-panel/nowPlayingPanelTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-bar/components/PlayerBarContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/player-bar/components/presenters/PlayerBarActions.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/player-bar/components/presenters/PlayerBarButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-bar/components/presenters/PlayerBarControls.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/player-bar/components/presenters/PlayerBarPlayButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-bar/components/presenters/PlayerBarProgress.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/player-bar/components/presenters/PlayerBarTrack.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-bar/components/presenters/PlayerBarView.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playback/features/player-bar/components/presenters/PlayerBarVolumeControl.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/player-bar/hooks/usePlayerBar.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/player-bar/hooks/usePlayerBarPanel.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-bar/hooks/usePlayerBarPlayback.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-bar/playerBarTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerArtworkCarousel.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerBottomBar.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerCarouselCaption.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerCarouselEmpty.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerCarouselSlot.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerCloseKey.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerControls.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerDeviceKey.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerHeader.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerModalBody.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerModalPanel.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerModalSheets.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerModalView.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerPlayKey.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerSeekSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/player-modal/components/presenters/PlayerTrackError.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/hooks/useArtworkCarousel.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/hooks/usePlayerModal.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/lib/carouselPanGesture.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/lib/carouselView.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/lib/displayedQueueIndex.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/lib/playerTransport.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/player-modal/playerModalTypes.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/queue-modal/components/QueueModalContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/queue-modal/components/presenters/QueueCurrentSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/queue-modal/components/presenters/QueueItemRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/queue-modal/components/presenters/QueueList.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playback/features/queue-modal/components/presenters/QueueListEmpty.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/features/queue-modal/components/presenters/QueueModalHeader.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/queue-modal/components/presenters/QueueModalView.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playback/features/queue-modal/hooks/useQueueModal.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/features/queue-modal/lib/createModalStyles.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/hooks/useNextQueueItem.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/hooks/usePlayerShortcuts.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/lib/attachStream.ts": {
+    "import/no-named-as-default-member": {
+      "count": 1
+    }
+  },
+  "src/features/playback/lib/fetchStreamUrl.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/lib/loadStream.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/lib/persistLastTrack.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/lib/remoteListening.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/lib/restoreLastTrack.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/lib/streamHealth.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/lib/streamLoadWatch.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/lib/streamPrefetch.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/lib/watchLastTrackSaves.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/full-screen-sheet/FullScreenSheet.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/panel/useNowPlayingPanelState.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/configs/playerContextConfig.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/hooks/useActiveQueue.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/hooks/useLocalNowPlaying.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playback/shared/features/player/hooks/useLocalTiming.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/hooks/useNowPlaying.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/shared/features/player/hooks/usePlaybackControls.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/hooks/usePlayer.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/shared/features/player/hooks/usePlayerState.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/lib/estimatePositionMs.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/lib/playerStreamActions.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/lib/playerTransitions.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/shared/features/player/lib/playerTransportActions.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/lib/previousAction.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/lib/queueStepActions.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/lib/queueStepRunner.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/lib/remoteNowPlaying.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/shared/features/player/lib/transportControls.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/lib/watchPlayerState.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/player/stores/playerStore.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playback/shared/features/player/types/queueTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/seek-bar/components/PlayerProgressSlider.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playback/shared/features/seek-bar/components/ProgressSegments.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playback/shared/features/seek-bar/components/ProgressTimes.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/HomeContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/FriendCardSkeleton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/FriendPlaylistCard.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/FriendPlaylistCarousel.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/FriendsPlaylistsSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/HomeSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/HomeSkeleton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/HomeSkeletonHeader.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/HomeView.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/PublicPlaylistsBody.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/browse/features/home/components/presenters/PublicPlaylistsSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/browse/features/home/hooks/useHomeQueries.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/browse/features/home/hooks/useHomeScreen.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/browse/features/library/components/LibraryContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/browse/features/library/components/presenters/LibraryView.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playlists/features/browse/features/library/components/presenters/OwnedPlaylistsSection.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/browse/features/library/components/presenters/SharedPlaylistsSection.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/browse/features/library/useLibraryScreen.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/browse/shared/features/playlist-grid/components/PlaylistCassette.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/browse/shared/features/playlist-grid/components/PlaylistCassetteMeta.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/browse/shared/features/playlist-grid/components/PlaylistGrid.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/browse/shared/features/playlist-grid/components/PlaylistGridCard.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/browse/shared/features/playlist-grid/components/RefreshableScroll.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/card-menu/cardMenuTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/card-menu/hooks/useCardMenuDelete.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/card-menu/hooks/useCardMenuSelection.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/card-menu/hooks/usePlaylistCardMenu.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.tsx": {
+    "line-width/max-len": {
+      "count": 9
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/DetailFallback.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/DetailHeader.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/DetailHeaderButton.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/DetailListHeader.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/DetailSkeleton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/DetailTrackItem.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/DetailTrackList.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/LoadFailure.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlayPlaylistButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistBadges.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistByline.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistCover.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistDetailBody.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistDetailView.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeader.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeaderActions.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistPeople.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistWideDetails.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistWideHeader.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackPhoneButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackPhoneRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackPositionCell.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackPositionMark.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackTableButton.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackTableDetails.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackTableHeader.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackTableRow.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackTableTrailing.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/components/presenters/TrackTitleCell.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useCoverGradient.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useDeleteFlow.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useDeletedElsewhere.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useDeletedPlaylist.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useDetailHeader.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useHeaderSheetButton.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useLeavePlaylist.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useOwnerActions.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/usePendingMovesState.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/usePlayPlaylist.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/usePlaylistDetailPage.ts": {
+    "line-width/max-len": {
+      "count": 8
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/usePlaylistDetailScreen.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/usePlaylistRoom.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/usePlaylistTracks.ts": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useTrackDelete.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/hooks/useTrackReorder.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/lib/headerFacts.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/lib/joinPlaylistRoom.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/lib/loadFailure.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/lib/ownerMenu.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/playlistSocketConfig.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/detail/types/detailPageTypes.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistFormFields.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistFormView.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistSettingsToggles.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistTextFields.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/components/presenters/ToggleCard.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/hooks/usePlaylistForm.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/hooks/usePlaylistSettings.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/hooks/useSubmitPlaylist.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/playlistFormTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/playlist-form/playlistSubmit.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/components/presenters/AddableTrackItem.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/components/presenters/AddableTrackRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/components/presenters/SearchTracksResults.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/components/presenters/SearchTracksView.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/hooks/useAddedUris.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/hooks/usePlaylistAdds.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/hooks/usePlaylistUris.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/hooks/useResultActions.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/hooks/useSearchTracks.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/hooks/useTrackResults.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/lib/sendAdd.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/search-tracks/searchTracksTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/MembersList.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/MembersSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/OpenPlaylistInfo.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/SettingRow.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/SettingsSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/SharingBody.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/SharingHeader.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/SharingSearch.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/SharingView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/SwipeableUserItem.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/UserResultRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/UserResults.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/components/presenters/UserResultsList.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/hooks/useMembersQuery.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/hooks/usePlaylistSharing.ts": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/hooks/useSharingMembers.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/hooks/useSharingSettings.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/hooks/useSharingUpdate.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/hooks/useUserSearch.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/lib/memberEdits.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/lib/sharingMode.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/lib/sharingTexts.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/sharing/sharingTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/components/presenters/NewPlaylistForm.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/components/presenters/PlaylistPicker.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/components/presenters/PlaylistPickerList.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/components/presenters/PlaylistPickerRows.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionRows.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionsBody.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionsView.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/hooks/useDraftState.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/hooks/useEditablePlaylists.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/hooks/useNewPlaylistContext.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/hooks/useNewPlaylistFromTrack.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/hooks/useTrackActions.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/hooks/useTrackRunners.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/lib/submitNewPlaylist.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/lib/trackActionsHeading.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/features/track-actions/lib/trackTasks.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheet.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheetBackdrop.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheetHeader.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheetPanel.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheetRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/action-sheet/components/AnchoredMenu.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/action-sheet/components/PlaylistActionRows.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/action-sheet/components/PlaylistActionsSheet.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/action-sheet/components/PlaylistCoverRows.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/debounced-text/useDebouncedText.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/menu-anchor/hooks/useMenuAnchor.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/permissions/canEditPlaylist.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverTask.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/playlist-mutations/hooks/usePlaylistMutations.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/playlist-mutations/lib/coverTasks.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistEditsApi.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/playlist-mutations/lib/runCoverTask.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/playlist-mutations/lib/showCoverLocked.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/playlist-mutations/types/coverActionsTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/playlist-mutations/types/playlistFormTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/track-edits/lib/trackEdits.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/playlists/features/editor/shared/features/track-edits/useTrackEdits.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/playlists/shared/features/playlist/lib/playlistCache.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/playlists/shared/features/playlist/usePlaylistQueries.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/search/components/SearchContainer.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/search/components/presenters/SearchEmptyState.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/search/components/presenters/SearchView.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/shell/components/orchestrators/TabBarLayout.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/shell/components/presenters/ConnectionBanner.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/shell/components/presenters/TabIcon.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/shell/hooks/useFocusRing.web.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/shell/screenLayout.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/email-verification/components/presenters/EmailVerificationView.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/features/user/features/auth/features/email-verification/components/presenters/ResendCodeLink.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/email-verification/components/presenters/VerifyButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/email-verification/emailVerificationTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/email-verification/hooks/useEmailVerification.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/auth/features/email-verification/hooks/useResendVerification.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/email-verification/hooks/useVerifyCode.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/forgot-password/components/presenters/ForgotPasswordView.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/user/features/auth/features/forgot-password/components/presenters/ResetEmailInput.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/forgot-password/hooks/useEmailField.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/forgot-password/hooks/useForgotPassword.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/components/presenters/LinkToggleButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountsList.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountsView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/components/presenters/ProviderLinkAction.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/hooks/useAccountLinking.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/hooks/useLinkedAccountsScreen.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/hooks/useLinkedProviders.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/linked-accounts/linkedAccountsConfig.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/login/components/LoginContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/login/components/presenters/LoginView.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/user/features/auth/features/login/hooks/useLoginForm.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/auth/features/login/loginFormConfig.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/login/loginTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/register/components/RegisterContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/register/components/presenters/RegisterView.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/user/features/auth/features/register/registerFormConfig.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/register/registerTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/register/useRegisterForm.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/reset-password/components/presenters/NewPasswordFields.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/reset-password/components/presenters/ResetPasswordActions.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/reset-password/components/presenters/ResetPasswordView.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/features/user/features/auth/features/reset-password/hooks/useNewPassword.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/reset-password/hooks/useResendResetCode.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/reset-password/hooks/useResetPassword.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/reset-password/hooks/useResetSubmission.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/reset-password/resetPasswordTypes.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/welcome/components/WelcomeContainer.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/welcome/components/presenters/DownloadSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/welcome/components/presenters/FeaturesSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/welcome/components/presenters/FloatingIcon.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/welcome/components/presenters/LandingFooter.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/welcome/components/presenters/LandingSections.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/welcome/components/presenters/WelcomeButtons.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/welcome/components/presenters/WelcomeHero.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/features/welcome/components/presenters/WelcomeView.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/auth/features/welcome/landingContent.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/features/welcome/startFloatingLoops.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/features/welcome/useFloatingIcons.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/shared/features/auth-form/components/AuthFormBody.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/shared/features/auth-form/components/AuthFormFrame.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/shared/features/code-input/components/CodeDigitBox.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/code-input/components/CodeInput.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/shared/features/code-input/fillCodeDigits.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/code-input/hooks/useCodeBoxes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/code-input/hooks/useCodeInput.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/auth/shared/features/field-binding/useFieldBinding.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/password-reset/usePasswordResetMutations.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/password-screen/components/PasswordScreenFrame.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/authStore.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/components/ProviderSignInButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/components/SocialSignInButtons.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/configs/sessionConfig.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/hooks/useAuthState.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/hooks/useProviderButtons.web.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/hooks/useProviderSignIn.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/hooks/useSignInMutations.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/hooks/useSocialSignIn.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/createLogout.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/createSessionActions.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/createSessionWriter.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/createStoredSessionActions.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/createTokenRefresh.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.web.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/googleButtonConfiguration.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.web.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/isSignInCancelled.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/mountGoogleButton.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/oauthErrorMessage.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/auth/shared/features/sign-in/lib/signIn.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/FriendsContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/ControlSwitch.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/FriendCard.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/FriendCardFooter.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/FriendItemRow.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/FriendListItem.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsListEmpty.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsListHeader.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsListTab.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsListView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/FriendsTabsBar.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/RefreshableList.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/SearchUsersEmpty.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/SearchUsersTab.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/components/presenters/UserRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/hooks/useDebouncedQuery.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/hooks/useDebouncedUserSearch.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/hooks/useFriendControl.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/hooks/useFriendsListScreen.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/hooks/useFriendsListState.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/hooks/useToggleControl.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/hooks/useUserSearchRequest.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/friends-list/runUserSearch.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfileCard.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesBody.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesCarousel.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesNotice.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesSection.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/similar-profiles/useSimilarProfilesSection.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/UserProfileContainer.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/FollowButtons.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/FriendPlaylistList.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/NowPlayingInline.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/NowPlayingTrackInfo.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileActions.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileBadges.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileBio.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileGenres.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileHeader.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileInfo.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileListening.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileNames.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileNarrowBody.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfilePlaylists.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideBody.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideHeader.tsx": {
+    "line-width/max-len": {
+      "count": 7
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideNotes.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWidePlaylists.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideSections.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/components/presenters/WideFollowButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/hooks/useProfileFollow.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/hooks/useUserProfileQueries.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/friends/features/user-profile/hooks/useUserProfileScreen.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/friends/shared/features/follows/hooks/useFriendsQueries.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/components/EditProfileContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileBody.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileCappedField.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileFormFields.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfilePhoto.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/components/presenters/EditProfileView.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/editProfileConfig.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/editProfileTypes.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/hooks/useAvatarPicker.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/hooks/useEditProfile.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/hooks/useEditProfileForm.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/hooks/usePhotoMenu.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/hooks/useProfileSubmit.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/edit-profile/profileSchemas.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/music-preferences/components/presenters/GenreGrid.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/music-preferences/components/presenters/GenreSelector.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/features/music-preferences/components/presenters/MusicPreferencesView.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/music-preferences/hooks/useMusicPreferences.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/features/music-preferences/hooks/useSaveMusicPreferences.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/privacy-settings/components/presenters/PrivacySettingsView.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/privacy-settings/components/presenters/PrivacyToggles.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityOptions.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityToggle.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/privacy-settings/hooks/usePrivacySettingsScreen.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/features/privacy-settings/hooks/useSavePrivacy.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/profile/features/privacy-settings/privacyTogglesConfig.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/components/ProfileContainer.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileHeader.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileMenuItems.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileNarrowSections.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfilePreferencesSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideHeader.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideSections.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/hooks/useConfirmLogout.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/hooks/useProfileData.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/hooks/useProfileScreen.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/hooks/useRefreshing.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/profile/features/profile-screen/profileMenuConfig.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/profile/shared/features/profile/hooks/useProfileMutations.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/features/profile/shared/features/profile/hooks/useProfileQueries.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/features/user/features/settings/components/presenters/AboutSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/features/settings/components/presenters/SettingsView.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "src/features/user/shared/features/profile-info-rows/ProfileInfoRows.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/shared/features/profile-layout/ProfileScreenFrame.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/features/user/shared/features/wide-profile-header/components/WideProfileHeader.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "src/features/user/shared/features/wide-profile-header/components/WideProfileStats.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/shared/features/backend/lib/socketCache.ts": {
+    "query-conventions/query-key-factory": {
+      "count": 3
+    }
+  },
+  "src/shared/features/theme/components/SectionHeader.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/shared/features/theme/components/ThemedToast.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/shared/features/theme/components/TrackActionsButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/support/playlistFixtures.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/events/features/detail/components/EventDetailContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/events/features/detail/lib/beaconAdvertiser.android.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/events/features/event-form/components/EventFormContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/events/features/nearby/components/NearbyEventsContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/components/PlayerProvider.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/components/PlaylistPlaybackContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/unit/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/unit/features/playback/features/control-delegation/features/my-devices/components/orchestrators/RenameDeviceModalContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/features/control-delegation/hooks/useFriendListening.test.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/unit/features/playback/features/control-delegation/shared/features/delegation/musicControlApi.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/features/media-session/MediaSessionBridgeContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/unit/features/playback/features/media-session/hooks/useMediaSession.web.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.gestures.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/unit/features/playback/features/now-playing-panel/hooks/usePanelFocus.web.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/features/player-bar/components/PlayerBarContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/unit/features/playback/features/player-modal/lib/displayedQueueIndex.test.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/playback/features/queue-modal/components/QueueModalContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/hooks/useAudioPlaybackSync.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/hooks/useLastTrackPersistence.test.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/playback/hooks/usePlayerAudio.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/lib/streamPrefetch.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/shared/features/full-screen-sheet/FullScreenSheet.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/shared/features/player/hooks/useNowPlaying.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/shared/features/player/lib/estimatePositionMs.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/shared/features/player/lib/queueNavigation.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playback/shared/features/player/stores/connectStore.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/browse/features/home/components/HomeContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/browse/features/library/components/LibraryContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/browse/shared/features/playlist-grid/components/PlaylistGridCard.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/detail/components/presenters/PlayPlaylistButton.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeader.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/detail/components/presenters/TrackTableRow.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/detail/hooks/useAnchoredPress.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/detail/playlistSocketConfig.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/search-tracks/lib/searchTracks.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheet.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/action-sheet/components/PlaylistActionsSheet.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/action-sheet/menuPlacement.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/menu-anchor/hooks/useMenuAnchor.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/permissions/canEditPlaylist.test.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistEditsApi.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/playlistSchemas.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.test.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/tracksApi.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/playlists/shared/features/playlist/lib/playlistSync.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/shell/components/orchestrators/AppProvidersContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/shell/components/orchestrators/TabBarLayout.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/shell/components/presenters/ContentFrame.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/features/login/components/LoginContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/unit/features/user/features/auth/features/register/components/RegisterContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/features/welcome/components/WelcomeContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/shared/features/code-input/fillCodeDigits.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/shared/features/sign-in/authStore.test.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/unit/features/user/features/auth/shared/features/sign-in/components/SocialSignInButtons.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/unit/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.web.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/shared/features/sign-in/lib/googleIosClientId.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.web.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/auth/shared/features/sign-in/lib/signIn.test.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/unit/features/user/features/friends/features/friends-list/components/FriendsContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/user/features/friends/features/friends-list/components/presenters/FriendsListTab.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/friends/features/user-profile/components/UserProfileContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/user/features/profile/features/edit-profile/components/EditProfileContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/profile/features/edit-profile/hooks/useAvatarPicker.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/features/user/features/profile/features/profile-screen/components/ProfileContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/profile/features/profile-screen/components/presenters/ProfileMenuItems.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/profile/shared/features/profile/lib/privacyApi.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/features/user/features/profile/shared/features/profile/lib/profileApi.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/backend/lib/apiRequest.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/backend/lib/deviceIdentity.web.test.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  }
 }

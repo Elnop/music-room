@@ -1,25 +1,25 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MusicPreferencesContainer } from '@/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer';
-import { privacyApi } from '@/features/user/features/profile/shared/profile/lib/privacyApi';
-import type { MusicGenre } from '@/shared/users/userTypes';
+import { privacyApi } from '@/features/user/features/profile/shared/features/profile/lib/privacyApi';
+import type { MusicGenre } from '@/shared/features/users/userTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/shared/backend/hooks/useSession', () => ({
+jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: () => true,
 }));
 
-jest.mock('@/features/user/features/profile/shared/profile/lib/privacyApi', () => ({
+jest.mock('@/features/user/features/profile/shared/features/profile/lib/privacyApi', () => ({
 	privacyApi: {
 		getMusicPreferences: jest.fn(),
 		updateMusicPreferences: jest.fn(),

@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react-native';
-import { ApiError } from '@/shared/backend/lib/ApiError';
-import { friendsApi } from '@/features/user/features/friends/shared/follows/friendsApi';
+import { ApiError } from '@/shared/features/backend/lib/ApiError';
+import { friendsApi } from '@/features/user/features/friends/shared/features/follows/friendsApi';
 import type { RecommendedProfile } from '@/features/user/features/friends/friendsTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
@@ -9,10 +9,10 @@ import { SimilarProfilesContainer } from '@/features/user/features/friends/featu
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -22,7 +22,7 @@ jest.mock('@react-navigation/native', () => ({
 	useNavigation: () => ({ navigate: jest.fn(), getParent: () => ({ navigate: mockTabNavigate }) }),
 }));
 
-jest.mock('@/features/user/features/friends/shared/follows/friendsApi', () => ({
+jest.mock('@/features/user/features/friends/shared/features/follows/friendsApi', () => ({
 	friendsApi: { getRecommendations: jest.fn() },
 }));
 

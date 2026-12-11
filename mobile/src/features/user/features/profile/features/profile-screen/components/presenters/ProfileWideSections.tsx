@@ -8,11 +8,11 @@ import type {
 	ProfileActions,
 	ProfileContent,
 } from '@/features/user/features/profile/features/profile-screen/profileScreenTypes';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
 type ProfileWideSectionsProps = {
 	user: UserProfile;

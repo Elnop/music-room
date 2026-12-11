@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
-import { showError } from '@/shared/theme/lib/toast';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
+import { showError } from '@/shared/features/theme/lib/toast';
 
 export function PlayerErrorToastContainer(): null {
 	const error = usePlayerState((state) => state.error);

@@ -1,8 +1,8 @@
 import { useTrackActions } from '@/features/playlists/features/editor/features/track-actions/hooks/useTrackActions';
 import { TrackActionsView } from '@/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionsView';
-import { useMenuAnchor } from '@/features/playlists/features/editor/shared/menu-anchor/hooks/useMenuAnchor';
-import type { TrackActionsSheetProps } from '@/shared/playback/types/trackActionsSheetTypes';
-import type { PlaybackActions } from '@/shared/playback/types/playbackActionsTypes';
+import { useMenuAnchor } from '@/features/playlists/features/editor/shared/features/menu-anchor/hooks/useMenuAnchor';
+import type { TrackActionsSheetProps } from '@/shared/features/playback/types/trackActionsSheetTypes';
+import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
 
 type TrackActionsSheetContainerProps = TrackActionsSheetProps & {
 	playback: PlaybackActions;

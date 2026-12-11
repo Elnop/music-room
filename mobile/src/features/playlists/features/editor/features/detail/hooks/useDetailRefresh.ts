@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { showError } from '@/shared/theme/lib/toast';
+import { showError } from '@/shared/features/theme/lib/toast';
 
 export function useDetailRefresh(refetch: () => Promise<{ isError: boolean }>) {
 	const [isRefreshing, setIsRefreshing] = useState(false);

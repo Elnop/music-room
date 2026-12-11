@@ -1,7 +1,7 @@
-import { queryKeys } from '@/shared/query-keys/queryKeys';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { eventSocketKeys } from '@/features/events/eventSocketKeys';
-import { socketCacheRule } from '@/shared/backend/lib/socketCache';
-import { removeEvent, upsertEvent } from '@/features/events/shared/events/lib/eventCache';
+import { socketCacheRule } from '@/shared/features/backend/lib/socketCache';
+import { removeEvent, upsertEvent } from '@/features/events/shared/features/events/lib/eventCache';
 import type { EventDeletedPayload, MusicEvent } from '@/features/events/eventTypes';
 
 function listUpsert(event: 'event:created' | 'event:updated') {

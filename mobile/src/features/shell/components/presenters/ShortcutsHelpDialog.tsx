@@ -1,11 +1,11 @@
 import { Modal, StyleSheet, View } from 'react-native';
-import { CenteredDialog } from '@/shared/theme/components/CenteredDialog';
+import { CenteredDialog } from '@/shared/features/theme/components/CenteredDialog';
 import { dialogStyles } from '@/features/shell/lib/dialogStyles';
-import { Button } from '@/shared/theme/components/Button';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { KeyboardShortcut } from '@/shared/keyboard-shortcuts/keyboardShortcutTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { Button } from '@/shared/features/theme/components/Button';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { KeyboardShortcut } from '@/shared/features/keyboard-shortcuts/keyboardShortcutTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 import { ShortcutRow } from '@/features/shell/components/presenters/ShortcutRow';
 
 type ShortcutsHelpDialogProps = {

@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 
 type PlayerBarTrackTextProps = {
 	nowPlaying: NowPlaying;

@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { sheetHeaderStyles } from '@/features/playback/shared/sheet-header/sheetHeaderStyles';
-import { pixelCaption } from '@/shared/theme/lib/pixelCaption';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { sheetHeaderStyles } from '@/features/playback/shared/features/sheet-header/sheetHeaderStyles';
+import { pixelCaption } from '@/shared/features/theme/lib/pixelCaption';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 export function createModalStyles(
 	theme: Theme,

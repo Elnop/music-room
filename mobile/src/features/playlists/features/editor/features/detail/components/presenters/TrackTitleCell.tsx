@@ -1,10 +1,10 @@
 import { Image, StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { createTrackTableColumns } from '@/features/playlists/features/editor/features/detail/lib/createTrackTableColumns';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { Track } from '@/shared/tracks/types/trackTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { Track } from '@/shared/features/tracks/types/trackTypes';
 import type { TrackRowState } from '@/features/playlists/features/editor/features/detail/types/trackRowTypes';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
 

@@ -1,9 +1,9 @@
 import { View } from 'react-native';
-import { SectionHeader } from '@/shared/theme/components/SectionHeader';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { SectionHeader } from '@/shared/features/theme/components/SectionHeader';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { LibraryScreen } from '@/features/playlists/features/browse/features/library/libraryTypes';
-import { createListStyles } from '@/features/playlists/features/browse/shared/playlist-grid/lib/listStyles';
-import { PlaylistGrid } from '@/features/playlists/features/browse/shared/playlist-grid/components/PlaylistGrid';
+import { createListStyles } from '@/features/playlists/features/browse/shared/features/playlist-grid/lib/listStyles';
+import { PlaylistGrid } from '@/features/playlists/features/browse/shared/features/playlist-grid/components/PlaylistGrid';
 import ShareSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/share-solid.svg';
 
 type SharedPlaylistsSectionProps = {

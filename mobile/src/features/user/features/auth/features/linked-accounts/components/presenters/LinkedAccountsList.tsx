@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { LinkedAccountRow } from '@/features/user/features/auth/features/linked-accounts/components/presenters/LinkedAccountRow';
 import { SIGN_IN_METHODS } from '@/features/user/features/auth/features/linked-accounts/linkedAccountsConfig';
 import type { LinkedProvider } from '@/features/user/features/auth/authTypes';

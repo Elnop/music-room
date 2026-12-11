@@ -1,8 +1,8 @@
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
 import { PlaylistHeader } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeader';
 import { PlaylistWideHeader } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistWideHeader';
 import { PlayPlaylistButton } from '@/features/playlists/features/editor/features/detail/components/presenters/PlayPlaylistButton';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import type { DetailPage } from '@/features/playlists/features/editor/features/detail/types/detailPageTypes';
 
 type DetailHeaderProps = {

@@ -1,5 +1,5 @@
 import { textColorOn } from '@/features/shell/lib/textContrast';
-import { FIXED_COLORS } from '@/shared/theme/configs/tokensThemeConfig';
+import { FIXED_COLORS } from '@/shared/features/theme/configs/tokensThemeConfig';
 import { originalTheme } from '@/features/shell/configs/originalThemeConfig';
 
 describe('textColorOn', () => {

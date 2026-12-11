@@ -1,5 +1,5 @@
-import { CodeInput } from '@/features/user/features/auth/shared/code-input/components/CodeInput';
-import { PasswordScreenFrame } from '@/features/user/features/auth/shared/password-screen/components/PasswordScreenFrame';
+import { CodeInput } from '@/features/user/features/auth/shared/features/code-input/components/CodeInput';
+import { PasswordScreenFrame } from '@/features/user/features/auth/shared/features/password-screen/components/PasswordScreenFrame';
 import { NewPasswordFields } from '@/features/user/features/auth/features/reset-password/components/presenters/NewPasswordFields';
 import { PasswordRequirements } from '@/features/user/features/auth/features/reset-password/components/presenters/PasswordRequirements';
 import { ResetPasswordActions } from '@/features/user/features/auth/features/reset-password/components/presenters/ResetPasswordActions';

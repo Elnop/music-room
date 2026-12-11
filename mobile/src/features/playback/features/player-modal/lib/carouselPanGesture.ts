@@ -5,7 +5,7 @@ import type {
 	PanGestureHandlerEventPayload,
 } from 'react-native-gesture-handler';
 import { runOnJS, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
-import { trackSwipeDirection } from '@/features/playback/shared/track-swipe/trackSwipeDirection';
+import { trackSwipeDirection } from '@/features/playback/shared/features/track-swipe/trackSwipeDirection';
 import type { CarouselMotion } from '@/features/playback/features/player-modal/playerModalTypes';
 
 const EDGE_RESISTANCE = 0.25;

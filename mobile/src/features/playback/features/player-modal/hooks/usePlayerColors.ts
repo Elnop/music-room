@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { useImageColors } from '@/shared/image-colors/useImageColors';
-import { getAdaptiveColors } from '@/shared/image-colors/lib/adaptivePalette';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { useImageColors } from '@/shared/features/image-colors/useImageColors';
+import { getAdaptiveColors } from '@/shared/features/image-colors/lib/adaptivePalette';
 import {
 	playerColors,
 	playerGradient,

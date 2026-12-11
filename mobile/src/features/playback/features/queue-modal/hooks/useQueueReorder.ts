@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
-import { useQueueState } from '@/features/playback/shared/player/hooks/useQueueState';
-import { afterItemIdForDrop } from '@/shared/tracks/lib/moveTarget';
-import type { QueueItem } from '@/features/playback/shared/player/types/queueTypes';
+import { useQueueState } from '@/features/playback/shared/features/player/hooks/useQueueState';
+import { afterItemIdForDrop } from '@/shared/features/tracks/lib/moveTarget';
+import type { QueueItem } from '@/features/playback/shared/features/player/types/queueTypes';
 
 export function useQueueReorder(upcoming: QueueItem[]) {
 	const moveItem = useQueueState((state) => state.moveItem);

@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
-import { logger } from '@/shared/logging/logger';
-import type { ControlError } from '@/shared/control-error/controlErrorTypes';
+import { logger } from '@/shared/features/logging/logger';
+import type { ControlError } from '@/shared/features/control-error/controlErrorTypes';
 import type { ControlEventHandlers } from '@/features/playback/features/control-delegation/controlDelegationTypes';
 
 export function controlEventHandlers(

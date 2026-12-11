@@ -1,6 +1,6 @@
 import type React from 'react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { debounce } from '@/shared/debounce/debounce';
+import { debounce } from '@/shared/features/debounce/debounce';
 import type { UserSearchRequest } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 
 export function useDebouncedQuery(

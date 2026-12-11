@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 
 export function MyDevicesHeader() {
 	const { theme } = useTheme();

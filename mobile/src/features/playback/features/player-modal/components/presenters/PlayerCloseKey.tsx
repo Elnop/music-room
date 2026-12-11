@@ -1,14 +1,14 @@
 import { StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { pixelFrame } from '@/shared/theme/lib/pixelFrame';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { pixelFrame } from '@/shared/features/theme/lib/pixelFrame';
 import { useInsetStyles } from '@/features/playback/features/player-modal/hooks/useInsetStyles';
 import {
 	HEADER_BUTTON_SIZE,
 	HEADER_HIT_SLOP,
 } from '@/features/playback/features/player-modal/playerModalConfig';
 import type { ScreenInsets } from '@/features/playback/features/player-modal/playerModalTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import ChevronDownSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/chevron-down-solid.svg';
 import TimesSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/times-solid.svg';
 

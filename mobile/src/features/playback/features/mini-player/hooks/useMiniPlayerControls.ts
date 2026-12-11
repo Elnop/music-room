@@ -1,7 +1,7 @@
-import { useNowPlaying } from '@/features/playback/shared/player/hooks/useNowPlaying';
-import { RESTART_THRESHOLD_S } from '@/features/playback/shared/player/configs/playerConfig';
-import { hapticTap } from '@/shared/theme/lib/haptics';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import { useNowPlaying } from '@/features/playback/shared/features/player/hooks/useNowPlaying';
+import { RESTART_THRESHOLD_S } from '@/features/playback/shared/features/player/configs/playerConfig';
+import { hapticTap } from '@/shared/features/theme/lib/haptics';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 import type { MiniPlayerControls } from '@/features/playback/features/mini-player/miniPlayerTypes';
 
 function canStepBack(nowPlaying: NowPlaying): boolean {

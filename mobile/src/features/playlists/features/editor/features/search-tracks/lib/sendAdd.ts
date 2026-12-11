@@ -1,7 +1,7 @@
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showError } from '@/shared/theme/lib/toast';
-import { toTrackInput } from '@/shared/tracks/lib/toTrackInput';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { AddContext } from '@/features/playlists/features/editor/features/search-tracks/searchTracksTypes';
 
 export async function sendAdd(context: AddContext, track: SoundCloudTrack): Promise<void> {

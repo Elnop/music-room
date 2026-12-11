@@ -1,6 +1,6 @@
 import { View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { createCarouselTextStyles } from '@/features/playback/features/player-modal/lib/createCarouselTextStyles';
 import { textColor } from '@/features/playback/features/player-modal/lib/dynamicStyles';
 import type { PlayerColors } from '@/features/playback/features/player-modal/playerModalTypes';

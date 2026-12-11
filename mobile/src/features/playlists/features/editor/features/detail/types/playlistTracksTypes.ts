@@ -1,6 +1,6 @@
-import type { AddQueueItemBody } from '@/shared/playback/types/playbackTypes';
-import type { TrackInPlaylist } from '@/shared/tracks/types/trackTypes';
-import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
+import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { TrackInPlaylist } from '@/shared/features/tracks/types/trackTypes';
+import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 
 export type PlaylistTracks = {
 	canEdit: boolean;

@@ -1,4 +1,4 @@
-import type { FieldBinding } from '@/features/user/features/auth/shared/field-binding/fieldBindingTypes';
+import type { FieldBinding } from '@/features/user/features/auth/shared/features/field-binding/fieldBindingTypes';
 
 export type RegisterForm = {
 	email: FieldBinding;

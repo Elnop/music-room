@@ -1,7 +1,7 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
 import { useLoginForm } from '@/features/user/features/auth/features/login/hooks/useLoginForm';
-import { useSocialSignIn } from '@/features/user/features/auth/shared/sign-in/hooks/useSocialSignIn';
+import { useSocialSignIn } from '@/features/user/features/auth/shared/features/sign-in/hooks/useSocialSignIn';
 import { LoginView } from '@/features/user/features/auth/features/login/components/presenters/LoginView';
 
 type LoginOrchestratorProps = NativeStackScreenProps<AuthStackParamList, 'Login'>;

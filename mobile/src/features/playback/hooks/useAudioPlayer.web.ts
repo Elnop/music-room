@@ -1,12 +1,12 @@
 import { useEffect, useMemo } from 'react';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
 import { autoplayStore } from '@/features/playback/autoplayStore';
 import { HtmlAudioPlayer } from '@/features/playback/lib/HtmlAudioPlayer';
 import type {
 	AudioPlayer,
 	PlaybackEvents,
-} from '@/features/playback/shared/player/types/playerTypes';
-import type { StreamProtocol } from '@/shared/tracks/types/soundcloudTypes';
+} from '@/features/playback/shared/features/player/types/playerTypes';
+import type { StreamProtocol } from '@/shared/features/tracks/types/soundcloudTypes';
 
 const playbackEvents: PlaybackEvents = {
 	onPlayBlocked: () => {

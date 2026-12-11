@@ -1,8 +1,8 @@
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
 import type {
 	AudioPlayer,
 	AudioPlayerStatus,
-} from '@/features/playback/shared/player/types/playerTypes';
+} from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function isSettled(status: AudioPlayerStatus | undefined): boolean {
 	if (!status?.isLoaded || status.isBuffering || status.didJustFinish) return false;

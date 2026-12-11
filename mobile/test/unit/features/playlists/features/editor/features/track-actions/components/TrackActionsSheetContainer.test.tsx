@@ -2,19 +2,19 @@ import { Share } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { TrackActionsSheetContainer } from '@/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer';
 import { testPlayback } from '@test-support/testPlaybackConfig';
-import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
-import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
-import { logger } from '@/shared/logging/logger';
+import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import type { Playlist } from '@/features/playlists/shared/features/playlist/playlistTypes';
+import { logger } from '@/shared/features/logging/logger';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
 import { signIn } from '@test-support/signIn';
 import { playlistTrack } from '@test-support/playlistFixtures';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { noop } from '@test-support/noop';
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -27,13 +27,13 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 }));
 
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showSuccess: jest.fn(),
 	showError: jest.fn(),
 	showInfo: jest.fn(),

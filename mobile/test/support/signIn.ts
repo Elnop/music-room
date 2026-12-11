@@ -1,7 +1,7 @@
 import { createStore } from 'zustand';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
 export function signIn(userId: string): void {
 	registerAuthSession({

@@ -5,9 +5,9 @@ import {
 	useUnlinkAccount,
 } from '@/features/user/features/auth/features/linked-accounts/hooks/useAccountLinking';
 import { useLoadErrorToast } from '@/features/user/features/auth/features/linked-accounts/hooks/useLoadErrorToast';
-import { useProviderButtons } from '@/features/user/features/auth/shared/sign-in/hooks/useProviderButtons';
+import { useProviderButtons } from '@/features/user/features/auth/shared/features/sign-in/hooks/useProviderButtons';
 import type { OAuthProvider } from '@/features/user/features/auth/authTypes';
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import type { LinkedAccountsScreen } from '@/features/user/features/auth/features/linked-accounts/linkedAccountsTypes';
 
 export function useLinkedAccountsScreen(): LinkedAccountsScreen {

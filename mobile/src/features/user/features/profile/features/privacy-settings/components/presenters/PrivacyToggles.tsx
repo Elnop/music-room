@@ -2,9 +2,9 @@ import { StyleSheet, View } from 'react-native';
 import { VisibilityToggle } from '@/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityToggle';
 import type { PrivacyEditing } from '@/features/user/features/profile/features/privacy-settings/privacySettingsTypes';
 import { PRIVACY_TOGGLES } from '@/features/user/features/profile/features/privacy-settings/privacyTogglesConfig';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { ProfilePrivacy } from '@/shared/users/userTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { ProfilePrivacy } from '@/shared/features/users/userTypes';
 
 type PrivacyTogglesProps = {
 	privacy: ProfilePrivacy;

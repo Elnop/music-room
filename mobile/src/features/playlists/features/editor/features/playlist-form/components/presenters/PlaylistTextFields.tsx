@@ -1,4 +1,4 @@
-import { CappedInput } from '@/shared/theme/components/CappedInput';
+import { CappedInput } from '@/shared/features/theme/components/CappedInput';
 import type { PlaylistForm } from '@/features/playlists/features/editor/features/playlist-form/playlistFormTypes';
 
 type PlaylistTextFieldsProps = {

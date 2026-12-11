@@ -1,4 +1,4 @@
-import type { QueueItem, QueueState } from '@/shared/playback/types/queueTypes';
+import type { QueueItem, QueueState } from '@/shared/features/playback/types/queueTypes';
 
 let nextVersion = 0;
 

@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { SimilarProfilesSection } from '@/features/user/features/friends/features/similar-profiles/similarProfilesTypes';
 import { SimilarProfilesCarousel } from '@/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesCarousel';
 import { SimilarProfilesNotice } from '@/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesNotice';

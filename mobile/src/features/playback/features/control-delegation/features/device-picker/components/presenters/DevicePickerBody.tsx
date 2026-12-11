@@ -1,5 +1,5 @@
 import { ActivityIndicator } from 'react-native';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import { DevicePickerCentered } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerCentered';
 import { DevicePickerError } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerError';
 import { DevicePickerList } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerList';

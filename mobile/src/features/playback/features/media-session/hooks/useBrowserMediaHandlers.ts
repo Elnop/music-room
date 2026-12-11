@@ -5,7 +5,7 @@ import {
 	setMediaHandlers,
 } from '@/features/playback/features/media-session/lib/browserMediaSession';
 import type { LatestRef } from '@/features/playback/features/media-session/mediaSessionTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function useBrowserMediaHandlers(nowPlaying: NowPlaying, latest: LatestRef): void {
 	const session = browserMediaSession();

@@ -1,7 +1,7 @@
 import React from 'react';
 import { FlatList, StyleSheet } from 'react-native';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import type { SearchTracks } from '@/features/playlists/features/editor/features/search-tracks/searchTracksTypes';
 import { AddableTrackRow } from '@/features/playlists/features/editor/features/search-tracks/components/presenters/AddableTrackRow';
 import { SearchTracksEmpty } from '@/features/playlists/features/editor/features/search-tracks/components/presenters/SearchTracksEmpty';

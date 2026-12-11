@@ -1,7 +1,7 @@
 import { BleManager, ScanMode, State } from 'react-native-ble-plx';
-import { logger } from '@/shared/logging/logger';
+import { logger } from '@/shared/features/logging/logger';
 import { base64ToBytes } from '@/features/events/features/nearby/lib/base64ToBytes';
-import { zumikBeaconMinor } from '@/features/events/shared/beacon/ibeacon';
+import { zumikBeaconMinor } from '@/features/events/shared/features/beacon/ibeacon';
 import { parseIBeacon } from '@/features/events/features/nearby/lib/parseIBeacon';
 import type { BeaconFrame, ScannerState } from '@/features/events/features/nearby/nearbyTypes';
 

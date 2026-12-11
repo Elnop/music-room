@@ -9,7 +9,7 @@ import type {
 	MediaSessionLatest,
 	SentRef,
 } from '@/features/playback/features/media-session/mediaSessionTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function resendPlaybackState(current: NowPlaying, sent: SentRef): void {
 	sent.current = null;

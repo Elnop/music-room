@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
-import { LoadingSpinner } from '@/shared/theme/components/LoadingSpinner';
-import { ThemedSwitch } from '@/shared/theme/components/ThemedSwitch';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
+import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
+import { ThemedSwitch } from '@/shared/features/theme/components/ThemedSwitch';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { createSharingStyles } from '@/features/playlists/features/editor/features/sharing/components/presenters/createSharingStyles';
 import { SettingInfo } from '@/features/playlists/features/editor/features/sharing/components/presenters/SettingInfo';
 

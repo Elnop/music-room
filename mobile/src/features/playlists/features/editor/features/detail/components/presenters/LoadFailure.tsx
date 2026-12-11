@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { EmptyState } from '@/shared/theme/components/EmptyState';
-import { Button } from '@/shared/theme/components/Button';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
+import { Button } from '@/shared/features/theme/components/Button';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import ExclamationTriangleSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/exclamation-triangle-solid.svg';
 import LockSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/lock-solid.svg';
 

@@ -1,8 +1,8 @@
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { LANDING_SHOWN } from '@/shared/platform/platformConfig';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { LANDING_SHOWN } from '@/shared/features/platform/platformConfig';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { FloatingIcon } from '@/features/user/features/auth/features/welcome/components/presenters/FloatingIcon';
 import { WelcomeHero } from '@/features/user/features/auth/features/welcome/components/presenters/WelcomeHero';
 import { WelcomeFooter } from '@/features/user/features/auth/features/welcome/components/presenters/WelcomeFooter';

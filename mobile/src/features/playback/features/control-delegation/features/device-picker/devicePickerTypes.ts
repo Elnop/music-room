@@ -1,6 +1,6 @@
-import type { DevicePickerOwner } from '@/features/playback/features/control-delegation/shared/delegation/types/deviceTypes';
-import type { ConnectTarget } from '@/features/playback/shared/player/types/queueTypes';
-import type { TransferRequest } from '@/shared/playback/types/queueTypes';
+import type { DevicePickerOwner } from '@/features/playback/features/control-delegation/shared/features/delegation/types/deviceTypes';
+import type { ConnectTarget } from '@/features/playback/shared/features/player/types/queueTypes';
+import type { TransferRequest } from '@/shared/features/playback/types/queueTypes';
 
 export type PickerDevice = DevicePickerOwner['devices'][number];
 

@@ -1,6 +1,6 @@
 import type { PlanState } from '@/features/subscription/subscriptionTypes';
-import { useCoverActions } from '@/features/playlists/features/editor/shared/playlist-mutations/hooks/useCoverActions';
-import { confirmPlaylistDelete } from '@/features/playlists/features/editor/shared/delete-confirmation/confirmPlaylistDelete';
+import { useCoverActions } from '@/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions';
+import { confirmPlaylistDelete } from '@/features/playlists/features/editor/shared/features/delete-confirmation/confirmPlaylistDelete';
 import { useCardMenuSelection } from '@/features/playlists/features/editor/features/card-menu/hooks/useCardMenuSelection';
 import { useCardMenuDelete } from '@/features/playlists/features/editor/features/card-menu/hooks/useCardMenuDelete';
 import type {

@@ -1,4 +1,4 @@
-import type { Track } from '@/shared/tracks/types/trackTypes';
+import type { Track } from '@/shared/features/tracks/types/trackTypes';
 import type {
 	TrackItemHandlers,
 	TrackItemState,

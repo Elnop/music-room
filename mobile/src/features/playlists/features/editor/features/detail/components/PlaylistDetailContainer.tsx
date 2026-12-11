@@ -1,16 +1,16 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { PlaylistStackParamList } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { PlaylistStackParamList } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { usePlaylistDetailPage } from '@/features/playlists/features/editor/features/detail/hooks/usePlaylistDetailPage';
 import { useHeaderSheetButton } from '@/features/playlists/features/editor/features/detail/hooks/useHeaderSheetButton';
 import { useDetailHeader } from '@/features/playlists/features/editor/features/detail/hooks/useDetailHeader';
 import { PlaylistDetailBody } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistDetailBody';
 import { DetailHeaderButton } from '@/features/playlists/features/editor/features/detail/components/presenters/DetailHeaderButton';
 import { DetailFallback } from '@/features/playlists/features/editor/features/detail/components/presenters/DetailFallback';
-import type { TrackActionsSheetComponent } from '@/shared/playback/types/trackActionsSheetTypes';
+import type { TrackActionsSheetComponent } from '@/shared/features/playback/types/trackActionsSheetTypes';
 import type {
 	PlaybackActions,
 	PlaylistPlayback,
-} from '@/shared/playback/types/playbackActionsTypes';
+} from '@/shared/features/playback/types/playbackActionsTypes';
 import type { HeaderSheetButton } from '@/features/playlists/features/editor/features/detail/types/detailPageTypes';
 import type { PlanState } from '@/features/subscription/subscriptionTypes';
 

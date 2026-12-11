@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { useUpdateProfileMutation } from '@/features/user/features/profile/shared/profile/hooks/useProfileMutations';
+import { useUpdateProfileMutation } from '@/features/user/features/profile/shared/features/profile/hooks/useProfileMutations';
 import type { UpdateProfileInput } from '@/features/user/features/profile/features/edit-profile/editProfileTypes';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showError } from '@/shared/theme/lib/toast';
-import type { UpdateProfileData, UserProfile } from '@/shared/users/userTypes';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showError } from '@/shared/features/theme/lib/toast';
+import type { UpdateProfileData, UserProfile } from '@/shared/features/users/userTypes';
 
 type ProfileSave = {
 	user: UserProfile | null;

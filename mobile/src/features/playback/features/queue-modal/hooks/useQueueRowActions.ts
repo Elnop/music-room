@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useQueueState } from '@/features/playback/shared/player/hooks/useQueueState';
+import { useQueueState } from '@/features/playback/shared/features/player/hooks/useQueueState';
 import type { QueueRowActions } from '@/features/playback/features/queue-modal/queueModalTypes';
 
 export function useQueueRowActions(

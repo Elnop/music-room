@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
-import { LoadingSpinner } from '@/shared/theme/components/LoadingSpinner';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { UserSummary } from '@/features/playlists/shared/playlist/playlistTypes';
+import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { UserSummary } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { createSharingStyles } from '@/features/playlists/features/editor/features/sharing/components/presenters/createSharingStyles';
 import { UserResultsList } from '@/features/playlists/features/editor/features/sharing/components/presenters/UserResultsList';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type UserResultsProps = {
 	results: UserSummary[];

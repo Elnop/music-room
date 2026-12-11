@@ -1,4 +1,4 @@
-import { EmptyState } from '@/shared/theme/components/EmptyState';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
 
 type SearchTracksEmptyProps = {

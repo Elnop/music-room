@@ -1,10 +1,10 @@
-import type { PlaylistFormInput } from '@/features/playlists/features/editor/shared/playlist-mutations/types/playlistFormTypes';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { showError } from '@/shared/theme/lib/toast';
+import type { PlaylistFormInput } from '@/features/playlists/features/editor/shared/features/playlist-mutations/types/playlistFormTypes';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { showError } from '@/shared/features/theme/lib/toast';
 import {
 	useCreatePlaylist,
 	useUpdatePlaylist,
-} from '@/features/playlists/features/editor/shared/playlist-mutations/hooks/usePlaylistMutations';
+} from '@/features/playlists/features/editor/shared/features/playlist-mutations/hooks/usePlaylistMutations';
 import {
 	createAndOpen,
 	saveEdits,

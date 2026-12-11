@@ -1,7 +1,10 @@
 import { PermissionsAndroid, Platform } from 'react-native';
 import { requireOptionalNativeModule } from 'expo';
-import { buildIBeaconPayload, eventBeaconFrame } from '@/features/events/shared/beacon/ibeacon';
-import { APPLE_COMPANY_ID } from '@/features/events/shared/beacon/ibeaconConfig';
+import {
+	buildIBeaconPayload,
+	eventBeaconFrame,
+} from '@/features/events/shared/features/beacon/ibeacon';
+import { APPLE_COMPANY_ID } from '@/features/events/shared/features/beacon/ibeaconConfig';
 import { AdvertiseError } from '@/features/events/features/detail/lib/AdvertiseError';
 
 type BluetoothState = 'on' | 'off' | 'unsupported';

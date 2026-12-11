@@ -2,7 +2,7 @@ import type {
 	FriendPlaylists,
 	Playlist,
 	UserSummary,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export function friendCards(
 	friendsPlaylists: FriendPlaylists[],

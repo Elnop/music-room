@@ -1,14 +1,14 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showError } from '@/shared/theme/lib/toast';
-import { logger } from '@/shared/logging/logger';
-import { registerSchema } from '@/features/user/features/auth/shared/sign-in/authSchemas';
-import type { RegisterInput } from '@/features/user/features/auth/shared/sign-in/types/authInputTypes';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { logger } from '@/shared/features/logging/logger';
+import { registerSchema } from '@/features/user/features/auth/shared/features/sign-in/authSchemas';
+import type { RegisterInput } from '@/features/user/features/auth/shared/features/sign-in/types/authInputTypes';
 import type { AuthStackParamList, RegisterResult } from '@/features/user/features/auth/authTypes';
-import { useRegisterMutation } from '@/features/user/features/auth/shared/sign-in/hooks/useSignInMutations';
-import { useFieldBinding } from '@/features/user/features/auth/shared/field-binding/useFieldBinding';
+import { useRegisterMutation } from '@/features/user/features/auth/shared/features/sign-in/hooks/useSignInMutations';
+import { useFieldBinding } from '@/features/user/features/auth/shared/features/field-binding/useFieldBinding';
 import type { RegisterForm } from '@/features/user/features/auth/features/register/registerTypes';
 
 type RegisterNavigation = NativeStackNavigationProp<AuthStackParamList, 'Register'>;

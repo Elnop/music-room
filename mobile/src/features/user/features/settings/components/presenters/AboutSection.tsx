@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { Text } from '@/shared/theme/components/Text';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { Text } from '@/shared/features/theme/components/Text';
 import { SettingsSection } from '@/features/user/features/settings/components/presenters/SettingsSection';
 import AngleRightSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/angle-right-solid.svg';
 

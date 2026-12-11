@@ -67,7 +67,7 @@ Never add an entry or an inline escape to make new code pass: fix the code. A js
 Mobile only. `npm run lint` runs oxlint with `oxlint.config.ts`, which extends three presets of [brutalway](https://brutalway.elnop.dev/): `@brutalway/oxlint-config-react-native` (itself built on `@brutalway/oxlint-config-react`, `-typescript` and `-zustand`), `@brutalway/oxlint-config-tanstack-query` and `@brutalway/oxlint-config-react-hook-form`. Two opt-in presets of the React Native package complete them: `designSystemPrimitives` ([ui-primitives](structure.md#ui-primitives)) and `colorFiles` ([theme-tokens](structure.md#theme-tokens)). It lints `src/`, `test/` and `main.ts`. Each rule, what it rejects and how to fix it is described in the README of its preset, in `node_modules/@brutalway/oxlint-config-*/README.md`; the main ones:
 
 - styles: no colour literal outside `*ThemeConfig.ts`, no literal size, spacing, font, `fontWeight` or shadow in `StyleSheet.create`, no object written in a `style` prop, no unused style, no raw text outside `<Text>` (`theme-colors`, `theme-styles`, `react-native/*`);
-- design system and storage: `Pressable`, `TouchableOpacity`, `Text` and `TextInput` of `react-native` only under `src/shared/theme/`, AsyncStorage only in `*Storage.ts` (`design-system`, `storage-placement`);
+- design system and storage: `Pressable`, `TouchableOpacity`, `Text` and `TextInput` of `react-native` only under `src/shared/features/theme/`, AsyncStorage only in `*Storage.ts` (`design-system`, `storage-placement`);
 - stores: a store hook always takes a selector (`store-selector`, [state.md](state.md#zustand-selectors));
 - code shape: no comment, function declarations, small functions, types where they belong, exports at the end, no relative import (`no-comments`, `func-style`, `function-size`, `type-definitions`, `export-placement`, `no-restricted-imports`);
 - components: roles by name, no orchestrator in `shared/`, a hook named `use*` (`component-roles`, `hook-naming`);
@@ -97,11 +97,11 @@ Mobile, oxlint `react-hooks/exhaustive-deps` (brutalway preset): a `useEffect` c
 
 ## no-fetch-outside-api-client
 
-Mobile, oxlint `fetch-placement` (brutalway preset): `fetch(` appears only in a file named `<thing>Client.ts`, and never in an effect. The backend has one client, `src/shared/backend/lib/apiClient.ts`, which adds the `X-Platform`, `X-Device-Model` and `X-App-Version` headers the backend logs (subject IV.6) and a default timeout. Call the backend through `apiRequest` (`src/shared/backend/lib/apiRequest.ts`), which adds the session token on top of it; never write a second client for the backend.
+Mobile, oxlint `fetch-placement` (brutalway preset): `fetch(` appears only in a file named `<thing>Client.ts`, and never in an effect. The backend has one client, `src/shared/features/backend/lib/apiClient.ts`, which adds the `X-Platform`, `X-Device-Model` and `X-App-Version` headers the backend logs (subject IV.6) and a default timeout. Call the backend through `apiRequest` (`src/shared/features/backend/lib/apiRequest.ts`), which adds the session token on top of it; never write a second client for the backend.
 
 ## no-asyncstorage-outside-storage
 
-Mobile, oxlint `storage-placement/no-restricted-syntax` (brutalway preset): `@react-native-async-storage/async-storage` is imported only by storage modules and tests. A storage module is named `<thing>Storage.ts` (`src/shared/playback/lastTrackStorage.ts`, `src/features/user/features/auth/shared/sign-in/lib/sessionStorage.ts`). Other code calls a storage module, so keys and formats live in one place. A test may seed or clear the AsyncStorage mock.
+Mobile, oxlint `storage-placement/no-restricted-syntax` (brutalway preset): `@react-native-async-storage/async-storage` is imported only by storage modules and tests. A storage module is named `<thing>Storage.ts` (`src/shared/features/playback/lastTrackStorage.ts`, `src/features/user/features/auth/shared/features/sign-in/lib/sessionStorage.ts`). Other code calls a storage module, so keys and formats live in one place. A test may seed or clear the AsyncStorage mock.
 
 ## no-non-null-assertion-on-env
 

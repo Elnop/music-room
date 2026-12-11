@@ -1,5 +1,5 @@
-import { EmptyState } from '@/shared/theme/components/EmptyState';
-import { LoadingSpinner } from '@/shared/theme/components/LoadingSpinner';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
+import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
 import ExclamationTriangleSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/exclamation-triangle-solid.svg';
 
 type EventDetailFallbackProps = {

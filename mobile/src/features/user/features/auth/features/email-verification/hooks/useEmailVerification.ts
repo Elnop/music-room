@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useCodeInput } from '@/features/user/features/auth/shared/code-input/hooks/useCodeInput';
+import { useCodeInput } from '@/features/user/features/auth/shared/features/code-input/hooks/useCodeInput';
 import { useVerifyCode } from '@/features/user/features/auth/features/email-verification/hooks/useVerifyCode';
 import { useResendVerification } from '@/features/user/features/auth/features/email-verification/hooks/useResendVerification';
 import type { EmailVerification } from '@/features/user/features/auth/features/email-verification/emailVerificationTypes';

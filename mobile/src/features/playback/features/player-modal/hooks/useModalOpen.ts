@@ -1,4 +1,4 @@
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
 
 export function useModalOpen() {
 	const isModalOpen = usePlayerState((state) => state.isModalOpen);

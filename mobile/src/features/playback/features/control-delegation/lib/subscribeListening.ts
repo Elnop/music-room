@@ -2,7 +2,7 @@ import type { Socket } from 'socket.io-client';
 import {
 	acquireListening,
 	releaseListening,
-} from '@/features/playback/shared/listening-rooms/listeningRooms';
+} from '@/features/playback/shared/features/listening-rooms/listeningRooms';
 import { listeningHandlers } from '@/features/playback/features/control-delegation/lib/listeningHandlers';
 import type { SetListening } from '@/features/playback/features/control-delegation/controlDelegationTypes';
 

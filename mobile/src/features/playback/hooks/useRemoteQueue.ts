@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
 
 export function useRemoteQueue(ownerId: string | null, userId: string | null): void {
 	useEffect(() => {

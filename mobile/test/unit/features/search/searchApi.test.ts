@@ -2,14 +2,14 @@ import { searchApi } from '@/features/search/searchApi';
 import type {
 	SoundCloudSearchResult,
 	SoundCloudTrack,
-} from '@/shared/tracks/types/soundcloudTypes';
+} from '@/shared/features/tracks/types/soundcloudTypes';
 
-jest.mock('@/shared/backend/lib/apiRequest', () => ({
+jest.mock('@/shared/features/backend/lib/apiRequest', () => ({
 	apiRequest: jest.fn(),
 }));
 
 const mockApiRequest = jest.requireMock<{ apiRequest: jest.Mock }>(
-	'@/shared/backend/lib/apiRequest',
+	'@/shared/features/backend/lib/apiRequest',
 ).apiRequest;
 
 const sampleTrack: SoundCloudTrack = {

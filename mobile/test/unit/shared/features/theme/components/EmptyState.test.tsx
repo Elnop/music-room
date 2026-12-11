@@ -1,0 +1,38 @@
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
+import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
+
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
+	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
+	return { useTheme: () => ({ theme: originalTheme }) };
+});
+
+describe('EmptyState', () => {
+	it('shows the message without an icon by default', () => {
+		render(<EmptyState message="No playlists yet" />);
+		expect(screen.getByText('No playlists yet')).toBeTruthy();
+		expect(screen.UNSAFE_queryAllByType(PixelIcon)).toHaveLength(0);
+	});
+
+	it('renders the given icon', () => {
+		render(<EmptyState message="Nothing here" icon={MusicSolid} />);
+		const icons = screen.UNSAFE_queryAllByType(PixelIcon);
+		expect(icons).toHaveLength(1);
+		expect(icons[0].props.icon).toBe(MusicSolid);
+	});
+
+	it('has no button without an action', () => {
+		render(<EmptyState message="Rien ici" />);
+		expect(screen.queryByRole('button')).toBeNull();
+	});
+
+	it('renders the action as a button that calls onPress', () => {
+		const onPress = jest.fn();
+		render(
+			<EmptyState message="Aucune playlist" action={{ label: 'Créer une playlist', onPress }} />,
+		);
+		fireEvent.press(screen.getByRole('button', { name: 'Créer une playlist' }));
+		expect(onPress).toHaveBeenCalledTimes(1);
+	});
+});

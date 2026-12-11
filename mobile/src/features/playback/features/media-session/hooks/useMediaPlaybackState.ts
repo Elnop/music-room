@@ -6,7 +6,7 @@ import {
 	systemState,
 } from '@/features/playback/features/media-session/lib/mediaControls';
 import type { SentRef } from '@/features/playback/features/media-session/mediaSessionTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 
 const POSITION_JUMP_MS = 2000;
 

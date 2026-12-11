@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { useCreatePlaylist } from '@/features/playlists/features/editor/shared/playlist-mutations/hooks/usePlaylistMutations';
-import { useAddTrack } from '@/features/playlists/features/editor/shared/track-edits/useTrackEdits';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import { useCreatePlaylist } from '@/features/playlists/features/editor/shared/features/playlist-mutations/hooks/usePlaylistMutations';
+import { useAddTrack } from '@/features/playlists/features/editor/shared/features/track-edits/useTrackEdits';
 import type {
 	DraftState,
 	NewPlaylistContext,

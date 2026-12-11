@@ -1,4 +1,4 @@
-import { authStore } from '@/features/user/features/auth/shared/sign-in/authStore';
+import { authStore } from '@/features/user/features/auth/shared/features/sign-in/authStore';
 
 type AuthState = ReturnType<typeof authStore.getState>;
 

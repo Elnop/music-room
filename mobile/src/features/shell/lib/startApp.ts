@@ -1,5 +1,5 @@
-import { onBackendError } from '@/shared/backend/lib/backendErrors';
-import { logger } from '@/shared/logging/logger';
+import { onBackendError } from '@/shared/features/backend/lib/backendErrors';
+import { logger } from '@/shared/features/logging/logger';
 import { restoreRedirectedPath } from '@/features/shell/lib/webBasePath';
 
 export function startApp(): void {

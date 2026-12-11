@@ -1,11 +1,11 @@
 import { useCallback, useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { STALE } from '@/shared/query-cache/staleQueryConfig';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
-import { showError } from '@/shared/theme/lib/toast';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import { STALE } from '@/shared/features/query-cache/staleQueryConfig';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { showError } from '@/shared/features/theme/lib/toast';
 import {
 	loadMembers,
 	updateMembers,

@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { SectionHeader } from '@/shared/theme/components/SectionHeader';
+import { SectionHeader } from '@/shared/features/theme/components/SectionHeader';
 import type { SimilarProfilesSection as Section } from '@/features/user/features/friends/features/similar-profiles/similarProfilesTypes';
 import { SimilarProfilesBody } from '@/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfilesBody';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';

@@ -1,9 +1,9 @@
 import { View, StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Avatar } from '@/shared/theme/components/Avatar';
-import { ThemedSwitch } from '@/shared/theme/components/ThemedSwitch';
-import { Text } from '@/shared/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
+import { ThemedSwitch } from '@/shared/features/theme/components/ThemedSwitch';
+import { Text } from '@/shared/features/theme/components/Text';
 import { friendName } from '@/features/playback/features/control-delegation/features/my-devices/lib/devicePermissions';
 import { friendRowLayout } from '@/features/playback/features/control-delegation/features/my-devices/lib/friendRowLayout';
 import type { FriendLicense } from '@/features/playback/features/control-delegation/features/my-devices/myDevicesTypes';

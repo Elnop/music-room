@@ -1,4 +1,4 @@
-import { FETCH_TIMEOUT_MS } from '@/features/playback/shared/player/configs/playerConfig';
+import { FETCH_TIMEOUT_MS } from '@/features/playback/shared/features/player/configs/playerConfig';
 import { isLocalTarget } from '@/features/playback/lib/isLocalTarget';
 import { fetchStreamUrl } from '@/features/playback/lib/fetchStreamUrl';
 import { streamPrefetch } from '@/features/playback/lib/streamPrefetch';

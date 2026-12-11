@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { EmptyState } from '@/shared/theme/components/EmptyState';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { FriendsListState } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 import ExclamationTriangleSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/exclamation-triangle-solid.svg';
 import UsersSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/users-solid.svg';

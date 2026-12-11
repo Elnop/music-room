@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { useSeparatorColor } from '@/shared/theme/hooks/useSeparatorColor';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { useSeparatorColor } from '@/shared/features/theme/hooks/useSeparatorColor';
 import { createModalStyles } from '@/features/playback/features/queue-modal/lib/createModalStyles';
 
 export function useQueueModalStyles() {

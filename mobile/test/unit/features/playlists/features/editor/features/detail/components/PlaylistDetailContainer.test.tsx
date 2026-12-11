@@ -4,14 +4,14 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { PlaylistDetailContainer } from '@/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer';
 import { testPlayback } from '@test-support/testPlaybackConfig';
-import { socketStore } from '@/shared/backend/socketStore';
-import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { showError, showInfo, showSuccess } from '@/shared/theme/lib/toast';
-import { logger } from '@/shared/logging/logger';
+import { socketStore } from '@/shared/features/backend/socketStore';
+import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
+import { showError, showInfo, showSuccess } from '@/shared/features/theme/lib/toast';
+import { logger } from '@/shared/features/logging/logger';
 import type {
 	PlaylistStackParamList,
 	PlaylistWithTracks,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
@@ -22,9 +22,9 @@ import { noop } from '@test-support/noop';
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -35,11 +35,11 @@ jest.mock('@react-navigation/native', () => {
 	const { useEffect } = jest.requireActual('react');
 	return { useFocusEffect: (effect: () => void) => useEffect(effect, [effect]) };
 });
-jest.mock('@/shared/image-colors/useImageColors', () => ({
+jest.mock('@/shared/features/image-colors/useImageColors', () => ({
 	useImageColors: () => ({ dominantColor: null }),
 	hexToRgba: () => '',
 }));
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showSuccess: jest.fn(),
 	showError: jest.fn(),
 	showInfo: jest.fn(),
@@ -59,7 +59,7 @@ type MockListProps = {
 	refreshControl: React.ReactElement<{ onRefresh: () => void }>;
 };
 let mockList: MockListProps;
-jest.mock('@/shared/theme/components/ReorderableList', () => {
+jest.mock('@/shared/features/theme/components/ReorderableList', () => {
 	const { View } = jest.requireActual('react-native');
 	return {
 		ReorderableList: (props: MockListProps) => {

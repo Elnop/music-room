@@ -1,10 +1,10 @@
 import { View, StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { PreviewBadge } from '@/shared/theme/components/PreviewBadge';
-import { isPreviewOnly } from '@/shared/tracks/lib/isPreviewOnly';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { PreviewBadge } from '@/shared/features/theme/components/PreviewBadge';
+import { isPreviewOnly } from '@/shared/features/tracks/lib/isPreviewOnly';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type SoundCloudTrackInfoProps = {
 	track: SoundCloudTrack;

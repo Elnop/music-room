@@ -3,10 +3,10 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type {
 	Playlist,
 	PlaylistStackParamList,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { useLibraryScreen } from '@/features/playlists/features/browse/features/library/useLibraryScreen';
 import { LibraryView } from '@/features/playlists/features/browse/features/library/components/presenters/LibraryView';
-import { HeaderIconButton } from '@/features/playlists/shared/header-button/HeaderIconButton';
+import { HeaderIconButton } from '@/features/playlists/shared/features/header-button/HeaderIconButton';
 import PlusSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/plus-solid.svg';
 
 type LibraryOrchestratorProps = NativeStackScreenProps<PlaylistStackParamList, 'Playlists'> & {

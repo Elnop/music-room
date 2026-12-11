@@ -4,8 +4,8 @@ import { useNextQueueItem } from '@/features/playback/hooks/useNextQueueItem';
 import { usePrefetchRequest } from '@/features/playback/hooks/usePrefetchRequest';
 import { usePrefetchWindow } from '@/features/playback/hooks/usePrefetchWindow';
 import { dropStalePrefetch } from '@/features/playback/lib/nextTrackPrefetch';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function useNextTrackPrefetch(player: AudioPlayer): void {
 	const isPlaying = usePlayerState((state) => state.playbackState === 'playing');

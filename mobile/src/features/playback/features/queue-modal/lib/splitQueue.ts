@@ -1,4 +1,4 @@
-import type { QueueItem } from '@/features/playback/shared/player/types/queueTypes';
+import type { QueueItem } from '@/features/playback/shared/features/player/types/queueTypes';
 import type { QueueSplit } from '@/features/playback/features/queue-modal/queueModalTypes';
 
 export function splitQueue(items: QueueItem[], currentItemId: string | null): QueueSplit {

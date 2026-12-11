@@ -1,9 +1,9 @@
 import { View, StyleSheet } from 'react-native';
-import { SkeletonList, TrackRowSkeleton } from '@/shared/theme/components/Skeleton';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { TrackActionsSheetComponent } from '@/shared/playback/types/trackActionsSheetTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
+import { SkeletonList, TrackRowSkeleton } from '@/shared/features/theme/components/Skeleton';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { TrackActionsSheetComponent } from '@/shared/features/playback/types/trackActionsSheetTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import { SearchHeader } from '@/features/search/components/presenters/SearchHeader';
 import { SearchResultsList } from '@/features/search/components/presenters/SearchResultsList';
 import type { SearchScreen } from '@/features/search/searchTypes';

@@ -1,5 +1,5 @@
-import { STREAM_RENEW_MARGIN_MS } from '@/features/playback/shared/player/configs/playerConfig';
-import type { PrefetchedStream } from '@/features/playback/shared/player/types/playerTypes';
+import { STREAM_RENEW_MARGIN_MS } from '@/features/playback/shared/features/player/configs/playerConfig';
+import type { PrefetchedStream } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function isStreamStale(expiresAt: number | null, now: number = Date.now()): boolean {
 	return expiresAt !== null && expiresAt - now < STREAM_RENEW_MARGIN_MS;

@@ -1,4 +1,4 @@
-import { isOngoing } from '@/features/events/shared/event-dates/eventDates';
+import { isOngoing } from '@/features/events/shared/features/event-dates/eventDates';
 import { formatDistance } from '@/features/events/features/nearby/lib/geo';
 import { nearbyByGps } from '@/features/events/features/nearby/lib/nearbyByGps';
 import { estimateDistance } from '@/features/events/features/nearby/lib/beaconDistance';

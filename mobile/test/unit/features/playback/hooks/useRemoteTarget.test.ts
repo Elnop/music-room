@@ -1,16 +1,16 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { createStore } from 'zustand';
 import { useRemoteTarget } from '@/features/playback/hooks/useRemoteTarget';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
-import { showError, showInfo } from '@/shared/theme/lib/toast';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import { showError, showInfo } from '@/shared/features/theme/lib/toast';
 import type {
 	ListeningStatus,
 	UserListeningStatus,
-} from '@/features/playback/shared/player/types/listeningTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
-import { logger } from '@/shared/logging/logger';
+} from '@/features/playback/shared/features/player/types/listeningTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
+import { logger } from '@/shared/features/logging/logger';
 
 const mockSocket = {
 	connected: true,
@@ -22,12 +22,12 @@ const mockSocketState = { socket: mockSocket, isConnected: true };
 const mockLoad = jest.fn();
 const mockForget = jest.fn();
 
-jest.mock('@/shared/backend/hooks/useSocketState', () => ({
+jest.mock('@/shared/features/backend/hooks/useSocketState', () => ({
 	useSocketState: (selector: (state: typeof mockSocketState) => unknown) =>
 		selector(mockSocketState),
 }));
 
-jest.mock('@/features/playback/shared/player/stores/queueStore', () => ({
+jest.mock('@/features/playback/shared/features/player/stores/queueStore', () => ({
 	queueStore: { getState: () => ({ load: mockLoad, forget: mockForget }) },
 }));
 
@@ -35,12 +35,12 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 	deviceService: { getDeviceInfo: jest.fn() },
 }));
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showInfo: jest.fn(),
 	showError: jest.fn(),
 	showSuccess: jest.fn(),
@@ -203,7 +203,7 @@ describe('useRemoteTarget', () => {
 
 	it('shares the listening room with another holder', () => {
 		const { acquireListening, releaseListening } = jest.requireActual(
-			'@/features/playback/shared/listening-rooms/listeningRooms',
+			'@/features/playback/shared/features/listening-rooms/listeningRooms',
 		);
 		acquireListening(mockSocket, 'friend');
 		mockSocket.emit.mockClear();

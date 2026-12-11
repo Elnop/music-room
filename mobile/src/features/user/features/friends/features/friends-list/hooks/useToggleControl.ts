@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react';
-import { showError } from '@/shared/theme/lib/toast';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
-import { useToggleControlMutation } from '@/features/user/features/friends/shared/follows/hooks/useFriendsMutations';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { useToggleControlMutation } from '@/features/user/features/friends/shared/features/follows/hooks/useFriendsMutations';
 
 export function useToggleControl() {
 	const toggleMutation = useToggleControlMutation();

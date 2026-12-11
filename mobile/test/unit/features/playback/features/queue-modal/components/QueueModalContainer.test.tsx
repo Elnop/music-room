@@ -2,14 +2,17 @@ import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { createStore } from 'zustand';
 import { QueueModalContainer } from '@/features/playback/features/queue-modal/components/QueueModalContainer';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
-import type { QueueItem, QueueState } from '@/features/playback/shared/player/types/queueTypes';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
+import type {
+	QueueItem,
+	QueueState,
+} from '@/features/playback/shared/features/player/types/queueTypes';
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -27,11 +30,11 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 }));
 
-jest.mock('@/features/playback/shared/player/lib/queueApi', () => ({
+jest.mock('@/features/playback/shared/features/player/lib/queueApi', () => ({
 	queueApi: {
 		getQueue: jest.fn(),
 		next: jest.fn(),

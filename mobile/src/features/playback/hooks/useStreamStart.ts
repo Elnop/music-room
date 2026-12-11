@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
 import {
 	clearLoadTimers,
 	resetOnTrackChange,
@@ -8,8 +8,8 @@ import {
 import type {
 	AudioPlayer,
 	StreamLoadWatch,
-} from '@/features/playback/shared/player/types/playerTypes';
-import type { PlaybackState } from '@/shared/playback/types/playbackTypes';
+} from '@/features/playback/shared/features/player/types/playerTypes';
+import type { PlaybackState } from '@/shared/features/playback/types/playbackTypes';
 
 export function useStreamStart(player: AudioPlayer, playbackState: PlaybackState): void {
 	const trackId = usePlayerState((state) => state.currentTrack?.id ?? null);

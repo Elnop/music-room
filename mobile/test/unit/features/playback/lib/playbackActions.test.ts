@@ -1,11 +1,11 @@
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
 import { playbackActions } from '@/features/playback/lib/playbackActions';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 
 const URI = 'https://soundcloud.com/a/song';
 const addItem = jest.fn(() => Promise.resolve(true));

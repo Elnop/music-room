@@ -1,11 +1,11 @@
 import { useCallback, useEffect } from 'react';
 import { useAudioPlayer } from '@/features/playback/hooks/useAudioPlayer';
 import { useAudioPlaybackSync } from '@/features/playback/hooks/useAudioPlaybackSync';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
 import { useStreamLoader } from '@/features/playback/hooks/useStreamLoader';
-import { setPositionReader } from '@/features/playback/shared/player/lib/positionReader';
+import { setPositionReader } from '@/features/playback/shared/features/player/lib/positionReader';
 import { playerPositionMs, seekPlayer } from '@/features/playback/lib/seekPlayer';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
 
 type PlayerAudio = {
 	player: AudioPlayer;

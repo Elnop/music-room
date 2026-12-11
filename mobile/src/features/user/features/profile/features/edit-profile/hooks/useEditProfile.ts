@@ -1,5 +1,5 @@
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
-import { useSession } from '@/shared/backend/hooks/useSession';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
 import { useEditProfileForm } from '@/features/user/features/profile/features/edit-profile/hooks/useEditProfileForm';
 import { usePhotoMenu } from '@/features/user/features/profile/features/edit-profile/hooks/usePhotoMenu';
 

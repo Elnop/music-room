@@ -1,42 +1,45 @@
 import { Alert } from 'react-native';
 import { act, renderHook } from '@testing-library/react-native';
-import { showSuccess } from '@/shared/theme/lib/toast';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
+import { showSuccess } from '@/shared/features/theme/lib/toast';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import type { Playlist } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { usePlaylistCardMenu } from '@/features/playlists/features/editor/features/card-menu/hooks/usePlaylistCardMenu';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
 const mockInvalidate = jest.fn();
 jest.mock('@tanstack/react-query', () => ({
 	useQueryClient: () => ({ invalidateQueries: mockInvalidate }),
 }));
-jest.mock('@/shared/backend/hooks/useSession', () => ({
+jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: (select: (session: object) => unknown) => select({ user: { id: 'me' } }),
 }));
 jest.mock(
-	'@/features/playlists/features/editor/shared/playlist-mutations/hooks/useCoverActions',
+	'@/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions',
 	() => ({
 		useCoverActions: () => ({ isPremium: false, change: jest.fn(), remove: jest.fn() }),
 	}),
 );
 const mockDelete = jest.fn();
 jest.mock(
-	'@/features/playlists/features/editor/shared/playlist-mutations/hooks/usePlaylistMutations',
+	'@/features/playlists/features/editor/shared/features/playlist-mutations/hooks/usePlaylistMutations',
 	() => ({
 		useDeletePlaylist: () => ({ mutateAsync: mockDelete }),
 	}),
 );
 jest.mock(
-	'@/features/playlists/features/editor/shared/playlist-mutations/lib/playlistCacheEdits',
+	'@/features/playlists/features/editor/shared/features/playlist-mutations/lib/playlistCacheEdits',
 	() => ({
 		forgetPlaylist: jest.fn(),
 	}),
 );
-jest.mock('@/shared/theme/lib/toast', () => ({ showError: jest.fn(), showSuccess: jest.fn() }));
+jest.mock('@/shared/features/theme/lib/toast', () => ({
+	showError: jest.fn(),
+	showSuccess: jest.fn(),
+}));
 
 function playlist(id: string, ownerId: string) {
 	return { id, ownerId, name: `Mix ${id}` } as Playlist;

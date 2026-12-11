@@ -1,12 +1,12 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { useAvatarPicker } from '@/features/user/features/profile/features/edit-profile/hooks/useAvatarPicker';
-import { ApiError } from '@/shared/backend/lib/ApiError';
+import { ApiError } from '@/shared/features/backend/lib/ApiError';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
 const mockPicker = {
 	requestMediaLibraryPermissionsAsync: jest.fn(),
@@ -22,13 +22,13 @@ jest.mock('expo-image-picker', () => ({
 }));
 
 const mockPrepareAvatar = jest.fn();
-jest.mock('@/shared/square-image/prepareSquareImage', () => ({
+jest.mock('@/shared/features/square-image/prepareSquareImage', () => ({
 	prepareSquareImage: (asset: unknown) => mockPrepareAvatar(asset),
 }));
 
 const mockUploadAvatar = jest.fn();
 const mockRemoveAvatar = jest.fn();
-jest.mock('@/features/user/features/profile/shared/profile/lib/profileApi', () => ({
+jest.mock('@/features/user/features/profile/shared/features/profile/lib/profileApi', () => ({
 	profileApi: {
 		uploadAvatar: (uri: string) => mockUploadAvatar(uri),
 		removeAvatar: () => mockRemoveAvatar(),
@@ -36,17 +36,17 @@ jest.mock('@/features/user/features/profile/shared/profile/lib/profileApi', () =
 }));
 
 const mockSetAvatarUrl = jest.fn();
-jest.mock('@/shared/backend/hooks/useSession', () => ({
+jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: (selector: (s: { accessToken: string }) => unknown) =>
 		selector({ accessToken: 'token' }),
 }));
-jest.mock('@/features/user/features/profile/shared/profile/lib/sessionActions', () => ({
+jest.mock('@/features/user/features/profile/shared/features/profile/lib/sessionActions', () => ({
 	setAvatarUrl: (url: string | null) => mockSetAvatarUrl(url),
 }));
 
 const mockShowError = jest.fn();
 const mockShowSuccess = jest.fn();
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showError: (message: string) => mockShowError(message),
 	showSuccess: (message: string) => mockShowSuccess(message),
 }));

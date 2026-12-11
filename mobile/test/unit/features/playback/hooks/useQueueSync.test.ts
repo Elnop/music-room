@@ -1,10 +1,10 @@
 import { renderHook } from '@testing-library/react-native';
 import { createStore } from 'zustand';
 import { useQueueSync } from '@/features/playback/hooks/useQueueSync';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
-import type { QueueState } from '@/features/playback/shared/player/types/queueTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { QueueState } from '@/features/playback/shared/features/player/types/queueTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
 const mockSocket = {
 	connected: true,
@@ -24,16 +24,16 @@ let mockTarget: { kind: 'local' } | { kind: 'remote'; ownerId: string; deviceId:
 	kind: 'local',
 };
 
-jest.mock('@/shared/backend/hooks/useSocketState', () => ({
+jest.mock('@/shared/features/backend/hooks/useSocketState', () => ({
 	useSocketState: (selector: (state: typeof mockSocketState) => unknown) =>
 		selector(mockSocketState),
 }));
 
-jest.mock('@/features/playback/shared/player/hooks/useQueueState', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/useQueueState', () => ({
 	useQueueState: (selector: (state: typeof mockQueueState) => unknown) => selector(mockQueueState),
 }));
 
-jest.mock('@/features/playback/shared/player/stores/connectStore', () => ({
+jest.mock('@/features/playback/shared/features/player/stores/connectStore', () => ({
 	connectStore: { getState: () => ({ target: mockTarget }) },
 }));
 

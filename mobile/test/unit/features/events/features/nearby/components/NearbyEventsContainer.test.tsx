@@ -2,8 +2,8 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Platform } from 'react-native';
 import * as Location from 'expo-location';
 import { NearbyEventsContainer } from '@/features/events/features/nearby/components/NearbyEventsContainer';
-import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { logger } from '@/shared/logging/logger';
+import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
+import { logger } from '@/shared/features/logging/logger';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { ok } from '@test-support/fetchResponses';
@@ -16,8 +16,8 @@ import { noop } from '@test-support/noop';
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });

@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { Text } from '@/shared/theme/components/Text';
-import { SOURCE_CODE_URL } from '@/shared/project-links/projectLinksConfig';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { Text } from '@/shared/features/theme/components/Text';
+import { SOURCE_CODE_URL } from '@/shared/features/project-links/projectLinksConfig';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { WelcomeActions } from '@/features/user/features/auth/features/welcome/welcomeTypes';
 
 type LandingLinksProps = {

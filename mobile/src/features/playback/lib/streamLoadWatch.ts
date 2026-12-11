@@ -1,9 +1,9 @@
-import { PLAYER_LOAD_TIMEOUT_MS } from '@/features/playback/shared/player/configs/playerConfig';
+import { PLAYER_LOAD_TIMEOUT_MS } from '@/features/playback/shared/features/player/configs/playerConfig';
 import { recoverLoadTimeout, startLoadedPlayer } from '@/features/playback/lib/startLoadedPlayer';
 import type {
 	AudioPlayer,
 	StreamLoadWatch,
-} from '@/features/playback/shared/player/types/playerTypes';
+} from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function clearLoadTimers(watch: StreamLoadWatch): void {
 	if (watch.poll) {

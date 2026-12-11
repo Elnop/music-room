@@ -1,8 +1,8 @@
 import type { Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { HeaderIconButton } from '@/features/playlists/shared/header-button/HeaderIconButton';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { HeaderIconButton } from '@/features/playlists/shared/features/header-button/HeaderIconButton';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import EllipsesHorizontalSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/ellipses-horizontal-solid.svg';
 
 type DetailHeaderButtonProps = {

@@ -2,8 +2,8 @@ import { useCallback } from 'react';
 import {
 	useFriendsPlaylists,
 	usePublicPlaylists,
-} from '@/features/playlists/shared/playlist/usePlaylistQueries';
-import { useRefetchOnFocus } from '@/features/playlists/shared/refetch-on-focus/useRefetchOnFocus';
+} from '@/features/playlists/shared/features/playlist/usePlaylistQueries';
+import { useRefetchOnFocus } from '@/features/playlists/shared/features/refetch-on-focus/useRefetchOnFocus';
 import { useLoadErrorLog } from '@/features/playlists/features/browse/features/home/hooks/useLoadErrorLog';
 
 export function useHomeQueries() {

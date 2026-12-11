@@ -108,7 +108,7 @@ Each decision is weighed against the alternatives considered, with the technical
 
 ### 2.2 Styling: StyleSheet and theme tokens
 
-- **Decision**: React Native `StyleSheet.create` with strict tokens (`theme.colors.*`, `theme.typography.*`, `theme.spacing.*`) defined in `src/shared/theme/`, enforced by the oxlint rules `theme-colors` and `theme-styles` of the brutalway preset.
+- **Decision**: React Native `StyleSheet.create` with strict tokens (`theme.colors.*`, `theme.typography.*`, `theme.spacing.*`) defined in `src/shared/features/theme/`, enforced by the oxlint rules `theme-colors` and `theme-styles` of the brutalway preset.
 - **Why**:
   - **Several themes**: the app has 4 complete themes, switchable instantly without a restart.
   - **Native performance**: `StyleSheet` hands styles straight to the native side with no CSS computation at runtime.
@@ -238,4 +238,4 @@ One line each, with the issue that holds the discussion. Decisions that shape a 
 - **Expired stream URLs are renewed by the player** (#313): the backend returns `expiresAt`; the app renews before play or seek, and once after a failure, at the same position. Stream URLs are never stored.
 - **One language in the app: French** (#341), formal register; the repository (code, docs, commits) is in English.
 - **Release APK built by GitHub Actions on every push to `main`** (#264), signed with the committed debug keystore and published as a GitHub Release.
-- **iBeacon broadcast through a local Expo module** (2026-10-26, #507): `mobile/modules/beacon-advertiser` (Kotlin, `BluetoothLeAdvertiser`) only advertises the manufacturer data it receives; the iBeacon frame (Zumik UUID, fixed major, the event's `beaconMinor` as minor, measured power) is built in TypeScript (`features/events/shared/beacon/ibeacon.ts`), so the subject's work stays in project code. Rejected: `react-native-beacon-broadcast` and similar libraries (unmaintained, old architecture, and they build the frame themselves), and `react-native-ble-advertiser` (abandoned, no Expo plugin). Android only, like the app.
+- **iBeacon broadcast through a local Expo module** (2026-10-26, #507): `mobile/modules/beacon-advertiser` (Kotlin, `BluetoothLeAdvertiser`) only advertises the manufacturer data it receives; the iBeacon frame (Zumik UUID, fixed major, the event's `beaconMinor` as minor, measured power) is built in TypeScript (`features/events/shared/features/beacon/ibeacon.ts`), so the subject's work stays in project code. Rejected: `react-native-beacon-broadcast` and similar libraries (unmaintained, old architecture, and they build the frame themselves), and `react-native-ble-advertiser` (abandoned, no Expo plugin). Android only, like the app.

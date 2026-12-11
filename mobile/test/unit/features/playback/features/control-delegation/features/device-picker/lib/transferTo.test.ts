@@ -1,39 +1,39 @@
 import { createStore } from 'zustand';
 import { transferTo } from '@/features/playback/features/control-delegation/features/device-picker/lib/transferTo';
-import { setPositionReader } from '@/features/playback/shared/player/lib/positionReader';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import { queueApi } from '@/features/playback/shared/player/lib/queueApi';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
-import { ApiError } from '@/shared/backend/lib/ApiError';
-import { showError } from '@/shared/theme/lib/toast';
-import { hapticSuccess } from '@/shared/theme/lib/haptics';
-import type { DevicePickerOwner } from '@/features/playback/features/control-delegation/shared/delegation/types/deviceTypes';
-import type { QueueItem, QueueState } from '@/shared/playback/types/queueTypes';
-import type { ListeningStatus } from '@/features/playback/shared/player/types/listeningTypes';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
-import { hashStringToNumber } from '@/features/playback/shared/player/lib/trackToSoundCloud';
-import { logger } from '@/shared/logging/logger';
+import { setPositionReader } from '@/features/playback/shared/features/player/lib/positionReader';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import { queueApi } from '@/features/playback/shared/features/player/lib/queueApi';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import { ApiError } from '@/shared/features/backend/lib/ApiError';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { hapticSuccess } from '@/shared/features/theme/lib/haptics';
+import type { DevicePickerOwner } from '@/features/playback/features/control-delegation/shared/features/delegation/types/deviceTypes';
+import type { QueueItem, QueueState } from '@/shared/features/playback/types/queueTypes';
+import type { ListeningStatus } from '@/features/playback/shared/features/player/types/listeningTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
+import { hashStringToNumber } from '@/features/playback/shared/features/player/lib/trackToSoundCloud';
+import { logger } from '@/shared/features/logging/logger';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 	deviceService: { getDeviceInfo: jest.fn(async () => ({ deviceId: 'phone' })) },
 }));
 
-jest.mock('@/features/playback/shared/player/lib/queueApi', () => ({
+jest.mock('@/features/playback/shared/features/player/lib/queueApi', () => ({
 	queueApi: { getQueue: jest.fn(), transfer: jest.fn() },
 }));
 
-jest.mock('@/shared/theme/lib/haptics', () => ({ hapticSuccess: jest.fn() }));
+jest.mock('@/shared/features/theme/lib/haptics', () => ({ hapticSuccess: jest.fn() }));
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showSuccess: jest.fn(),
 	showError: jest.fn(),
 	showInfo: jest.fn(),

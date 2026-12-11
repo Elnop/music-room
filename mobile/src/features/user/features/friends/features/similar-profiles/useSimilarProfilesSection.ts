@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NavigationProp, ParamListBase } from '@react-navigation/native';
-import { useSimilarProfiles } from '@/features/user/features/friends/shared/follows/hooks/useFriendsQueries';
+import { useSimilarProfiles } from '@/features/user/features/friends/shared/features/follows/hooks/useFriendsQueries';
 import type {
 	SimilarProfilesSection,
 	SimilarProfilesStatus,

@@ -5,11 +5,11 @@ import type { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { tabIconFor } from '@/features/shell/lib/tabIconFor';
 import { sidebarTabOptions } from '@/features/shell/lib/sidebarTabOptions';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { TAB_BAR_HEIGHT, TAB_BAR_PADDING } from '@/shared/theme/configs/layoutConfig';
-import { headerTitle } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { TAB_BAR_HEIGHT, TAB_BAR_PADDING } from '@/shared/features/theme/configs/layoutConfig';
+import { headerTitle } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 const HIDDEN_ON_DESKTOP: BottomTabNavigationOptions = { tabBarItemStyle: { display: 'none' } };
 

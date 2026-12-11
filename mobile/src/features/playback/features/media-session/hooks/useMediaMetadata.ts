@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
 import { updateMetadata } from 'expo-media-control';
 import type { MediaMetadata } from 'expo-media-control';
-import { largeArtwork } from '@/features/playback/shared/artwork/largeArtwork';
+import { largeArtwork } from '@/features/playback/shared/features/artwork/largeArtwork';
 import {
 	mediaDurationSeconds,
 	safely,
 } from '@/features/playback/features/media-session/lib/mediaControls';
 import type { SentRef } from '@/features/playback/features/media-session/mediaSessionTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function useMediaMetadata(nowPlaying: NowPlaying, sent: SentRef): void {
 	const durationSeconds = mediaDurationSeconds(nowPlaying.durationMs);

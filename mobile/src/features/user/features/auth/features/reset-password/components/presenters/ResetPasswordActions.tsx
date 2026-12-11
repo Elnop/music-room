@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { Button } from '@/shared/theme/components/Button';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { ErrorBox } from '@/features/user/features/auth/shared/error-box/ErrorBox';
+import { Button } from '@/shared/features/theme/components/Button';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { ErrorBox } from '@/features/user/features/auth/shared/features/error-box/ErrorBox';
 import { ResendCodeLine } from '@/features/user/features/auth/features/reset-password/components/presenters/ResendCodeLine';
 import type { ResetPassword } from '@/features/user/features/auth/features/reset-password/resetPasswordTypes';
 

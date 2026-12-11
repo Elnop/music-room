@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Animated } from 'react-native';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
 
 export type FloatingIconSpec = {
 	id: string;

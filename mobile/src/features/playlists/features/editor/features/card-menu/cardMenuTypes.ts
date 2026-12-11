@@ -2,8 +2,8 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type {
 	Playlist,
 	PlaylistStackParamList,
-} from '@/features/playlists/shared/playlist/playlistTypes';
-import type { PlaylistActionsMenu } from '@/features/playlists/features/editor/shared/action-sheet/actionSheetTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
+import type { PlaylistActionsMenu } from '@/features/playlists/features/editor/shared/features/action-sheet/actionSheetTypes';
 
 export type CardMenuNavigation = Pick<
 	NativeStackNavigationProp<PlaylistStackParamList>,

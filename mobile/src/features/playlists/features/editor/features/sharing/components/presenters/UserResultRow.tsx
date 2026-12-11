@@ -1,12 +1,12 @@
 import { StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Avatar } from '@/shared/theme/components/Avatar';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { UserSummary } from '@/features/playlists/shared/playlist/playlistTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { UserSummary } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { createSharingStyles } from '@/features/playlists/features/editor/features/sharing/components/presenters/createSharingStyles';
-import { UserNameLines } from '@/shared/theme/components/UserNameLines';
+import { UserNameLines } from '@/shared/features/theme/components/UserNameLines';
 import PlusSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/plus-solid.svg';
 
 type UserResultRowProps = {

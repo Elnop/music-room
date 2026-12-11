@@ -1,6 +1,6 @@
 import type { Ref } from 'react';
 import type { View } from 'react-native';
-import type { CoverActions } from '@/features/playlists/features/editor/shared/playlist-mutations/types/coverActionsTypes';
+import type { CoverActions } from '@/features/playlists/features/editor/shared/features/playlist-mutations/types/coverActionsTypes';
 import type {
 	OwnerActions,
 	PlaylistDetailScreen,

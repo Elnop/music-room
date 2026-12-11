@@ -1,10 +1,10 @@
-import { logger } from '@/shared/logging/logger';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import {
 	useCreateEvent,
 	useUpdateEvent,
-} from '@/features/events/shared/events/hooks/useEventMutations';
+} from '@/features/events/shared/features/events/hooks/useEventMutations';
 import type { EventFormNavigation } from '@/features/events/features/event-form/types/eventFormTypes';
 import type { EventInput } from '@/features/events/eventTypes';
 

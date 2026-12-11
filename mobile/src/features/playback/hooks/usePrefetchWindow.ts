@@ -2,8 +2,8 @@ import { useAudioPlayerStatus } from '@/features/playback/hooks/useAudioPlayerSt
 import {
 	PREFETCH_AFTER_PLAYED_S,
 	PREFETCH_WINDOW_S,
-} from '@/features/playback/shared/player/configs/playerConfig';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
+} from '@/features/playback/shared/features/player/configs/playerConfig';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function usePrefetchWindow(player: AudioPlayer): boolean {
 	const status = useAudioPlayerStatus(player);

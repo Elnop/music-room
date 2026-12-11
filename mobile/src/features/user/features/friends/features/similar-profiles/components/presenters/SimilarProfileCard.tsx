@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
-import { Avatar } from '@/shared/theme/components/Avatar';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { NameLabel } from '@/shared/theme/components/NameLabel';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { NameLabel } from '@/shared/features/theme/components/NameLabel';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { RecommendedProfile } from '@/features/user/features/friends/friendsTypes';
 import {
 	profileName,

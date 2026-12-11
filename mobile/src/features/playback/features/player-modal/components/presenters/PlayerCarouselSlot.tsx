@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { Artwork } from '@/shared/theme/components/Artwork';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { Artwork } from '@/shared/features/theme/components/Artwork';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { PlayerCarouselCaption } from '@/features/playback/features/player-modal/components/presenters/PlayerCarouselCaption';
 import { useCarouselSlotMotion } from '@/features/playback/features/player-modal/hooks/useCarouselSlotMotion';
 import { createCarouselStyles } from '@/features/playback/features/player-modal/lib/createCarouselStyles';

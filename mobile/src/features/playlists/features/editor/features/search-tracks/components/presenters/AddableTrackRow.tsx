@@ -1,10 +1,10 @@
 import { View, StyleSheet } from 'react-native';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { useContextMenu } from '@/shared/theme/hooks/useContextMenu';
-import { QueueSwipe } from '@/shared/theme/components/QueueSwipe';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { useContextMenu } from '@/shared/features/theme/hooks/useContextMenu';
+import { QueueSwipe } from '@/shared/features/theme/components/QueueSwipe';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 import { AddableTrackItem } from '@/features/playlists/features/editor/features/search-tracks/components/presenters/AddableTrackItem';
 
 type AddableTrackRowProps = {

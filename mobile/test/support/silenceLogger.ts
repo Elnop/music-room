@@ -1,4 +1,4 @@
-import { logger } from '@/shared/logging/logger';
+import { logger } from '@/shared/features/logging/logger';
 
 export function silenceLogger(): void {
 	jest.spyOn(logger, 'warn').mockImplementation(() => undefined);

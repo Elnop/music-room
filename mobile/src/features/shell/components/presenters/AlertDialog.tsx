@@ -1,11 +1,11 @@
 import { Modal, StyleSheet, View } from 'react-native';
 import type { AlertButton } from 'react-native';
-import { CenteredDialog } from '@/shared/theme/components/CenteredDialog';
+import { CenteredDialog } from '@/shared/features/theme/components/CenteredDialog';
 import { dialogStyles } from '@/features/shell/lib/dialogStyles';
 import { AlertButtons } from '@/features/shell/components/presenters/AlertButtons';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type AlertDialogProps = {
 	title: string;

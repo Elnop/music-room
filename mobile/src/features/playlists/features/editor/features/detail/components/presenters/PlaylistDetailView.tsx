@@ -1,13 +1,13 @@
 import React from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import { CoverBand } from '@/features/playlists/features/editor/features/detail/components/presenters/CoverBand';
 import { DetailListHeader } from '@/features/playlists/features/editor/features/detail/components/presenters/DetailListHeader';
 import { DetailTrackList } from '@/features/playlists/features/editor/features/detail/components/presenters/DetailTrackList';
 import { createDetailStyles } from '@/features/playlists/features/editor/features/detail/lib/createDetailStyles';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import type { DetailPage } from '@/features/playlists/features/editor/features/detail/types/detailPageTypes';
 
 type PlaylistDetailViewProps = {

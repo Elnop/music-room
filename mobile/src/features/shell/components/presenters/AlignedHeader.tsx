@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import type { ColorValue, ViewStyle } from 'react-native';
 import { getHeaderTitle, Header } from '@react-navigation/elements';
 import type { NativeStackHeaderProps } from '@react-navigation/native-stack';
-import { CONTENT_MAX_WIDTH } from '@/shared/theme/configs/layoutConfig';
+import { CONTENT_MAX_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
 import { SCREEN_WIDTHS } from '@/features/shell/configs/screenWidthsConfig';
 import { headerLeftFor } from '@/features/shell/lib/headerLeftFor';
 import { headerOptions } from '@/features/shell/lib/headerOptions';

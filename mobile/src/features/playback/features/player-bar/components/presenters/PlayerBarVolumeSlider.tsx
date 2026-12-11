@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import Slider from '@react-native-community/slider';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { PlayerBarVolume } from '@/features/playback/features/player-bar/playerBarTypes';
 
 const VOLUME_SLIDER_WIDTH = 96;

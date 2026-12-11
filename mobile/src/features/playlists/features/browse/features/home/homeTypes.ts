@@ -1,4 +1,7 @@
-import type { FriendPlaylists, Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
+import type {
+	FriendPlaylists,
+	Playlist,
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export type HomeScreen = {
 	isInitialLoading: boolean;

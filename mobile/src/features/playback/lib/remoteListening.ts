@@ -1,15 +1,15 @@
 import type { Socket } from 'socket.io-client';
-import { logger } from '@/shared/logging/logger';
-import { showError } from '@/shared/theme/lib/toast';
-import { controlErrorMessage } from '@/shared/control-error/controlErrorMessage';
-import type { ControlError } from '@/shared/control-error/controlErrorTypes';
+import { logger } from '@/shared/features/logging/logger';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { controlErrorMessage } from '@/shared/features/control-error/controlErrorMessage';
+import type { ControlError } from '@/shared/features/control-error/controlErrorTypes';
 import {
 	acquireListening,
 	releaseListening,
-} from '@/features/playback/shared/listening-rooms/listeningRooms';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import type { UserListeningStatus } from '@/features/playback/shared/player/types/listeningTypes';
-import type { ControlRevokedPayload } from '@/features/playback/features/control-delegation/shared/delegation/types/deviceTypes';
+} from '@/features/playback/shared/features/listening-rooms/listeningRooms';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import type { UserListeningStatus } from '@/features/playback/shared/features/player/types/listeningTypes';
+import type { ControlRevokedPayload } from '@/features/playback/features/control-delegation/shared/features/delegation/types/deviceTypes';
 import type { RemoteDevice } from '@/features/playback/types/playbackEngineTypes';
 
 function applyListeningStatus(device: RemoteDevice, status: UserListeningStatus): void {

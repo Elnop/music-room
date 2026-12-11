@@ -2,8 +2,8 @@ import type { PlanState } from '@/features/subscription/subscriptionTypes';
 import type {
 	PlaybackActions,
 	PlaylistPlayback,
-} from '@/shared/playback/types/playbackActionsTypes';
-import { useCoverActions } from '@/features/playlists/features/editor/shared/playlist-mutations/hooks/useCoverActions';
+} from '@/shared/features/playback/types/playbackActionsTypes';
+import { useCoverActions } from '@/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions';
 import { usePlaylistDetailScreen } from '@/features/playlists/features/editor/features/detail/hooks/usePlaylistDetailScreen';
 import { usePlaylistTracks } from '@/features/playlists/features/editor/features/detail/hooks/usePlaylistTracks';
 import { useOwnerActions } from '@/features/playlists/features/editor/features/detail/hooks/useOwnerActions';

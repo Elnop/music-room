@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet } from 'react-native';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { ActionSheetRow } from '@/features/playlists/features/editor/shared/action-sheet/components/ActionSheetRow';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { ActionSheetRow } from '@/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheetRow';
 import type { TrackActions } from '@/features/playlists/features/editor/features/track-actions/trackActionsTypes';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
 

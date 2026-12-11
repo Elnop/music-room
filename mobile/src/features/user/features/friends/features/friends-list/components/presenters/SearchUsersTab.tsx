@@ -1,5 +1,5 @@
-import { SkeletonList, UserRowSkeleton } from '@/shared/theme/components/Skeleton';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
+import { SkeletonList, UserRowSkeleton } from '@/shared/features/theme/components/Skeleton';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import type { UserSearch } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 import { RefreshableList } from '@/features/user/features/friends/features/friends-list/components/presenters/RefreshableList';
 import { UserRow } from '@/features/user/features/friends/features/friends-list/components/presenters/UserRow';

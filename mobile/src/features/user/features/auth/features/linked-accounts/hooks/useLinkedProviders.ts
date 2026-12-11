@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { STALE } from '@/shared/query-cache/staleQueryConfig';
-import { authStore } from '@/features/user/features/auth/shared/sign-in/authStore';
-import { useAuthState } from '@/features/user/features/auth/shared/sign-in/hooks/useAuthState';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import { STALE } from '@/shared/features/query-cache/staleQueryConfig';
+import { authStore } from '@/features/user/features/auth/shared/features/sign-in/authStore';
+import { useAuthState } from '@/features/user/features/auth/shared/features/sign-in/hooks/useAuthState';
 import * as providersApi from '@/features/user/features/auth/features/linked-accounts/providersApi';
-import { signInWithGoogle } from '@/features/user/features/auth/shared/sign-in/lib/googleSignIn';
-import { signInWithFacebook } from '@/features/user/features/auth/shared/sign-in/lib/facebookSignIn';
+import { signInWithGoogle } from '@/features/user/features/auth/shared/features/sign-in/lib/googleSignIn';
+import { signInWithFacebook } from '@/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn';
 import type {
 	LinkedProvidersResponse,
 	OAuthProvider,

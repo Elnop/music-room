@@ -1,9 +1,9 @@
 import { View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { Text } from '@/shared/theme/components/Text';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import { useQueueModalStyles } from '@/features/playback/features/queue-modal/hooks/useQueueModalStyles';
 import ChevronDownSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/chevron-down-solid.svg';
 import TimesSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/times-solid.svg';

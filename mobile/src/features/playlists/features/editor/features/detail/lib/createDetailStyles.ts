@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { CONTENT_MAX_WIDTH } from '@/shared/theme/configs/layoutConfig';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { CONTENT_MAX_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type DetailInsets = {
 	top: number;

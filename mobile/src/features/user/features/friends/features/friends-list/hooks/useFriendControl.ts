@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { useControlPermissions } from '@/features/user/features/friends/shared/follows/hooks/useFriendsQueries';
+import { useControlPermissions } from '@/features/user/features/friends/shared/features/follows/hooks/useFriendsQueries';
 import { useToggleControl } from '@/features/user/features/friends/features/friends-list/hooks/useToggleControl';
 import type { FriendControl } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 

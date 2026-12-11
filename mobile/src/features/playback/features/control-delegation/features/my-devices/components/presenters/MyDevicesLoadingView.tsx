@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { SkeletonList } from '@/shared/theme/components/Skeleton';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { SkeletonList } from '@/shared/features/theme/components/Skeleton';
 import { DeviceCardSkeleton } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCardSkeleton';
 import { MyDevicesHeader } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesHeader';
 

@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { Button } from '@/shared/theme/components/Button';
-import { Text } from '@/shared/theme/components/Text';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { Button } from '@/shared/features/theme/components/Button';
+import { Text } from '@/shared/features/theme/components/Text';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { NearbyEvents } from '@/features/events/features/nearby/nearbyTypes';
 
 type RadarNoticeProps = {

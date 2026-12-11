@@ -1,4 +1,4 @@
-import { KeyButton } from '@/shared/theme/components/KeyButton';
+import { KeyButton } from '@/shared/features/theme/components/KeyButton';
 import type { PlayerTransportState } from '@/features/playback/features/player-modal/playerModalTypes';
 import PauseSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/pause-solid.svg';
 import PlaySolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/play-solid.svg';

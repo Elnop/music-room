@@ -1,10 +1,10 @@
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
 import * as membersApi from '@/features/playlists/features/editor/features/sharing/lib/membersApi';
 import { toMember } from '@/features/playlists/features/editor/features/sharing/lib/sharingMembers';
 import type { MemberEdits } from '@/features/playlists/features/editor/features/sharing/sharingTypes';
-import type { UserSummary } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { UserSummary } from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export function addMember(
 	edits: MemberEdits,

@@ -1,5 +1,5 @@
-import type { PlaybackActions } from '@/shared/playback/types/playbackActionsTypes';
-import { useDebouncedText } from '@/features/playlists/features/editor/shared/debounced-text/useDebouncedText';
+import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import { useDebouncedText } from '@/features/playlists/features/editor/shared/features/debounced-text/useDebouncedText';
 import { useTrackResults } from '@/features/playlists/features/editor/features/search-tracks/hooks/useTrackResults';
 import { usePlaylistAdds } from '@/features/playlists/features/editor/features/search-tracks/hooks/usePlaylistAdds';
 import { useResultActions } from '@/features/playlists/features/editor/features/search-tracks/hooks/useResultActions';

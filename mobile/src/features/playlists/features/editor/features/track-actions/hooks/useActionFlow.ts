@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { AddQueueItemBody } from '@/shared/playback/types/playbackTypes';
-import type { TrackActionsStart } from '@/shared/playback/types/trackActionsSheetTypes';
+import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { TrackActionsStart } from '@/shared/features/playback/types/trackActionsSheetTypes';
 import type {
 	ActionFlow,
 	TrackActionsStep,

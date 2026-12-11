@@ -1,8 +1,8 @@
 import type React from 'react';
-import { showError } from '@/shared/theme/lib/toast';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
-import { friendsApi } from '@/features/user/features/friends/shared/follows/friendsApi';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { friendsApi } from '@/features/user/features/friends/shared/features/follows/friendsApi';
 import type { UserSearchRequest } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 
 type SetRequest = React.Dispatch<React.SetStateAction<UserSearchRequest>>;

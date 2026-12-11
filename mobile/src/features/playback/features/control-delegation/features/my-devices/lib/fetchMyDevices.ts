@@ -1,6 +1,6 @@
-import { getSession } from '@/shared/backend/lib/authSession';
-import { deviceService } from '@/shared/backend/deviceService';
-import { musicControlApi } from '@/features/playback/features/control-delegation/shared/delegation/musicControlApi';
+import { getSession } from '@/shared/features/backend/lib/authSession';
+import { deviceService } from '@/shared/features/backend/deviceService';
+import { musicControlApi } from '@/features/playback/features/control-delegation/shared/features/delegation/musicControlApi';
 import { licensedPairs } from '@/features/playback/features/control-delegation/features/my-devices/lib/devicePermissions';
 import { LOAD_ERROR } from '@/features/playback/features/control-delegation/features/my-devices/myDevicesConfig';
 import type { MyDevicesData } from '@/features/playback/features/control-delegation/features/my-devices/myDevicesTypes';

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useQueueState } from '@/features/playback/shared/player/hooks/useQueueState';
+import { useQueueState } from '@/features/playback/shared/features/player/hooks/useQueueState';
 import { useQueueUpdates } from '@/features/playback/hooks/useQueueUpdates';
 
 export function useQueueSync(): void {

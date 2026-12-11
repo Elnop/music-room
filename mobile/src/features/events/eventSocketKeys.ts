@@ -1,4 +1,4 @@
-import { queryKeys } from '@/shared/query-keys/queryKeys';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import type { EventDeletedPayload, MusicEvent } from '@/features/events/eventTypes';
 
 export const eventSocketKeys = {

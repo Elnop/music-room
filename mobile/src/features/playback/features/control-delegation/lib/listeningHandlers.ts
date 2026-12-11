@@ -1,5 +1,5 @@
-import { logger } from '@/shared/logging/logger';
-import type { UserListeningStatus } from '@/features/playback/shared/player/types/listeningTypes';
+import { logger } from '@/shared/features/logging/logger';
+import type { UserListeningStatus } from '@/features/playback/shared/features/player/types/listeningTypes';
 import type { SetListening } from '@/features/playback/features/control-delegation/controlDelegationTypes';
 
 export function listeningHandlers(targetUserId: string, setListening: SetListening) {

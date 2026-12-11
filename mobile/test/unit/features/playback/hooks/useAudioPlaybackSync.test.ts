@@ -1,9 +1,9 @@
 import { act, renderHook } from '@testing-library/react-native';
 import type { useAudioPlayer } from 'expo-audio';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import { PLAYER_LOAD_TIMEOUT_MS } from '@/features/playback/shared/player/configs/playerConfig';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import { PLAYER_LOAD_TIMEOUT_MS } from '@/features/playback/shared/features/player/configs/playerConfig';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { useAudioPlaybackSync } from '@/features/playback/hooks/useAudioPlaybackSync';
 
 jest.mock('@react-native-async-storage/async-storage', () =>

@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
-import { useUserMusicPreferences } from '@/features/user/features/profile/shared/profile/hooks/useProfileQueries';
+import { useUserMusicPreferences } from '@/features/user/features/profile/shared/features/profile/hooks/useProfileQueries';
 import { useGenreSelection } from '@/features/user/features/profile/features/music-preferences/hooks/useGenreSelection';
 import { useSaveMusicPreferences } from '@/features/user/features/profile/features/music-preferences/hooks/useSaveMusicPreferences';
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showError } from '@/shared/theme/lib/toast';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showError } from '@/shared/features/theme/lib/toast';
 
 export function useMusicPreferences() {
 	const bottomPadding = useBottomPadding();

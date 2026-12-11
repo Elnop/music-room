@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, CONTACT_MAILTO } from '@/shared/project-links/projectLinksConfig';
+import { CONTACT_EMAIL, CONTACT_MAILTO } from '@/shared/features/project-links/projectLinksConfig';
 import type { PolicySection, PolicySpan } from '@/features/legal/policyTypes';
 
 export const POLICY_UPDATED_AT = 'Dernière mise à jour : 25 octobre 2026';

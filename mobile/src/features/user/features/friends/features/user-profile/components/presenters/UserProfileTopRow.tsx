@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { Avatar } from '@/shared/theme/components/Avatar';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { FilteredProfile, FollowStatus } from '@/features/user/features/friends/friendsTypes';
-import { ProfileStat } from '@/features/user/shared/profile-stat/ProfileStat';
+import { ProfileStat } from '@/features/user/shared/features/profile-stat/ProfileStat';
 
 type UserProfileTopRowProps = {
 	profile: FilteredProfile;

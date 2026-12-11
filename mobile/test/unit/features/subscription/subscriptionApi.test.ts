@@ -1,9 +1,9 @@
 import { subscriptionApi } from '@/features/subscription/subscriptionApi';
 
-jest.mock('@/shared/backend/lib/apiRequest', () => ({ apiRequest: jest.fn() }));
+jest.mock('@/shared/features/backend/lib/apiRequest', () => ({ apiRequest: jest.fn() }));
 
 const apiRequest = jest.requireMock<{ apiRequest: jest.Mock }>(
-	'@/shared/backend/lib/apiRequest',
+	'@/shared/features/backend/lib/apiRequest',
 ).apiRequest;
 
 describe('subscriptionApi', () => {

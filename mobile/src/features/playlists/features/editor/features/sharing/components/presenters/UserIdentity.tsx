@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { NameWithHandle } from '@/shared/theme/components/NameWithHandle';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { NameWithHandle } from '@/shared/features/theme/components/NameWithHandle';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type UserIdentityProps = {
 	username: string;

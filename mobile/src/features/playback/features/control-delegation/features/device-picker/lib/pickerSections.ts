@@ -5,7 +5,7 @@ import type {
 	PickerSections,
 	PickerSelection,
 } from '@/features/playback/features/control-delegation/features/device-picker/devicePickerTypes';
-import type { DevicePickerOwner } from '@/features/playback/features/control-delegation/shared/delegation/types/deviceTypes';
+import type { DevicePickerOwner } from '@/features/playback/features/control-delegation/shared/features/delegation/types/deviceTypes';
 
 type RowContext = PickerSelection & { phoneId: string };
 

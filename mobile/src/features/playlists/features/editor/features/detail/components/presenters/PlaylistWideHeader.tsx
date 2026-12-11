@@ -1,8 +1,8 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { AddTrackRow } from '@/features/playlists/features/editor/features/detail/components/presenters/AddTrackRow';
 import { PlaylistCover } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistCover';
 import { PlaylistWideDetails } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistWideDetails';

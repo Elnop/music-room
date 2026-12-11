@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import { subscribeListening } from '@/features/playback/features/control-delegation/lib/subscribeListening';
 import type { ListeningState } from '@/features/playback/features/control-delegation/controlDelegationTypes';
 

@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 import type { ReactNode } from 'react';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { pixelCaption } from '@/shared/theme/lib/pixelCaption';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { pixelCaption } from '@/shared/features/theme/lib/pixelCaption';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type PickerSectionProps = {
 	label: string;

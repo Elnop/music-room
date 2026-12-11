@@ -5,8 +5,8 @@ import type {
 	EditProfileFormState,
 	EditProfilePhotoState,
 } from '@/features/user/features/profile/features/edit-profile/editProfileTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type EditProfileViewProps = {
 	bottomPadding: number;

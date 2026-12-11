@@ -1,11 +1,11 @@
-import { EmptyState } from '@/shared/theme/components/EmptyState';
-import { PlaylistCardSkeleton, SkeletonList } from '@/shared/theme/components/Skeleton';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
+import { PlaylistCardSkeleton, SkeletonList } from '@/shared/features/theme/components/Skeleton';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Playlist } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import type { HomeScreen } from '@/features/playlists/features/browse/features/home/homeTypes';
-import { createGridStyles } from '@/features/playlists/features/browse/shared/playlist-grid/lib/listStyles';
-import { PlaylistGrid } from '@/features/playlists/features/browse/shared/playlist-grid/components/PlaylistGrid';
+import { createGridStyles } from '@/features/playlists/features/browse/shared/features/playlist-grid/lib/listStyles';
+import { PlaylistGrid } from '@/features/playlists/features/browse/shared/features/playlist-grid/components/PlaylistGrid';
 import GlobeSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/globe-solid.svg';
 
 type PublicPlaylistsBodyProps = {

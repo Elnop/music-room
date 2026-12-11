@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { logger } from '@/shared/logging/logger';
+import { logger } from '@/shared/features/logging/logger';
 import { browserMediaSession } from '@/features/playback/features/media-session/lib/browserMediaSession';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function useBrowserPlaybackState(nowPlaying: NowPlaying): void {
 	const session = browserMediaSession();

@@ -1,4 +1,4 @@
-import { showWarning } from '@/shared/theme/lib/toast';
+import { showWarning } from '@/shared/features/theme/lib/toast';
 import { openEditWarning } from '@/features/playlists/features/editor/features/sharing/lib/sharingTexts';
 import { useSharingUpdate } from '@/features/playlists/features/editor/features/sharing/hooks/useSharingUpdate';
 import type {

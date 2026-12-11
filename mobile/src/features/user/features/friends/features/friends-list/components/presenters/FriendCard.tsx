@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Avatar } from '@/shared/theme/components/Avatar';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { FriendProfile } from '@/features/user/features/friends/friendsTypes';
 import type { FriendControl } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 import { FriendCardFooter } from '@/features/user/features/friends/features/friends-list/components/presenters/FriendCardFooter';

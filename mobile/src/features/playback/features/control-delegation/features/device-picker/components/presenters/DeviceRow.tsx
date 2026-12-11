@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { pixelRow } from '@/shared/theme/lib/pixelFrame';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { pixelRow } from '@/shared/features/theme/lib/pixelFrame';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { PickerRow } from '@/features/playback/features/control-delegation/features/device-picker/devicePickerTypes';
 import { DeviceRowLabel } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DeviceRowLabel';
 import { DeviceRowStatus } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DeviceRowStatus';

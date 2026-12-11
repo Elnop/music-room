@@ -1,8 +1,8 @@
-import { apiRequest } from '@/shared/backend/lib/apiRequest';
+import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
 import type {
 	SoundCloudSearchResult,
 	SoundCloudTrack,
-} from '@/shared/tracks/types/soundcloudTypes';
+} from '@/shared/features/tracks/types/soundcloudTypes';
 
 export async function searchTracks(query: string, limit = 20): Promise<SoundCloudTrack[]> {
 	const params = new URLSearchParams({ q: query, limit: limit.toString() });

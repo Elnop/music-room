@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { EmptyState } from '@/shared/theme/components/EmptyState';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 import type { ProfilePlaylists } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 import { FriendPlaylistList } from '@/features/user/features/friends/features/user-profile/components/presenters/FriendPlaylistList';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';

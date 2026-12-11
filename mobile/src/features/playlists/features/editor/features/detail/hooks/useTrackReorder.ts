@@ -1,13 +1,13 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
-import { afterRankForDrop } from '@/shared/tracks/lib/moveTarget';
-import { showError } from '@/shared/theme/lib/toast';
-import { useMoveTrack } from '@/features/playlists/features/editor/shared/track-edits/useTrackEdits';
-import { isOnScreen } from '@/features/playlists/shared/playlist/lib/playlistCache';
-import { isMoveConflict } from '@/features/playlists/features/editor/shared/track-edits/lib/trackMoves';
-import { CONFLICT_MESSAGE } from '@/features/playlists/features/editor/shared/track-edits/moveConflictConfig';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { afterRankForDrop } from '@/shared/features/tracks/lib/moveTarget';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { useMoveTrack } from '@/features/playlists/features/editor/shared/features/track-edits/useTrackEdits';
+import { isOnScreen } from '@/features/playlists/shared/features/playlist/lib/playlistCache';
+import { isMoveConflict } from '@/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves';
+import { CONFLICT_MESSAGE } from '@/features/playlists/features/editor/shared/features/track-edits/moveConflictConfig';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export function useTrackReorder(
 	id: string,

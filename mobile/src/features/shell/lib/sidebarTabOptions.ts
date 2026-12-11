@@ -1,7 +1,7 @@
 import type { TextStyle, ViewStyle } from 'react-native';
 import type { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
-import type { Breakpoint } from '@/shared/theme/types/layoutTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Breakpoint } from '@/shared/features/theme/types/layoutTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 function sidebarLabelStyle(isTablet: boolean, theme: Theme): TextStyle {
 	if (isTablet) return { fontSize: theme.typography.sizes.sm, marginTop: theme.spacing.xs };

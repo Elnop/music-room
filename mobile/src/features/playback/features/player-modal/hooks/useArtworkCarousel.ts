@@ -1,13 +1,13 @@
 import { useLayoutEffect } from 'react';
 import { useSharedValue } from 'react-native-reanimated';
-import { hapticTap } from '@/shared/theme/lib/haptics';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
-import { useActiveQueue } from '@/features/playback/shared/player/hooks/useActiveQueue';
+import { hapticTap } from '@/shared/features/theme/lib/haptics';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
+import { useActiveQueue } from '@/features/playback/shared/features/player/hooks/useActiveQueue';
 import { carouselView } from '@/features/playback/features/player-modal/lib/carouselView';
 import { carouselPanGesture } from '@/features/playback/features/player-modal/lib/carouselPanGesture';
 import { recenterCarousel } from '@/features/playback/features/player-modal/lib/recenterCarousel';
 import { useArtworkSize } from '@/features/playback/features/player-modal/hooks/useArtworkSize';
-import type { NowPlayingTrack } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlayingTrack } from '@/features/playback/shared/features/player/types/playerTypes';
 import type { ArtworkCarousel } from '@/features/playback/features/player-modal/playerModalTypes';
 
 function stepQueue(direction: 'next' | 'previous') {

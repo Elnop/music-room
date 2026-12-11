@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 
 export function useRemoteActions(
 	targetUserId: string | null,

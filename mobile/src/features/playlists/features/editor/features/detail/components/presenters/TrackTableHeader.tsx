@@ -1,11 +1,11 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { useSeparatorColor } from '@/shared/theme/hooks/useSeparatorColor';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { useSeparatorColor } from '@/shared/features/theme/hooks/useSeparatorColor';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { tableRowFrame } from '@/features/playlists/features/editor/features/detail/lib/tableRowFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { createTrackTableColumns } from '@/features/playlists/features/editor/features/detail/lib/createTrackTableColumns';
 import { TrackTableHeaderLabel } from '@/features/playlists/features/editor/features/detail/components/presenters/TrackTableHeaderLabel';
 import ClockSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/clock-solid.svg';

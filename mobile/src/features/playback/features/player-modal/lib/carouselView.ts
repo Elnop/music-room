@@ -1,7 +1,7 @@
-import { largeArtwork } from '@/features/playback/shared/artwork/largeArtwork';
+import { largeArtwork } from '@/features/playback/shared/features/artwork/largeArtwork';
 import { displayedQueueIndex } from '@/features/playback/features/player-modal/lib/displayedQueueIndex';
-import type { OwnerQueue, QueueItem } from '@/shared/playback/types/playbackTypes';
-import type { NowPlayingTrack } from '@/features/playback/shared/player/types/playerTypes';
+import type { OwnerQueue, QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import type { NowPlayingTrack } from '@/features/playback/shared/features/player/types/playerTypes';
 import type { CarouselSlot } from '@/features/playback/features/player-modal/playerModalTypes';
 
 const WINDOW = 2;

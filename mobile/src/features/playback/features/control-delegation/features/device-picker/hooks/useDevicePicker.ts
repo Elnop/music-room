@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useConnectState } from '@/features/playback/shared/player/hooks/useConnectState';
+import { useConnectState } from '@/features/playback/shared/features/player/hooks/useConnectState';
 import { useDeviceList } from '@/features/playback/features/control-delegation/features/device-picker/hooks/useDeviceList';
 import { usePickTransfer } from '@/features/playback/features/control-delegation/features/device-picker/hooks/usePickTransfer';
 import { pickerSections } from '@/features/playback/features/control-delegation/features/device-picker/lib/pickerSections';

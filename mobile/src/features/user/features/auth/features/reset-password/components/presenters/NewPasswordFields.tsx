@@ -1,4 +1,4 @@
-import { Input } from '@/shared/theme/components/Input';
+import { Input } from '@/shared/features/theme/components/Input';
 import type { NewPassword } from '@/features/user/features/auth/features/reset-password/resetPasswordTypes';
 
 type NewPasswordFieldsProps = {

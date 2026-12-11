@@ -2,13 +2,13 @@ import { View, StyleSheet } from 'react-native';
 import type { TextStyle, ViewStyle } from 'react-native';
 import ExclamationTriangleSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/exclamation-triangle-solid.svg';
 import RefreshSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/refresh-solid.svg';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { ConnectionStatus } from '@/features/shell/types/connectionTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { textColorOn } from '@/features/shell/lib/textContrast';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 import { ConnectionRetryButton } from '@/features/shell/components/presenters/ConnectionRetryButton';
 
 type ConnectionBannerProps = {

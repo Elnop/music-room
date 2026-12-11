@@ -1,7 +1,7 @@
 import React from 'react';
 import { ContentFrame } from '@/features/shell/components/presenters/ContentFrame';
 import { usePanelOpen } from '@/features/shell/hooks/usePanelOpen';
-import type { ContentWidth } from '@/shared/theme/types/layoutTypes';
+import type { ContentWidth } from '@/shared/features/theme/types/layoutTypes';
 
 type ScreenContentContainerProps = {
 	width: ContentWidth;

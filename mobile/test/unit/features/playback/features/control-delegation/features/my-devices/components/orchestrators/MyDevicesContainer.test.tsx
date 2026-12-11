@@ -3,17 +3,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { createStore } from 'zustand';
 import type { StoreApi } from 'zustand';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
-import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { musicControlApi } from '@/features/playback/features/control-delegation/shared/delegation/musicControlApi';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
+import { musicControlApi } from '@/features/playback/features/control-delegation/shared/features/delegation/musicControlApi';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
 import type {
 	FriendUserSummary,
 	UserDeviceWithLicenses,
-} from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+} from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 import { MyDevicesContainer } from '@/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer';
-import { logger } from '@/shared/logging/logger';
+import { logger } from '@/shared/features/logging/logger';
 import { noop } from '@test-support/noop';
 import { fail, ok } from '@test-support/fetchResponses';
 
@@ -22,19 +22,19 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 );
 
 const mockGetDeviceInfo = jest.fn();
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 	deviceService: { getDeviceInfo: () => mockGetDeviceInfo() },
 }));
 
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showError: jest.fn(),
 	showSuccess: jest.fn(),
 }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });

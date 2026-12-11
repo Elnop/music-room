@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
-import { useSession } from '@/shared/backend/hooks/useSession';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
 import { watchListeningStatus } from '@/features/playback/features/control-delegation/lib/watchListeningStatus';
 import { useControlCommands } from '@/features/playback/features/control-delegation/hooks/useControlCommands';
 import { useDeviceInfo } from '@/features/playback/features/control-delegation/hooks/useDeviceInfo';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type CoverBandProps = {
 	color: string;

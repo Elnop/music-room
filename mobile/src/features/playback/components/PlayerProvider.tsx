@@ -1,5 +1,5 @@
 import React from 'react';
-import { PlayerContext } from '@/features/playback/shared/player/configs/playerContextConfig';
+import { PlayerContext } from '@/features/playback/shared/features/player/configs/playerContextConfig';
 import { usePlayerAudio } from '@/features/playback/hooks/usePlayerAudio';
 import { useLastTrackPersistence } from '@/features/playback/hooks/useLastTrackPersistence';
 import { useQueueAutoAdvance } from '@/features/playback/hooks/useQueueAutoAdvance';
@@ -11,7 +11,7 @@ import { useAutoplayPrompt } from '@/features/playback/hooks/useAutoplayPrompt';
 import { usePlayerVolume } from '@/features/playback/hooks/usePlayerVolume';
 import { configureAudioMode } from '@/features/playback/lib/configureAudioMode';
 import { registerJsKeepAliveTask } from '@/features/playback/lib/jsKeepAlive';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
 import { MediaSessionBridgeContainer } from '@/features/playback/features/media-session/MediaSessionBridgeContainer';
 
 configureAudioMode();

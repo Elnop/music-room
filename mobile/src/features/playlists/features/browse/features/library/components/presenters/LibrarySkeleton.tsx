@@ -1,11 +1,11 @@
 import { View } from 'react-native';
-import { PlaylistCardSkeleton, SkeletonList } from '@/shared/theme/components/Skeleton';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
+import { PlaylistCardSkeleton, SkeletonList } from '@/shared/features/theme/components/Skeleton';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import {
 	createGridStyles,
 	createListStyles,
-} from '@/features/playlists/features/browse/shared/playlist-grid/lib/listStyles';
+} from '@/features/playlists/features/browse/shared/features/playlist-grid/lib/listStyles';
 
 export function LibrarySkeleton() {
 	const { styles } = useThemedStyles(createListStyles);

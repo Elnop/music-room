@@ -1,4 +1,4 @@
-import { EmptyState } from '@/shared/theme/components/EmptyState';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
 import type { SearchResults } from '@/features/search/searchTypes';
 import ExclamationTriangleSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/exclamation-triangle-solid.svg';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';

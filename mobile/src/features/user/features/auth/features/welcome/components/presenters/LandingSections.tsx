@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { CONTENT_MAX_WIDTH } from '@/shared/theme/configs/layoutConfig';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { CONTENT_MAX_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { FeaturesSection } from '@/features/user/features/auth/features/welcome/components/presenters/FeaturesSection';
 import { DownloadSection } from '@/features/user/features/auth/features/welcome/components/presenters/DownloadSection';
 import { LandingFooter } from '@/features/user/features/auth/features/welcome/components/presenters/LandingFooter';

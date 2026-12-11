@@ -2,7 +2,7 @@ import type {
 	UserDevice,
 	UserDeviceWithLicenses,
 	FriendUserSummary,
-} from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+} from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 import type {
 	DeviceAccess,
 	FriendLicense,

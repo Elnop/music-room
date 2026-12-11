@@ -1,6 +1,6 @@
-import { hexToRgba } from '@/shared/image-colors/lib/adaptivePalette';
-import type { AdaptivePalette } from '@/shared/image-colors/imageColorTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { hexToRgba } from '@/shared/features/image-colors/lib/adaptivePalette';
+import type { AdaptivePalette } from '@/shared/features/image-colors/imageColorTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { PlayerColors } from '@/features/playback/features/player-modal/playerModalTypes';
 
 type Gradient = [string, string, string, string];

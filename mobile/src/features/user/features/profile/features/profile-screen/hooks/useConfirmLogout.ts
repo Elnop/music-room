@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
-import { showAlert } from '@/shared/alerts/showAlert';
-import { logout } from '@/features/user/features/profile/shared/profile/lib/sessionActions';
-import { logger } from '@/shared/logging/logger';
+import { showAlert } from '@/shared/features/alerts/showAlert';
+import { logout } from '@/features/user/features/profile/shared/features/profile/lib/sessionActions';
+import { logger } from '@/shared/features/logging/logger';
 
 export function useConfirmLogout() {
 	const [isLoggingOut, setIsLoggingOut] = useState(false);
