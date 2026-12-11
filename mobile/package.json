@@ -170,7 +170,7 @@
 			"dependency-cruiser unit-test-own-source": 282,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
-			"oxlint-suppressions line-width/max-len": 1443,
+			"oxlint-suppressions line-width/max-len": 396,
 			"oxlint-suppressions query-conventions/query-key-factory": 3
 		}
 	},
