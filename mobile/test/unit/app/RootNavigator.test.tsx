@@ -43,7 +43,7 @@ jest.mock('@/shared/features/backend/hooks/useSocketState', () => {
 	return { useSocketState: (select: (s: typeof state) => unknown) => select(state) };
 });
 
-jest.mock('@/features/playback/features/control-delegation/hooks/useMusicControlEmitter', () => ({
+jest.mock('@/domains/playback/features/audio-engine/hooks/useMusicControlEmitter', () => ({
 	useMusicControlEmitter: jest.fn(),
 }));
 

@@ -6,7 +6,7 @@ import { ProfileNavigator } from '@/app/stacks/ProfileStack';
 import { SearchNavigator } from '@/app/stacks/SearchStack';
 import { FriendsNavigator } from '@/app/stacks/FriendsStack';
 import type { FriendsStackParamList } from '@/app/stacks/FriendsStack';
-import { MiniPlayerContainer } from '@/features/playback/features/mini-player/components/MiniPlayerContainer';
+import { MiniPlayerContainer } from '@/domains/playback/features/mini-player/components/MiniPlayerContainer';
 import { TabBarLayout } from '@/features/shell/components/orchestrators/TabBarLayout';
 import { useTabOptions } from '@/features/shell/hooks/useTabOptions';
 import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';

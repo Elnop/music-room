@@ -1,0 +1,25 @@
+import { View } from 'react-native';
+import type { TextStyle } from 'react-native';
+import { Text } from '@/shared/features/theme/components/Text';
+import { formatTime } from '@/domains/playback/shared/features/seek-bar/lib/formatTime';
+import type { ProgressSliderStyles } from '@/domains/playback/shared/features/seek-bar/seekBarTypes';
+
+type ProgressTimesProps = {
+	styles: ProgressSliderStyles;
+	color: string;
+	position: number;
+	total: number;
+};
+
+function textColor(color: string): TextStyle {
+	return { color };
+}
+
+export function ProgressTimes({ styles, color, position, total }: ProgressTimesProps) {
+	return (
+		<View style={styles.timeContainer}>
+			<Text style={[styles.timeText, textColor(color)]}>{formatTime(position)}</Text>
+			<Text style={[styles.timeText, textColor(color)]}>{formatTime(total)}</Text>
+		</View>
+	);
+}

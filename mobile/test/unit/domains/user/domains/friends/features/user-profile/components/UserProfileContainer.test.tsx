@@ -4,7 +4,7 @@ import { friendsApi } from '@/domains/user/domains/friends/shared/features/follo
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
 import { UserProfileContainer } from '@/domains/user/domains/friends/features/user-profile/components/UserProfileContainer';
-import type { FriendListeningResult } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { FriendListeningResult } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
 

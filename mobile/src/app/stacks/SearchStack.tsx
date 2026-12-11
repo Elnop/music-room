@@ -1,5 +1,5 @@
 import { TrackActionsSheet } from '@/app/TrackActionsSheet';
-import { playbackActions } from '@/features/playback/lib/playbackActions';
+import { playbackActions } from '@/domains/playback/features/playlist-playback/playbackActions';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SearchContainer } from '@/features/search/components/SearchContainer';
 import { screenLayout } from '@/features/shell/screenLayout';

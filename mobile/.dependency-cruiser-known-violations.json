@@ -1,130 +1,9 @@
 [
 	{
 		"type": "dependency",
-		"from": "src/app/AppNavigator.tsx",
-		"to": "src/features/playback/shared/features/panel/useNowPlayingPanelState.ts",
-		"unresolvedTo": "@/features/playback/shared/features/panel/useNowPlayingPanelState",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "feature-shared-private"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AppNavigator.tsx",
-		"to": "src/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AppNavigator.tsx",
-		"to": "src/features/playback/features/mini-player/components/MiniPlayerContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/mini-player/components/MiniPlayerContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AppNavigator.tsx",
-		"to": "src/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AppNavigator.tsx",
-		"to": "src/features/playback/features/player-bar/components/PlayerBarContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/player-bar/components/PlayerBarContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AppOverlays.tsx",
-		"to": "src/features/playback/features/player-modal/components/orchestrators/PlayerErrorToastContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/player-modal/components/orchestrators/PlayerErrorToastContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AppOverlays.tsx",
-		"to": "src/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AppTabs.tsx",
-		"to": "src/features/playback/features/mini-player/components/MiniPlayerContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/mini-player/components/MiniPlayerContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/QueueSheet.tsx",
-		"to": "src/features/playback/features/queue-modal/components/QueueModalContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/queue-modal/components/QueueModalContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/RootNavigator.tsx",
-		"to": "src/features/playback/features/control-delegation/hooks/useMusicControlEmitter.ts",
-		"unresolvedTo": "@/features/playback/features/control-delegation/hooks/useMusicControlEmitter",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/screens/HomeScreen.tsx",
 		"to": "src/features/events/features/nearby/components/NearbyEventsContainer.tsx",
 		"unresolvedTo": "@/features/events/features/nearby/components/NearbyEventsContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/UserProfileScreen.tsx",
-		"to": "src/features/playback/features/control-delegation/FriendListeningContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/control-delegation/FriendListeningContainer",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
@@ -155,35 +34,1267 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
+		"to": "src/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi.ts",
+		"unresolvedTo": "@/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
-			"name": "sub-feature-only-from-parent"
+			"name": "unit-test-own-source"
 		}
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/AppNavigator.tsx",
-		"to": "src/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/lib/queueApi.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/queueApi",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
+			"name": "unit-test-own-source"
 		}
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.tsx",
-		"unresolvedTo": "@/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/queueStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/queueStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/ApiError.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/positionReader.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/positionReader",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/queueApi.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/queueApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/trackToSoundCloud.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/trackToSoundCloud",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/queueStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/queueStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/shared/features/backend/lib/ApiError.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/shared/features/theme/lib/haptics.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/haptics",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/friend-listening/hooks/useFriendListening.test.ts",
+		"to": "src/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi.ts",
+		"unresolvedTo": "@/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/friend-listening/hooks/useFriendListening.test.ts",
+		"to": "src/shared/features/control-error/controlErrorMessage.ts",
+		"unresolvedTo": "@/shared/features/control-error/controlErrorMessage",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/friend-listening/hooks/useFriendListening.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
+		"to": "src/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi.ts",
+		"unresolvedTo": "@/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useAudioPlaybackSync.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useAudioPlaybackSync.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useAudioPlayer.web.test.ts",
+		"to": "src/domains/playback/features/audio-engine/autoplayStore.ts",
+		"unresolvedTo": "@/domains/playback/features/audio-engine/autoplayStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useAudioPlayer.web.test.ts",
+		"to": "src/domains/playback/features/audio-engine/hooks/useAudioPlayerStatus.web.ts",
+		"unresolvedTo": "@/domains/playback/features/audio-engine/hooks/useAudioPlayerStatus.web",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useAudioPlayer.web.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useAutoplayPrompt.test.ts",
+		"to": "src/domains/playback/features/audio-engine/autoplayStore.ts",
+		"unresolvedTo": "@/domains/playback/features/audio-engine/autoplayStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useAutoplayPrompt.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useAutoplayPrompt.test.ts",
+		"to": "src/shared/features/alerts/showAlert.ts",
+		"unresolvedTo": "@/shared/features/alerts/showAlert",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useBackgroundKeepAlive.test.ts",
+		"to": "src/domains/playback/features/audio-engine/lib/jsKeepAlive.ts",
+		"unresolvedTo": "@/domains/playback/features/audio-engine/lib/jsKeepAlive",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useBackgroundKeepAlive.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/positionReader.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/positionReader",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/trackToSoundCloud.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/trackToSoundCloud",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts",
+		"to": "src/shared/features/backend/lib/sessionEnd.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/sessionEnd",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts",
+		"to": "src/shared/features/playback/lastTrackStorage.ts",
+		"unresolvedTo": "@/shared/features/playback/lastTrackStorage",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useMusicControlEmitter.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/usePlayerAudio.test.ts",
+		"to": "src/domains/playback/features/audio-engine/autoplayStore.ts",
+		"unresolvedTo": "@/domains/playback/features/audio-engine/autoplayStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/usePlayerAudio.test.ts",
+		"to": "src/domains/playback/features/audio-engine/hooks/useAutoplayPrompt.ts",
+		"unresolvedTo": "@/domains/playback/features/audio-engine/hooks/useAutoplayPrompt",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/usePlayerAudio.test.ts",
+		"to": "src/domains/playback/features/audio-engine/hooks/useMusicControlEmitter.ts",
+		"unresolvedTo": "@/domains/playback/features/audio-engine/hooks/useMusicControlEmitter",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/usePlayerAudio.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/usePlayerAudio.test.ts",
+		"to": "src/shared/features/alerts/showAlert.ts",
+		"unresolvedTo": "@/shared/features/alerts/showAlert",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useRemoteTarget.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useRemoteTarget.test.ts",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useRemoteTarget.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/hooks/useRemoteTarget.test.ts",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/lib/fetchStreamUrl.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx",
+		"to": "src/domains/playback/features/audio-engine/lib/streamPrefetch.ts",
+		"unresolvedTo": "@/domains/playback/features/audio-engine/lib/streamPrefetch",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx",
+		"to": "src/domains/playback/shared/features/player/lib/positionReader.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/positionReader",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx",
+		"to": "src/domains/playback/shared/features/player/lib/trackToSoundCloud.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/trackToSoundCloud",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/queueStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/queueStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx",
+		"to": "src/shared/features/backend/lib/ApiError.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/queueStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/queueStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/haptics.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/haptics",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/now-playing-panel/components/NowPlayingPanelContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/panel/nowPlayingPanelStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/panel/nowPlayingPanelStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/now-playing-panel/components/NowPlayingPanelContainer.test.tsx",
+		"to": "src/shared/features/theme/components/Text.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/Text",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-bar/components/PlayerBarContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/panel/nowPlayingPanelStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/panel/nowPlayingPanelStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-bar/components/PlayerBarContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-bar/components/PlayerBarContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/volume/volumeStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/volume/volumeStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-bar/components/PlayerBarContainer.test.tsx",
+		"to": "src/shared/features/theme/components/Text.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/Text",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/lib/trackToSoundCloud.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/trackToSoundCloud",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/queueStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/queueStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
+		"to": "src/shared/features/image-colors/useImageColors.ts",
+		"unresolvedTo": "@/shared/features/image-colors/useImageColors",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
+		"to": "src/shared/features/theme/components/Text.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/Text",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/haptics.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/haptics",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/player-modal/lib/displayedQueueIndex.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/trackToSoundCloud.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/trackToSoundCloud",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/playlist-playback/playbackActions.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/playlist-playback/playbackActions.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/queueStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/queueStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/playlist-playback/PlaylistPlaybackContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/playlist-playback/PlaylistPlaybackContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/queueStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/queueStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/queue-modal/components/QueueModalContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/queue-modal/components/QueueModalContainer.test.tsx",
+		"to": "src/domains/playback/shared/features/player/stores/queueStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/queueStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/queue-modal/components/QueueModalContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/features/queue-sync/hooks/useQueueSync.test.ts",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/full-screen-sheet/FullScreenSheet.test.tsx",
+		"to": "src/shared/features/theme/components/Text.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/Text",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/hooks/useNowPlaying.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/hooks/useNowPlaying.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/hooks/useNowPlaying.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/queueStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/queueStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/hooks/useNowPlaying.test.ts",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/lib/queueNavigation.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/previousAction.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/previousAction",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/connectStore.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/playerStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/playerStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/connectStore.test.ts",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/connectStore.test.ts",
+		"to": "src/shared/features/backend/lib/sessionEnd.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/sessionEnd",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/connectStore.test.ts",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/playerStore.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/positionReader.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/positionReader",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/previousAction.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/previousAction",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/queueApi.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/queueApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/queueNavigation.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/queueNavigation",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/domains/playback/shared/features/player/lib/queueSelectors.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/lib/queueSelectors",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/domains/playback/shared/features/player/stores/connectStore.ts",
+		"unresolvedTo": "@/domains/playback/shared/features/player/stores/connectStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/shared/features/backend/lib/ApiError.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/shared/features/theme/lib/haptics.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/haptics",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
 		}
 	},
 	{
@@ -1643,1282 +2754,6 @@
 		"from": "test/unit/features/events/shared/features/location/lib/geocoder.web.test.ts",
 		"to": "src/shared/features/backend/lib/backendUrl.ts",
 		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlayerProvider.test.tsx",
-		"to": "src/features/playback/lib/streamPrefetch.ts",
-		"unresolvedTo": "@/features/playback/lib/streamPrefetch",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlayerProvider.test.tsx",
-		"to": "src/features/playback/shared/features/player/lib/positionReader.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/positionReader",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlayerProvider.test.tsx",
-		"to": "src/features/playback/shared/features/player/lib/trackToSoundCloud.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/trackToSoundCloud",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlayerProvider.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlayerProvider.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlayerProvider.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/queueStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/queueStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlayerProvider.test.tsx",
-		"to": "src/shared/features/backend/lib/ApiError.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlayerProvider.test.tsx",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlayerProvider.test.tsx",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlaylistPlaybackContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/components/PlaylistPlaybackContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/queueStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/queueStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
-		"to": "src/features/playback/features/control-delegation/shared/features/delegation/musicControlApi.ts",
-		"unresolvedTo": "@/features/playback/features/control-delegation/shared/features/delegation/musicControlApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/lib/queueApi.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/queueApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/queueStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/queueStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/ApiError.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/positionReader.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/positionReader",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/queueApi.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/queueApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/trackToSoundCloud.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/trackToSoundCloud",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/queueStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/queueStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/shared/features/backend/lib/ApiError.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/shared/features/theme/lib/haptics.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/haptics",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/device-picker/lib/transferTo.test.ts",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
-		"to": "src/features/playback/features/control-delegation/shared/features/delegation/musicControlApi.ts",
-		"unresolvedTo": "@/features/playback/features/control-delegation/shared/features/delegation/musicControlApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/hooks/useFriendListening.test.ts",
-		"to": "src/features/playback/features/control-delegation/hooks/useMusicControlEmitter.ts",
-		"unresolvedTo": "@/features/playback/features/control-delegation/hooks/useMusicControlEmitter",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/hooks/useFriendListening.test.ts",
-		"to": "src/features/playback/features/control-delegation/shared/features/delegation/musicControlApi.ts",
-		"unresolvedTo": "@/features/playback/features/control-delegation/shared/features/delegation/musicControlApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/hooks/useFriendListening.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/hooks/useFriendListening.test.ts",
-		"to": "src/shared/features/control-error/controlErrorMessage.ts",
-		"unresolvedTo": "@/shared/features/control-error/controlErrorMessage",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/hooks/useFriendListening.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/control-delegation/shared/features/delegation/musicControlApi.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/queueStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/queueStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/mini-player/components/MiniPlayerContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/haptics.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/haptics",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer.test.tsx",
-		"to": "src/features/playback/shared/features/panel/nowPlayingPanelStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/panel/nowPlayingPanelStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer.test.tsx",
-		"to": "src/shared/features/theme/components/Text.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/Text",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-bar/components/PlayerBarContainer.test.tsx",
-		"to": "src/features/playback/shared/features/panel/nowPlayingPanelStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/panel/nowPlayingPanelStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-bar/components/PlayerBarContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-bar/components/PlayerBarContainer.test.tsx",
-		"to": "src/features/playback/shared/features/volume/volumeStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/volume/volumeStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-bar/components/PlayerBarContainer.test.tsx",
-		"to": "src/shared/features/theme/components/Text.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/Text",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/lib/trackToSoundCloud.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/trackToSoundCloud",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/queueStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/queueStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
-		"to": "src/shared/features/image-colors/useImageColors.ts",
-		"unresolvedTo": "@/shared/features/image-colors/useImageColors",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
-		"to": "src/shared/features/theme/components/Text.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/Text",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/haptics.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/haptics",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/player-modal/lib/displayedQueueIndex.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/trackToSoundCloud.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/trackToSoundCloud",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/queue-modal/components/QueueModalContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/queue-modal/components/QueueModalContainer.test.tsx",
-		"to": "src/features/playback/shared/features/player/stores/queueStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/queueStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/features/queue-modal/components/QueueModalContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useAudioPlaybackSync.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useAudioPlaybackSync.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useAudioPlayer.web.test.ts",
-		"to": "src/features/playback/autoplayStore.ts",
-		"unresolvedTo": "@/features/playback/autoplayStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useAudioPlayer.web.test.ts",
-		"to": "src/features/playback/hooks/useAudioPlayerStatus.web.ts",
-		"unresolvedTo": "@/features/playback/hooks/useAudioPlayerStatus.web",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useAudioPlayer.web.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useAutoplayPrompt.test.ts",
-		"to": "src/features/playback/autoplayStore.ts",
-		"unresolvedTo": "@/features/playback/autoplayStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useAutoplayPrompt.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useAutoplayPrompt.test.ts",
-		"to": "src/shared/features/alerts/showAlert.ts",
-		"unresolvedTo": "@/shared/features/alerts/showAlert",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useBackgroundKeepAlive.test.ts",
-		"to": "src/features/playback/lib/jsKeepAlive.ts",
-		"unresolvedTo": "@/features/playback/lib/jsKeepAlive",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useBackgroundKeepAlive.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useLastTrackPersistence.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/positionReader.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/positionReader",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useLastTrackPersistence.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/trackToSoundCloud.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/trackToSoundCloud",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useLastTrackPersistence.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useLastTrackPersistence.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useLastTrackPersistence.test.ts",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useLastTrackPersistence.test.ts",
-		"to": "src/shared/features/backend/lib/sessionEnd.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/sessionEnd",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useLastTrackPersistence.test.ts",
-		"to": "src/shared/features/playback/lastTrackStorage.ts",
-		"unresolvedTo": "@/shared/features/playback/lastTrackStorage",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/usePlayerAudio.test.ts",
-		"to": "src/features/playback/autoplayStore.ts",
-		"unresolvedTo": "@/features/playback/autoplayStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/usePlayerAudio.test.ts",
-		"to": "src/features/playback/features/control-delegation/hooks/useMusicControlEmitter.ts",
-		"unresolvedTo": "@/features/playback/features/control-delegation/hooks/useMusicControlEmitter",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/usePlayerAudio.test.ts",
-		"to": "src/features/playback/hooks/useAutoplayPrompt.ts",
-		"unresolvedTo": "@/features/playback/hooks/useAutoplayPrompt",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/usePlayerAudio.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/usePlayerAudio.test.ts",
-		"to": "src/shared/features/alerts/showAlert.ts",
-		"unresolvedTo": "@/shared/features/alerts/showAlert",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useQueueSync.test.ts",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useRemoteTarget.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useRemoteTarget.test.ts",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useRemoteTarget.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/hooks/useRemoteTarget.test.ts",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/lib/fetchStreamUrl.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/lib/playbackActions.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/lib/playbackActions.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/queueStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/queueStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/full-screen-sheet/FullScreenSheet.test.tsx",
-		"to": "src/shared/features/theme/components/Text.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/Text",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/hooks/useNowPlaying.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/hooks/useNowPlaying.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/hooks/useNowPlaying.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/queueStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/queueStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/hooks/useNowPlaying.test.ts",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/lib/queueNavigation.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/previousAction.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/previousAction",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/connectStore.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/playerStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/playerStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/connectStore.test.ts",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/connectStore.test.ts",
-		"to": "src/shared/features/backend/lib/sessionEnd.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/sessionEnd",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/connectStore.test.ts",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/playerStore.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/positionReader.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/positionReader",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/previousAction.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/previousAction",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/queueApi.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/queueApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/queueNavigation.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/queueNavigation",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/features/playback/shared/features/player/lib/queueSelectors.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/lib/queueSelectors",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/features/playback/shared/features/player/stores/connectStore.ts",
-		"unresolvedTo": "@/features/playback/shared/features/player/stores/connectStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/shared/features/backend/lib/ApiError.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/shared/features/theme/lib/haptics.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/haptics",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
