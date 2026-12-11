@@ -907,10 +907,35 @@
   "test/unit/app/RootNavigator.test.tsx": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 10
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/app/screens/SettingsScreen.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 6
+    },
+    "testing/no-partial-mock": {
+      "count": 3
+    }
+  },
+  "test/unit/domains/events/features/detail/beaconStore.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/events/features/detail/components/EventDetailContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
@@ -922,20 +947,46 @@
   "test/unit/domains/events/features/event-form/components/EventFormContainer.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/events/features/event-form/eventFormConfig.test.ts": {
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/events/features/event-form/hooks/useEventPlace.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 4
+    },
+    "testing/no-partial-mock": {
+      "count": 2
     }
   },
   "test/unit/domains/events/features/events-sync/eventSocketConfig.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/domains/events/features/nearby/components/NearbyEventsContainer.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 4
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
@@ -957,25 +1008,74 @@
   "test/unit/domains/events/shared/features/location/lib/geocoder.web.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx": {
     "line-width/max-len": {
       "count": 3
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 4
     }
   },
   "test/unit/domains/playback/domains/control-delegation/features/friend-listening/hooks/useFriendListening.test.ts": {
     "line-width/max-len": {
       "count": 3
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 2
     }
   },
   "test/unit/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx": {
     "line-width/max-len": {
       "count": 6
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/RenameDeviceModalContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 3
     }
   },
   "test/unit/domains/playback/features/audio-engine/features/media-session/MediaSessionBridgeContainer.test.tsx": {
     "line-width/max-len": {
+      "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/playback/features/audio-engine/features/media-session/hooks/useMediaSession.web.test.ts": {
+    "testing/mocked-source-uses-double": {
       "count": 2
     }
   },
@@ -984,18 +1084,53 @@
       "count": 1
     }
   },
+  "test/unit/domains/playback/features/audio-engine/hooks/useAutoplayPrompt.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/features/audio-engine/hooks/useBackgroundKeepAlive.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
   "test/unit/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/features/audio-engine/hooks/useMusicControlEmitter.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 8
     }
   },
   "test/unit/domains/playback/features/audio-engine/hooks/usePlayerAudio.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 9
+    },
+    "testing/no-partial-mock": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/playback/features/audio-engine/hooks/useRemoteTarget.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 4
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/playback/features/audio-engine/lib/fetchStreamUrl.test.ts": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
       "count": 1
     }
   },
@@ -1007,100 +1142,283 @@
   "test/unit/domains/playback/features/mini-player/components/MiniPlayerContainer.test.tsx": {
     "line-width/max-len": {
       "count": 3
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 6
+    },
+    "testing/no-partial-mock": {
+      "count": 2
     }
   },
   "test/unit/domains/playback/features/now-playing-panel/components/NowPlayingPanelContainer.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/playback/features/now-playing-panel/hooks/useIsPanelOpen.test.ts": {
+    "testing/mocked-source-uses-double": {
       "count": 1
     }
   },
   "test/unit/domains/playback/features/player-bar/components/PlayerBarContainer.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 4
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx": {
     "line-width/max-len": {
       "count": 4
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 6
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/features/player-shortcuts/usePlayerShortcuts.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/features/playlist-playback/PlaylistPlaybackContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/features/playlist-playback/playbackActions.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/domains/playback/features/queue-modal/components/QueueModalContainer.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
   "test/unit/domains/playback/features/queue-sync/hooks/useQueueSync.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    }
+  },
+  "test/unit/domains/playback/shared/features/full-screen-sheet/FullScreenSheet.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/playback/shared/features/player/hooks/useNowPlaying.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 4
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playback/shared/features/player/stores/connectStore.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 2
     }
   },
   "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts": {
     "line-width/max-len": {
       "count": 3
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 6
     }
   },
   "test/unit/domains/playlists/domains/browse/features/home/components/HomeContainer.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/browse/features/library/components/LibraryContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/browse/shared/features/playlist-grid/components/PlaylistGridCard.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 6
     }
   },
   "test/unit/domains/playlists/domains/editor/features/detail/components/PlaylistDetailContainer.test.tsx": {
     "line-width/max-len": {
       "count": 7
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 6
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/PlayPlaylistButton.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 2
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistHeader.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 2
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/SwipeableTrackItem.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/TrackTableRow.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/features/detail/playlistSocketConfig.test.ts": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/features/search-tracks/components/SearchTracksContainer.test.tsx": {
     "line-width/max-len": {
       "count": 5
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/search-tracks/lib/searchTracks.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 4
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/features/sharing/lib/membersApi.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/shared/features/action-sheet/components/ActionSheet.test.tsx": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/shared/features/action-sheet/components/PlaylistActionsSheet.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
@@ -1117,6 +1435,14 @@
   "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 6
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistEditsApi.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/playlistSchemas.test.ts": {
@@ -1127,10 +1453,16 @@
   "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
     }
   },
   "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi.test.ts": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
       "count": 1
     }
   },
@@ -1139,14 +1471,66 @@
       "count": 3
     }
   },
+  "test/unit/domains/user/domains/auth/features/email-verification/components/EmailVerificationContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/linked-accounts/components/LinkedAccountsContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
   "test/unit/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx": {
     "line-width/max-len": {
       "count": 4
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/register/components/RegisterContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/user/domains/auth/features/reset-password/components/ResetPasswordContainer.test.tsx": {
     "line-width/max-len": {
       "count": 3
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/features/welcome/components/WelcomeContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 4
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/user/domains/auth/shared/features/code-input/fillCodeDigits.test.ts": {
@@ -1154,74 +1538,269 @@
       "count": 2
     }
   },
+  "test/unit/domains/user/domains/auth/shared/features/password-reset/passwordApi.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
   "test/unit/domains/user/domains/auth/shared/features/sign-in/authStore.test.ts": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/components/SocialSignInButtons.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts": {
     "line-width/max-len": {
+      "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
       "count": 2
     }
   },
   "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web.test.ts": {
     "line-width/max-len": {
       "count": 4
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/signIn.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 3
     }
   },
   "test/unit/domains/user/domains/friends/features/friends-list/components/FriendsContainer.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
   "test/unit/domains/user/domains/friends/features/friends-list/components/presenters/FriendsListTab.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/user/domains/friends/features/similar-profiles/components/SimilarProfilesContainer.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/friends/features/user-profile/components/UserProfileContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/user/domains/friends/shared/features/follows/friendsApi.test.ts": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/domains/user/domains/profile/features/edit-profile/components/EditProfileContainer.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 6
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
   "test/unit/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 6
+    }
+  },
+  "test/unit/domains/user/domains/profile/features/music-preferences/components/MusicPreferencesContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 4
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/features/privacy-settings/components/PrivacySettingsContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 7
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/domains/user/domains/profile/features/profile-screen/components/ProfileContainer.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 5
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileMenuItems.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/shared/features/profile/lib/privacyApi.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/user/domains/profile/shared/features/profile/lib/profileApi.test.ts": {
+    "testing/mocked-source-uses-double": {
       "count": 1
     }
   },
   "test/unit/features/legal/components/PrivacyPolicyContainer.test.tsx": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 2
+    },
+    "testing/no-partial-mock": {
+      "count": 2
     }
   },
   "test/unit/features/search/components/SearchContainer.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 4
+    },
+    "testing/no-partial-mock": {
+      "count": 2
+    }
+  },
+  "test/unit/features/search/components/presenters/SoundCloudTrackItem.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/features/search/hooks/useSoundCloudSearch.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 2
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/features/search/searchApi.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/features/shell/components/orchestrators/AlertHostContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/features/shell/components/orchestrators/AppProvidersContainer.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/features/shell/components/orchestrators/TabBarLayout.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 2
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/features/shell/components/presenters/ConnectionBanner.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/features/shell/components/presenters/ContentFrame.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/features/shell/configs/queryDefaultsConfig.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/features/shell/hooks/useConnectionStatus.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/features/shell/lib/linking.test.ts": {
@@ -1234,18 +1813,48 @@
       "count": 5
     }
   },
+  "test/unit/features/subscription/subscriptionApi.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/features/subscription/usePlan.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 3
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
   "test/unit/shared/features/backend/deviceService.test.ts": {
     "line-width/max-len": {
+      "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/backend/hooks/useSocketCache.test.ts": {
+    "testing/mocked-source-uses-double": {
       "count": 2
     }
   },
   "test/unit/shared/features/backend/lib/apiErrorMessage.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/shared/features/backend/lib/apiRequest.test.ts": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
       "count": 1
     }
   },
@@ -1262,16 +1871,25 @@
   "test/unit/shared/features/backend/lib/jpegFormData.web.test.ts": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/shared/features/backend/lib/socketCache.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
       "count": 1
     }
   },
   "test/unit/shared/features/backend/socketStore.test.ts": {
     "line-width/max-len": {
       "count": 3
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/shared/features/image-colors/lib/adaptivePalette.test.ts": {
@@ -1281,6 +1899,11 @@
   },
   "test/unit/shared/features/image-colors/useImageColors.web.test.ts": {
     "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/platform/platformConfig.test.ts": {
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
@@ -1294,38 +1917,132 @@
       "count": 2
     }
   },
+  "test/unit/shared/features/theme/components/AppToast.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
   "test/unit/shared/features/theme/components/Artwork.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/theme/components/Avatar.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/theme/components/Button.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
   "test/unit/shared/features/theme/components/EmptyState.test.tsx": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/theme/components/FormError.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/shared/features/theme/components/Input.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/theme/components/LoadingSpinner.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
   "test/unit/shared/features/theme/components/Pressable.test.tsx": {
     "line-width/max-len": {
       "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/theme/components/ReorderableList.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/theme/components/SearchBar.test.tsx": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/shared/features/theme/components/ShareLinkButton.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 2
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },
   "test/unit/shared/features/theme/components/Skeleton.test.tsx": {
     "line-width/max-len": {
       "count": 2
+    },
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
+      "count": 1
     }
   },
   "test/unit/shared/features/theme/components/Text.test.tsx": {
     "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/theme/hooks/useBottomPadding.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
+    },
+    "testing/no-partial-mock": {
       "count": 1
     }
   },

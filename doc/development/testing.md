@@ -113,6 +113,22 @@ Subject IV.7 asks how many users the API supports. `make perf-test` creates or r
 The backend's global auth limiter (20 `/api/auth` requests per 15 minutes per IP) throttles a second login run within 15 minutes unless `RATE_LIMIT_ENABLED=false` or the client IP is in `RATE_LIMIT_WHITELIST_IPS`; Supabase Auth caps password sign-ins per IP; Artillery uses host networking (Linux). Details: `backend/tests/performance/README.md`. Load tests are not part of `make test` or the CI.
 
 
+## Mobile test model
+
+Mobile tests live in `mobile/test/` in three kinds, plus shared helpers:
+
+| Folder | What it is | Rule |
+| --- | --- | --- |
+| `test/unit/` | one source file, at its mirrored path; the rest of `src/` is replaced by doubles | imports its own source, a platform variant, value kinds (`xConfig`, `xTypes`, `xKeys`, `xError`) and `.json` |
+| `test/integration/` | one entry file driven with its real direct dependencies (a hook with its real store) | imports the entry and the files the entry imports directly |
+| `test/e2e/` | the app driven from outside | not used yet |
+| `test/support/` | fixtures and probes tests share | imports from `src/` only types, value kinds and `.json` |
+| `test/support/mocks/` | doubles: the fake of `src/<p>` is `test/support/mocks/<p>` | imports from `src/` only types, value kinds and `.json` |
+
+A test mocks a `src/` module only through its double: `jest.mock('@/x', () => require('@test-support/mocks/x'))`, never an automock, an inline factory or a partial double (`jest.requireActual` of a `src/` path). For a thin adapter, mock what it wraps (`expo-haptics`, `fetch`, `console`) rather than the adapter. A double starts with `import type * as Real from '@/x'` and types each export against the real one, so a changed signature breaks `tsc`; the format (`jest.fn<typeof Real.x>(impl)`) follows brutalway#195, which the pinned `oxlint-config-testing` 0.2.0 only partly contains. `jest` runs `test/unit/` and `test/integration/` (`testMatch`), and knip treats `test/support/mocks/**` as entries.
+
+The rules are `unit-test-own-source`, `value-kinds-are-leaves`, `test-support-no-src-runtime` and `test-imports-src-and-test-only` (dependency-cruiser), `testing/*` (oxlint) and the check-tree rules on `test/`. Tests that predate them are known violations, counted under `check-exceptions.newRules` and shrunk by later stories: see [architecture.md](../../.agents/rules/architecture.md#test-model) and [guardrails.md](../../.agents/rules/guardrails.md#oxlint-testing).
+
 ## Writing a test
 
 - Test behavior through the public function, route or store action, not private helpers.

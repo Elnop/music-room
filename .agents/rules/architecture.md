@@ -50,13 +50,30 @@ The rules of `@brutalway/dependency-cruiser-config/layers` on the mobile (`npm r
 | `stores-in-their-folder` | an `xStore.ts` outside the root or the `stores/` folder of its level | move it there |
 | `analytics-in-client` | an analytics SDK imported outside an `analyticsClient.ts` | call the client |
 | `no-prod-to-tests` | production code importing a test file, `test/support/` or `e2e/` | keep test helpers for tests |
-| `unit-test-own-source` | a unit test of `test/unit/` importing from `src/` anything but its own source, a platform variant of it, and `xConfig.ts` or `xTypes.ts` files | see [unit-test-own-source](#unit-test-own-source) |
+| `unit-test-own-source` | a unit test of `test/unit/` importing from `src/` anything but its own source, a platform variant of it, and value kinds (`xConfig.ts`, `xTypes.ts`, `xKeys.ts`, `xError.ts`) | see [unit-test-own-source](#unit-test-own-source) |
+| `value-kinds-are-leaves` | an `xConfig.ts`, `xTypes.ts`, `xKeys.ts` or `xError.ts` of `src/` importing anything but types, other value kinds and `.json` files | see [test-model](#test-model) |
+| `test-support-no-src-runtime` | a file of `test/support/` (doubles included) or a runner setup file importing from `src/` anything but types, value kinds and `.json` files | see [test-model](#test-model) |
+| `test-imports-src-and-test-only` | a file of `test/` importing a local file outside `src/` and `test/` | import through `@/` or `@test-support/` |
 | `not-to-dev-dep` | code under `src/` importing a devDependency | move the package to `dependencies`, or the code out of `src/` |
 | `no-unresolvable` | an import that resolves to no file | fix the path or the alias |
 | `no-circular` | an import cycle | see [no-circular](#no-circular) |
 
 ## unit-test-own-source
 
-A unit test of `mobile/test/unit/` sits at the path of its source and imports from `src/` that file (`.ts`, `.tsx` or `.json`), a platform variant of it, and `xConfig.ts` or `xTypes.ts` files, nothing else; it also follows the layer rules of its source. A test that drives several files is not a unit test: split it, or move the setup it shares into `test/support/`. The rule is in [brutalway](https://brutalway.elnop.dev/) (`@brutalway/dependency-cruiser-config` 0.14.0).
+A unit test of `mobile/test/unit/` sits at the path of its source and imports from `src/` that file (`.ts`, `.tsx` or `.json`), a platform variant of it, and the value kinds (`xConfig.ts`, `xTypes.ts`, `xKeys.ts`, `xError.ts`), nothing else; it also follows the layer rules of its source. A test that drives several files is not a unit test: split it, or move the setup it shares into `test/support/`. The rule is in [brutalway](https://brutalway.elnop.dev/) (`@brutalway/dependency-cruiser-config` 0.14.0).
 
-`mobile/.dependency-cruiser-known-violations.json` lists the 314 violations that existed when the rule arrived (#700), over 118 tests; `npm run deps` runs with `--ignore-known`, so a new violation fails. The count is under `check-exceptions.newRules` in `mobile/package.json` (`dependency-cruiser unit-test-own-source`). The list only shrinks: regenerate it after a fix with `npx depcruise src test main.ts --config .dependency-cruiser.cjs --output-type baseline > .dependency-cruiser-known-violations.json`, then `npx prettier --write` on it ([exception-lists](guardrails.md#exception-lists)).
+`mobile/.dependency-cruiser-known-violations.json` lists the violations that existed when the rule arrived (#700: 314, 262 since #729 because `xKeys`, `xError` and `.json` sources are accepted); `npm run deps` runs with `--ignore-known`, so a new violation fails. The count is under `check-exceptions.newRules` in `mobile/package.json` (`dependency-cruiser unit-test-own-source`). The list only shrinks: regenerate it after a fix with `npx depcruise src test main.ts --config .dependency-cruiser.cjs --output-type baseline > .dependency-cruiser-known-violations.json`, then `npx prettier --write` on it ([exception-lists](guardrails.md#exception-lists)).
+
+## test-model
+
+Mobile tests live in `mobile/test/`, and every import of `src/` from there has one of five statuses ([brutalway upgrade guide](https://github.com/Elnop/brutalway/blob/main/docs/guides/upgrade.md#dependency-cruiser-config-0170-check-tree-0200-and-oxlint-config-testing-010-test-folders)):
+
+1. the unit itself: `test/unit/<p>.test.ts` imports `src/<p>` ([unit-test-own-source](#unit-test-own-source));
+2. a value kind: `xConfig.ts`, `xTypes.ts`, `xKeys.ts` and `xError.ts` hold values and import only types, other value kinds and `.json` files (`value-kinds-are-leaves`); a file that assembles something or runs code is not named with those suffixes;
+3. a test double: the fake of `src/<p>` is `test/support/mocks/<p>`, which imports from `src/` only types, value kinds and `.json` files (`test-support-no-src-runtime`, check-tree `orphan-mock`, `not-a-double`);
+4. a type: `import type` of `src/` anything, anywhere in `test/`;
+5. a direct dependency of an integration test: `test/integration/<p>.test.ts` mirrors one source file and may import it and the files it imports directly (check-tree `integration-bound`).
+
+The same rules cover `test/integration/` and `jest.setup.ts`. The oxlint side is in [guardrails](guardrails.md#oxlint-testing).
+
+The violations present when the rules arrived (#729) are known violations, counted under `check-exceptions.newRules`: `dependency-cruiser value-kinds-are-leaves` (6) and `dependency-cruiser test-support-no-src-runtime` (13) in `mobile/.dependency-cruiser-known-violations.json`. They only shrink ([exception-lists](guardrails.md#exception-lists)).
