@@ -16,7 +16,11 @@ import { queueItem, queueItemBody, queueState } from '@test-support/queueFixture
 import type { UserProfile } from '@/shared/features/users/userTypes';
 import { queueApi } from '@/domains/playback/shared/features/player/lib/queueApi';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
-import { showError, showInfo, showSuccess } from '@/shared/features/theme/lib/toast';
+import {
+	showError,
+	showInfo,
+	showSuccess,
+} from '@test-support/mocks/shared/features/theme/lib/toast';
 import { hapticSuccess } from '@/shared/features/theme/lib/haptics';
 import type { QueueState, QueueStepResult } from '@/shared/features/playback/types/queueTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
@@ -54,11 +58,9 @@ jest.mock('@/domains/playback/shared/features/player/lib/getPlayerState', () => 
 
 jest.mock('@/shared/features/theme/lib/haptics', () => ({ hapticSuccess: jest.fn() }));
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showSuccess: jest.fn(),
-	showError: jest.fn(),
-	showInfo: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 const api = queueApi as jest.Mocked<typeof queueApi>;
 

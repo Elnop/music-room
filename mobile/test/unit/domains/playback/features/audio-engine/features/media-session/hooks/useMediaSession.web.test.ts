@@ -22,10 +22,7 @@ const session = {
 	metadata: null as unknown,
 	playbackState: 'none',
 	handlers: new Map<string, Handler>(),
-	setActionHandler: jest.fn((action: string, handler: Handler) => {
-		if (action === 'seekto' && unsupportedSeek) throw new Error('unsupported');
-		session.handlers.set(action, handler);
-	}),
+	setActionHandler: jest.fn<void, [string, Handler]>(),
 	setPositionState: jest.fn(),
 };
 let unsupportedSeek = false;
@@ -81,6 +78,10 @@ beforeEach(() => {
 	session.metadata = null;
 	session.playbackState = 'none';
 	unsupportedSeek = false;
+	session.setActionHandler.mockImplementation((action, handler) => {
+		if (action === 'seekto' && unsupportedSeek) throw new Error('unsupported');
+		session.handlers.set(action, handler);
+	});
 	mockNowPlaying = nowPlaying();
 });
 

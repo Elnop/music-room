@@ -6,6 +6,7 @@ import { volumeStore } from '@/domains/playback/shared/features/volume/volumeSto
 import type { PlayerSheets } from '@/domains/playback/shared/features/full-screen-sheet/playerSheetsTypes';
 import type { NowPlaying } from '@/domains/playback/shared/features/player/types/playerTypes';
 import { Text } from '@/shared/features/theme/components/Text';
+import { provideTheme } from '@test-support/provideTheme';
 
 const mockSeekTo = jest.fn();
 const mockPrevious = jest.fn();
@@ -20,10 +21,11 @@ jest.mock('@/shared/features/theme/lib/haptics', () => ({
 	hapticSuccess: jest.fn(),
 }));
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('@/domains/playback/shared/features/player/hooks/usePlayer', () => ({
 	usePlayer: () => ({ player: { volume: 1 }, seekTo: mockSeekTo, loading: false, error: null }),

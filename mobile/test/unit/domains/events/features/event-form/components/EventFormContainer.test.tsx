@@ -6,7 +6,7 @@ import { EventFormContainer } from '@/domains/events/features/event-form/compone
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
-import { showError } from '@/shared/features/theme/lib/toast';
+import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { logger } from '@/shared/features/logging/logger';
 import type { EventStackParamList } from '@/domains/events/shared/features/event-types/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
@@ -16,6 +16,7 @@ import { signIn } from '@test-support/signIn';
 import { musicEvent } from '@test-support/musicEvent';
 import { formatEventDate } from '@/domains/events/shared/features/event-dates/eventDates';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -24,15 +25,14 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showSuccess: jest.fn(),
-	showError: jest.fn(),
-	showInfo: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 jest.mock('expo-location', () => ({
 	Accuracy: { Balanced: 3 },
 	requestForegroundPermissionsAsync: jest.fn(),

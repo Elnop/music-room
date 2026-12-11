@@ -12,6 +12,7 @@ import { musicEvent } from '@test-support/musicEvent';
 import * as beaconScanner from '@/domains/events/features/nearby/lib/beaconScanner';
 import * as scanPermission from '@/domains/events/features/nearby/lib/scanPermission';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -19,11 +20,11 @@ jest.mock('@/shared/features/backend/lib/authSession', () =>
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 const mockNavigate = jest.fn();
 let mockFocused = true;
 jest.mock('@react-navigation/native', () => ({
@@ -203,6 +204,9 @@ describe('NearbyEventsContainer', () => {
 	it('stops waiting for a browser that never gives a position, and searches again', async () => {
 		jest.replaceProperty(Platform, 'OS', 'web');
 		location.watchPositionAsync.mockResolvedValue({ remove });
+		location.requestForegroundPermissionsAsync.mockResolvedValue({
+			status: 'granted',
+		} as Location.LocationPermissionResponse);
 		jest.useFakeTimers();
 		try {
 			await renderSection();

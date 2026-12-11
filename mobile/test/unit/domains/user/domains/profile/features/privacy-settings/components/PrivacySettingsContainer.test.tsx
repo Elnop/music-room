@@ -3,19 +3,20 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PrivacySettingsContainer } from '@/domains/user/domains/profile/features/privacy-settings/components/PrivacySettingsContainer';
 import { privacyApi } from '@/domains/user/domains/profile/shared/features/profile/lib/privacyApi';
-import { showError } from '@/shared/features/theme/lib/toast';
+import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
+import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+beforeEach(provideTheme);
 
 jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: () => true,
@@ -28,9 +29,9 @@ jest.mock('@/shared/features/backend/lib/apiErrorMessage', () => ({
 	apiErrorMessage: (_error: unknown, fallback: string) => fallback,
 }));
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/privacyApi', () => ({
 	privacyApi: {
@@ -41,7 +42,7 @@ jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/privacyApi
 
 type LeaveEvent = { data: { action: { type: string } } };
 
-const mockGoBack = jest.fn(() => pressBack());
+const mockGoBack = jest.fn();
 const mockDispatch = jest.fn();
 let mockPreventRemove = false;
 let mockOnPreventRemove: (event: LeaveEvent) => void = noop;
@@ -78,6 +79,8 @@ function renderLoaded(): Promise<void> {
 describe('PrivacySettingsScreen leave guard', () => {
 	beforeEach(() => {
 		jest.clearAllMocks();
+		restoreAsyncStorageImplementations();
+		mockGoBack.mockImplementation(() => pressBack());
 		mockPreventRemove = false;
 		jest.spyOn(Alert, 'alert').mockImplementation(() => {});
 		jest.mocked(privacyApi.getPrivacySettings).mockResolvedValue({

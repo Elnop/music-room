@@ -23,7 +23,6 @@ import { moveTrack } from '@/domains/playlists/domains/editor/shared/features/tr
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 
 jest.mock('@/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi', () => ({
 	addTrack: jest.fn(),

@@ -5,6 +5,8 @@ import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
 import { UserProfileContainer } from '@/domains/user/domains/friends/features/user-profile/components/UserProfileContainer';
 import type { FriendListeningResult } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
+import { provideTheme } from '@test-support/provideTheme';
+import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
 
@@ -14,23 +16,21 @@ jest.mock('@/shared/features/backend/lib/authSession', () =>
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	__esModule: true,
-	default: jest.fn(() => ({ width: 390, height: 844, scale: 1, fontScale: 1 })),
+	default: jest.fn(),
 }));
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
 
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showSuccess: jest.fn(),
-	showError: jest.fn(),
-	showInfo: jest.fn(),
-}));
+beforeEach(provideTheme);
+
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 
 jest.mock('@/shared/features/control-error/controlErrorMessage', () => ({
 	controlErrorMessage: jest.fn(),
@@ -47,43 +47,54 @@ const profile = {
 
 jest.mock('@/domains/user/domains/friends/shared/features/follows/friendsApi', () => ({
 	friendsApi: {
-		getProfile: jest.fn(() => Promise.resolve(profile)),
-		getFollowStatus: jest.fn(() =>
-			Promise.resolve({
+		getProfile: jest.fn(),
+		getFollowStatus: jest.fn(),
+		getUserPublicPlaylists: jest.fn(),
+		followUser: jest.fn(),
+		unfollowUser: jest.fn(),
+	},
+}));
+
+function provideFriendsApi() {
+	jest
+		.mocked(useWindowDimensions)
+		.mockReturnValue({ width: 390, height: 844, scale: 1, fontScale: 1 });
+	jest.mocked(friendsApi.getProfile).mockImplementation(() => Promise.resolve(profile));
+	jest.mocked(friendsApi.getFollowStatus).mockImplementation(() =>
+		Promise.resolve({
+			isFollowing: false,
+			isFollowedBy: false,
+			isFriend: false,
+			followersCount: 0,
+			followingCount: 0,
+		}),
+	);
+	jest.mocked(friendsApi.getUserPublicPlaylists).mockImplementation(() => Promise.resolve([]));
+	jest.mocked(friendsApi.followUser).mockImplementation(() =>
+		Promise.resolve({
+			success: true,
+			status: {
+				isFollowing: true,
+				isFollowedBy: false,
+				isFriend: false,
+				followersCount: 1,
+				followingCount: 0,
+			},
+		}),
+	);
+	jest.mocked(friendsApi.unfollowUser).mockImplementation(() =>
+		Promise.resolve({
+			success: true,
+			status: {
 				isFollowing: false,
 				isFollowedBy: false,
 				isFriend: false,
 				followersCount: 0,
 				followingCount: 0,
-			}),
-		),
-		getUserPublicPlaylists: jest.fn(() => Promise.resolve([])),
-		followUser: jest.fn(() =>
-			Promise.resolve({
-				success: true,
-				status: {
-					isFollowing: true,
-					isFollowedBy: false,
-					isFriend: false,
-					followersCount: 1,
-					followingCount: 0,
-				},
-			}),
-		),
-		unfollowUser: jest.fn(() =>
-			Promise.resolve({
-				success: true,
-				status: {
-					isFollowing: false,
-					isFollowedBy: false,
-					isFriend: false,
-					followersCount: 0,
-					followingCount: 0,
-				},
-			}),
-		),
-	},
-}));
+			},
+		}),
+	);
+}
 
 const listening: FriendListeningResult = {
 	devices: [],
@@ -114,6 +125,8 @@ function mockFollowStatus(isFollowing: boolean, isFollowedBy: boolean) {
 describe('UserProfileContainer', () => {
 	beforeEach(() => {
 		jest.clearAllMocks();
+		restoreAsyncStorageImplementations();
+		provideFriendsApi();
 		signIn('me');
 	});
 
@@ -199,6 +212,8 @@ describe('UserProfileContainer', () => {
 describe('UserProfileContainer on wide screens', () => {
 	beforeEach(() => {
 		jest.clearAllMocks();
+		restoreAsyncStorageImplementations();
+		provideFriendsApi();
 		signIn('me');
 		jest
 			.mocked(useWindowDimensions)

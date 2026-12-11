@@ -9,9 +9,30 @@ import { fail, ok } from '@test-support/fetchResponses';
 import { login } from '@/domains/user/domains/auth/shared/features/sign-in/lib/signIn';
 import { logger } from '@/shared/features/logging/logger';
 
-jest.mock('@react-native-async-storage/async-storage', () =>
-	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
-);
+jest.mock('@react-native-async-storage/async-storage', () => {
+	const entries = new Map<string, string>();
+	const storage = {
+		getItem: async (key: string) => entries.get(key) ?? null,
+		setItem: async (key: string, value: string) => {
+			entries.set(key, value);
+		},
+		removeItem: async (key: string) => {
+			entries.delete(key);
+		},
+		getAllKeys: async () => [...entries.keys()],
+		multiGet: async (keys: string[]) => keys.map((key) => [key, entries.get(key) ?? null]),
+		multiSet: async (pairs: [string, string][]) => {
+			for (const [key, value] of pairs) entries.set(key, value);
+		},
+		multiRemove: async (keys: string[]) => {
+			for (const key of keys) entries.delete(key);
+		},
+		clear: async () => {
+			entries.clear();
+		},
+	};
+	return { __esModule: true, default: storage, ...storage };
+});
 
 jest.mock(
 	'@supabase/supabase-js',
@@ -26,10 +47,6 @@ jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn'
 }));
 jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn', () => ({
 	signInWithFacebook: jest.fn(),
-}));
-
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
 }));
 
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));

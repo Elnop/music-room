@@ -5,7 +5,6 @@ import { queryDefaults } from '@/features/shell/lib/queryDefaults';
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
 describe('queryDefaults', () => {
 	it('orders the cache profiles from never fresh to long-lived', () => {

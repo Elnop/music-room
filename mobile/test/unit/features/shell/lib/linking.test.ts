@@ -2,7 +2,10 @@ import type { NavigationContainerRef } from '@react-navigation/native';
 import { Platform } from 'react-native';
 import type { AppTabsParamList } from '@/app/AppNavigator';
 import { createLinking, openPendingLink } from '@/features/shell/lib/linking';
-import { takePendingLink } from '@test-support/mocks/features/shell/lib/pendingLink';
+import {
+	keepPendingLink,
+	takePendingLink,
+} from '@test-support/mocks/features/shell/lib/pendingLink';
 
 jest.mock('@/features/shell/lib/pendingLink', () =>
 	require('@test-support/mocks/features/shell/lib/pendingLink'),
@@ -47,10 +50,6 @@ function fakeRef(ready = true) {
 	return ref as typeof ref & NavigationContainerRef<AppTabsParamList>;
 }
 
-beforeEach(() => {
-	takePendingLink();
-});
-
 describe('createLinking', () => {
 	it('declares the zumik:// prefix', () => {
 		expect(createLinking(() => true).prefixes).toStrictEqual(['zumik://']);
@@ -60,20 +59,20 @@ describe('createLinking', () => {
 		const linking = createLinking(() => true);
 		const state = linking.getStateFromPath!(`playlist/${ID}`, linking.config as Options);
 		expect(state?.routes[0].name).toBe('PlaylistsTab');
-		expect(takePendingLink()).toBeNull();
+		expect(keepPendingLink).not.toHaveBeenCalled();
 	});
 
 	it('keeps a link received while signed out', () => {
 		const linking = createLinking(() => false);
 		expect(linking.getStateFromPath!(`user/${ID}`, linking.config as Options)).toBeUndefined();
-		expect(takePendingLink()).toBe(`user/${ID}`);
-		expect(takePendingLink()).toBeNull();
+		expect(keepPendingLink).toHaveBeenCalledWith(`user/${ID}`);
+		expect(keepPendingLink).toHaveBeenCalledTimes(1);
 	});
 
 	it('does not keep a malformed link', () => {
 		const linking = createLinking(() => false);
 		linking.getStateFromPath!('playlist/abc', linking.config as Options);
-		expect(takePendingLink()).toBeNull();
+		expect(keepPendingLink).not.toHaveBeenCalled();
 	});
 });
 
@@ -132,7 +131,7 @@ describe('createLinking in a browser', () => {
 		(path) => {
 			const linking = createLinking(() => true);
 			expect(linking.getStateFromPath!(path, linking.config as Options)).toBeUndefined();
-			expect(takePendingLink()).toBeNull();
+			expect(keepPendingLink).not.toHaveBeenCalled();
 		},
 	);
 
@@ -147,7 +146,7 @@ describe('createLinking in a browser', () => {
 		expect(signedIn.getStateFromPath!('/privacy', signedIn.config as Options)?.routes[0].name).toBe(
 			'ProfileTab',
 		);
-		expect(takePendingLink()).toBeNull();
+		expect(keepPendingLink).not.toHaveBeenCalled();
 	});
 
 	it('opens the welcome screen at the root when signed out', () => {
@@ -168,9 +167,9 @@ describe('createLinking in a browser', () => {
 		expect(
 			linking.getStateFromPath!('/profile/devices', linking.config as Options),
 		).toBeUndefined();
-		expect(takePendingLink()).toBe('/profile/devices');
+		expect(keepPendingLink).toHaveBeenCalledWith('/profile/devices');
 		linking.getStateFromPath!('/', linking.config as Options);
-		expect(takePendingLink()).toBeNull();
+		expect(keepPendingLink).toHaveBeenCalledTimes(1);
 	});
 
 	it('writes the share path in the address bar', () => {
@@ -200,7 +199,7 @@ describe('createLinking in a browser under a base path', () => {
 	it('keeps the app path of a link received signed out', () => {
 		const linking = createLinking(() => false);
 		linking.getStateFromPath!(`/music-room/playlist/${ID}`, linking.config as Options);
-		expect(takePendingLink()).toBe(`/playlist/${ID}`);
+		expect(keepPendingLink).toHaveBeenCalledWith(`/playlist/${ID}`);
 	});
 
 	it('writes the address under the base path', () => {
@@ -217,13 +216,8 @@ describe('createLinking in a browser under a base path', () => {
 });
 
 describe('openPendingLink', () => {
-	function keepLink(path: string) {
-		const linking = createLinking(() => false);
-		linking.getStateFromPath!(path, linking.config as Options);
-	}
-
 	it('navigates to the pending link once, then forgets it', () => {
-		keepLink(`playlist/${ID}`);
+		jest.mocked(takePendingLink).mockReturnValueOnce(`playlist/${ID}`).mockReturnValue(null);
 		const ref = fakeRef();
 
 		expect(openPendingLink(ref)).toBe(true);
@@ -251,8 +245,8 @@ describe('openPendingLink', () => {
 	});
 
 	it('keeps the link while the navigator is not ready', () => {
-		keepLink(`user/${ID}`);
+		jest.mocked(takePendingLink).mockReturnValue(`user/${ID}`);
 		expect(openPendingLink(fakeRef(false))).toBe(false);
-		expect(takePendingLink()).toBe(`user/${ID}`);
+		expect(takePendingLink).not.toHaveBeenCalled();
 	});
 });

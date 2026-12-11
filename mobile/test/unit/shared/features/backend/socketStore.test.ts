@@ -11,6 +11,8 @@ import { createStore } from 'zustand';
 import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
 import { notifySessionEnd } from '@/shared/features/backend/lib/sessionEnd';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import { Platform } from 'react-native';
+import { stubDeviceId } from '@test-support/stubDeviceId';
 
 type Handler = (...args: unknown[]) => void;
 
@@ -95,9 +97,15 @@ registerAuthSession({
 	refreshAccessToken: () => mockAuthState.refreshAccessToken(),
 });
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	deviceService: { getDeviceInfo: jest.fn(() => Promise.resolve(mockDevice)) },
-	getAppVersion: () => '1.2.3',
+jest.mock('expo-constants', () => ({
+	__esModule: true,
+	default: { expoConfig: { version: '1.2.3' } },
+}));
+
+jest.mock('expo-device', () => ({
+	__esModule: true,
+	deviceName: 'Pixel',
+	modelName: 'Pixel 8',
 }));
 
 const ioMock = io as unknown as jest.Mock;
@@ -125,6 +133,8 @@ beforeEach(async () => {
 	socketStore.setState({ socket: null, isConnected: false, status: 'idle' });
 	await resetBackendUrl();
 	jest.clearAllMocks();
+	stubDeviceId(mockDevice.deviceId);
+	jest.replaceProperty(Platform, 'OS', 'android');
 	mockAuthState.accessToken = 'token-1';
 	mockAuthState.refreshAccessToken.mockResolvedValue(true);
 	socket = createFakeSocket();

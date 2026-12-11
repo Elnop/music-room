@@ -45,18 +45,6 @@ jest.mock('@/shared/features/backend/lib/authSession', () => ({
 jest.mock('@/shared/features/backend/lib/sessionEnd', () => ({
 	onSessionEnd: () => () => undefined,
 }));
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	deviceService: {
-		getDeviceInfo: () =>
-			Promise.resolve({
-				deviceId: 'web-1',
-				deviceName: 'Chrome',
-				platform: 'web',
-				model: 'Chrome',
-			}),
-	},
-	getAppVersion: () => '1.0.0',
-}));
 
 const media = new FakeMediaElement();
 installFakeDocument(media);
@@ -114,6 +102,19 @@ beforeEach(() => {
 	jest.clearAllMocks();
 	Object.assign(media, { paused: true, ended: false, readyState: 0, duration: Number.NaN });
 	media.playResult = () => Promise.resolve();
+	media.play.mockImplementation(() =>
+		media.playResult().then(() => {
+			media.paused = false;
+			media.ended = false;
+			media.emit('play');
+			media.emit('playing');
+		}),
+	);
+	media.pause.mockImplementation(() => {
+		if (media.paused) return;
+		media.paused = true;
+		media.emit('pause');
+	});
 	playerStore.setState(playerStore.getInitialState());
 	autoplayStore.setState({ blocked: false });
 });

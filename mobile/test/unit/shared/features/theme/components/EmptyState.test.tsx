@@ -2,11 +2,13 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
 import { EmptyState } from '@/shared/features/theme/components/EmptyState';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 describe('EmptyState', () => {
 	it('shows the message without an icon by default', () => {

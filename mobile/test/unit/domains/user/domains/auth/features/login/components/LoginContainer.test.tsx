@@ -8,11 +8,12 @@ import { signInWithGoogle } from '@/domains/user/domains/auth/shared/features/si
 import { signInWithFacebook } from '@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn';
 import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
 import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
-import { showError, showWarning } from '@/shared/features/theme/lib/toast';
+import { showError, showWarning } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { logger } from '@/shared/features/logging/logger';
 import { renderWithQuery } from '@test-support/renderWithQuery';
 import { fail, ok } from '@test-support/fetchResponses';
 import { noop } from '@test-support/noop';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -25,16 +26,16 @@ jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignI
 }));
 jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
-jest.mock('@/shared/features/theme/lib/toast', () => ({
-	showError: jest.fn(),
-	showWarning: jest.fn(),
-}));
+jest.mock('@/shared/features/theme/lib/toast', () =>
+	require('@test-support/mocks/shared/features/theme/lib/toast'),
+);
 let mockFocused = true;
 jest.mock('@react-navigation/native', () => ({ useIsFocused: () => mockFocused }));
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 

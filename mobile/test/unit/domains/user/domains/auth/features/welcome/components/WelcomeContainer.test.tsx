@@ -4,14 +4,26 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
 import { openExternalUrl } from '@/shared/features/external-links/openExternalUrl';
 import { WelcomeContainer } from '@/domains/user/domains/auth/features/welcome/components/WelcomeContainer';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
+jest.mock('@react-native-async-storage/async-storage', () =>
+	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
+beforeEach(() => {
+	process.env['EXPO_PUBLIC_BUILD_NUMBER'] = '42';
+	process.env['EXPO_PUBLIC_COMMIT_SHA'] = 'a1b2c3d';
 });
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getBuildLabel: () => 'Zumik 1.0.0 (build 42 · a1b2c3d)',
-}));
+
+afterEach(() => {
+	delete process.env['EXPO_PUBLIC_BUILD_NUMBER'];
+	delete process.env['EXPO_PUBLIC_COMMIT_SHA'];
+});
 
 jest.mock('@/shared/features/external-links/openExternalUrl', () => ({
 	openExternalUrl: jest.fn(),

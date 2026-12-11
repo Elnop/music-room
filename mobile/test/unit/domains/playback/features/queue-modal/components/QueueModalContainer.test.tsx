@@ -11,11 +11,13 @@ import type {
 	QueueItem,
 	QueueState,
 } from '@/domains/playback/shared/features/player/types/queueTypes';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('react-native-gesture-handler', () => ({
 	...jest.requireActual('react-native-gesture-handler'),
@@ -29,10 +31,6 @@ jest.mock('react-native-safe-area-context', () => ({
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-}));
 
 jest.mock('@/domains/playback/shared/features/player/lib/queueApi', () => ({
 	queueApi: {

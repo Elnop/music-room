@@ -1,11 +1,13 @@
 import { render, screen } from '@testing-library/react-native';
 import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { PlaylistGridCard } from '@/domains/playlists/domains/browse/shared/features/playlist-grid/components/PlaylistGridCard';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 function playlist(overrides: Partial<Playlist> = {}): Playlist {
 	return {

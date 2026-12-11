@@ -4,7 +4,7 @@ import { AppProvidersContainer } from '@/features/shell/components/orchestrators
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { AppProvidersProbe as Probe } from '@test-support/AppProvidersProbe';
 import { readCachedEntry, seedCachedEntry } from '@test-support/cachedEntry';
-import { notifySessionEnd } from '@test-support/mocks/shared/features/backend/lib/sessionEnd';
+import { onSessionEnd } from '@test-support/mocks/shared/features/backend/lib/sessionEnd';
 
 jest.mock('@/shared/features/backend/lib/sessionEnd', () =>
 	require('@test-support/mocks/shared/features/backend/lib/sessionEnd'),
@@ -19,7 +19,20 @@ jest.mock('react-native-gesture-handler', () => ({
 jest.mock('react-native-safe-area-context', () => ({
 	SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children,
 }));
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+
+const sessionEndListeners = new Set<() => void>();
+
+function endSession() {
+	for (const listener of sessionEndListeners) listener();
+}
+
+beforeEach(() => {
+	sessionEndListeners.clear();
+	jest.mocked(onSessionEnd).mockImplementation((listener) => {
+		sessionEndListeners.add(listener);
+		return () => sessionEndListeners.delete(listener);
+	});
+});
 
 describe('AppProvidersContainer', () => {
 	it('gives its children the query client and the theme', () => {
@@ -58,12 +71,12 @@ describe('AppProvidersContainer', () => {
 			</AppProvidersContainer>,
 		);
 
-		notifySessionEnd();
+		endSession();
 		expect(readCachedEntry(client)).toBeUndefined();
 
 		seedCachedEntry(client, [{ id: 'p2' }]);
 		unmount();
-		notifySessionEnd();
+		endSession();
 		expect(readCachedEntry(client)).toStrictEqual([{ id: 'p2' }]);
 		client.clear();
 	});

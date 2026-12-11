@@ -1,11 +1,13 @@
 import { Platform } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Input } from '@/shared/features/theme/components/Input';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 describe('Input', () => {
 	it('shows the label and calls onChangeText when typing', () => {

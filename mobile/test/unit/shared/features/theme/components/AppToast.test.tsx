@@ -3,13 +3,13 @@ import { act, render, screen } from '@testing-library/react-native';
 import Toast from 'react-native-toast-message';
 import { AppToast } from '@/shared/features/theme/components/AppToast';
 import { testTheme as originalTheme } from '@test-support/testThemeConfig';
+import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme: theme } = jest.requireActual(
-		'@/features/shell/configs/originalThemeConfig',
-	);
-	return { useTheme: () => ({ theme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 describe('AppToast', () => {
 	it.each(['success', 'error', 'info', 'warning'] as const)(

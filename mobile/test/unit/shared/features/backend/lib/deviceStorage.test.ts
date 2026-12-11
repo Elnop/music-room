@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { deviceStorage } from '@/shared/features/backend/lib/deviceStorage';
+import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -7,6 +8,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 
 describe('deviceStorage', () => {
 	beforeEach(async () => {
+		restoreAsyncStorageImplementations();
 		await AsyncStorage.clear();
 	});
 

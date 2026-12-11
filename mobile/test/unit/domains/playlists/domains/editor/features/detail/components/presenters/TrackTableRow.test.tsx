@@ -6,16 +6,18 @@ import type {
 	TrackItemHandlers,
 	TrackItemState,
 } from '@/domains/playlists/domains/editor/features/detail/types/trackRowTypes';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	__esModule: true,
 	default: jest.fn(),
 }));
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 type TrackItemProps = TrackItemHandlers &
 	TrackItemState & {

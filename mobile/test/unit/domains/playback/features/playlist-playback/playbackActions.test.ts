@@ -5,7 +5,6 @@ import { playbackActions } from '@/domains/playback/features/playlist-playback/p
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 
 const URI = 'https://soundcloud.com/a/song';
 const addItem = jest.fn(() => Promise.resolve(true));

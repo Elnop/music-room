@@ -7,13 +7,15 @@ import { THIS_DEVICE_LABEL } from '@/shared/features/platform/platformConfig';
 import type { NowPlaying } from '@/domains/playback/shared/features/player/types/playerTypes';
 import type { OwnerQueue, QueueItem } from '@/shared/features/playback/types/playbackTypes';
 import { Text } from '@/shared/features/theme/components/Text';
+import { provideTheme } from '@test-support/provideTheme';
 
 let mockNowPlaying: NowPlaying;
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
-	return { useTheme: () => ({ theme: originalTheme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 jest.mock('@/shared/features/image-colors/useImageColors', () => ({
 	...jest.requireActual('@/shared/features/image-colors/lib/adaptivePalette'),

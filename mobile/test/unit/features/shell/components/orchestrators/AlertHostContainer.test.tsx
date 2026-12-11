@@ -1,19 +1,26 @@
 import { Modal } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { pushAlert as push, resetAlertQueue } from '@test-support/alertQueue';
+import { useStore } from 'zustand';
+import { alertQueueState, pushAlert as push, resetAlertQueue } from '@test-support/alertQueue';
+import { useAlertState } from '@test-support/mocks/features/shell/hooks/useAlertState';
 import { AlertHostContainer } from '@/features/shell/components/orchestrators/AlertHostContainer';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/features/shell/hooks/useAlertState', () =>
 	require('@test-support/mocks/features/shell/hooks/useAlertState'),
 );
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme: theme } = jest.requireActual(
-		'@/features/shell/configs/originalThemeConfig',
-	);
-	return { useTheme: () => ({ theme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
 
-beforeEach(resetAlertQueue);
+beforeEach(provideTheme);
+
+beforeEach(() => {
+	resetAlertQueue();
+	jest
+		.mocked(useAlertState)
+		.mockImplementation((selector) => useStore(alertQueueState(), selector));
+});
 
 describe('AlertHostContainer', () => {
 	it('renders nothing without an alert, as on native platforms', () => {

@@ -58,18 +58,9 @@ jest.mock('@/domains/playback/shared/features/player/stores/connectStore', () =>
 	connectStore: { getState: () => ({ setLocal: mockSetLocal }) },
 }));
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	deviceService: {
-		getDeviceInfo: jest.fn(() =>
-			Promise.resolve({
-				deviceId: 'device-1',
-				deviceName: 'Pixel',
-				platform: 'android',
-				model: 'Pixel 8',
-			}),
-		),
-	},
-}));
+jest.mock('@react-native-async-storage/async-storage', () =>
+	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
 
 beforeEach(() => {
 	jest.clearAllMocks();

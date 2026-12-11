@@ -2,18 +2,18 @@ import { Modal, useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { FullScreenSheet } from '@/domains/playback/shared/features/full-screen-sheet/FullScreenSheet';
 import { Text } from '@/shared/features/theme/components/Text';
+import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	__esModule: true,
 	default: jest.fn(),
 }));
 
-jest.mock('@/shared/features/theme/hooks/useTheme', () => {
-	const { originalTheme: theme } = jest.requireActual(
-		'@/features/shell/configs/originalThemeConfig',
-	);
-	return { useTheme: () => ({ theme }) };
-});
+jest.mock('@/shared/features/theme/hooks/useTheme', () =>
+	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
+);
+
+beforeEach(provideTheme);
 
 function mockWidth(width: number) {
 	return jest

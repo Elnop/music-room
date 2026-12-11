@@ -112,6 +112,7 @@
 		"@brutalway/prettier-config": "0.3.0",
 		"@brutalway/tsconfig": "0.4.0",
 		"@expo/ngrok": "4.1.3",
+		"@jest/globals": "29.7.0",
 		"@testing-library/react-native": "13.3.3",
 		"@types/jest": "29.5.14",
 		"@types/node": "24.19.1",
@@ -155,6 +156,10 @@
 		"moduleNameMapper": {
 			"\\.svg$": "<rootDir>/test/support/fixtures/SvgMock.tsx"
 		},
+		"resetMocks": true,
+		"setupFilesAfterEnv": [
+			"<rootDir>/jest.setup.ts"
+		],
 		"testTimeout": 15000,
 		"maxWorkers": "50%",
 		"collectCoverageFrom": [
@@ -164,13 +169,13 @@
 	},
 	"check-exceptions": {
 		"newRules": {
-			"dependency-cruiser unit-test-own-source": 262,
+			"dependency-cruiser unit-test-own-source": 235,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
 			"oxlint-suppressions line-width/max-len": 392,
 			"oxlint-suppressions query-conventions/query-key-factory": 3,
-			"oxlint-suppressions testing/mocked-source-uses-double": 318,
-			"oxlint-suppressions testing/no-partial-mock": 85
+			"oxlint-suppressions testing/mocked-source-uses-double": 177,
+			"oxlint-suppressions testing/no-partial-mock": 20
 		}
 	},
 	"private": true

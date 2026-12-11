@@ -6,7 +6,7 @@ const mockContext = {
 	renderAsync: jest.fn(),
 };
 const mockSaveAsync = jest.fn();
-const mockManipulate = jest.fn((_uri: string) => mockContext);
+const mockManipulate = jest.fn<typeof mockContext, [string]>();
 
 jest.mock('expo-image-manipulator', () => ({
 	ImageManipulator: { manipulate: (uri: string) => mockManipulate(uri) },
@@ -14,7 +14,7 @@ jest.mock('expo-image-manipulator', () => ({
 }));
 
 beforeEach(() => {
-	jest.clearAllMocks();
+	mockManipulate.mockReturnValue(mockContext);
 	mockContext.renderAsync.mockResolvedValue({ saveAsync: mockSaveAsync });
 	mockSaveAsync.mockResolvedValue({ uri: 'file:///cache/avatar-512.jpg', width: 512, height: 512 });
 });

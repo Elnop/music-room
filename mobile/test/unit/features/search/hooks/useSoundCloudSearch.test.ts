@@ -8,10 +8,6 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.0.0',
-}));
-
 jest.mock('@/features/search/searchApi', () => ({
 	searchApi: {
 		searchTracks: jest.fn(),
