@@ -14,6 +14,9 @@ import { playlistTrack } from '@test-support/playlistFixtures';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { noop } from '@test-support/noop';
 
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
 jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };

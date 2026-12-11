@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSocketCache } from '@/shared/features/backend/hooks/useSocketCache';
 import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
-import { PLAYLIST_SOCKET_RULES } from '@/domains/playlists/domains/editor/features/detail/playlistSocketConfig';
+import { playlistSocketRules } from '@/domains/playlists/domains/editor/features/detail/lib/playlistSocketRules';
 import { joinPlaylistRoom } from '@/domains/playlists/domains/editor/features/detail/lib/joinPlaylistRoom';
 
 type PlaylistRoom = {
@@ -15,7 +15,7 @@ export function usePlaylistRoom(playlistId: string): PlaylistRoom {
 	const [deletedId, setDeletedId] = useState<string | null>(null);
 	const joinedRef = useRef<string | null>(null);
 
-	useSocketCache(PLAYLIST_SOCKET_RULES);
+	useSocketCache(playlistSocketRules());
 
 	useEffect(() => {
 		if (!socket) return undefined;

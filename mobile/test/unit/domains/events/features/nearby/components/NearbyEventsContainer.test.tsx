@@ -13,6 +13,9 @@ import * as beaconScanner from '@/domains/events/features/nearby/lib/beaconScann
 import * as scanPermission from '@/domains/events/features/nearby/lib/scanPermission';
 import { noop } from '@test-support/noop';
 
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );

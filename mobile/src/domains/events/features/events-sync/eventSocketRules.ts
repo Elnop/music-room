@@ -15,7 +15,7 @@ function listUpsert(event: 'event:created' | 'event:updated') {
 	});
 }
 
-export const EVENT_SOCKET_RULES = [
+const EVENT_SOCKET_RULES = [
 	listUpsert('event:created'),
 	listUpsert('event:updated'),
 	socketCacheRule<MusicEvent, MusicEvent>({
@@ -33,3 +33,7 @@ export const EVENT_SOCKET_RULES = [
 		queryKey: eventSocketKeys.deletedDetail,
 	}),
 ] as const;
+
+export function eventSocketRules() {
+	return EVENT_SOCKET_RULES;
+}

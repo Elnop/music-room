@@ -3,7 +3,7 @@ import { Linking } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, render, screen } from '@testing-library/react-native';
 import { RootNavigator } from '@/app/RootNavigator';
-import { discardPendingLink } from '@test-support/pendingLink';
+import { takePendingLink } from '@test-support/mocks/features/shell/lib/pendingLink';
 import {
 	getAuthState,
 	resetToSignedOut,
@@ -14,6 +14,12 @@ import { silenceLogger } from '@test-support/silenceLogger';
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
 
+jest.mock('@/features/shell/lib/pendingLink', () =>
+	require('@test-support/mocks/features/shell/lib/pendingLink'),
+);
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
@@ -122,7 +128,7 @@ async function renderWithUrl(url: string | null, signedIn: boolean) {
 
 beforeEach(() => {
 	jest.restoreAllMocks();
-	discardPendingLink();
+	takePendingLink();
 });
 
 describe('RootNavigator share links', () => {

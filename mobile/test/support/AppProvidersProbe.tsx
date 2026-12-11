@@ -1,11 +1,12 @@
+import { useContext } from 'react';
+import { View } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
-import { Text } from '@/shared/features/theme/components/Text';
-import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { ThemeContext } from '@/shared/features/theme/configs/themeContextConfig';
 
 type AppProvidersProbeProps = { onClient: (client: unknown) => void };
 
 export function AppProvidersProbe({ onClient }: AppProvidersProbeProps) {
 	onClient(useQueryClient());
-	const { theme } = useTheme();
-	return <Text>{theme.name}</Text>;
+	const themeName = useContext(ThemeContext)?.theme.name;
+	return <View testID={`theme-${themeName}`} />;
 }

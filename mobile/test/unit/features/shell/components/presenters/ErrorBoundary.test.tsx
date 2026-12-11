@@ -1,13 +1,13 @@
+import { View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ErrorBoundary } from '@/features/shell/components/presenters/ErrorBoundary';
-import { LabelText as Text } from '@test-support/LabelText';
 import { silenceLogger } from '@test-support/silenceLogger';
 
 let shouldThrow = false;
 
 function Child() {
 	if (shouldThrow) throw new Error('Kaboom');
-	return <Text>Child content</Text>;
+	return <View testID="child-content" />;
 }
 
 beforeEach(() => {
@@ -25,7 +25,7 @@ describe('ErrorBoundary', () => {
 				<Child />
 			</ErrorBoundary>,
 		);
-		expect(screen.getByText('Child content')).toBeTruthy();
+		expect(screen.getByTestId('child-content')).toBeTruthy();
 		expect(screen.queryByText("Une erreur s'est produite")).toBeNull();
 	});
 
@@ -42,12 +42,12 @@ describe('ErrorBoundary', () => {
 
 		expect(screen.getByText("Une erreur s'est produite")).toBeTruthy();
 		expect(screen.getByText('Kaboom')).toBeTruthy();
-		expect(screen.queryByText('Child content')).toBeNull();
+		expect(screen.queryByTestId('child-content')).toBeNull();
 
 		shouldThrow = false;
 		fireEvent.press(screen.getByText('Réessayer'));
 
-		expect(screen.getByText('Child content')).toBeTruthy();
+		expect(screen.getByTestId('child-content')).toBeTruthy();
 		expect(screen.queryByText("Une erreur s'est produite")).toBeNull();
 		reactLog.mockRestore();
 	});

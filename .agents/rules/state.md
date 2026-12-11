@@ -11,7 +11,7 @@ Two kinds of state, two tools (epic #362):
 
 A Zustand store that copies server data and refreshes it by hand moves to TanStack Query when its feature migrates (#378–#385); no new one is written.
 
-The `QueryClient` is created once by `QueryProvider` (`src/features/shell/components/presenters/QueryProvider.tsx`) with the defaults of `QUERY_DEFAULTS` (`src/shared/features/backend/configs/queryDefaultsConfig.ts`); it clears the cache when the session ends. `AppProvidersContainer` (`src/features/shell/components/orchestrators/AppProvidersContainer.tsx`) renders it, and the rest of the code reaches the client through `useQueryClient()`. No file is named `queryClient.ts`: in brutalway an `xClient.ts` is a client of an external API. A test renders with its own client, `new QueryClient({ defaultOptions: QUERY_DEFAULTS })` (`<AppProvidersContainer queryClient={client}>` or a `QueryClientProvider`), and calls `client.clear()` at the end, so cache timers stop.
+The `QueryClient` is created once by `QueryProvider` (`src/features/shell/components/presenters/QueryProvider.tsx`) with the defaults of `queryDefaults()` (`src/features/shell/lib/queryDefaults.ts`); it clears the cache when the session ends. `AppProvidersContainer` (`src/features/shell/components/orchestrators/AppProvidersContainer.tsx`) renders it, and the rest of the code reaches the client through `useQueryClient()`. No file is named `queryClient.ts`: in brutalway an `xClient.ts` is a client of an external API. A test renders with its own client, `createTestQueryClient()` (`test/support/createTestQueryClient.ts`, defaults without retry) (`<AppProvidersContainer queryClient={client}>` or a `QueryClientProvider`), and calls `client.clear()` at the end, so cache timers stop.
 
 ## query-keys
 

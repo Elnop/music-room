@@ -1,6 +1,11 @@
 import { QueryClient } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/features/shell/configs/queryDefaultsConfig';
+import { STALE } from '@/shared/features/query-cache/staleQueryConfig';
 
 export function createTestQueryClient() {
-	return new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+	return new QueryClient({
+		defaultOptions: {
+			queries: { staleTime: STALE.short, retry: false },
+			mutations: { retry: false },
+		},
+	});
 }

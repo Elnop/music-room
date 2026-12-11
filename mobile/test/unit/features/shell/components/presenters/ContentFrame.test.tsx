@@ -33,8 +33,8 @@ describe('ContentFrame', () => {
 				<WidthProbe />
 			</ContentFrame>,
 		);
-		expect(screen.getByText('375')).toBeTruthy();
-		expect(screen.UNSAFE_queryAllByType(View)).toHaveLength(0);
+		expect(screen.getByTestId('width-375')).toBeTruthy();
+		expect(screen.UNSAFE_queryAllByType(View)).toHaveLength(1);
 	});
 
 	it('caps the content at its maximum width on desktop', () => {
@@ -44,7 +44,7 @@ describe('ContentFrame', () => {
 				<WidthProbe />
 			</ContentFrame>,
 		);
-		expect(screen.getByText('960')).toBeTruthy();
+		expect(screen.getByTestId('width-960')).toBeTruthy();
 		const inner = screen.UNSAFE_getAllByType(View)[1];
 		expect(StyleSheet.flatten(inner.props.style)).toMatchObject({ maxWidth: 960, width: '100%' });
 	});
@@ -56,7 +56,7 @@ describe('ContentFrame', () => {
 				<WidthProbe />
 			</ContentFrame>,
 		);
-		expect(screen.getByText(String(800 - SIDEBAR_WIDTH.tablet))).toBeTruthy();
+		expect(screen.getByTestId(`width-${800 - SIDEBAR_WIDTH.tablet}`)).toBeTruthy();
 	});
 
 	it('uses the whole window beside no sidebar', () => {
@@ -66,7 +66,7 @@ describe('ContentFrame', () => {
 				<WidthProbe />
 			</ContentFrame>,
 		);
-		expect(screen.getByText('800')).toBeTruthy();
+		expect(screen.getByTestId('width-800')).toBeTruthy();
 	});
 
 	it('leaves the open now playing panel its share of a desktop window', () => {
@@ -77,7 +77,7 @@ describe('ContentFrame', () => {
 			</ContentFrame>,
 		);
 		expect(
-			screen.getByText(String(1440 - SIDEBAR_WIDTH.desktop - NOW_PLAYING_PANEL_WIDTH)),
+			screen.getByTestId(`width-${1440 - SIDEBAR_WIDTH.desktop - NOW_PLAYING_PANEL_WIDTH}`),
 		).toBeTruthy();
 	});
 
@@ -90,9 +90,7 @@ describe('ContentFrame', () => {
 		);
 		const inner = screen.UNSAFE_getAllByType(View)[1];
 		expect(StyleSheet.flatten(inner.props.style).maxWidth).toBeUndefined();
-		expect(
-			screen.getByText(JSON.stringify({ width: '100%', maxWidth: 960, alignSelf: 'center' })),
-		).toBeTruthy();
+		expect(screen.getByTestId('column-960')).toBeTruthy();
 	});
 
 	it('gives no column to a screen it caps itself', () => {
@@ -102,6 +100,6 @@ describe('ContentFrame', () => {
 				<ColumnProbe />
 			</ContentFrame>,
 		);
-		expect(screen.getByText('null')).toBeTruthy();
+		expect(screen.getByTestId('column-null')).toBeTruthy();
 	});
 });

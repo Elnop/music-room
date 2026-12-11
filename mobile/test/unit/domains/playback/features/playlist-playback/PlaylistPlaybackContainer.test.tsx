@@ -6,6 +6,9 @@ import type { QueueItem } from '@/shared/features/playback/types/queueTypes';
 import { PlaylistPlaybackContainer } from '@/domains/playback/features/playlist-playback/PlaylistPlaybackContainer';
 import { signIn } from '@test-support/signIn';
 
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );

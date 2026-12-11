@@ -2,7 +2,11 @@ import type { NavigationContainerRef } from '@react-navigation/native';
 import { Platform } from 'react-native';
 import type { AppTabsParamList } from '@/app/AppNavigator';
 import { createLinking, openPendingLink } from '@/features/shell/lib/linking';
-import { discardPendingLink, readPendingLink as takePendingLink } from '@test-support/pendingLink';
+import { takePendingLink } from '@test-support/mocks/features/shell/lib/pendingLink';
+
+jest.mock('@/features/shell/lib/pendingLink', () =>
+	require('@test-support/mocks/features/shell/lib/pendingLink'),
+);
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
 
@@ -43,7 +47,9 @@ function fakeRef(ready = true) {
 	return ref as typeof ref & NavigationContainerRef<AppTabsParamList>;
 }
 
-beforeEach(discardPendingLink);
+beforeEach(() => {
+	takePendingLink();
+});
 
 describe('createLinking', () => {
 	it('declares the zumik:// prefix', () => {

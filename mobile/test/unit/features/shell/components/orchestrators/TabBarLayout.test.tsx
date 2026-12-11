@@ -1,7 +1,6 @@
-import { useWindowDimensions } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import { LabelText as Text } from '@test-support/LabelText';
 import { TabBarLayout } from '@/features/shell/components/orchestrators/TabBarLayout';
 
 const mockNavigate = jest.fn();
@@ -9,7 +8,7 @@ const mockNavigate = jest.fn();
 jest.mock('@react-navigation/bottom-tabs', () => ({ BottomTabBar: mockTabBar }));
 
 function mockTabBar() {
-	return <Text>tab-bar</Text>;
+	return <View testID="tab-bar" />;
 }
 
 jest.mock('react-native-safe-area-context', () => ({
@@ -46,30 +45,31 @@ function setWidth(width: number) {
 		.mockReturnValue({ width, height: 900, scale: 1, fontScale: 1 });
 }
 
-function texts() {
-	return screen.getAllByText(/.+/u).map((node) => node.props.children);
+function slots() {
+	return screen.getAllByTestId(/.+/u).map((node) => node.props.testID);
 }
 
 describe('TabBarLayout', () => {
 	it('stacks the mini-player right above the tab bar, in the tab bar slot', () => {
 		setWidth(375);
-		render(<TabBarLayout {...props} miniPlayer={<Text>mini-player</Text>} />);
-		expect(texts()).toStrictEqual(['mini-player', 'tab-bar']);
+		render(<TabBarLayout {...props} miniPlayer={<View testID="mini-player" />} />);
+		expect(slots()).toStrictEqual(['mini-player', 'tab-bar']);
 		expect(screen.queryByLabelText('Zumik')).toBeNull();
 	});
 
 	it('frames the tablet rail with the wordmark, without the mini-player nor the account', () => {
 		setWidth(820);
-		render(<TabBarLayout {...props} miniPlayer={<Text>mini-player</Text>} />);
-		expect(texts()).toStrictEqual(['ZUMIK', 'tab-bar']);
+		render(<TabBarLayout {...props} miniPlayer={<View testID="mini-player" />} />);
+		expect(screen.getByText('ZUMIK')).toBeTruthy();
+		expect(slots()).toStrictEqual(['tab-bar']);
 		expect(screen.getByLabelText('Zumik')).toBeTruthy();
 	});
 
 	it('puts the logo above the desktop side bar and the user below it, a link to the profile', () => {
 		setWidth(1440);
-		render(<TabBarLayout {...props} miniPlayer={<Text>mini-player</Text>} />);
+		render(<TabBarLayout {...props} miniPlayer={<View testID="mini-player" />} />);
 		expect(screen.getByLabelText('Zumik')).toBeTruthy();
-		expect(screen.queryByText('mini-player')).toBeNull();
+		expect(screen.queryByTestId('mini-player')).toBeNull();
 
 		fireEvent.press(screen.getByLabelText('Profil, Bob'));
 		expect(mockNavigate).toHaveBeenCalledWith('ProfileTab');
@@ -77,12 +77,16 @@ describe('TabBarLayout', () => {
 
 	it('shows the account as the active entry while the profile tab is open', () => {
 		setWidth(1440);
-		const { rerender } = render(<TabBarLayout {...props} miniPlayer={<Text>mini-player</Text>} />);
+		const { rerender } = render(
+			<TabBarLayout {...props} miniPlayer={<View testID="mini-player" />} />,
+		);
 		expect(screen.getByLabelText('Profil, Bob')).toHaveProp('accessibilityState', {
 			selected: false,
 		});
 
-		rerender(<TabBarLayout {...propsOn('ProfileTab')} miniPlayer={<Text>mini-player</Text>} />);
+		rerender(
+			<TabBarLayout {...propsOn('ProfileTab')} miniPlayer={<View testID="mini-player" />} />,
+		);
 		expect(screen.getByLabelText('Profil, Bob')).toHaveProp('accessibilityState', {
 			selected: true,
 		});

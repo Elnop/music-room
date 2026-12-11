@@ -4,8 +4,11 @@ import { AppProvidersContainer } from '@/features/shell/components/orchestrators
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { AppProvidersProbe as Probe } from '@test-support/AppProvidersProbe';
 import { readCachedEntry, seedCachedEntry } from '@test-support/cachedEntry';
-import { endSession } from '@test-support/endSession';
+import { notifySessionEnd } from '@test-support/mocks/shared/features/backend/lib/sessionEnd';
 
+jest.mock('@/shared/features/backend/lib/sessionEnd', () =>
+	require('@test-support/mocks/shared/features/backend/lib/sessionEnd'),
+);
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
@@ -30,7 +33,7 @@ describe('AppProvidersContainer', () => {
 		);
 
 		expect(onClient).toHaveBeenCalledWith(client);
-		expect(screen.getByText('original')).toBeTruthy();
+		expect(screen.getByTestId('theme-original')).toBeTruthy();
 		client.clear();
 	});
 
@@ -55,12 +58,12 @@ describe('AppProvidersContainer', () => {
 			</AppProvidersContainer>,
 		);
 
-		endSession();
+		notifySessionEnd();
 		expect(readCachedEntry(client)).toBeUndefined();
 
 		seedCachedEntry(client, [{ id: 'p2' }]);
 		unmount();
-		endSession();
+		notifySessionEnd();
 		expect(readCachedEntry(client)).toStrictEqual([{ id: 'p2' }]);
 		client.clear();
 	});

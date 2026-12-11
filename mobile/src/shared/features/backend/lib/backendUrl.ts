@@ -1,11 +1,11 @@
-import {
-	DEFAULT_BACKEND_URL,
-	INVALID_BACKEND_URL_MESSAGE,
-} from '@/shared/features/backend/configs/backendUrlConfig';
+import { INVALID_BACKEND_URL_MESSAGE } from '@/shared/features/backend/configs/backendUrlConfig';
+import { defaultBackendUrl } from '@/shared/features/backend/lib/defaultBackendUrl';
 import { reportBackendError } from '@/shared/features/backend/lib/backendErrors';
 import { notifyBackendUrlChange } from '@/shared/features/backend/lib/backendUrlListeners';
 import { normalizeBackendUrl } from '@/shared/features/backend/lib/normalizeBackendUrl';
 import { backendUrlStorage } from '@/shared/features/backend/lib/backendUrlStorage';
+
+const DEFAULT_BACKEND_URL = defaultBackendUrl();
 
 let currentUrl = DEFAULT_BACKEND_URL;
 

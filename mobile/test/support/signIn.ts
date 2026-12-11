@@ -1,5 +1,5 @@
 import { createStore } from 'zustand';
-import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import type { UserProfile } from '@/shared/features/users/userTypes';
 

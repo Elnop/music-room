@@ -2,7 +2,7 @@ import { View, StyleSheet } from 'react-native';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { Input } from '@/shared/features/theme/components/Input';
-import { DEFAULT_BACKEND_URL } from '@/shared/features/backend/configs/backendUrlConfig';
+import { defaultBackendUrl } from '@/shared/features/backend/lib/defaultBackendUrl';
 import { Text } from '@/shared/features/theme/components/Text';
 import { BackendUrlActions } from '@/features/shell/components/presenters/BackendUrlActions';
 import type { BackendUrlFieldState } from '@/features/shell/types/backendUrlFieldTypes';
@@ -23,7 +23,7 @@ export function BackendUrlField({ field, onChangeDraft, onSave, onReset }: Backe
 				label="Adresse du serveur"
 				value={field.draft}
 				onChangeText={onChangeDraft}
-				placeholder={DEFAULT_BACKEND_URL}
+				placeholder={defaultBackendUrl()}
 				error={field.error}
 				autoCapitalize="none"
 				autoCorrect={false}
