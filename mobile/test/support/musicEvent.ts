@@ -1,4 +1,4 @@
-import type { MusicEvent } from '@/features/events/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
 
 const HOUR = 3_600_000;
 

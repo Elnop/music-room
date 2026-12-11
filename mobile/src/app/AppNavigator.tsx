@@ -10,7 +10,7 @@ import { MiniPlayerContainer } from '@/domains/playback/features/mini-player/com
 import { PlayerBarContainer } from '@/domains/playback/features/player-bar/components/PlayerBarContainer';
 import { NowPlayingPanelContainer } from '@/domains/playback/features/now-playing-panel/components/NowPlayingPanelContainer';
 import { useIsPanelOpen } from '@/domains/playback/features/now-playing-panel/hooks/useIsPanelOpen';
-import { useEventsSync } from '@/features/events/useEventsSync';
+import { useEventsSync } from '@/domains/events/features/events-sync/useEventsSync';
 import { AppFrameLayout } from '@/features/shell/components/orchestrators/AppFrameLayout';
 import type { PlayerSheets } from '@/domains/playback/shared/features/full-screen-sheet/playerSheetsTypes';
 

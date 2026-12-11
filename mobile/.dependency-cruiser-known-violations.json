@@ -1,35 +1,288 @@
 [
 	{
 		"type": "dependency",
-		"from": "src/app/screens/HomeScreen.tsx",
-		"to": "src/features/events/features/nearby/components/NearbyEventsContainer.tsx",
-		"unresolvedTo": "@/features/events/features/nearby/components/NearbyEventsContainer",
+		"from": "test/unit/domains/events/features/detail/beaconStore.test.ts",
+		"to": "src/domains/events/features/detail/lib/AdvertiseError.ts",
+		"unresolvedTo": "@/domains/events/features/detail/lib/AdvertiseError",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
-			"name": "sub-feature-only-from-parent"
+			"name": "unit-test-own-source"
 		}
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/stacks/PlaylistsStack.tsx",
-		"to": "src/features/events/features/detail/components/EventDetailContainer.tsx",
-		"unresolvedTo": "@/features/events/features/detail/components/EventDetailContainer",
+		"from": "test/unit/domains/events/features/detail/beaconStore.test.ts",
+		"to": "src/domains/events/features/detail/lib/beaconAdvertiser.ts",
+		"unresolvedTo": "@/domains/events/features/detail/lib/beaconAdvertiser",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
-			"name": "sub-feature-only-from-parent"
+			"name": "unit-test-own-source"
 		}
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/stacks/PlaylistsStack.tsx",
-		"to": "src/features/events/features/event-form/components/EventFormContainer.tsx",
-		"unresolvedTo": "@/features/events/features/event-form/components/EventFormContainer",
+		"from": "test/unit/domains/events/features/detail/beaconStore.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
-			"name": "sub-feature-only-from-parent"
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/detail/components/EventDetailContainer.test.tsx",
+		"to": "src/domains/events/features/detail/beaconStore.ts",
+		"unresolvedTo": "@/domains/events/features/detail/beaconStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/detail/components/EventDetailContainer.test.tsx",
+		"to": "src/domains/events/features/detail/lib/beaconAdvertiser.ts",
+		"unresolvedTo": "@/domains/events/features/detail/lib/beaconAdvertiser",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/detail/components/EventDetailContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/detail/components/EventDetailContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/detail/components/EventDetailContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/event-form/components/EventFormContainer.test.tsx",
+		"to": "src/domains/events/shared/features/event-dates/eventDates.ts",
+		"unresolvedTo": "@/domains/events/shared/features/event-dates/eventDates",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/event-form/components/EventFormContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/event-form/components/EventFormContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/event-form/components/EventFormContainer.test.tsx",
+		"to": "src/shared/features/query-keys/queryKeys.ts",
+		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/event-form/components/EventFormContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/event-form/hooks/useEventPlace.test.ts",
+		"to": "src/domains/events/shared/features/location/lib/geocode.ts",
+		"unresolvedTo": "@/domains/events/shared/features/location/lib/geocode",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/event-form/hooks/useEventPlace.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/event-form/hooks/useEventPlace.test.ts",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/events-sync/eventSocketConfig.test.ts",
+		"to": "src/shared/features/query-keys/queryKeys.ts",
+		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/nearby/components/NearbyEventsContainer.test.tsx",
+		"to": "src/domains/events/features/nearby/lib/beaconScanner.ts",
+		"unresolvedTo": "@/domains/events/features/nearby/lib/beaconScanner",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/nearby/components/NearbyEventsContainer.test.tsx",
+		"to": "src/domains/events/features/nearby/lib/scanPermission.ts",
+		"unresolvedTo": "@/domains/events/features/nearby/lib/scanPermission",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/nearby/components/NearbyEventsContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/nearby/components/NearbyEventsContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/nearby/lib/beaconDistance.test.ts",
+		"to": "src/domains/events/features/nearby/lib/smoothRssi.ts",
+		"unresolvedTo": "@/domains/events/features/nearby/lib/smoothRssi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/nearby/lib/beaconScanner.web.test.ts",
+		"to": "src/domains/events/features/nearby/lib/scanPermission.web.ts",
+		"unresolvedTo": "@/domains/events/features/nearby/lib/scanPermission.web",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/nearby/lib/mergeNearby.test.ts",
+		"to": "src/domains/events/features/nearby/lib/nearbyByGps.ts",
+		"unresolvedTo": "@/domains/events/features/nearby/lib/nearbyByGps",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/features/nearby/lib/parseIBeacon.test.ts",
+		"to": "src/domains/events/shared/features/beacon/ibeacon.ts",
+		"unresolvedTo": "@/domains/events/shared/features/beacon/ibeacon",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/events/shared/features/location/lib/geocoder.web.test.ts",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
 		}
 	},
 	{
@@ -2468,292 +2721,6 @@
 		"from": "test/unit/domains/user/domains/profile/shared/features/profile/lib/profileApi.test.ts",
 		"to": "src/shared/features/backend/lib/apiRequest.ts",
 		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/eventSocketConfig.test.ts",
-		"to": "src/shared/features/query-keys/queryKeys.ts",
-		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/detail/beaconStore.test.ts",
-		"to": "src/features/events/features/detail/lib/AdvertiseError.ts",
-		"unresolvedTo": "@/features/events/features/detail/lib/AdvertiseError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/detail/beaconStore.test.ts",
-		"to": "src/features/events/features/detail/lib/beaconAdvertiser.ts",
-		"unresolvedTo": "@/features/events/features/detail/lib/beaconAdvertiser",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/detail/beaconStore.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/detail/components/EventDetailContainer.test.tsx",
-		"to": "src/features/events/features/detail/beaconStore.ts",
-		"unresolvedTo": "@/features/events/features/detail/beaconStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/detail/components/EventDetailContainer.test.tsx",
-		"to": "src/features/events/features/detail/lib/beaconAdvertiser.ts",
-		"unresolvedTo": "@/features/events/features/detail/lib/beaconAdvertiser",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/detail/components/EventDetailContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/detail/components/EventDetailContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/detail/components/EventDetailContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/event-form/components/EventFormContainer.test.tsx",
-		"to": "src/features/events/shared/features/event-dates/eventDates.ts",
-		"unresolvedTo": "@/features/events/shared/features/event-dates/eventDates",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/event-form/components/EventFormContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/event-form/components/EventFormContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/event-form/components/EventFormContainer.test.tsx",
-		"to": "src/shared/features/query-keys/queryKeys.ts",
-		"unresolvedTo": "@/shared/features/query-keys/queryKeys",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/event-form/components/EventFormContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/event-form/hooks/useEventPlace.test.ts",
-		"to": "src/features/events/shared/features/location/lib/geocode.ts",
-		"unresolvedTo": "@/features/events/shared/features/location/lib/geocode",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/event-form/hooks/useEventPlace.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/event-form/hooks/useEventPlace.test.ts",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/nearby/components/NearbyEventsContainer.test.tsx",
-		"to": "src/features/events/features/nearby/lib/beaconScanner.ts",
-		"unresolvedTo": "@/features/events/features/nearby/lib/beaconScanner",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/nearby/components/NearbyEventsContainer.test.tsx",
-		"to": "src/features/events/features/nearby/lib/scanPermission.ts",
-		"unresolvedTo": "@/features/events/features/nearby/lib/scanPermission",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/nearby/components/NearbyEventsContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/nearby/components/NearbyEventsContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/nearby/lib/beaconDistance.test.ts",
-		"to": "src/features/events/features/nearby/lib/smoothRssi.ts",
-		"unresolvedTo": "@/features/events/features/nearby/lib/smoothRssi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/nearby/lib/beaconScanner.web.test.ts",
-		"to": "src/features/events/features/nearby/lib/scanPermission.web.ts",
-		"unresolvedTo": "@/features/events/features/nearby/lib/scanPermission.web",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/nearby/lib/mergeNearby.test.ts",
-		"to": "src/features/events/features/nearby/lib/nearbyByGps.ts",
-		"unresolvedTo": "@/features/events/features/nearby/lib/nearbyByGps",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/features/nearby/lib/parseIBeacon.test.ts",
-		"to": "src/features/events/shared/features/beacon/ibeacon.ts",
-		"unresolvedTo": "@/features/events/shared/features/beacon/ibeacon",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/events/shared/features/location/lib/geocoder.web.test.ts",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
