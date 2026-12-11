@@ -181,7 +181,7 @@
 			"dependency-cruiser no-cross-sub-shared": 10,
 			"dependency-cruiser no-cross-sub-shared-level-2": 19,
 			"dependency-cruiser presenters-are-pure": 120,
-			"dependency-cruiser unit-test-own-source": 235,
+			"dependency-cruiser unit-test-own-source": 204,
 			"dependency-cruiser value-kinds-are-leaves": 5,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
