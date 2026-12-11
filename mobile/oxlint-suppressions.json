@@ -34,6 +34,196 @@
       "count": 1
     }
   },
+  "src/domains/playlists/domains/browse/features/home/components/presenters/FriendsPlaylistsSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/browse/features/home/components/presenters/PublicPlaylistsBody.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/browse/features/library/components/presenters/LibrarySkeleton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/browse/features/library/components/presenters/OwnedPlaylistsSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/browse/features/library/components/presenters/SharedPlaylistsSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistBadges.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistCover.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistDetailView.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistHeaderActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistPeople.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/detail/components/presenters/TrackPhoneArtwork.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/playlists/domains/editor/features/detail/components/presenters/TrackPositionMark.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/detail/lib/headerFacts.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/playlist-form/components/presenters/PlaylistFormView.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/playlist-form/components/presenters/PlaylistSettingsToggles.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/search-tracks/components/presenters/AddableTrackItem.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/search-tracks/components/presenters/SearchTracksResults.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/search-tracks/hooks/usePlaylistAdds.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/sharing/components/presenters/MembersSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/sharing/components/presenters/UserResultsList.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/sharing/hooks/useSharingSettings.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/sharing/lib/membersApi.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/sharing/lib/settingTexts.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/sharing/lib/sharingTexts.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/track-actions/components/presenters/NewPlaylistForm.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/track-actions/components/presenters/PlaylistPickerRows.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/track-actions/components/presenters/TrackActionRows.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/features/track-actions/hooks/useTrackRunners.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/shared/features/action-sheet/components/ActionSheet.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/shared/features/action-sheet/components/ActionSheetHeader.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/shared/features/action-sheet/components/ActionSheetRow.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/shared/features/debounced-text/useDebouncedText.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/usePlaylistMutations.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/showCoverLocked.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/playlists/domains/editor/shared/features/track-edits/lib/settleTrackEvent.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/shared/features/track-edits/lib/trackEdits.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/playlists/shared/features/header-button/HeaderIconButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
   "src/domains/user/domains/auth/features/email-verification/components/presenters/EmailVerificationView.tsx": {
     "line-width/max-len": {
       "count": 1
@@ -574,196 +764,6 @@
       "count": 1
     }
   },
-  "src/features/playlists/features/browse/features/home/components/presenters/FriendsPlaylistsSection.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/browse/features/home/components/presenters/PublicPlaylistsBody.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/browse/features/library/components/presenters/LibrarySkeleton.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/browse/features/library/components/presenters/OwnedPlaylistsSection.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/browse/features/library/components/presenters/SharedPlaylistsSection.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistBadges.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistCover.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistDetailView.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeaderActions.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/detail/components/presenters/PlaylistPeople.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/detail/components/presenters/TrackPhoneArtwork.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/playlists/features/editor/features/detail/components/presenters/TrackPositionMark.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/detail/lib/headerFacts.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistFormView.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistSettingsToggles.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/search-tracks/components/presenters/AddableTrackItem.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/search-tracks/components/presenters/SearchTracksResults.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/search-tracks/hooks/usePlaylistAdds.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/sharing/components/presenters/MembersSection.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/sharing/components/presenters/UserResultsList.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/sharing/hooks/useSharingSettings.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/sharing/lib/membersApi.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/sharing/lib/settingTexts.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/sharing/lib/sharingTexts.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/track-actions/components/presenters/NewPlaylistForm.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/track-actions/components/presenters/PlaylistPickerRows.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionRows.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/features/track-actions/hooks/useTrackRunners.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheet.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheetHeader.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheetRow.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/shared/features/debounced-text/useDebouncedText.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/shared/features/playlist-mutations/hooks/usePlaylistMutations.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/shared/features/playlist-mutations/lib/showCoverLocked.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/playlists/features/editor/shared/features/track-edits/lib/settleTrackEvent.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/shared/features/track-edits/lib/trackEdits.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/playlists/shared/features/header-button/HeaderIconButton.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
   "src/features/search/components/presenters/SearchView.tsx": {
     "line-width/max-len": {
       "count": 1
@@ -912,6 +912,101 @@
   "test/unit/app/screens/SettingsScreen.test.tsx": {
     "line-width/max-len": {
       "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/browse/features/home/components/HomeContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/detail/components/PlaylistDetailContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 7
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistHeader.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/SwipeableTrackItem.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/detail/playlistSocketConfig.test.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/search-tracks/components/SearchTracksContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/sharing/lib/membersApi.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/shared/features/action-sheet/components/ActionSheet.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/shared/features/action-sheet/components/PlaylistActionsSheet.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/shared/features/action-sheet/menuPlacement.test.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/shared/features/permissions/canEditPlaylist.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/playlistSchemas.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/playlists/shared/features/playlist/lib/playlistSync.test.ts": {
+    "line-width/max-len": {
+      "count": 3
     }
   },
   "test/unit/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx": {
@@ -1110,101 +1205,6 @@
     }
   },
   "test/unit/features/playback/shared/features/player/stores/queueStore.test.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "test/unit/features/playlists/features/browse/features/home/components/HomeContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playlists/features/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts": {
-    "line-width/max-len": {
-      "count": 3
-    }
-  },
-  "test/unit/features/playlists/features/editor/features/detail/components/PlaylistDetailContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 7
-    }
-  },
-  "test/unit/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeader.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/playlists/features/editor/features/detail/playlistSocketConfig.test.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/playlists/features/editor/features/search-tracks/components/SearchTracksContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "test/unit/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playlists/features/editor/features/sharing/lib/membersApi.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheet.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playlists/features/editor/shared/features/action-sheet/components/PlaylistActionsSheet.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playlists/features/editor/shared/features/action-sheet/menuPlacement.test.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/playlists/features/editor/shared/features/permissions/canEditPlaylist.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/playlists/features/editor/shared/features/playlist-mutations/playlistSchemas.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/trackMoves.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/tracksApi.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/playlists/shared/features/playlist/lib/playlistSync.test.ts": {
     "line-width/max-len": {
       "count": 3
     }
