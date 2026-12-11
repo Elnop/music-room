@@ -20,7 +20,7 @@ export default defineConfig({
 		}),
 		colorFiles([
 			'src/shared/features/image-colors/**',
-			'test/unit/shared/features/image-colors/**',
+			'test/integration/shared/features/image-colors/**',
 		]),
 	],
 });
