@@ -34,6 +34,101 @@
       "count": 1
     }
   },
+  "src/domains/events/features/detail/components/presenters/BeaconUnavailableCard.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/detail/components/presenters/EventDetailFallback.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/detail/components/presenters/EventOrganizerActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/detail/hooks/useEventDetailScreen.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/events/features/detail/lib/beaconAdvertiser.android.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/events/features/event-form/components/presenters/EventChoiceFields.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/event-form/hooks/useEventForm.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/event-form/hooks/useEventSchedule.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/event-form/lib/pickDateTime.web.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/nearby/components/presenters/BeaconStatusLine.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/nearby/components/presenters/NearbyEventsSection.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/nearby/components/presenters/RadarBlip.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/nearby/hooks/useAppActive.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/nearby/lib/beaconScanner.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/nearby/lib/geo.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/features/nearby/lib/nearbyNotice.ts": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "src/domains/events/shared/features/beacon/ibeacon.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/shared/features/events/hooks/useEventQueries.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/events/shared/features/location/lib/eventLocation.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
   "src/domains/playback/domains/control-delegation/features/device-picker/components/presenters/DevicePickerBody.tsx": {
     "line-width/max-len": {
       "count": 1
@@ -664,101 +759,6 @@
       "count": 1
     }
   },
-  "src/features/events/features/detail/components/presenters/BeaconUnavailableCard.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/detail/components/presenters/EventDetailFallback.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/detail/components/presenters/EventOrganizerActions.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/detail/hooks/useEventDetailScreen.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/events/features/detail/lib/beaconAdvertiser.android.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/features/events/features/event-form/components/presenters/EventChoiceFields.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/event-form/hooks/useEventForm.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/event-form/hooks/useEventSchedule.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/event-form/lib/pickDateTime.web.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/nearby/components/presenters/BeaconStatusLine.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/nearby/components/presenters/NearbyEventsSection.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/nearby/components/presenters/RadarBlip.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/nearby/hooks/useAppActive.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/nearby/lib/beaconScanner.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/nearby/lib/geo.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/features/nearby/lib/nearbyNotice.ts": {
-    "line-width/max-len": {
-      "count": 5
-    }
-  },
-  "src/features/events/shared/features/beacon/ibeacon.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/shared/features/events/hooks/useEventQueries.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/features/events/shared/features/location/lib/eventLocation.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
   "src/features/legal/privacyPolicyContent.ts": {
     "line-width/max-len": {
       "count": 17
@@ -910,6 +910,51 @@
     }
   },
   "test/unit/app/screens/SettingsScreen.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/events/features/detail/lib/beaconAdvertiser.android.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/events/features/event-form/components/EventFormContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/events/features/event-form/hooks/useEventPlace.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/events/features/events-sync/eventSocketConfig.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/events/features/nearby/components/NearbyEventsContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/events/features/nearby/lib/parseIBeacon.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/events/shared/features/beacon/ibeacon.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/domains/events/shared/features/event-dates/eventDates.test.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/events/shared/features/location/lib/geocoder.web.test.ts": {
     "line-width/max-len": {
       "count": 1
     }
@@ -1155,51 +1200,6 @@
     }
   },
   "test/unit/domains/user/domains/profile/features/profile-screen/components/ProfileContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/events/eventSocketConfig.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/events/features/detail/lib/beaconAdvertiser.android.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/events/features/event-form/components/EventFormContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/events/features/event-form/hooks/useEventPlace.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/events/features/nearby/components/NearbyEventsContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/events/features/nearby/lib/parseIBeacon.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/events/shared/features/beacon/ibeacon.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/features/events/shared/features/event-dates/eventDates.test.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/features/events/shared/features/location/lib/geocoder.web.test.ts": {
     "line-width/max-len": {
       "count": 1
     }
