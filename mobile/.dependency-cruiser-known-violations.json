@@ -12,72 +12,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/App.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "feature-shared-private-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/App.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/googleSignIn",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "feature-shared-private-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/RootNavigator.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/authStore.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/authStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "feature-shared-private-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/RootNavigator.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/hooks/useAuthState.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/hooks/useAuthState",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "feature-shared-private-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/App.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/App.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/googleSignIn",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/AppNavigator.tsx",
 		"to": "src/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer.tsx",
 		"unresolvedTo": "@/features/playback/features/control-delegation/features/device-picker/components/DevicePickerSheetContainer",
@@ -155,61 +89,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/email-verification/components/EmailVerificationContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/login/components/LoginContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/login/components/LoginContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/register/components/RegisterContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/register/components/RegisterContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/reset-password/components/ResetPasswordContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/QueueSheet.tsx",
 		"to": "src/features/playback/features/queue-modal/components/QueueModalContainer.tsx",
 		"unresolvedTo": "@/features/playback/features/queue-modal/components/QueueModalContainer",
@@ -224,28 +103,6 @@
 		"from": "src/app/RootNavigator.tsx",
 		"to": "src/features/playback/features/control-delegation/hooks/useMusicControlEmitter.ts",
 		"unresolvedTo": "@/features/playback/features/control-delegation/hooks/useMusicControlEmitter",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/RootNavigator.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/authStore.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/authStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/RootNavigator.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/hooks/useAuthState.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/hooks/useAuthState",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
@@ -279,17 +136,6 @@
 		"from": "src/app/screens/HomeScreen.tsx",
 		"to": "src/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer.tsx",
 		"unresolvedTo": "@/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/HomeScreen.tsx",
-		"to": "src/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.tsx",
-		"unresolvedTo": "@/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
@@ -342,53 +188,9 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/screens/SettingsScreen.tsx",
-		"to": "src/features/user/features/settings/components/SettingsContainer.tsx",
-		"unresolvedTo": "@/features/user/features/settings/components/SettingsContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/screens/UserProfileScreen.tsx",
 		"to": "src/features/playback/features/control-delegation/FriendListeningContainer.tsx",
 		"unresolvedTo": "@/features/playback/features/control-delegation/FriendListeningContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/UserProfileScreen.tsx",
-		"to": "src/features/user/features/friends/features/user-profile/components/UserProfileContainer.tsx",
-		"unresolvedTo": "@/features/user/features/friends/features/user-profile/components/UserProfileContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/WelcomeScreen.tsx",
-		"to": "src/features/user/features/auth/features/welcome/components/WelcomeContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/welcome/components/WelcomeContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/FriendsStack.tsx",
-		"to": "src/features/user/features/friends/features/friends-list/components/FriendsContainer.tsx",
-		"unresolvedTo": "@/features/user/features/friends/features/friends-list/components/FriendsContainer",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
@@ -452,61 +254,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/profile/features/edit-profile/components/EditProfileContainer.tsx",
-		"unresolvedTo": "@/features/user/features/profile/features/edit-profile/components/EditProfileContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer.tsx",
-		"unresolvedTo": "@/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.tsx",
-		"unresolvedTo": "@/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/profile/features/profile-screen/components/ProfileContainer.tsx",
-		"unresolvedTo": "@/features/user/features/profile/features/profile-screen/components/ProfileContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/TrackActionsSheet.tsx",
 		"to": "src/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.tsx",
 		"unresolvedTo": "@/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer",
@@ -529,61 +276,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/email-verification/components/EmailVerificationContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/login/components/LoginContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/login/components/LoginContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/register/components/RegisterContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/register/components/RegisterContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/reset-password/components/ResetPasswordContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/screens/HomeScreen.tsx",
 		"to": "src/features/playlists/features/browse/features/home/components/HomeContainer.tsx",
 		"unresolvedTo": "@/features/playlists/features/browse/features/home/components/HomeContainer",
@@ -598,17 +290,6 @@
 		"from": "src/app/screens/HomeScreen.tsx",
 		"to": "src/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer.tsx",
 		"unresolvedTo": "@/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/HomeScreen.tsx",
-		"to": "src/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.tsx",
-		"unresolvedTo": "@/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
 		"rule": {
 			"severity": "error",
@@ -661,39 +342,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/screens/UserProfileScreen.tsx",
-		"to": "src/features/user/features/friends/features/user-profile/components/UserProfileContainer.tsx",
-		"unresolvedTo": "@/features/user/features/friends/features/user-profile/components/UserProfileContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/screens/WelcomeScreen.tsx",
-		"to": "src/features/user/features/auth/features/welcome/components/WelcomeContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/welcome/components/WelcomeContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/FriendsStack.tsx",
-		"to": "src/features/user/features/friends/features/friends-list/components/FriendsContainer.tsx",
-		"unresolvedTo": "@/features/user/features/friends/features/friends-list/components/FriendsContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/stacks/PlaylistsStack.tsx",
 		"to": "src/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer.tsx",
 		"unresolvedTo": "@/features/playlists/features/editor/features/playlist-form/components/PlaylistFormContainer",
@@ -727,61 +375,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer.tsx",
-		"unresolvedTo": "@/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/profile/features/edit-profile/components/EditProfileContainer.tsx",
-		"unresolvedTo": "@/features/user/features/profile/features/edit-profile/components/EditProfileContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer.tsx",
-		"unresolvedTo": "@/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.tsx",
-		"unresolvedTo": "@/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/app/stacks/ProfileStack.tsx",
-		"to": "src/features/user/features/profile/features/profile-screen/components/ProfileContainer.tsx",
-		"unresolvedTo": "@/features/user/features/profile/features/profile-screen/components/ProfileContainer",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "sub-feature-only-from-parent-level-2"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "src/app/TrackActionsSheet.tsx",
 		"to": "src/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer.tsx",
 		"unresolvedTo": "@/features/playlists/features/editor/features/track-actions/components/TrackActionsSheetContainer",
@@ -789,6 +382,589 @@
 		"rule": {
 			"severity": "error",
 			"name": "sub-feature-only-from-parent-level-2"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/email-verification/components/EmailVerificationContainer.test.tsx",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/authStore.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/authStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/email-verification/components/EmailVerificationContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/email-verification/components/EmailVerificationContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/email-verification/components/EmailVerificationContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/authStore.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/authStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/linked-accounts/components/LinkedAccountsContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/authStore.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/authStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/register/components/RegisterContainer.test.tsx",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/authStore.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/authStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/register/components/RegisterContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/register/components/RegisterContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/register/components/RegisterContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/reset-password/components/ResetPasswordContainer.test.tsx",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/authStore.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/authStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/reset-password/components/ResetPasswordContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/reset-password/components/ResetPasswordContainer.test.tsx",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/reset-password/components/ResetPasswordContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/welcome/components/WelcomeContainer.test.tsx",
+		"to": "src/shared/features/external-links/openExternalUrl.ts",
+		"unresolvedTo": "@/shared/features/external-links/openExternalUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/features/welcome/components/WelcomeContainer.test.tsx",
+		"to": "src/shared/features/theme/components/Text.tsx",
+		"unresolvedTo": "@/shared/features/theme/components/Text",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/password-reset/passwordApi.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/authStore.test.ts",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/lib/sessionStorage.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/lib/sessionStorage",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/authStore.test.ts",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/lib/signIn.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/lib/signIn",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/authStore.test.ts",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/authStore.test.ts",
+		"to": "src/shared/features/backend/socketStore.ts",
+		"unresolvedTo": "@/shared/features/backend/socketStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/authStore.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/signIn.test.ts",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/authStore.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/authStore",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/signIn.test.ts",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/signIn.test.ts",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/signIn.test.ts",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/lib/oauthErrorMessage.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/lib/oauthErrorMessage",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/signIn.test.ts",
+		"to": "src/shared/features/backend/lib/backendUrl.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/signIn.test.ts",
+		"to": "src/shared/features/logging/logger.ts",
+		"unresolvedTo": "@/shared/features/logging/logger",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/friends/features/friends-list/components/FriendsContainer.test.tsx",
+		"to": "src/domains/user/domains/friends/shared/features/follows/friendsApi.ts",
+		"unresolvedTo": "@/domains/user/domains/friends/shared/features/follows/friendsApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/friends/features/friends-list/components/FriendsContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/authSession.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/authSession",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/friends/features/similar-profiles/components/SimilarProfilesContainer.test.tsx",
+		"to": "src/domains/user/domains/friends/shared/features/follows/friendsApi.ts",
+		"unresolvedTo": "@/domains/user/domains/friends/shared/features/follows/friendsApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/friends/features/similar-profiles/components/SimilarProfilesContainer.test.tsx",
+		"to": "src/shared/features/backend/lib/ApiError.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/friends/features/user-profile/components/UserProfileContainer.test.tsx",
+		"to": "src/domains/user/domains/friends/shared/features/follows/friendsApi.ts",
+		"unresolvedTo": "@/domains/user/domains/friends/shared/features/follows/friendsApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/friends/shared/features/follows/friendsApi.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker.test.ts",
+		"to": "src/shared/features/backend/lib/ApiError.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/profile/features/music-preferences/components/MusicPreferencesContainer.test.tsx",
+		"to": "src/domains/user/domains/profile/shared/features/profile/lib/privacyApi.ts",
+		"unresolvedTo": "@/domains/user/domains/profile/shared/features/profile/lib/privacyApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/profile/features/privacy-settings/components/PrivacySettingsContainer.test.tsx",
+		"to": "src/domains/user/domains/profile/shared/features/profile/lib/privacyApi.ts",
+		"unresolvedTo": "@/domains/user/domains/profile/shared/features/profile/lib/privacyApi",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/profile/features/privacy-settings/components/PrivacySettingsContainer.test.tsx",
+		"to": "src/shared/features/theme/lib/toast.ts",
+		"unresolvedTo": "@/shared/features/theme/lib/toast",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/profile/shared/features/profile/lib/privacyApi.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
+		}
+	},
+	{
+		"type": "dependency",
+		"from": "test/unit/domains/user/domains/profile/shared/features/profile/lib/profileApi.test.ts",
+		"to": "src/shared/features/backend/lib/apiRequest.ts",
+		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
+		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
+		"rule": {
+			"severity": "error",
+			"name": "unit-test-own-source"
 		}
 	},
 	{
@@ -2939,589 +3115,6 @@
 	{
 		"type": "dependency",
 		"from": "test/unit/features/playlists/features/editor/shared/features/track-edits/lib/tracksApi.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.test.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/authStore.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/authStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/email-verification/components/EmailVerificationContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/authStore.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/authStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/forgot-password/components/ForgotPasswordContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/linked-accounts/components/LinkedAccountsContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/login/components/LoginContainer.test.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/authStore.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/authStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/login/components/LoginContainer.test.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/login/components/LoginContainer.test.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/googleSignIn",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/login/components/LoginContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/login/components/LoginContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/login/components/LoginContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/register/components/RegisterContainer.test.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/authStore.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/authStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/register/components/RegisterContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/register/components/RegisterContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/register/components/RegisterContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.test.tsx",
-		"to": "src/features/user/features/auth/shared/features/sign-in/authStore.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/authStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.test.tsx",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/reset-password/components/ResetPasswordContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/welcome/components/WelcomeContainer.test.tsx",
-		"to": "src/shared/features/external-links/openExternalUrl.ts",
-		"unresolvedTo": "@/shared/features/external-links/openExternalUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/features/welcome/components/WelcomeContainer.test.tsx",
-		"to": "src/shared/features/theme/components/Text.tsx",
-		"unresolvedTo": "@/shared/features/theme/components/Text",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/password-reset/passwordApi.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/authStore.test.ts",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/sessionStorage.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/sessionStorage",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/authStore.test.ts",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/signIn.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/signIn",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/authStore.test.ts",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/authStore.test.ts",
-		"to": "src/shared/features/backend/socketStore.ts",
-		"unresolvedTo": "@/shared/features/backend/socketStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/authStore.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.web.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.web",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.web.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.web",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/lib/signIn.test.ts",
-		"to": "src/features/user/features/auth/shared/features/sign-in/authStore.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/authStore",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/lib/signIn.test.ts",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/facebookSignIn",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/lib/signIn.test.ts",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/googleSignIn.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/googleSignIn",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/lib/signIn.test.ts",
-		"to": "src/features/user/features/auth/shared/features/sign-in/lib/oauthErrorMessage.ts",
-		"unresolvedTo": "@/features/user/features/auth/shared/features/sign-in/lib/oauthErrorMessage",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/lib/signIn.test.ts",
-		"to": "src/shared/features/backend/lib/backendUrl.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/backendUrl",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/auth/shared/features/sign-in/lib/signIn.test.ts",
-		"to": "src/shared/features/logging/logger.ts",
-		"unresolvedTo": "@/shared/features/logging/logger",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/friends/features/friends-list/components/FriendsContainer.test.tsx",
-		"to": "src/features/user/features/friends/shared/features/follows/friendsApi.ts",
-		"unresolvedTo": "@/features/user/features/friends/shared/features/follows/friendsApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/friends/features/friends-list/components/FriendsContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/authSession.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/authSession",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.test.tsx",
-		"to": "src/features/user/features/friends/shared/features/follows/friendsApi.ts",
-		"unresolvedTo": "@/features/user/features/friends/shared/features/follows/friendsApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/friends/features/similar-profiles/components/SimilarProfilesContainer.test.tsx",
-		"to": "src/shared/features/backend/lib/ApiError.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/friends/features/user-profile/components/UserProfileContainer.test.tsx",
-		"to": "src/features/user/features/friends/shared/features/follows/friendsApi.ts",
-		"unresolvedTo": "@/features/user/features/friends/shared/features/follows/friendsApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/friends/shared/features/follows/friendsApi.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/profile/features/edit-profile/hooks/useAvatarPicker.test.ts",
-		"to": "src/shared/features/backend/lib/ApiError.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/ApiError",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/profile/features/music-preferences/components/MusicPreferencesContainer.test.tsx",
-		"to": "src/features/user/features/profile/shared/features/profile/lib/privacyApi.ts",
-		"unresolvedTo": "@/features/user/features/profile/shared/features/profile/lib/privacyApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.test.tsx",
-		"to": "src/features/user/features/profile/shared/features/profile/lib/privacyApi.ts",
-		"unresolvedTo": "@/features/user/features/profile/shared/features/profile/lib/privacyApi",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/profile/features/privacy-settings/components/PrivacySettingsContainer.test.tsx",
-		"to": "src/shared/features/theme/lib/toast.ts",
-		"unresolvedTo": "@/shared/features/theme/lib/toast",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/profile/shared/features/profile/lib/privacyApi.test.ts",
-		"to": "src/shared/features/backend/lib/apiRequest.ts",
-		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
-		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],
-		"rule": {
-			"severity": "error",
-			"name": "unit-test-own-source"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/features/user/features/profile/shared/features/profile/lib/profileApi.test.ts",
 		"to": "src/shared/features/backend/lib/apiRequest.ts",
 		"unresolvedTo": "@/shared/features/backend/lib/apiRequest",
 		"dependencyTypes": ["aliased", "aliased-tsconfig", "aliased-tsconfig-paths", "local", "import"],

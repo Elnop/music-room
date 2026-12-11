@@ -164,13 +164,12 @@
 	"check-exceptions": {
 		"newRules": {
 			"dependency-cruiser feature-shared-private": 1,
-			"dependency-cruiser feature-shared-private-level-2": 4,
-			"dependency-cruiser sub-feature-only-from-parent": 42,
-			"dependency-cruiser sub-feature-only-from-parent-level-2": 25,
+			"dependency-cruiser sub-feature-only-from-parent": 23,
+			"dependency-cruiser sub-feature-only-from-parent-level-2": 11,
 			"dependency-cruiser unit-test-own-source": 282,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
-			"oxlint-suppressions line-width/max-len": 396,
+			"oxlint-suppressions line-width/max-len": 395,
 			"oxlint-suppressions query-conventions/query-key-factory": 3
 		}
 	},

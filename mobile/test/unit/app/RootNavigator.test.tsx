@@ -18,6 +18,12 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
+jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn', () => ({
+	configureGoogleSignIn: jest.fn(),
+}));
+jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn', () => ({
+	initializeFacebookSDK: jest.fn(),
+}));
 jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 }));

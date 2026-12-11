@@ -1,6 +1,6 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
-import { WelcomeContainer } from '@/features/user/features/auth/features/welcome/components/WelcomeContainer';
+import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import { WelcomeContainer } from '@/domains/user/domains/auth/features/welcome/components/WelcomeContainer';
 import { BackendUrlFieldContainer } from '@/features/shell/components/orchestrators/BackendUrlFieldContainer';
 
 type WelcomeScreenProps = NativeStackScreenProps<AuthStackParamList, 'Welcome'>;

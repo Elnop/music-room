@@ -74,7 +74,7 @@ Mobile only. `npm run lint` runs oxlint with `oxlint.config.ts`, which extends t
 - TanStack Query: keys from a key factory, complete `queryKey` dependencies (`query-conventions`, `tanstack-query/*`);
 - tests: `it` inside `describe`, `toStrictEqual`, `toHaveBeenCalledWith` (`jest/*`).
 
-oxlint reads `oxlint-suppressions.json` itself: the file recorded the 5205 violations left when oxlint arrived (#629) and holds 400 today, 396 of them `line-width/max-len` (brutalway's rule as is since #735: 100 columns, a tab counted as 4 until brutalway#194 settles the width, import lines exempt; recorded as known violations with #698, to shrink in later PRs). A count above its suppression fails and prints the violations; a suppression that allows more than what is left fails too, until `npm run lint -- --prune-suppressions` lowers it. The list only shrinks ([exception-lists](#exception-lists)); `--suppress-all` rewrites it from scratch and is for the ticket that adds a rule, with its `newRules` entry.
+oxlint reads `oxlint-suppressions.json` itself: the file recorded the 5205 violations left when oxlint arrived (#629) and holds 399 today, 395 of them `line-width/max-len` (brutalway's rule as is since #735: 100 columns, a tab counted as 4 until brutalway#194 settles the width, import lines exempt; recorded as known violations with #698, to shrink in later PRs). A count above its suppression fails and prints the violations; a suppression that allows more than what is left fails too, until `npm run lint -- --prune-suppressions` lowers it. The list only shrinks ([exception-lists](#exception-lists)); `--suppress-all` rewrites it from scratch and is for the ticket that adds a rule, with its `newRules` entry.
 
 ## pre-commit
 
@@ -101,7 +101,7 @@ Mobile, oxlint `fetch-placement` (brutalway preset): `fetch(` appears only in a 
 
 ## no-asyncstorage-outside-storage
 
-Mobile, oxlint `storage-placement/no-restricted-syntax` (brutalway preset): `@react-native-async-storage/async-storage` is imported only by storage modules and tests. A storage module is named `<thing>Storage.ts` (`src/shared/features/playback/lastTrackStorage.ts`, `src/features/user/features/auth/shared/features/sign-in/lib/sessionStorage.ts`). Other code calls a storage module, so keys and formats live in one place. A test may seed or clear the AsyncStorage mock.
+Mobile, oxlint `storage-placement/no-restricted-syntax` (brutalway preset): `@react-native-async-storage/async-storage` is imported only by storage modules and tests. A storage module is named `<thing>Storage.ts` (`src/shared/features/playback/lastTrackStorage.ts`, `src/domains/user/domains/auth/shared/features/sign-in/lib/sessionStorage.ts`). Other code calls a storage module, so keys and formats live in one place. A test may seed or clear the AsyncStorage mock.
 
 ## no-non-null-assertion-on-env
 
