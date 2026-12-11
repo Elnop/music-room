@@ -74,7 +74,7 @@ Mobile only. `npm run lint` runs oxlint with `oxlint.config.ts`, which extends t
 - TanStack Query: keys from a key factory, complete `queryKey` dependencies (`query-conventions`, `tanstack-query/*`);
 - tests: `it` inside `describe`, `toStrictEqual`, `toHaveBeenCalledWith` (`jest/*`).
 
-oxlint reads `oxlint-suppressions.json` itself: the file recorded the 5205 violations left when oxlint arrived (#629) and holds 1209 today, 1205 of them `line-width/max-len` (the width is 100 columns with a tab counted as 2, as in `.editorconfig`; recorded as known violations with #698, to shrink in later PRs). A count above its suppression fails and prints the violations; a suppression that allows more than what is left fails too, until `npm run lint -- --prune-suppressions` lowers it. The list only shrinks ([exception-lists](#exception-lists)); `--suppress-all` rewrites it from scratch and is for the ticket that adds a rule, with its `newRules` entry.
+oxlint reads `oxlint-suppressions.json` itself: the file recorded the 5205 violations left when oxlint arrived (#629) and holds 399 today, 395 of them `line-width/max-len` (brutalway's rule as is since #735: 100 columns, a tab counted as 4 until brutalway#194 settles the width, import lines exempt; recorded as known violations with #698, to shrink in later PRs). A count above its suppression fails and prints the violations; a suppression that allows more than what is left fails too, until `npm run lint -- --prune-suppressions` lowers it. The list only shrinks ([exception-lists](#exception-lists)); `--suppress-all` rewrites it from scratch and is for the ticket that adds a rule, with its `newRules` entry.
 
 ## pre-commit
 

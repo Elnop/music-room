@@ -21,7 +21,4 @@ export default defineConfig({
 			'test/unit/shared/features/image-colors/**',
 		]),
 	],
-	rules: {
-		'line-width/max-len': ['error', { code: 100, tabWidth: 2 }],
-	},
 });
