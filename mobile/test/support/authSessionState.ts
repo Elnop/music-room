@@ -1,19 +1,25 @@
-import { authStore } from '@/domains/user/domains/auth/shared/features/sign-in/authStore';
+import type { authStore } from '@/domains/user/domains/auth/shared/features/sign-in/authStore';
+import { getAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 
-type AuthState = ReturnType<typeof authStore.getState>;
+type AuthStore = typeof authStore;
+type AuthState = ReturnType<AuthStore['getState']>;
 
-const { loadFromStorage, isTokenExpiringSoon } = authStore.getState();
+function store(): AuthStore {
+	return getAuthSession()?.store as unknown as AuthStore;
+}
+
+const { loadFromStorage, isTokenExpiringSoon } = store().getState();
 
 export function setAuthState(state: Partial<AuthState>) {
-	authStore.setState(state);
+	store().setState(state);
 }
 
 export function getAuthState() {
-	return authStore.getState();
+	return store().getState();
 }
 
 export function resetToSignedOut() {
-	authStore.setState({
+	store().setState({
 		user: null,
 		accessToken: null,
 		refreshToken: null,
@@ -26,7 +32,7 @@ export function resetToSignedOut() {
 }
 
 export function stubSessionRestore(isAuthenticated: boolean) {
-	authStore.setState({
+	store().setState({
 		isAuthenticated,
 		loadFromStorage: jest.fn(async () => {}),
 		isTokenExpiringSoon: () => false,

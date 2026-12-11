@@ -34,7 +34,7 @@ function applyTracksAvailability(
 	};
 }
 
-export const PLAYLIST_SOCKET_RULES = [
+const PLAYLIST_SOCKET_RULES = [
 	socketCacheRule<PlaylistUpdatedEvent, PlaylistWithTracks>({
 		event: 'playlist:updated',
 		queryKey: playlistEventKeys.detail,
@@ -66,3 +66,7 @@ export const PLAYLIST_SOCKET_RULES = [
 		update: (list, event) => list.filter((p) => p.id !== event.playlistId),
 	}),
 ];
+
+export function playlistSocketRules() {
+	return PLAYLIST_SOCKET_RULES;
+}

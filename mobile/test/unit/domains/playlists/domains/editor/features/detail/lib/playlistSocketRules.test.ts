@@ -5,7 +5,7 @@ import type {
 	PlaylistWithTracks,
 } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { playlistTrack, playlistWithTracks } from '@test-support/playlistFixtures';
-import { PLAYLIST_SOCKET_RULES } from '@/domains/playlists/domains/editor/features/detail/playlistSocketConfig';
+import { playlistSocketRules } from '@/domains/playlists/domains/editor/features/detail/lib/playlistSocketRules';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -15,9 +15,9 @@ jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () 
 const client = createTestQueryClient();
 
 function emit(event: string, payload: unknown) {
-	return PLAYLIST_SOCKET_RULES.filter((rule) => rule.event === event).map((rule) =>
-		rule.apply(client, payload),
-	);
+	return playlistSocketRules()
+		.filter((rule) => rule.event === event)
+		.map((rule) => rule.apply(client, payload));
 }
 
 function shown() {
@@ -50,7 +50,7 @@ beforeEach(() => {
 
 afterAll(() => client.clear());
 
-describe('PLAYLIST_SOCKET_RULES', () => {
+describe('playlistSocketRules', () => {
 	it('applies the next track version and ignores it a second time', () => {
 		expect(emit('playlist:updated', removeA(11))).toStrictEqual(['updated']);
 		expect(emit('playlist:updated', removeA(11))).toStrictEqual(['updated']);

@@ -1,11 +1,13 @@
-import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
-import { Text } from '@/shared/features/theme/components/Text';
-import { useContentWidth } from '@/shared/features/theme/hooks/useContentWidth';
+import { useContext } from 'react';
+import { View, useWindowDimensions } from 'react-native';
+import { ContentColumnContext } from '@/shared/features/content-column/contentColumnConfig';
+import { ContentWidthContext } from '@/shared/features/theme/configs/contentWidthConfig';
 
 export function WidthProbe() {
-	return <Text>{useContentWidth()}</Text>;
+	const { width } = useWindowDimensions();
+	return <View testID={`width-${useContext(ContentWidthContext) ?? width}`} />;
 }
 
 export function ColumnProbe() {
-	return <Text>{JSON.stringify(useContentColumn())}</Text>;
+	return <View testID={`column-${useContext(ContentColumnContext)}`} />;
 }

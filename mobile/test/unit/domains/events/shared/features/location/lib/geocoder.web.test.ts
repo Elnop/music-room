@@ -7,6 +7,9 @@ import {
 	placeName,
 } from '@/domains/events/shared/features/location/lib/geocoder.web';
 
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/features/shell/configs/queryDefaultsConfig';
+import { queryDefaults } from '@/features/shell/lib/queryDefaults';
 import { onSessionEnd } from '@/shared/features/backend/lib/sessionEnd';
 
 type QueryProviderProps = {
@@ -10,7 +10,7 @@ type QueryProviderProps = {
 
 export function QueryProvider({ children, client }: QueryProviderProps) {
 	const [queryClient] = useState(
-		() => client ?? new QueryClient({ defaultOptions: QUERY_DEFAULTS }),
+		() => client ?? new QueryClient({ defaultOptions: queryDefaults() }),
 	);
 
 	useEffect(() => {

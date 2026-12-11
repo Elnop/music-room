@@ -971,7 +971,7 @@
       "count": 2
     }
   },
-  "test/unit/domains/events/features/events-sync/eventSocketConfig.test.ts": {
+  "test/unit/domains/events/features/events-sync/eventSocketRules.test.ts": {
     "line-width/max-len": {
       "count": 1
     },
@@ -1338,7 +1338,7 @@
       "count": 1
     }
   },
-  "test/unit/domains/playlists/domains/editor/features/detail/playlistSocketConfig.test.ts": {
+  "test/unit/domains/playlists/domains/editor/features/detail/lib/playlistSocketRules.test.ts": {
     "line-width/max-len": {
       "count": 2
     },
@@ -1765,7 +1765,7 @@
   },
   "test/unit/features/shell/components/orchestrators/TabBarLayout.test.tsx": {
     "line-width/max-len": {
-      "count": 2
+      "count": 1
     },
     "testing/mocked-source-uses-double": {
       "count": 2
@@ -1793,11 +1793,6 @@
       "count": 1
     }
   },
-  "test/unit/features/shell/configs/queryDefaultsConfig.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
   "test/unit/features/shell/hooks/useConnectionStatus.test.ts": {
     "testing/mocked-source-uses-double": {
       "count": 1
@@ -1806,6 +1801,11 @@
   "test/unit/features/shell/lib/linking.test.ts": {
     "line-width/max-len": {
       "count": 6
+    }
+  },
+  "test/unit/features/shell/lib/queryDefaults.test.ts": {
+    "testing/mocked-source-uses-double": {
+      "count": 1
     }
   },
   "test/unit/features/shell/lib/screenPaths.test.ts": {

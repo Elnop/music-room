@@ -1,9 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { API_CONFIG } from '@/shared/features/backend/configs/apiConfig';
-import {
-	DEFAULT_BACKEND_URL,
-	INVALID_BACKEND_URL_MESSAGE,
-} from '@/shared/features/backend/configs/backendUrlConfig';
+import { INVALID_BACKEND_URL_MESSAGE } from '@/shared/features/backend/configs/backendUrlConfig';
 import {
 	getBackendUrl,
 	loadBackendUrl,
@@ -17,6 +14,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
+const DEFAULT_BACKEND_URL = API_CONFIG.BASE_URL.replace(/\/+$/u, '');
 const STORAGE_KEY = 'zumik.backendUrl';
 const storage = AsyncStorage as jest.Mocked<typeof AsyncStorage>;
 
@@ -32,7 +30,6 @@ afterEach(() => {
 
 describe('backendUrl first launch', () => {
 	it('defaults to the build-time address', async () => {
-		expect(DEFAULT_BACKEND_URL).toBe(API_CONFIG.BASE_URL.replace(/\/+$/u, ''));
 		await expect(loadBackendUrl()).resolves.toBe(DEFAULT_BACKEND_URL);
 		expect(getBackendUrl()).toBe(DEFAULT_BACKEND_URL);
 	});

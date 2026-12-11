@@ -2,7 +2,7 @@ import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
 import { musicEvent } from '@test-support/musicEvent';
-import { EVENT_SOCKET_RULES } from '@/domains/events/features/events-sync/eventSocketConfig';
+import { eventSocketRules } from '@/domains/events/features/events-sync/eventSocketRules';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -12,7 +12,7 @@ jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () 
 const client = createTestQueryClient();
 
 function emit(event: string, payload: unknown) {
-	for (const rule of EVENT_SOCKET_RULES.filter((current) => current.event === event)) {
+	for (const rule of eventSocketRules().filter((current) => current.event === event)) {
 		rule.apply(client, payload);
 	}
 }
@@ -27,7 +27,7 @@ beforeEach(() => {
 
 afterAll(() => client.clear());
 
-describe('EVENT_SOCKET_RULES', () => {
+describe('eventSocketRules', () => {
 	it('adds an event created on another phone, without a refetch', () => {
 		emit('event:created', musicEvent({ id: 'e2', name: 'Bar' }));
 		expect(shown()).toStrictEqual(['Rooftop', 'Bar']);

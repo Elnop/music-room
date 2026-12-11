@@ -4,7 +4,7 @@ import {
 	DEVICE_RETRY_MAX,
 } from '@/shared/features/backend/configs/socketConfig';
 import { socketStore } from '@/shared/features/backend/socketStore';
-import { DEFAULT_BACKEND_URL } from '@/shared/features/backend/configs/backendUrlConfig';
+import { API_CONFIG } from '@/shared/features/backend/configs/apiConfig';
 import { resetBackendUrl, setBackendUrl } from '@/shared/features/backend/lib/backendUrl';
 import { onBackendError } from '@/shared/features/backend/lib/backendErrors';
 import { createStore } from 'zustand';
@@ -286,7 +286,7 @@ describe('socketStore backend address', () => {
 	}
 
 	it('connects to the current backend address', () => {
-		expect(lastUrl()).toBe(DEFAULT_BACKEND_URL);
+		expect(lastUrl()).toBe(API_CONFIG.BASE_URL);
 	});
 
 	it('disconnects and reconnects to the new address when a socket exists', async () => {

@@ -1,12 +1,9 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { QUERY_DEFAULTS } from '@/features/shell/configs/queryDefaultsConfig';
+import { createTestQueryClient } from '@test-support/createTestQueryClient';
+import { QueryClientProvider } from '@tanstack/react-query';
 
-export function renderWithClient(
-	ui: React.ReactElement,
-	client = new QueryClient({ defaultOptions: QUERY_DEFAULTS }),
-) {
+export function renderWithClient(ui: React.ReactElement, client = createTestQueryClient()) {
 	function wrap(element: React.ReactElement) {
 		return <QueryClientProvider client={client}>{element}</QueryClientProvider>;
 	}
