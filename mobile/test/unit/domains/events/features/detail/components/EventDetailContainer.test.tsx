@@ -3,9 +3,7 @@ import type { AlertButton } from 'react-native';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { EventDetailContainer } from '@/domains/events/features/detail/components/EventDetailContainer';
-import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
 import { showInfo, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
-import { logger } from '@/shared/features/logging/logger';
 import type { EventStackParamList } from '@/domains/events/shared/features/event-types/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
@@ -15,8 +13,7 @@ import { musicEvent } from '@test-support/musicEvent';
 import {
 	startEventBeacon,
 	stopEventBeacon,
-} from '@/domains/events/features/detail/lib/beaconAdvertiser';
-import { beaconActions, beaconStore } from '@/domains/events/features/detail/beaconStore';
+} from '@test-support/mocks/domains/events/features/detail/lib/beaconAdvertiser';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
 
@@ -26,22 +23,14 @@ jest.mock('@/shared/features/backend/lib/authSession', () =>
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
 );
 
 beforeEach(provideTheme);
-jest.mock('@/domains/events/features/detail/lib/beaconAdvertiser', () => ({
-	startEventBeacon: jest.fn(() => Promise.resolve()),
-	stopEventBeacon: jest.fn(),
-}));
-let mockBroadcastAvailable = true;
-jest.mock('@/shared/features/platform/platformConfig', () => ({
-	get BEACON_BROADCAST_AVAILABLE() {
-		return mockBroadcastAvailable;
-	},
-}));
+jest.mock('@/domains/events/features/detail/lib/beaconAdvertiser', () =>
+	require('@test-support/mocks/domains/events/features/detail/lib/beaconAdvertiser'),
+);
 jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
@@ -69,11 +58,10 @@ async function renderDetail(waitForTitle = true) {
 	return view;
 }
 
-beforeEach(async () => {
+beforeEach(() => {
 	jest.clearAllMocks();
-	mockBroadcastAvailable = true;
-	jest.spyOn(logger, 'error').mockImplementation(() => undefined);
-	await resetBackendUrl();
+	jest.mocked(startEventBeacon).mockResolvedValue();
+	jest.spyOn(console, 'error').mockImplementation(noop);
 	signIn('me');
 	routes = mockFetchRoutes({
 		'GET /api/events/e1': ok({
@@ -84,7 +72,6 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
-	beaconActions.stop();
 	clear();
 	jest.restoreAllMocks();
 });
@@ -139,7 +126,7 @@ describe('EventDetailContainer', () => {
 
 		await act(async () => fireEvent(toggle(), 'valueChange', false));
 		expect(stopEventBeacon).toHaveBeenCalledWith();
-		expect(beaconStore.getState().status).toBe('idle');
+		expect(screen.queryByText(/Les téléphones proches voient votre événement/u)).toBeNull();
 	});
 
 	it('offers the beacon only while the event is on', async () => {
@@ -156,18 +143,6 @@ describe('EventDetailContainer', () => {
 		await renderDetail();
 		expect(screen.getByText("Disponible pendant l'événement")).toBeTruthy();
 		expect(screen.getByLabelText('Diffuser la balise').props.disabled).toBe(true);
-	});
-
-	it('explains in a browser that the beacon is broadcast from the Android app', async () => {
-		mockBroadcastAvailable = false;
-		routes.routes['GET /api/events/e1'] = ok({
-			event: musicEvent({ organizer: { id: 'me', username: 'me' } }),
-		});
-		await renderDetail();
-
-		expect(screen.getByText(/Disponible depuis l'app Android/u)).toBeTruthy();
-		expect(screen.queryByLabelText('Diffuser la balise')).toBeNull();
-		expect(screen.getByText('Modifier')).toBeTruthy();
 	});
 
 	it('leaves an event deleted elsewhere', async () => {

@@ -1,4 +1,3 @@
-import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
 import { signIn } from '@test-support/signIn';
@@ -17,8 +16,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 const ADDRESS = '96 bd Bessières, 75017 Paris';
 const ROUTE = `GET /api/events/geocode?q=${encodeURIComponent(ADDRESS)}`;
 
-beforeEach(async () => {
-	await resetBackendUrl();
+beforeEach(() => {
 	signIn('me');
 });
 

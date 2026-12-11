@@ -3,13 +3,12 @@ import { AdvertiseError } from '@/domains/events/features/detail/lib/AdvertiseEr
 import {
 	startEventBeacon,
 	stopEventBeacon,
-} from '@/domains/events/features/detail/lib/beaconAdvertiser';
+} from '@test-support/mocks/domains/events/features/detail/lib/beaconAdvertiser';
 import { beaconActions, beaconStore } from '@/domains/events/features/detail/beaconStore';
 
-jest.mock('@/domains/events/features/detail/lib/beaconAdvertiser', () => ({
-	startEventBeacon: jest.fn(),
-	stopEventBeacon: jest.fn(),
-}));
+jest.mock('@/domains/events/features/detail/lib/beaconAdvertiser', () =>
+	require('@test-support/mocks/domains/events/features/detail/lib/beaconAdvertiser'),
+);
 
 const start = jest.mocked(startEventBeacon);
 function event(endsIn: number) {

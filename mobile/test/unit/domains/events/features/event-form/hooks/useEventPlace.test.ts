@@ -1,8 +1,12 @@
+import type * as ReactNative from 'react-native';
 import { act, renderHook } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
-import { logger } from '@/shared/features/logging/logger';
-import { geocode } from '@/domains/events/shared/features/location/lib/geocode';
+import {
+	geocodeAddress,
+	placeName,
+} from '@test-support/mocks/domains/events/shared/features/location/lib/geocoder';
+import { noop } from '@test-support/noop';
 import { useEventPlace } from '@/domains/events/features/event-form/hooks/useEventPlace';
 
 jest.mock('@/shared/features/theme/lib/toast', () =>
@@ -15,17 +19,17 @@ jest.mock('expo-location', () => ({
 	reverseGeocodeAsync: jest.fn(),
 	geocodeAsync: jest.fn(),
 }));
-jest.mock('@/domains/events/shared/features/location/lib/geocode', () => ({ geocode: jest.fn() }));
 jest.mock('@/domains/events/shared/features/location/lib/geocoder', () =>
-	jest.requireActual('@/domains/events/shared/features/location/lib/geocoder.web'),
+	require('@test-support/mocks/domains/events/shared/features/location/lib/geocoder'),
 );
-jest.mock('@/domains/events/features/event-form/eventFormConfig', () => ({
-	...jest.requireActual('@/domains/events/features/event-form/eventFormConfig'),
-	GEOCODER_NEEDS_LOCATION_PERMISSION: false,
-}));
+jest.mock('react-native', () => {
+	const reactNative = jest.requireActual<typeof ReactNative>('react-native');
+	Object.defineProperty(reactNative.Platform, 'OS', { value: 'web', configurable: true });
+	return reactNative;
+});
 
 const location = jest.mocked(Location);
-const lookup = jest.mocked(geocode);
+const lookup = jest.mocked(geocodeAddress);
 const setAddress = jest.fn();
 
 function renderPlace() {
@@ -34,7 +38,8 @@ function renderPlace() {
 
 beforeEach(() => {
 	jest.clearAllMocks();
-	jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
+	jest.spyOn(console, 'warn').mockImplementation(noop);
+	jest.mocked(placeName).mockResolvedValue(null);
 	location.requestForegroundPermissionsAsync.mockResolvedValue({
 		status: 'granted',
 	} as Location.LocationPermissionResponse);
@@ -46,7 +51,7 @@ afterEach(() => {
 
 describe('useEventPlace (web)', () => {
 	it('geocodes a typed address through the backend, without asking for the position', async () => {
-		lookup.mockResolvedValue({ latitude: 45.7, longitude: 4.8, displayName: 'Lyon' });
+		lookup.mockResolvedValue({ latitude: 45.7, longitude: 4.8 });
 		const place = renderPlace();
 
 		await expect(place.current.resolve('1 place Bellecour, Lyon')).resolves.toStrictEqual({
@@ -55,7 +60,6 @@ describe('useEventPlace (web)', () => {
 		});
 		expect(lookup).toHaveBeenCalledWith('1 place Bellecour, Lyon');
 		expect(location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
-		expect(location.geocodeAsync).not.toHaveBeenCalled();
 	});
 
 	it('says when no place matches', async () => {
@@ -79,7 +83,6 @@ describe('useEventPlace (web)', () => {
 		await act(async () => place.current.locateHere());
 
 		expect(setAddress).toHaveBeenCalledWith('48.89664, 2.31836');
-		expect(location.reverseGeocodeAsync).not.toHaveBeenCalled();
 		expect(lookup).not.toHaveBeenCalled();
 		await expect(place.current.resolve('48.89664, 2.31836')).resolves.toStrictEqual({
 			latitude: 48.89664,

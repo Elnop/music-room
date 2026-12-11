@@ -2,15 +2,13 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { Platform } from 'react-native';
 import * as Location from 'expo-location';
 import { NearbyEventsContainer } from '@/domains/events/features/nearby/components/NearbyEventsContainer';
-import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
-import { logger } from '@/shared/features/logging/logger';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { ok } from '@test-support/fetchResponses';
 import { signIn } from '@test-support/signIn';
 import { musicEvent } from '@test-support/musicEvent';
-import * as beaconScanner from '@/domains/events/features/nearby/lib/beaconScanner';
-import * as scanPermission from '@/domains/events/features/nearby/lib/scanPermission';
+import * as scanner from '@test-support/mocks/domains/events/features/nearby/lib/beaconScanner';
+import * as permission from '@test-support/mocks/domains/events/features/nearby/lib/scanPermission';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
 
@@ -40,18 +38,14 @@ jest.mock('expo-location', () => ({
 	watchPositionAsync: jest.fn(),
 }));
 
-jest.mock('@/domains/events/features/nearby/lib/beaconScanner', () => ({
-	watchBluetoothState: jest.fn(),
-	scanEventBeacons: jest.fn(),
-}));
-jest.mock('@/domains/events/features/nearby/lib/scanPermission', () => ({
-	hasScanPermission: jest.fn(),
-	requestScanPermission: jest.fn(),
-}));
+jest.mock('@/domains/events/features/nearby/lib/beaconScanner', () =>
+	require('@test-support/mocks/domains/events/features/nearby/lib/beaconScanner'),
+);
+jest.mock('@/domains/events/features/nearby/lib/scanPermission', () =>
+	require('@test-support/mocks/domains/events/features/nearby/lib/scanPermission'),
+);
 
 const location = jest.mocked(Location);
-const scanner = jest.mocked(beaconScanner);
-const permission = jest.mocked(scanPermission);
 const stopScan = jest.fn();
 let hear: (minor: number, rssi?: number) => void = noop;
 const remove = jest.fn();
@@ -68,11 +62,10 @@ async function renderSection() {
 	return view;
 }
 
-beforeEach(async () => {
+beforeEach(() => {
 	jest.clearAllMocks();
 	mockFocused = true;
-	jest.spyOn(logger, 'error').mockImplementation(() => undefined);
-	await resetBackendUrl();
+	jest.spyOn(console, 'error').mockImplementation(noop);
 	signIn('me');
 	location.getForegroundPermissionsAsync.mockResolvedValue({
 		status: 'granted',
@@ -84,13 +77,13 @@ beforeEach(async () => {
 			callback({ coords: { latitude, longitude } } as Location.LocationObject);
 		return { remove };
 	});
-	permission.hasScanPermission.mockResolvedValue(true);
-	permission.requestScanPermission.mockResolvedValue(true);
-	scanner.watchBluetoothState.mockImplementation((listener) => {
+	jest.mocked(permission.hasScanPermission).mockResolvedValue(true);
+	jest.mocked(permission.requestScanPermission).mockResolvedValue(true);
+	jest.mocked(scanner.watchBluetoothState).mockImplementation((listener) => {
 		listener('on');
 		return () => undefined;
 	});
-	scanner.scanEventBeacons.mockImplementation((onFrame) => {
+	jest.mocked(scanner.scanEventBeacons).mockImplementation((onFrame) => {
 		hear = (minor, rssi = -65) => onFrame({ minor, rssi, measuredPower: -59 });
 		return stopScan;
 	});
@@ -301,7 +294,7 @@ describe('NearbyEventsContainer', () => {
 	});
 
 	it('offers to detect Bluetooth beacons when not allowed yet', async () => {
-		permission.hasScanPermission.mockResolvedValue(false);
+		jest.mocked(permission.hasScanPermission).mockResolvedValue(false);
 		await renderSection();
 		await act(async () =>
 			fireEvent.press(await screen.findByText('Détecter aussi les balises Bluetooth')),
@@ -313,7 +306,7 @@ describe('NearbyEventsContainer', () => {
 	});
 
 	it('goes on with the GPS alone when Bluetooth is off', async () => {
-		scanner.watchBluetoothState.mockImplementation((listener) => {
+		jest.mocked(scanner.watchBluetoothState).mockImplementation((listener) => {
 			listener('off');
 			return () => undefined;
 		});
