@@ -1,6 +1,7 @@
 import {
 	buildIBeaconPayload,
 	eventBeaconFrame,
+	zumikBeaconMinor,
 } from '@/domains/events/shared/features/beacon/ibeacon';
 import {
 	MEASURED_POWER,
@@ -39,5 +40,17 @@ describe('buildIBeaconPayload', () => {
 		expect(() => buildIBeaconPayload({ ...eventBeaconFrame(1), uuid: 'nope' })).toThrow(
 			'Invalid UUID',
 		);
+	});
+});
+
+describe('zumikBeaconMinor', () => {
+	it("reads the minor of Zumik's frames", () => {
+		expect(zumikBeaconMinor(eventBeaconFrame(513))).toBe(513);
+	});
+
+	it('ignores no frame and an iBeacon that is not Zumik', () => {
+		expect(zumikBeaconMinor(null)).toBeNull();
+		const foreign = { ...eventBeaconFrame(7), uuid: 'f7826da6-4fa2-4e98-8024-bc5b71e0893e' };
+		expect(zumikBeaconMinor(foreign)).toBeNull();
 	});
 });

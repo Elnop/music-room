@@ -6,9 +6,7 @@ function loadFor(os: string): Constants {
 	let constants: Constants | undefined;
 	jest.isolateModules(() => {
 		jest.doMock('react-native', () => ({ Platform: { OS: os } }));
-		constants = jest.requireActual<Constants>(
-			'@/domains/events/features/event-form/eventFormConfig',
-		);
+		constants = require('@/domains/events/features/event-form/eventFormConfig') as Constants;
 	});
 	return constants as Constants;
 }

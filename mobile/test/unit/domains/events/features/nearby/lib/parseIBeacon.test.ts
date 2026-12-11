@@ -1,30 +1,44 @@
 import {
-	buildIBeaconPayload,
-	eventBeaconFrame,
-	zumikBeaconMinor,
-} from '@/domains/events/shared/features/beacon/ibeacon';
+	APPLE_COMPANY_ID,
+	IBEACON_LENGTH,
+	IBEACON_TYPE,
+} from '@/domains/events/shared/features/beacon/ibeaconConfig';
 import { parseIBeacon } from '@/domains/events/features/nearby/lib/parseIBeacon';
 
-describe('parseIBeacon', () => {
-	function withCompanyId(payload: number[]) {
-		return [0x4c, 0x00, ...payload];
-	}
+const UUID = 'f7826da6-4fa2-4e98-8024-bc5b71e0893e';
+const UUID_BYTES = [
+	0xf7, 0x82, 0x6d, 0xa6, 0x4f, 0xa2, 0x4e, 0x98, 0x80, 0x24, 0xbc, 0x5b, 0x71, 0xe0, 0x89, 0x3e,
+];
 
-	it('reads back a frame built by buildIBeaconPayload', () => {
-		const frame = eventBeaconFrame(513);
-		expect(parseIBeacon(withCompanyId(buildIBeaconPayload(frame)))).toStrictEqual(frame);
-		expect(zumikBeaconMinor(parseIBeacon(withCompanyId(buildIBeaconPayload(frame))))).toBe(513);
+function frameBytes(major: number, minor: number, measuredPower: number) {
+	return [
+		APPLE_COMPANY_ID & 0xff,
+		APPLE_COMPANY_ID >> 8,
+		IBEACON_TYPE,
+		IBEACON_LENGTH,
+		...UUID_BYTES,
+		major >> 8,
+		major & 0xff,
+		minor >> 8,
+		minor & 0xff,
+		measuredPower & 0xff,
+	];
+}
+
+describe('parseIBeacon', () => {
+	it('reads the uuid, major, minor and measured power of an iBeacon frame', () => {
+		expect(parseIBeacon(frameBytes(1, 513, -59))).toStrictEqual({
+			uuid: UUID,
+			major: 1,
+			minor: 513,
+			measuredPower: -59,
+		});
 	});
 
 	it("ignores another company's data, a non-iBeacon frame and a short one", () => {
-		const payload = buildIBeaconPayload(eventBeaconFrame(1));
-		expect(parseIBeacon([0x06, 0x00, ...payload])).toBeNull();
-		expect(parseIBeacon(withCompanyId([0x10, ...payload.slice(1)]))).toBeNull();
-		expect(parseIBeacon(withCompanyId(payload.slice(0, 10)))).toBeNull();
-	});
-
-	it("ignores an iBeacon that is not Zumik's", () => {
-		const other = { ...eventBeaconFrame(7), uuid: 'f7826da6-4fa2-4e98-8024-bc5b71e0893e' };
-		expect(zumikBeaconMinor(parseIBeacon(withCompanyId(buildIBeaconPayload(other))))).toBeNull();
+		const frame = frameBytes(1, 1, -59);
+		expect(parseIBeacon([0x06, 0x00, ...frame.slice(2)])).toBeNull();
+		expect(parseIBeacon([...frame.slice(0, 2), 0x10, ...frame.slice(3)])).toBeNull();
+		expect(parseIBeacon(frame.slice(0, 12))).toBeNull();
 	});
 });

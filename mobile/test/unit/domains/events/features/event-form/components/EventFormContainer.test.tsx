@@ -5,16 +5,13 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { EventFormContainer } from '@/domains/events/features/event-form/components/EventFormContainer';
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
-import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
-import { logger } from '@/shared/features/logging/logger';
 import type { EventStackParamList } from '@/domains/events/shared/features/event-types/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { ok } from '@test-support/fetchResponses';
 import { signIn } from '@test-support/signIn';
 import { musicEvent } from '@test-support/musicEvent';
-import { formatEventDate } from '@/domains/events/shared/features/event-dates/eventDates';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
 
@@ -24,7 +21,6 @@ jest.mock('@/shared/features/backend/lib/authSession', () =>
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
 );
@@ -71,6 +67,13 @@ function renderForm(eventId?: string) {
 	return view;
 }
 
+function dateLabel(prefix: string, date: Date) {
+	const time = [date.getHours(), date.getMinutes()]
+		.map((part) => String(part).padStart(2, '0'))
+		.join(':');
+	return new RegExp(`^${prefix} : .*\\b${date.getDate()}\\b.*${time}$`, 'u');
+}
+
 function type(placeholder: string, text: string) {
 	return fireEvent.changeText(screen.getByPlaceholderText(placeholder), text);
 }
@@ -79,11 +82,10 @@ async function submit(label = "Créer l'événement") {
 	await act(async () => fireEvent.press(screen.getByText(label)));
 }
 
-beforeEach(async () => {
+beforeEach(() => {
 	jest.clearAllMocks();
-	jest.spyOn(logger, 'error').mockImplementation(() => undefined);
-	jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
-	await resetBackendUrl();
+	jest.spyOn(console, 'error').mockImplementation(noop);
+	jest.spyOn(console, 'warn').mockImplementation(noop);
 	signIn('me');
 	sent = undefined;
 	location.requestForegroundPermissionsAsync.mockResolvedValue({
@@ -198,8 +200,8 @@ describe('EventFormContainer', () => {
 		await act(async () => fireEvent.press(screen.getByLabelText(/^Début :/u)));
 
 		const threeHoursLater = new Date(later.getTime() + 3 * 3_600_000);
-		expect(screen.getByLabelText(`Début : ${formatEventDate(later)}`)).toBeTruthy();
-		expect(screen.getByLabelText(`Fin : ${formatEventDate(threeHoursLater)}`)).toBeTruthy();
+		expect(screen.getByLabelText(dateLabel('Début', later))).toBeTruthy();
+		expect(screen.getByLabelText(dateLabel('Fin', threeHoursLater))).toBeTruthy();
 		expect(DateTimePickerAndroid.open).toHaveBeenCalledTimes(2);
 	});
 

@@ -181,14 +181,14 @@
 			"dependency-cruiser no-cross-sub-shared": 10,
 			"dependency-cruiser no-cross-sub-shared-level-2": 19,
 			"dependency-cruiser presenters-are-pure": 120,
-			"dependency-cruiser unit-test-own-source": 186,
+			"dependency-cruiser unit-test-own-source": 170,
 			"dependency-cruiser value-kinds-are-leaves": 5,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
-			"oxlint-suppressions line-width/max-len": 391,
+			"oxlint-suppressions line-width/max-len": 390,
 			"oxlint-suppressions query-conventions/query-key-factory": 3,
-			"oxlint-suppressions testing/mocked-source-uses-double": 172,
-			"oxlint-suppressions testing/no-partial-mock": 19
+			"oxlint-suppressions testing/mocked-source-uses-double": 162,
+			"oxlint-suppressions testing/no-partial-mock": 16
 		}
 	},
 	"private": true

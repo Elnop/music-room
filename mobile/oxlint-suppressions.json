@@ -899,11 +899,6 @@
       "count": 1
     }
   },
-  "test/integration/domains/events/features/detail/beaconStore.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
   "test/integration/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi.test.ts": {
     "testing/mocked-source-uses-double": {
       "count": 1
@@ -1012,11 +1007,6 @@
       "count": 1
     }
   },
-  "test/unit/domains/events/features/detail/components/EventDetailContainer.test.tsx": {
-    "testing/mocked-source-uses-double": {
-      "count": 3
-    }
-  },
   "test/unit/domains/events/features/detail/lib/beaconAdvertiser.android.test.ts": {
     "line-width/max-len": {
       "count": 1
@@ -1025,25 +1015,11 @@
   "test/unit/domains/events/features/event-form/components/EventFormContainer.test.tsx": {
     "line-width/max-len": {
       "count": 2
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/events/features/event-form/eventFormConfig.test.ts": {
-    "testing/no-partial-mock": {
-      "count": 1
     }
   },
   "test/unit/domains/events/features/event-form/hooks/useEventPlace.test.ts": {
     "line-width/max-len": {
       "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 3
-    },
-    "testing/no-partial-mock": {
-      "count": 2
     }
   },
   "test/unit/domains/events/features/events-sync/eventSocketRules.test.ts": {
@@ -1052,14 +1028,6 @@
     }
   },
   "test/unit/domains/events/features/nearby/components/NearbyEventsContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/events/features/nearby/lib/parseIBeacon.test.ts": {
     "line-width/max-len": {
       "count": 1
     }
