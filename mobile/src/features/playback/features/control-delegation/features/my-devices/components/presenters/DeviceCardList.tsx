@@ -1,5 +1,5 @@
 import { DeviceEmptyState } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceEmptyState';
-import type { UserDeviceWithLicenses } from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+import type { UserDeviceWithLicenses } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 import { DeviceCard } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCard';
 import type {
 	DeviceAccess,

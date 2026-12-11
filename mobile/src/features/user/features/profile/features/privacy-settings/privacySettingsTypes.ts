@@ -1,4 +1,4 @@
-import type { ProfilePrivacy, VisibilityLevel } from '@/shared/users/userTypes';
+import type { ProfilePrivacy, VisibilityLevel } from '@/shared/features/users/userTypes';
 
 export type VisibilityField = keyof Pick<
 	ProfilePrivacy,

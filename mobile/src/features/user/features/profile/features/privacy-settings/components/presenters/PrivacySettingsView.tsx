@@ -1,10 +1,10 @@
-import { ProfileScreenFrame } from '@/features/user/shared/profile-layout/ProfileScreenFrame';
+import { ProfileScreenFrame } from '@/features/user/shared/features/profile-layout/ProfileScreenFrame';
 import { PrivacyToggles } from '@/features/user/features/profile/features/privacy-settings/components/presenters/PrivacyToggles';
 import type {
 	PrivacyEditing,
 	PrivacySave,
 } from '@/features/user/features/profile/features/privacy-settings/privacySettingsTypes';
-import { Button } from '@/shared/theme/components/Button';
+import { Button } from '@/shared/features/theme/components/Button';
 
 type PrivacySettingsViewProps = {
 	bottomPadding: number;

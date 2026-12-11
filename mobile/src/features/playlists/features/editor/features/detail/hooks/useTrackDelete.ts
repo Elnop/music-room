@@ -1,7 +1,7 @@
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
-import { useRemoveTrack } from '@/features/playlists/features/editor/shared/track-edits/useTrackEdits';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import { useRemoveTrack } from '@/features/playlists/features/editor/shared/features/track-edits/useTrackEdits';
 
 export function useTrackDelete(id: string, canEdit: boolean): (trackId: string) => Promise<void> {
 	const removeTrack = useRemoveTrack();

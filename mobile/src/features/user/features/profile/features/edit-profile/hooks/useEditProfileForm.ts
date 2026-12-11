@@ -6,7 +6,7 @@ import type {
 	EditProfileFormState,
 	UpdateProfileInput,
 } from '@/features/user/features/profile/features/edit-profile/editProfileTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
 export function useEditProfileForm(user: UserProfile | null): EditProfileFormState {
 	const submission = useProfileSubmit(user);

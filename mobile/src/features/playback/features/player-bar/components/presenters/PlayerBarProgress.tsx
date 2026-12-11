@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { PlayerProgressSlider } from '@/features/playback/shared/seek-bar/components/PlayerProgressSlider';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { PlayerProgressSlider } from '@/features/playback/shared/features/seek-bar/components/PlayerProgressSlider';
 import { playerBarSliderStyles } from '@/features/playback/features/player-bar/components/presenters/playerBarSliderStyles';
 import type { PlayerBarPlayback } from '@/features/playback/features/player-bar/playerBarTypes';
 

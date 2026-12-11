@@ -1,9 +1,9 @@
 import type { Socket } from 'socket.io-client';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
 import type {
 	QueueState,
 	QueueStoreState,
-} from '@/features/playback/shared/player/types/queueTypes';
+} from '@/features/playback/shared/features/player/types/queueTypes';
 
 function remoteOwnerId(): string | null {
 	const { target } = connectStore.getState();

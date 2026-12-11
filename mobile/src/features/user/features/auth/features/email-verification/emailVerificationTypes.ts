@@ -1,4 +1,4 @@
-import type { CodeInputState } from '@/features/user/features/auth/shared/code-input/codeInputTypes';
+import type { CodeInputState } from '@/features/user/features/auth/shared/features/code-input/codeInputTypes';
 
 export type EmailVerification = {
 	code: CodeInputState;

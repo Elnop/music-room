@@ -1,6 +1,6 @@
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
-import { LANDING_SHOWN } from '@/shared/platform/platformConfig';
+import { LANDING_SHOWN } from '@/shared/features/platform/platformConfig';
 import { WelcomeHeader } from '@/features/user/features/auth/features/welcome/components/presenters/WelcomeHeader';
 import { WelcomeButtons } from '@/features/user/features/auth/features/welcome/components/presenters/WelcomeButtons';
 import type {

@@ -1,10 +1,10 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { displayText } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import { Text } from '@/shared/features/theme/components/Text';
+import { displayText } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { headerFacts } from '@/features/playlists/features/editor/features/detail/lib/headerFacts';
 import { PlaylistCover } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistCover';
 import { PlaylistBadges } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistBadges';

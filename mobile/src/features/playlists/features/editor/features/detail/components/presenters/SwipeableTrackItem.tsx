@@ -1,13 +1,13 @@
-import { QueueSwipe } from '@/shared/theme/components/QueueSwipe';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { TrackDeleteAction } from '@/shared/theme/components/TrackDeleteAction';
+import { QueueSwipe } from '@/shared/features/theme/components/QueueSwipe';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { TrackDeleteAction } from '@/shared/features/theme/components/TrackDeleteAction';
 import { TrackPhoneRow } from '@/features/playlists/features/editor/features/detail/components/presenters/TrackPhoneRow';
 import { TrackTableRow } from '@/features/playlists/features/editor/features/detail/components/presenters/TrackTableRow';
 import {
 	rowActions,
 	rowState,
 } from '@/features/playlists/features/editor/features/detail/lib/trackItemRow';
-import type { Track } from '@/shared/tracks/types/trackTypes';
+import type { Track } from '@/shared/features/tracks/types/trackTypes';
 import type {
 	TrackItemHandlers,
 	TrackItemState,

@@ -1,4 +1,4 @@
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
 import type {
 	GoogleButtonSlot,
 	LinkedProvider,

@@ -1,5 +1,5 @@
-import { showError } from '@/shared/theme/lib/toast';
-import { scheduleError } from '@/features/events/shared/event-dates/eventDates';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { scheduleError } from '@/features/events/shared/features/event-dates/eventDates';
 import { useSaveEvent } from '@/features/events/features/event-form/hooks/useSaveEvent';
 import { toEventInput } from '@/features/events/features/event-form/lib/toEventInput';
 import type {

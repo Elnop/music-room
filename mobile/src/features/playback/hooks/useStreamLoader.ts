@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
 import { loadStream } from '@/features/playback/lib/loadStream';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
 
 export function useStreamLoader(): void {
 	const currentTrack = usePlayerState((state) => state.currentTrack);

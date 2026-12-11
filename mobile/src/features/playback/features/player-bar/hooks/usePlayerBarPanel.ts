@@ -1,6 +1,6 @@
-import { useNowPlayingPanelState } from '@/features/playback/shared/panel/useNowPlayingPanelState';
-import { trackSummary } from '@/features/playback/shared/player/lib/openPlayerLabel';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import { useNowPlayingPanelState } from '@/features/playback/shared/features/panel/useNowPlayingPanelState';
+import { trackSummary } from '@/features/playback/shared/features/player/lib/openPlayerLabel';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 import type { PlayerBarPanel } from '@/features/playback/features/player-bar/playerBarTypes';
 
 export function usePlayerBarPanel(nowPlaying: NowPlaying): PlayerBarPanel {

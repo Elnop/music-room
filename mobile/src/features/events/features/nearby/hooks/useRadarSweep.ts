@@ -1,4 +1,4 @@
-import { useLoop } from '@/shared/theme/hooks/useLoop';
+import { useLoop } from '@/shared/features/theme/hooks/useLoop';
 
 export function useRadarSweep() {
 	const sweep = useLoop(true, 4000);

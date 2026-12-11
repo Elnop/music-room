@@ -1,5 +1,5 @@
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { rowColumns } from '@/shared/theme/lib/gridLayout';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { rowColumns } from '@/shared/features/theme/lib/gridLayout';
 
 export function useFriendColumns(friendsCount: number): number {
 	const { breakpoint } = useBreakpoint();

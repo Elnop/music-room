@@ -1,5 +1,8 @@
 import { renderHook } from '@testing-library/react-native';
-import { PANEL_CLOSE_ID, PANEL_ID } from '@/features/playback/shared/player/configs/playerConfig';
+import {
+	PANEL_CLOSE_ID,
+	PANEL_ID,
+} from '@/features/playback/shared/features/player/configs/playerConfig';
 import { usePanelFocus } from '@/features/playback/features/now-playing-panel/hooks/usePanelFocus.web';
 
 type Listener = (event: object) => void;

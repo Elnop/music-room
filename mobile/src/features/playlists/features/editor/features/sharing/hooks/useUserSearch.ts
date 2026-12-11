@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { logger } from '@/shared/logging/logger';
-import { useDebouncedText } from '@/features/playlists/features/editor/shared/debounced-text/useDebouncedText';
-import { searchUsers } from '@/features/playlists/shared/playlist/lib/peopleApi';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { logger } from '@/shared/features/logging/logger';
+import { useDebouncedText } from '@/features/playlists/features/editor/shared/features/debounced-text/useDebouncedText';
+import { searchUsers } from '@/features/playlists/shared/features/playlist/lib/peopleApi';
 import type { UserSearch } from '@/features/playlists/features/editor/features/sharing/sharingTypes';
 
 export function useUserSearch(excludedIds: string[]): UserSearch {

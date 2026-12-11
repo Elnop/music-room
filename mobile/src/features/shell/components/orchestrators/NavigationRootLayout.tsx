@@ -6,8 +6,8 @@ import type {
 	NavigationContainerRefWithCurrent,
 	ParamListBase,
 } from '@react-navigation/native';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { LoadingSpinner } from '@/shared/theme/components/LoadingSpinner';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
 import { navigationThemeFor } from '@/features/shell/lib/navigationThemeFor';
 import { formatDocumentTitle } from '@/features/shell/lib/formatDocumentTitle';
 

@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NavigationProp } from '@react-navigation/native';
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import { useLicenseToggle } from '@/features/playback/features/control-delegation/features/my-devices/hooks/useLicenseToggle';
 import { useMyDevicesData } from '@/features/playback/features/control-delegation/features/my-devices/hooks/useMyDevicesData';
 import { useRenameDevice } from '@/features/playback/features/control-delegation/features/my-devices/hooks/useRenameDevice';

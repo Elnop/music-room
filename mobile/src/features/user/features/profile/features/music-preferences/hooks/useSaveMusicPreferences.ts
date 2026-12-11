@@ -1,10 +1,10 @@
 import { useCallback } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { useUpdateMusicPreferencesMutation } from '@/features/user/features/profile/shared/profile/hooks/useProfileMutations';
+import { useUpdateMusicPreferencesMutation } from '@/features/user/features/profile/shared/features/profile/hooks/useProfileMutations';
 import type { useGenreSelection } from '@/features/user/features/profile/features/music-preferences/hooks/useGenreSelection';
 import type { PreferencesSave } from '@/features/user/features/profile/features/music-preferences/musicPreferencesTypes';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showError } from '@/shared/theme/lib/toast';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showError } from '@/shared/features/theme/lib/toast';
 
 export function useSaveMusicPreferences(
 	selection: ReturnType<typeof useGenreSelection>,

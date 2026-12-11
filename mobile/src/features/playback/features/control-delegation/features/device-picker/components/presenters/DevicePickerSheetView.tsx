@@ -1,13 +1,13 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { FullScreenSheet } from '@/features/playback/shared/full-screen-sheet/FullScreenSheet';
-import { AppToast } from '@/shared/theme/components/AppToast';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
+import { FullScreenSheet } from '@/features/playback/shared/features/full-screen-sheet/FullScreenSheet';
+import { AppToast } from '@/shared/features/theme/components/AppToast';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import { DevicePickerBody } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerBody';
 import { DevicePickerHeader } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DevicePickerHeader';
 import type { DevicePicker } from '@/features/playback/features/control-delegation/features/device-picker/devicePickerTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type DevicePickerSheetViewProps = {
 	visible: boolean;

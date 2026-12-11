@@ -1,6 +1,6 @@
 import { Modal } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import type { PlayerSheets } from '@/features/playback/shared/full-screen-sheet/playerSheetsTypes';
+import type { PlayerSheets } from '@/features/playback/shared/features/full-screen-sheet/playerSheetsTypes';
 import { PlayerDialogBackdrop } from '@/features/playback/features/player-modal/components/presenters/PlayerDialogBackdrop';
 import { PlayerModalPanel } from '@/features/playback/features/player-modal/components/presenters/PlayerModalPanel';
 import { PlayerModalSheets } from '@/features/playback/features/player-modal/components/presenters/PlayerModalSheets';

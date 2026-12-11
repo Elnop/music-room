@@ -1,8 +1,8 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ProfileSection } from '@/features/user/shared/profile-section/ProfileSection';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { ProfileSection } from '@/features/user/shared/features/profile-section/ProfileSection';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type UserProfileWideSectionProps = {
 	title: string;

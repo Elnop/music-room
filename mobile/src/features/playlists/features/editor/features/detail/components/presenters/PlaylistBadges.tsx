@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { pixelFrame } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { pixelFrame } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import EyeCrossSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/eye-cross-solid.svg';
 import EyeSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/eye-solid.svg';
 import LockSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/lock-solid.svg';

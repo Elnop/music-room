@@ -1,5 +1,8 @@
-import { NOW_PLAYING_PANEL_WIDTH, SIDEBAR_WIDTH } from '@/shared/theme/configs/layoutConfig';
-import type { Breakpoint } from '@/shared/theme/types/layoutTypes';
+import {
+	NOW_PLAYING_PANEL_WIDTH,
+	SIDEBAR_WIDTH,
+} from '@/shared/features/theme/configs/layoutConfig';
+import type { Breakpoint } from '@/shared/features/theme/types/layoutTypes';
 
 type FrameScreen = {
 	breakpoint: Breakpoint;

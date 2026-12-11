@@ -1,8 +1,8 @@
 import { ScrollView } from 'react-native';
 import type { ViewStyle } from 'react-native';
-import { Button } from '@/shared/theme/components/Button';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { createEventScreenStyles } from '@/features/events/shared/event-screen/createEventScreenStyles';
+import { Button } from '@/shared/features/theme/components/Button';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { createEventScreenStyles } from '@/features/events/shared/features/event-screen/createEventScreenStyles';
 import { EventDetailFallback } from '@/features/events/features/detail/components/presenters/EventDetailFallback';
 import { EventDetailHeader } from '@/features/events/features/detail/components/presenters/EventDetailHeader';
 import { EventDetailInfo } from '@/features/events/features/detail/components/presenters/EventDetailInfo';

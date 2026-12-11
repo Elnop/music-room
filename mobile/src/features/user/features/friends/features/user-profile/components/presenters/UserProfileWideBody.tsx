@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import type { ViewedProfile } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 import { UserProfileWideHeader } from '@/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideHeader';
 import { UserProfileWideSections } from '@/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideSections';

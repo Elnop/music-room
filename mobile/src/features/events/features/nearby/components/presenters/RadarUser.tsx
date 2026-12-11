@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { pixelFrame } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { pixelFrame } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { RADAR_USER } from '@/features/events/features/nearby/configs/radarConfig';
 
 export function RadarUser() {

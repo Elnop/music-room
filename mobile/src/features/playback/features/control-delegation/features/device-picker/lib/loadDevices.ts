@@ -1,7 +1,7 @@
 import type { Dispatch, RefObject, SetStateAction } from 'react';
-import { musicControlApi } from '@/features/playback/features/control-delegation/shared/delegation/musicControlApi';
-import { deviceService } from '@/shared/backend/deviceService';
-import { logger } from '@/shared/logging/logger';
+import { musicControlApi } from '@/features/playback/features/control-delegation/shared/features/delegation/musicControlApi';
+import { deviceService } from '@/shared/features/backend/deviceService';
+import { logger } from '@/shared/features/logging/logger';
 import type { DeviceListState } from '@/features/playback/features/control-delegation/features/device-picker/devicePickerTypes';
 
 export function loadDevices<T extends DeviceListState>(

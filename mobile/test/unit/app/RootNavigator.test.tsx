@@ -18,21 +18,21 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/shared/backend/lib/backendUrl', () => ({
+jest.mock('@/shared/features/backend/lib/backendUrl', () => ({
 	loadBackendUrl: () => Promise.resolve(),
 	getBackendUrl: () => 'http://backend.test',
 }));
 
-jest.mock('@/shared/backend/hooks/useSocketState', () => {
+jest.mock('@/shared/features/backend/hooks/useSocketState', () => {
 	const state = { connect: jest.fn(), disconnect: jest.fn() };
 	return { useSocketState: (select: (s: typeof state) => unknown) => select(state) };
 });
@@ -41,7 +41,7 @@ jest.mock('@/features/playback/features/control-delegation/hooks/useMusicControl
 	useMusicControlEmitter: jest.fn(),
 }));
 
-jest.mock('@/shared/theme/components/LoadingSpinner', () => ({
+jest.mock('@/shared/features/theme/components/LoadingSpinner', () => ({
 	LoadingSpinner: () => null,
 }));
 

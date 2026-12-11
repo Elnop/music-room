@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import type { PlaybackActions } from '@/shared/playback/types/playbackActionsTypes';
-import { showInfo } from '@/shared/theme/lib/toast';
+import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import { showInfo } from '@/shared/features/theme/lib/toast';
 import type {
 	PendingPlay,
 	PlayStart,

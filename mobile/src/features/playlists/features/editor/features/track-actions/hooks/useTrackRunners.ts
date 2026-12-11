@@ -1,6 +1,6 @@
-import type { PlaybackActions } from '@/shared/playback/types/playbackActionsTypes';
-import type { AddQueueItemBody } from '@/shared/playback/types/playbackTypes';
-import { useAddTrack } from '@/features/playlists/features/editor/shared/track-edits/useTrackEdits';
+import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import { useAddTrack } from '@/features/playlists/features/editor/shared/features/track-edits/useTrackEdits';
 import {
 	addToPlaylist,
 	shareTrack,

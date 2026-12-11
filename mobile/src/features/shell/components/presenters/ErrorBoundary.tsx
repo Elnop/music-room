@@ -1,5 +1,5 @@
 import React from 'react';
-import { logger } from '@/shared/logging/logger';
+import { logger } from '@/shared/features/logging/logger';
 import { ErrorFallback } from '@/features/shell/components/presenters/ErrorFallback';
 
 type ErrorBoundaryProps = {

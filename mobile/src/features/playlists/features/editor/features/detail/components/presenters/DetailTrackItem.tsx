@@ -1,6 +1,6 @@
 import { SwipeableTrackItem } from '@/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem';
-import type { ReorderableRenderItemInfo } from '@/shared/theme/types/reorderableTypes';
-import type { TrackInPlaylist } from '@/shared/tracks/types/trackTypes';
+import type { ReorderableRenderItemInfo } from '@/shared/features/theme/types/reorderableTypes';
+import type { TrackInPlaylist } from '@/shared/features/tracks/types/trackTypes';
 import type { DetailPage } from '@/features/playlists/features/editor/features/detail/types/detailPageTypes';
 
 type DetailTrackItemProps = {

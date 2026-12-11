@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet, ScrollView } from 'react-native';
 import type { RefreshControlProps } from 'react-native';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 import { LOAD_ERROR } from '@/features/playback/features/control-delegation/features/my-devices/myDevicesConfig';
 
 type MyDevicesErrorViewProps = {

@@ -1,7 +1,7 @@
 import { FlatList, RefreshControl, StyleSheet } from 'react-native';
 import type { ViewStyle } from 'react-native';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import { SoundCloudTrackItem } from '@/features/search/components/presenters/SoundCloudTrackItem';
 import { SearchEmptyState } from '@/features/search/components/presenters/SearchEmptyState';
 import type { SearchResults, SearchTrackHandlers } from '@/features/search/searchTypes';

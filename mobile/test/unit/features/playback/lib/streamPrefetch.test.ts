@@ -1,4 +1,4 @@
-import { STREAM_RENEW_MARGIN_MS } from '@/features/playback/shared/player/configs/playerConfig';
+import { STREAM_RENEW_MARGIN_MS } from '@/features/playback/shared/features/player/configs/playerConfig';
 import { isStreamStale, streamPrefetch } from '@/features/playback/lib/streamPrefetch';
 
 const NOW = 1_000_000_000;

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { useVolumeState } from '@/features/playback/shared/volume/useVolumeState';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
+import { useVolumeState } from '@/features/playback/shared/features/volume/useVolumeState';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function usePlayerVolume(player: AudioPlayer): void {
 	const volume = useVolumeState((state) => state.volume);

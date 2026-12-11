@@ -1,5 +1,5 @@
-import type { QueueItem } from '@/shared/playback/types/playbackTypes';
-import { hashStringToNumber } from '@/features/playback/shared/player/lib/trackToSoundCloud';
+import type { QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import { hashStringToNumber } from '@/features/playback/shared/features/player/lib/trackToSoundCloud';
 
 function queueTrackKey(item: QueueItem) {
 	return hashStringToNumber(item.track.trackUri);

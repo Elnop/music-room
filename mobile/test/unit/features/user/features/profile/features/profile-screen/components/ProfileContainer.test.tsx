@@ -7,7 +7,7 @@ const mockLogout = jest.fn();
 const mockNavigate = jest.fn();
 const mockSetOptions = jest.fn();
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -25,24 +25,27 @@ const mockUser = {
 	createdAt: '2026-10-01',
 };
 
-jest.mock('@/shared/backend/hooks/useSession', () => ({
+jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: (selector: (s: { user: typeof mockUser }) => unknown) => selector({ user: mockUser }),
 }));
-jest.mock('@/features/user/features/profile/shared/profile/lib/sessionActions', () => ({
+jest.mock('@/features/user/features/profile/shared/features/profile/lib/sessionActions', () => ({
 	logout: () => mockLogout(),
 }));
 
-jest.mock('@/features/user/features/profile/shared/profile/hooks/useProfileQueries', () => ({
-	useUserMusicPreferences: () => ({ data: { genres: [] }, refetch: jest.fn() }),
-	useUserStats: () => ({ data: { followersCount: 0, followingCount: 0 }, refetch: jest.fn() }),
-}));
+jest.mock(
+	'@/features/user/features/profile/shared/features/profile/hooks/useProfileQueries',
+	() => ({
+		useUserMusicPreferences: () => ({ data: { genres: [] }, refetch: jest.fn() }),
+		useUserStats: () => ({ data: { followersCount: 0, followingCount: 0 }, refetch: jest.fn() }),
+	}),
+);
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	__esModule: true,
 	default: jest.fn(() => ({ width: 390, height: 844, scale: 1, fontScale: 1 })),
 }));
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getBuildLabel: () => 'Zumik 1.0.0 (build 42 · a1b2c3d)',
 }));
 

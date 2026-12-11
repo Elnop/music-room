@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useCachedPlaylist } from '@/features/playlists/shared/playlist/usePlaylistQueries';
+import { useCachedPlaylist } from '@/features/playlists/shared/features/playlist/usePlaylistQueries';
 
 export function usePlaylistUris(playlistId: string): Set<string> {
 	const playlistTracks = useCachedPlaylist(playlistId)?.tracks;

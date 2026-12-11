@@ -1,4 +1,4 @@
-import { notifySessionEnd } from '@/shared/backend/lib/sessionEnd';
+import { notifySessionEnd } from '@/shared/features/backend/lib/sessionEnd';
 
 export function endSession() {
 	notifySessionEnd();

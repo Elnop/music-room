@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { CAROUSEL_TEXT_GAP } from '@/features/playback/features/player-modal/playerModalConfig';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 export function createCarouselStyles(theme: Theme) {
 	const styles = StyleSheet.create({

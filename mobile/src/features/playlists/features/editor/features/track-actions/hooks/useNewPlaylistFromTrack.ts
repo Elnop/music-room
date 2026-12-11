@@ -1,4 +1,4 @@
-import type { AddQueueItemBody } from '@/shared/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
 import { PLAYLIST_NAME_MAX } from '@/features/playlists/features/editor/features/track-actions/playlistNameConfig';
 import { useDraftState } from '@/features/playlists/features/editor/features/track-actions/hooks/useDraftState';
 import { useNewPlaylistContext } from '@/features/playlists/features/editor/features/track-actions/hooks/useNewPlaylistContext';

@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
-import { pixelCaption } from '@/shared/theme/lib/pixelCaption';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { Text } from '@/shared/theme/components/Text';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
+import { pixelCaption } from '@/shared/features/theme/lib/pixelCaption';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type InfoRowProps = {
 	icon: PixelIconSource;

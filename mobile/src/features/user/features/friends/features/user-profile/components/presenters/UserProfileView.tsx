@@ -1,8 +1,8 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import type { ViewStyle } from 'react-native';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { ViewedProfile } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 import { UserProfileNarrowBody } from '@/features/user/features/friends/features/user-profile/components/presenters/UserProfileNarrowBody';
 import { UserProfileWideBody } from '@/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideBody';

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import type { AlertButton } from 'react-native';
-import { showAlert } from '@/shared/alerts/showAlert';
+import { showAlert } from '@/shared/features/alerts/showAlert';
 import { useAvatarPicker } from '@/features/user/features/profile/features/edit-profile/hooks/useAvatarPicker';
 
 type AvatarPicker = ReturnType<typeof useAvatarPicker>;

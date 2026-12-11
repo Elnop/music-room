@@ -1,5 +1,5 @@
-import { SnapCarousel } from '@/shared/theme/components/SnapCarousel';
-import type { FriendPlaylists } from '@/features/playlists/shared/playlist/playlistTypes';
+import { SnapCarousel } from '@/shared/features/theme/components/SnapCarousel';
+import type { FriendPlaylists } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { FriendPlaylistCard } from '@/features/playlists/features/browse/features/home/components/presenters/FriendPlaylistCard';
 import { friendCards } from '@/features/playlists/features/browse/features/home/friendCards';
 import { FRIEND_CARD_WIDTH } from '@/features/playlists/features/browse/features/home/friendCardConfig';

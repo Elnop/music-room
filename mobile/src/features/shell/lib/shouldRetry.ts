@@ -1,4 +1,4 @@
-import { ApiError } from '@/shared/backend/lib/ApiError';
+import { ApiError } from '@/shared/features/backend/lib/ApiError';
 
 const MAX_RETRIES = 2;
 

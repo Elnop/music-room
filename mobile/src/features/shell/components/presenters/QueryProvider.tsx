@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { QUERY_DEFAULTS } from '@/features/shell/configs/queryDefaultsConfig';
-import { onSessionEnd } from '@/shared/backend/lib/sessionEnd';
+import { onSessionEnd } from '@/shared/features/backend/lib/sessionEnd';
 
 type QueryProviderProps = {
 	children: React.ReactNode;

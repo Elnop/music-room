@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 import { PlayerBarButton } from '@/features/playback/features/player-bar/components/presenters/PlayerBarButton';
 import type { PlayerBarTransport } from '@/features/playback/features/player-bar/playerBarTypes';
 import PauseSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/pause-solid.svg';

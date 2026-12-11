@@ -1,5 +1,5 @@
-import type { ListeningStatus } from '@/features/playback/shared/player/types/listeningTypes';
-import type { FriendDeviceStatus } from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+import type { ListeningStatus } from '@/features/playback/shared/features/player/types/listeningTypes';
+import type { FriendDeviceStatus } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 
 export function friendDevices(
 	statuses: ListeningStatus[],

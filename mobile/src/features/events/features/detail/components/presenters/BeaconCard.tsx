@@ -1,10 +1,10 @@
 import { View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { ThemedSwitch } from '@/shared/theme/components/ThemedSwitch';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { ThemedSwitch } from '@/shared/features/theme/components/ThemedSwitch';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { createBeaconCardStyles } from '@/features/events/features/detail/components/presenters/createBeaconCardStyles';
 import type { BeaconBroadcast } from '@/features/events/features/detail/eventDetailTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 import WifiSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/wifi-solid.svg';
 
 function description(beacon: BeaconBroadcast): string {

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useNavigation, usePreventRemove } from '@react-navigation/native';
-import { showAlert } from '@/shared/alerts/showAlert';
+import { showAlert } from '@/shared/features/alerts/showAlert';
 
 export function useUnsavedPrivacyGuard(hasChanges: boolean) {
 	const navigation = useNavigation();

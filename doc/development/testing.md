@@ -42,7 +42,7 @@ Unit tests are the default. Write an integration test only for behavior that liv
 | Mail (`features/mail/services/mail.service.ts`) | Mock the service and assert the call (recipient, template). | Mocked as well; no email is ever sent. |
 | Google / Facebook sign-in | Mock the token verification (`google-auth-library`, Graph API call). | Mocked as well. |
 
-Mobile tests never reach the network. `mobile/src/shared/backend/lib/apiRequest.ts`, the socket store and Expo modules are mocked; the jest-expo preset covers the native ones. The helpers several tests share (fixtures, fake `fetch` responses, `renderWithQuery`) live in `mobile/test/support/` and are imported through `@test-support/`; production code never imports them.
+Mobile tests never reach the network. `mobile/src/shared/features/backend/lib/apiRequest.ts`, the socket store and Expo modules are mocked; the jest-expo preset covers the native ones. The helpers several tests share (fixtures, fake `fetch` responses, `renderWithQuery`) live in `mobile/test/support/` and are imported through `@test-support/`; production code never imports them.
 
 ## Integration database: local Supabase stack
 
@@ -79,7 +79,7 @@ npx vitest run -t "canViewPlaylist"                   # tests whose name matches
 
 # mobile/
 npm test                                              # all tests
-npx jest test/unit/shared/formatting/formatDuration.test.ts           # one file
+npx jest test/unit/shared/features/formatting/formatDuration.test.ts           # one file
 npx jest -t "formatDuration"                          # tests whose name matches
 ```
 
@@ -116,7 +116,7 @@ The backend's global auth limiter (20 `/api/auth` requests per 15 minutes per IP
 ## Writing a test
 
 - Test behavior through the public function, route or store action, not private helpers.
-- One file per module under test, named after it: `playlist.permissions.ts` → `playlist.permissions.test.ts`. On the mobile, the test sits in `mobile/test/unit/` at the path of its source (`src/shared/tracks/lib/moveTarget.ts` → `test/unit/shared/tracks/lib/moveTarget.test.ts`): `npx check-tree src` reports a test that has no source at its mirrored path, and `npx check-tree src --fix` makes the moves.
+- One file per module under test, named after it: `playlist.permissions.ts` → `playlist.permissions.test.ts`. On the mobile, the test sits in `mobile/test/unit/` at the path of its source (`src/shared/features/tracks/lib/moveTarget.ts` → `test/unit/shared/features/tracks/lib/moveTarget.test.ts`): `npx check-tree src` reports a test that has no source at its mirrored path, and `npx check-tree src --fix` makes the moves.
 - Route tests mount the router on an Express app listening on port 0 of `127.0.0.1` (closed in `afterAll`) and call it with `fetch`, as a user that a mocked `authMiddleware` sets (unit) or a user created in the local stack (integration).
 - A bug fix comes with the test that would have caught it.
 - No test may depend on another test's order or state; reset mocks in `beforeEach`.

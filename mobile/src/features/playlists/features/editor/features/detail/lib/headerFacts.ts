@@ -1,5 +1,5 @@
-import { formatDuration } from '@/shared/formatting/formatDuration';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import { formatDuration } from '@/shared/features/formatting/formatDuration';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export function headerFacts(playlist: PlaylistWithTracks) {
 	const trackCount = playlist.tracks.length;

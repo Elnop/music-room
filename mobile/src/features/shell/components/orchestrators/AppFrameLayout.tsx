@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
 import { useConnectionStatus } from '@/features/shell/hooks/useConnectionStatus';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import { ConnectionBanner } from '@/features/shell/components/presenters/ConnectionBanner';
 import { NavigatorFrame } from '@/features/shell/components/presenters/NavigatorFrame';
 import { FramePlayerBar } from '@/features/shell/components/presenters/FramePlayerBar';

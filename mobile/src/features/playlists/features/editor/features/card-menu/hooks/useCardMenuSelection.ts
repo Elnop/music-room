@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import type { Playlist } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import type { CardMenuSelection } from '@/features/playlists/features/editor/features/card-menu/cardMenuTypes';
 
 export function useCardMenuSelection(): CardMenuSelection {

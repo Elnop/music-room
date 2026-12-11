@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { PANEL_GUTTER } from '@/features/playback/features/now-playing-panel/nowPlayingPanelConfig';
 
 type PanelCardLink = {

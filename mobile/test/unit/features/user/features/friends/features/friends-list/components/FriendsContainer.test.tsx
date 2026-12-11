@@ -1,8 +1,8 @@
 import { act, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { createStore } from 'zustand';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
-import { friendsApi } from '@/features/user/features/friends/shared/follows/friendsApi';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import { friendsApi } from '@/features/user/features/friends/shared/features/follows/friendsApi';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
 import { FriendsContainer } from '@/features/user/features/friends/features/friends-list/components/FriendsContainer';
@@ -10,19 +10,19 @@ import { FriendsContainer } from '@/features/user/features/friends/features/frie
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/shared/backend/lib/apiErrorMessage', () => ({
+jest.mock('@/shared/features/backend/lib/apiErrorMessage', () => ({
 	apiErrorMessage: (_error: unknown, fallback: string) => fallback,
 }));
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showError: jest.fn(),
 	showSuccess: jest.fn(),
 }));
@@ -37,7 +37,7 @@ jest.mock('@react-navigation/native', () => {
 	};
 });
 
-jest.mock('@/features/user/features/friends/shared/follows/friendsApi', () => ({
+jest.mock('@/features/user/features/friends/shared/features/follows/friendsApi', () => ({
 	friendsApi: {
 		getFriends: jest.fn(),
 		getMyPermissions: jest.fn(() => Promise.resolve([])),

@@ -1,7 +1,7 @@
 import { isLocalTarget } from '@/features/playback/lib/isLocalTarget';
 import { isStreamStale } from '@/features/playback/lib/streamPrefetch';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function playerPositionMs(player: AudioPlayer): number {
 	const { playbackState, startPositionMs, needsStreamLoad } = playerStore.getState();

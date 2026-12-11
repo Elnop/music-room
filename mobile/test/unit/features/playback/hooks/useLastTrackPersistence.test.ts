@@ -8,22 +8,22 @@ import {
 	LAST_TRACK_PLAY_SAVE_DELAY_MS,
 	LAST_TRACK_SAVE_INTERVAL_MS,
 } from '@/features/playback/lastTrackConfig';
-import { lastTrackStorage } from '@/shared/playback/lastTrackStorage';
-import type { LastTrackEntry } from '@/shared/playback/types/playbackTypes';
-import { setPositionReader } from '@/features/playback/shared/player/lib/positionReader';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import { notifySessionEnd } from '@/shared/backend/lib/sessionEnd';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
-import { queueTrackToSoundCloud } from '@/features/playback/shared/player/lib/trackToSoundCloud';
-import type { UserProfile } from '@/shared/users/userTypes';
+import { lastTrackStorage } from '@/shared/features/playback/lastTrackStorage';
+import type { LastTrackEntry } from '@/shared/features/playback/types/playbackTypes';
+import { setPositionReader } from '@/features/playback/shared/features/player/lib/positionReader';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import { notifySessionEnd } from '@/shared/features/backend/lib/sessionEnd';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import { queueTrackToSoundCloud } from '@/features/playback/shared/features/player/lib/trackToSoundCloud';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 }));
 

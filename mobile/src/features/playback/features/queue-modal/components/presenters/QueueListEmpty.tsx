@@ -1,5 +1,5 @@
-import { EmptyState } from '@/shared/theme/components/EmptyState';
-import { Text } from '@/shared/theme/components/Text';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
+import { Text } from '@/shared/features/theme/components/Text';
 import { useQueueModalStyles } from '@/features/playback/features/queue-modal/hooks/useQueueModalStyles';
 import PlaylistSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/playlist-solid.svg';
 

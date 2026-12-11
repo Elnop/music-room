@@ -1,13 +1,13 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { Swipeable } from 'react-native-gesture-handler';
 import { SwipeableTrackItem } from '@/features/playlists/features/editor/features/detail/components/presenters/SwipeableTrackItem';
-import type { Track } from '@/shared/tracks/types/trackTypes';
+import type { Track } from '@/shared/features/tracks/types/trackTypes';
 import type {
 	TrackItemHandlers,
 	TrackItemState,
 } from '@/features/playlists/features/editor/features/detail/types/trackRowTypes';
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });

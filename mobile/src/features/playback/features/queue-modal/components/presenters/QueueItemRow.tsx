@@ -1,15 +1,15 @@
 import { StyleSheet, View } from 'react-native';
 import { Swipeable } from 'react-native-gesture-handler';
-import { useContextMenu } from '@/shared/theme/hooks/useContextMenu';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { useContextMenu } from '@/shared/features/theme/hooks/useContextMenu';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { useSwipeRemove } from '@/features/playback/features/queue-modal/hooks/useSwipeRemove';
-import { TrackActionsButton } from '@/shared/theme/components/TrackActionsButton';
-import { pixelRow } from '@/shared/theme/lib/pixelFrame';
+import { TrackActionsButton } from '@/shared/features/theme/components/TrackActionsButton';
+import { pixelRow } from '@/shared/features/theme/lib/pixelFrame';
 import { QueueRowMain } from '@/features/playback/features/queue-modal/components/presenters/QueueRowMain';
-import { TrackDeleteAction } from '@/shared/theme/components/TrackDeleteAction';
-import { TrackDragHandle } from '@/shared/theme/components/TrackDragHandle';
-import type { QueueItem } from '@/features/playback/shared/player/types/queueTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { TrackDeleteAction } from '@/shared/features/theme/components/TrackDeleteAction';
+import { TrackDragHandle } from '@/shared/features/theme/components/TrackDragHandle';
+import type { QueueItem } from '@/features/playback/shared/features/player/types/queueTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type {
 	QueueRowActions,
 	QueueRowDrag,

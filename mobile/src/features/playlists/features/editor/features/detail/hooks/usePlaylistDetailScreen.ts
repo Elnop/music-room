@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
-import { useScreenTitle } from '@/shared/screen-title/useScreenTitle';
-import { usePlaylistDetail } from '@/features/playlists/shared/playlist/usePlaylistQueries';
-import { useRefetchOnFocus } from '@/features/playlists/shared/refetch-on-focus/useRefetchOnFocus';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
+import { useScreenTitle } from '@/shared/features/screen-title/useScreenTitle';
+import { usePlaylistDetail } from '@/features/playlists/shared/features/playlist/usePlaylistQueries';
+import { useRefetchOnFocus } from '@/features/playlists/shared/features/refetch-on-focus/useRefetchOnFocus';
 import { useDeletedPlaylist } from '@/features/playlists/features/editor/features/detail/hooks/useDeletedPlaylist';
 import { useDetailRefresh } from '@/features/playlists/features/editor/features/detail/hooks/useDetailRefresh';
 import { loadFailure } from '@/features/playlists/features/editor/features/detail/lib/loadFailure';

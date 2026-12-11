@@ -1,7 +1,7 @@
-import { hexToRgba, useImageColors } from '@/shared/image-colors/useImageColors';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
+import { hexToRgba, useImageColors } from '@/shared/features/image-colors/useImageColors';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import type { GradientColors } from '@/features/playlists/features/editor/features/detail/types/detailPageTypes';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export function useCoverGradient(playlist: PlaylistWithTracks | undefined): GradientColors {
 	const { theme } = useTheme();

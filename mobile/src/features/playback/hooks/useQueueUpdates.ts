@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import { reloadQueues, watchQueueUpdates } from '@/features/playback/lib/queueUpdates';
-import type { QueueStoreState } from '@/features/playback/shared/player/types/queueTypes';
+import type { QueueStoreState } from '@/features/playback/shared/features/player/types/queueTypes';
 
 export function useQueueUpdates(
 	load: QueueStoreState['load'],

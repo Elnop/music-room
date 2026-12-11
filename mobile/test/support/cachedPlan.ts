@@ -1,5 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import type { Subscription } from '@/features/subscription/subscriptionTypes';
 
 export function seedCachedPlan(client: QueryClient, subscription: Subscription) {

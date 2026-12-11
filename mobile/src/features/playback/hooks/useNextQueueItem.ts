@@ -1,7 +1,7 @@
-import { useActiveQueue } from '@/features/playback/shared/player/hooks/useActiveQueue';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
-import { nextItem } from '@/features/playback/shared/player/lib/queueNavigation';
-import { trackToSoundCloud } from '@/features/playback/shared/player/lib/trackToSoundCloud';
+import { useActiveQueue } from '@/features/playback/shared/features/player/hooks/useActiveQueue';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
+import { nextItem } from '@/features/playback/shared/features/player/lib/queueNavigation';
+import { trackToSoundCloud } from '@/features/playback/shared/features/player/lib/trackToSoundCloud';
 import type { NextQueueItem } from '@/features/playback/types/playbackEngineTypes';
 
 export function useNextQueueItem(): NextQueueItem {

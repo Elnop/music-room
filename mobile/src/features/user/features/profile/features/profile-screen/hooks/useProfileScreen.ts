@@ -1,6 +1,6 @@
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { getBuildLabel } from '@/shared/backend/deviceService';
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { getBuildLabel } from '@/shared/features/backend/deviceService';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import { useConfirmLogout } from '@/features/user/features/profile/features/profile-screen/hooks/useConfirmLogout';
 import { useProfileData } from '@/features/user/features/profile/features/profile-screen/hooks/useProfileData';
 import { useProfileNavigation } from '@/features/user/features/profile/features/profile-screen/hooks/useProfileNavigation';

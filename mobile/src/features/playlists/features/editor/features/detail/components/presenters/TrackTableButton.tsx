@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Pressable } from '@/shared/theme/components/Pressable';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { TrackPositionCell } from '@/features/playlists/features/editor/features/detail/components/presenters/TrackPositionCell';
 import { TrackTitleCell } from '@/features/playlists/features/editor/features/detail/components/presenters/TrackTitleCell';
 import { TrackTableDetails } from '@/features/playlists/features/editor/features/detail/components/presenters/TrackTableDetails';
@@ -7,7 +7,7 @@ import {
 	rowAccessibility,
 	rowLabel,
 } from '@/features/playlists/features/editor/features/detail/lib/trackItemRow';
-import type { Track } from '@/shared/tracks/types/trackTypes';
+import type { Track } from '@/shared/features/tracks/types/trackTypes';
 import type {
 	TrackRowActions,
 	TrackRowState,

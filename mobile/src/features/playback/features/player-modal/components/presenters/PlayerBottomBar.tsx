@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { KeyButton } from '@/shared/theme/components/KeyButton';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { KeyButton } from '@/shared/features/theme/components/KeyButton';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { PlayerDeviceKey } from '@/features/playback/features/player-modal/components/presenters/PlayerDeviceKey';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import PlaylistSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/playlist-solid.svg';
 
 type PlayerBottomBarProps = {

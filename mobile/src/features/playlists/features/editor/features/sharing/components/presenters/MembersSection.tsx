@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
-import { EmptyState } from '@/shared/theme/components/EmptyState';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
 import { MembersList } from '@/features/playlists/features/editor/features/sharing/components/presenters/MembersList';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { PlaylistMember } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { PlaylistMember } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { createSharingStyles } from '@/features/playlists/features/editor/features/sharing/components/presenters/createSharingStyles';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 import UsersSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/users-solid.svg';
 
 type MembersSectionProps = {

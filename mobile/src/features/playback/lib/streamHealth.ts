@@ -1,6 +1,6 @@
-import { RENEWAL_HEALTHY_MS } from '@/features/playback/shared/player/configs/playerConfig';
+import { RENEWAL_HEALTHY_MS } from '@/features/playback/shared/features/player/configs/playerConfig';
 import { isLocalTarget } from '@/features/playback/lib/isLocalTarget';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
 import type { StreamWatch } from '@/features/playback/types/playbackEngineTypes';
 
 type HealthySample = {

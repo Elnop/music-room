@@ -1,7 +1,7 @@
 import type { Control, FieldErrors } from 'react-hook-form';
 import type { z } from 'zod';
 import type { updateProfileSchema } from '@/features/user/features/profile/features/edit-profile/profileSchemas';
-import type { UserProfile } from '@/shared/users/userTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 

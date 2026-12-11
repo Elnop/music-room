@@ -1,9 +1,9 @@
-import { PlaylistActionsSheet } from '@/features/playlists/features/editor/shared/action-sheet/components/PlaylistActionsSheet';
+import { PlaylistActionsSheet } from '@/features/playlists/features/editor/shared/features/action-sheet/components/PlaylistActionsSheet';
 import { PlaylistDetailView } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistDetailView';
 import { DetailHeader } from '@/features/playlists/features/editor/features/detail/components/presenters/DetailHeader';
 import { ownerMenu } from '@/features/playlists/features/editor/features/detail/lib/ownerMenu';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
-import type { TrackActionsSheetComponent } from '@/shared/playback/types/trackActionsSheetTypes';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
+import type { TrackActionsSheetComponent } from '@/shared/features/playback/types/trackActionsSheetTypes';
 import type { DetailPage } from '@/features/playlists/features/editor/features/detail/types/detailPageTypes';
 
 type PlaylistDetailBodyProps = {

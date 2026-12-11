@@ -1,8 +1,8 @@
 import { render, fireEvent, screen, act } from '@testing-library/react-native';
 import { SoundCloudTrackItem } from '@/features/search/components/presenters/SoundCloudTrackItem';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });

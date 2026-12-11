@@ -1,9 +1,9 @@
-import type { AddQueueItemBody } from '@/shared/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
 import type {
 	PlaybackActions,
 	PlaylistPlayback,
-} from '@/shared/playback/types/playbackActionsTypes';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
+} from '@/shared/features/playback/types/playbackActionsTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 
 export const testPlayback = {
 	playingUri: null as PlaylistPlayback['playingUri'],

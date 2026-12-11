@@ -1,8 +1,8 @@
 import { View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 import { QueueItemRow } from '@/features/playback/features/queue-modal/components/presenters/QueueItemRow';
 import { useQueueModalStyles } from '@/features/playback/features/queue-modal/hooks/useQueueModalStyles';
-import type { QueueItem } from '@/features/playback/shared/player/types/queueTypes';
+import type { QueueItem } from '@/features/playback/shared/features/player/types/queueTypes';
 import type { QueueRowActions } from '@/features/playback/features/queue-modal/queueModalTypes';
 
 type QueueCurrentSectionProps = {

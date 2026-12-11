@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Input } from '@/shared/theme/components/Input';
-import { Text } from '@/shared/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Input } from '@/shared/features/theme/components/Input';
+import { Text } from '@/shared/features/theme/components/Text';
 import { RenameDeviceActions } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/RenameDeviceActions';
 import { DEVICE_NAME_MAX_LENGTH } from '@/features/playback/features/control-delegation/features/my-devices/myDevicesConfig';
 import type { RenameForm } from '@/features/playback/features/control-delegation/features/my-devices/myDevicesTypes';

@@ -13,9 +13,9 @@ const mockSession: { user: Record<string, unknown> | null; accessToken: string }
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -24,10 +24,10 @@ jest.mock('@react-navigation/native', () => ({
 	useNavigation: () => ({ goBack: jest.fn() }),
 }));
 
-jest.mock('@/shared/backend/hooks/useSession', () => ({
+jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: (selector: (s: typeof mockSession) => unknown) => selector(mockSession),
 }));
-jest.mock('@/features/user/features/profile/shared/profile/lib/sessionActions', () => ({
+jest.mock('@/features/user/features/profile/shared/features/profile/lib/sessionActions', () => ({
 	setUser: jest.fn(),
 }));
 
@@ -39,12 +39,15 @@ jest.mock('@/features/user/features/profile/features/edit-profile/hooks/useAvata
 	}),
 }));
 
-jest.mock('@/features/user/features/profile/shared/profile/hooks/useProfileMutations', () => ({
-	useUpdateProfileMutation: () => ({
-		mutateAsync: jest.fn(),
-		isPending: false,
+jest.mock(
+	'@/features/user/features/profile/shared/features/profile/hooks/useProfileMutations',
+	() => ({
+		useUpdateProfileMutation: () => ({
+			mutateAsync: jest.fn(),
+			isPending: false,
+		}),
 	}),
-}));
+);
 
 type AlertButtons = NonNullable<Parameters<typeof Alert.alert>[2]>;
 

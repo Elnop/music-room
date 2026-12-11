@@ -1,6 +1,6 @@
 import { View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { PlayerCarouselCaption } from '@/features/playback/features/player-modal/components/presenters/PlayerCarouselCaption';
 import { createCarouselStyles } from '@/features/playback/features/player-modal/lib/createCarouselStyles';
 import { boxSize, boxWidth } from '@/features/playback/features/player-modal/lib/dynamicStyles';

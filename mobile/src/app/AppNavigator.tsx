@@ -9,10 +9,10 @@ import { useRemoteTarget } from '@/features/playback/hooks/useRemoteTarget';
 import { MiniPlayerContainer } from '@/features/playback/features/mini-player/components/MiniPlayerContainer';
 import { PlayerBarContainer } from '@/features/playback/features/player-bar/components/PlayerBarContainer';
 import { NowPlayingPanelContainer } from '@/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer';
-import { useNowPlayingPanelState } from '@/features/playback/shared/panel/useNowPlayingPanelState';
+import { useNowPlayingPanelState } from '@/features/playback/shared/features/panel/useNowPlayingPanelState';
 import { useEventsSync } from '@/features/events/useEventsSync';
 import { AppFrameLayout } from '@/features/shell/components/orchestrators/AppFrameLayout';
-import type { PlayerSheets } from '@/features/playback/shared/full-screen-sheet/playerSheetsTypes';
+import type { PlayerSheets } from '@/features/playback/shared/features/full-screen-sheet/playerSheetsTypes';
 
 export type { AppTabsParamList } from '@/app/AppTabs';
 export type { FriendsStackParamList } from '@/app/stacks/FriendsStack';

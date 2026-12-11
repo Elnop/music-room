@@ -1,7 +1,10 @@
 import { act, renderHook } from '@testing-library/react-native';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
 import { autoplayStore } from '@/features/playback/autoplayStore';
-import type { SoundCloudTrack, StreamProtocol } from '@/shared/tracks/types/soundcloudTypes';
+import type {
+	SoundCloudTrack,
+	StreamProtocol,
+} from '@/shared/features/tracks/types/soundcloudTypes';
 import {
 	FakeMediaElement,
 	autoplayRefusal,

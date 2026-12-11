@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { Button } from '@/shared/theme/components/Button';
-import { CONTENT_MAX_WIDTH } from '@/shared/theme/configs/layoutConfig';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Button } from '@/shared/features/theme/components/Button';
+import { CONTENT_MAX_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { ServerToggle } from '@/features/user/features/auth/features/welcome/components/presenters/ServerToggle';
 import type {
 	ServerSettings,

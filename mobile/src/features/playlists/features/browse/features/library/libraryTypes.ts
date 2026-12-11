@@ -1,4 +1,4 @@
-import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { Playlist } from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export type LibraryScreen = {
 	isInitialLoading: boolean;

@@ -1,4 +1,4 @@
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 export function tableRowFrame(theme: Theme, separator: string) {
 	return {

@@ -1,7 +1,7 @@
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
-import type { PlaylistFormInput } from '@/features/playlists/features/editor/shared/playlist-mutations/types/playlistFormTypes';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
+import type { PlaylistFormInput } from '@/features/playlists/features/editor/shared/features/playlist-mutations/types/playlistFormTypes';
 import type {
 	PlaylistCreation,
 	PlaylistEdit,

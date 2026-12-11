@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { Avatar } from '@/shared/theme/components/Avatar';
-import { GenreChip } from '@/shared/theme/components/GenreChip';
-import { Text } from '@/shared/theme/components/Text';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { isOngoing } from '@/features/events/shared/event-dates/eventDates';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
+import { GenreChip } from '@/shared/features/theme/components/GenreChip';
+import { Text } from '@/shared/features/theme/components/Text';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { isOngoing } from '@/features/events/shared/features/event-dates/eventDates';
 import type { MusicEvent } from '@/features/events/eventTypes';
 
 type EventDetailHeaderProps = {

@@ -1,4 +1,4 @@
-import { GENRE_INFO } from '@/shared/theme/configs/genresConfig';
+import { GENRE_INFO } from '@/shared/features/theme/configs/genresConfig';
 import type { MusicGenre, RecommendedProfile } from '@/features/user/features/friends/friendsTypes';
 
 function commonGenresLabel(genres: MusicGenre[]): string {

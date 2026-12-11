@@ -1,8 +1,8 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { LoadingSpinner } from '@/shared/theme/components/LoadingSpinner';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { SharingBody } from '@/features/playlists/features/editor/features/sharing/components/presenters/SharingBody';
 import { SharingHeader } from '@/features/playlists/features/editor/features/sharing/components/presenters/SharingHeader';
 import type { PlaylistSharing } from '@/features/playlists/features/editor/features/sharing/sharingTypes';

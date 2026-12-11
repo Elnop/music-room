@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react-native';
 import { useWindowDimensions } from 'react-native';
 import type { View } from 'react-native';
-import { menuAnchorStore } from '@/shared/theme/menuAnchorStore';
+import { menuAnchorStore } from '@/shared/features/theme/menuAnchorStore';
 import { useAnchoredPress } from '@/features/playlists/features/editor/features/detail/hooks/useAnchoredPress';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({

@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 import type { FollowStatus } from '@/features/user/features/friends/friendsTypes';
 
 type FollowBackHintProps = {

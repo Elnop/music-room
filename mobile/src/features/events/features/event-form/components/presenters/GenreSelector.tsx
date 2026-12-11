@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { FormError } from '@/shared/theme/components/FormError';
-import { GenreChip } from '@/shared/theme/components/GenreChip';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { MUSIC_GENRES } from '@/shared/users/userConfig';
-import type { MusicGenre } from '@/shared/users/userTypes';
+import { FormError } from '@/shared/features/theme/components/FormError';
+import { GenreChip } from '@/shared/features/theme/components/GenreChip';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { MUSIC_GENRES } from '@/shared/features/users/userConfig';
+import type { MusicGenre } from '@/shared/features/users/userTypes';
 import { EVENT_LIMITS } from '@/features/events/features/event-form/eventFormConfig';
 import { FieldLabel } from '@/features/events/features/event-form/components/presenters/FieldLabel';
 

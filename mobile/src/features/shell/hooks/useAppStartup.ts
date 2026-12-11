@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { loadBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { logger } from '@/shared/logging/logger';
+import { loadBackendUrl } from '@/shared/features/backend/lib/backendUrl';
+import { logger } from '@/shared/features/logging/logger';
 
 export function useAppStartup(loadSession: () => Promise<void>): boolean {
 	const [ready, setReady] = useState(false);

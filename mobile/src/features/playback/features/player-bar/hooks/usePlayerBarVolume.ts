@@ -1,4 +1,4 @@
-import { useVolumeState } from '@/features/playback/shared/volume/useVolumeState';
+import { useVolumeState } from '@/features/playback/shared/features/volume/useVolumeState';
 import type { PlayerBarVolume } from '@/features/playback/features/player-bar/playerBarTypes';
 
 export function usePlayerBarVolume(isRemote: boolean): PlayerBarVolume {

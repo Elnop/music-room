@@ -1,6 +1,6 @@
 import { Command, PlaybackState } from 'expo-media-control';
-import { logger } from '@/shared/logging/logger';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import { logger } from '@/shared/features/logging/logger';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function safely(call: Promise<void>): void {
 	call.catch((err) => {

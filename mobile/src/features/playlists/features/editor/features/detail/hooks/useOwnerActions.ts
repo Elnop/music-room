@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { useMenuAnchor } from '@/features/playlists/features/editor/shared/menu-anchor/hooks/useMenuAnchor';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { useMenuAnchor } from '@/features/playlists/features/editor/shared/features/menu-anchor/hooks/useMenuAnchor';
 import { useDeleteFlow } from '@/features/playlists/features/editor/features/detail/hooks/useDeleteFlow';
 import type {
 	DetailNavigation,

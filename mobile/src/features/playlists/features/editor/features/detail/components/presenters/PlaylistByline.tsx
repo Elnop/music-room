@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
-import { Avatar } from '@/shared/theme/components/Avatar';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { headerFacts } from '@/features/playlists/features/editor/features/detail/lib/headerFacts';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { BylineCollaborators } from '@/features/playlists/features/editor/features/detail/components/presenters/BylineCollaborators';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type PlaylistBylineProps = {
 	playlist: PlaylistWithTracks;

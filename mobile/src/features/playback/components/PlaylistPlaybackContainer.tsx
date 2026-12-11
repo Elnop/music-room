@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
-import { useActiveQueue } from '@/features/playback/shared/player/hooks/useActiveQueue';
-import { selectPlaysPlaylist } from '@/features/playback/shared/player/lib/queueSelectors';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
+import { useActiveQueue } from '@/features/playback/shared/features/player/hooks/useActiveQueue';
+import { selectPlaysPlaylist } from '@/features/playback/shared/features/player/lib/queueSelectors';
 import { playbackActions } from '@/features/playback/lib/playbackActions';
 import type {
 	PlaybackActions,
 	PlaylistPlayback,
-} from '@/shared/playback/types/playbackActionsTypes';
+} from '@/shared/features/playback/types/playbackActionsTypes';
 
 type PlaylistPlaybackContainerProps = {
 	playlistId: string;

@@ -1,7 +1,7 @@
 import type { Socket } from 'socket.io-client';
-import { watchPlayerState } from '@/features/playback/shared/player/lib/watchPlayerState';
+import { watchPlayerState } from '@/features/playback/shared/features/player/lib/watchPlayerState';
 import { emitListeningStatus } from '@/features/playback/features/control-delegation/lib/emitListeningStatus';
-import type { PlayerState } from '@/features/playback/shared/player/types/playerStateTypes';
+import type { PlayerState } from '@/features/playback/shared/features/player/types/playerStateTypes';
 
 const STATUS_DELAY_MS = 200;
 

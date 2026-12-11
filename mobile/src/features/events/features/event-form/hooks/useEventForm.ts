@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { usePlaylistChoices } from '@/features/events/shared/events/hooks/useEventQueries';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import { usePlaylistChoices } from '@/features/events/shared/features/events/hooks/useEventQueries';
 import { useEventDraft } from '@/features/events/features/event-form/hooks/useEventDraft';
 import { useEventFields } from '@/features/events/features/event-form/hooks/useEventFields';
 import { useEventSubmit } from '@/features/events/features/event-form/hooks/useEventSubmit';

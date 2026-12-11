@@ -1,35 +1,35 @@
 import { Share, useWindowDimensions } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { friendsApi } from '@/features/user/features/friends/shared/follows/friendsApi';
+import { friendsApi } from '@/features/user/features/friends/shared/features/follows/friendsApi';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
 import { UserProfileContainer } from '@/features/user/features/friends/features/user-profile/components/UserProfileContainer';
-import type { FriendListeningResult } from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+import type { FriendListeningResult } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	__esModule: true,
 	default: jest.fn(() => ({ width: 390, height: 844, scale: 1, fontScale: 1 })),
 }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showSuccess: jest.fn(),
 	showError: jest.fn(),
 	showInfo: jest.fn(),
 }));
 
-jest.mock('@/shared/control-error/controlErrorMessage', () => ({
+jest.mock('@/shared/features/control-error/controlErrorMessage', () => ({
 	controlErrorMessage: jest.fn(),
 }));
 
@@ -42,7 +42,7 @@ const profile = {
 	isFriend: false,
 };
 
-jest.mock('@/features/user/features/friends/shared/follows/friendsApi', () => ({
+jest.mock('@/features/user/features/friends/shared/features/follows/friendsApi', () => ({
 	friendsApi: {
 		getProfile: jest.fn(() => Promise.resolve(profile)),
 		getFollowStatus: jest.fn(() =>

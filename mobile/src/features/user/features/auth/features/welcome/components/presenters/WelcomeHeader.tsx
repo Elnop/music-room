@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { PixelWordmark } from '@/shared/theme/components/PixelWordmark';
-import { Text } from '@/shared/theme/components/Text';
-import { LANDING_SHOWN } from '@/shared/platform/platformConfig';
-import { CONTENT_MAX_WIDTH } from '@/shared/theme/configs/layoutConfig';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { PixelWordmark } from '@/shared/features/theme/components/PixelWordmark';
+import { Text } from '@/shared/features/theme/components/Text';
+import { LANDING_SHOWN } from '@/shared/features/platform/platformConfig';
+import { CONTENT_MAX_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { LANDING_INTRO } from '@/features/user/features/auth/features/welcome/landingContent';
 
 export function WelcomeHeader() {

@@ -14,9 +14,12 @@ export default defineConfig({
 		reactHookFormConfig,
 		designSystemPrimitives({
 			components: ['Pressable', 'TouchableOpacity', 'Text', 'TextInput'],
-			files: ['src/shared/theme/**'],
+			files: ['src/shared/features/theme/**'],
 		}),
-		colorFiles(['src/shared/image-colors/**', 'test/unit/shared/image-colors/**']),
+		colorFiles([
+			'src/shared/features/image-colors/**',
+			'test/unit/shared/features/image-colors/**',
+		]),
 	],
 	rules: {
 		'line-width/max-len': ['error', { code: 100, tabWidth: 2 }],

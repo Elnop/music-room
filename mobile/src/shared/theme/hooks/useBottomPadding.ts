@@ -1,6 +1,0 @@
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-
-export function useBottomPadding(): number {
-	const { theme } = useTheme();
-	return theme.spacing.xl;
-}

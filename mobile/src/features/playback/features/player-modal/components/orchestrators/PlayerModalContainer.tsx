@@ -1,7 +1,7 @@
-import type { PlayerSheets } from '@/features/playback/shared/full-screen-sheet/playerSheetsTypes';
+import type { PlayerSheets } from '@/features/playback/shared/features/full-screen-sheet/playerSheetsTypes';
 import { usePlayerModal } from '@/features/playback/features/player-modal/hooks/usePlayerModal';
 import { usePlayerModalGestures } from '@/features/playback/features/player-modal/hooks/usePlayerModalGestures';
-import { useSeekPosition } from '@/features/playback/shared/seek-bar/useSeekPosition';
+import { useSeekPosition } from '@/features/playback/shared/features/seek-bar/useSeekPosition';
 import { useArtworkCarousel } from '@/features/playback/features/player-modal/hooks/useArtworkCarousel';
 import { PlayerModalView } from '@/features/playback/features/player-modal/components/presenters/PlayerModalView';
 

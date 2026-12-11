@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { QueueItem } from '@/shared/playback/types/playbackTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { PanelCard } from '@/features/playback/features/now-playing-panel/components/presenters/PanelCard';
 import { UpNextRow } from '@/features/playback/features/now-playing-panel/components/presenters/UpNextRow';
 

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { useIsLocalTarget } from '@/features/playback/hooks/useIsLocalTarget';
 import { persistLastTrack } from '@/features/playback/lib/persistLastTrack';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
 import { LAST_TRACK_SAVE_INTERVAL_MS } from '@/features/playback/lastTrackConfig';
 
 export function useLastTrackSaves(saveUserId: string | null): void {

@@ -1,6 +1,6 @@
 import { Animated, StyleSheet } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import type { FloatingIconMotion } from '@/features/user/features/auth/features/welcome/welcomeTypes';
 import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
 

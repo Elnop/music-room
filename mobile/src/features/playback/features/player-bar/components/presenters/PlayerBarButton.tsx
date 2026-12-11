@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { PixelIconSource } from '@/shared/theme/types/pixelIconTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { PlayerBarButtonIcon } from '@/features/playback/features/player-bar/components/presenters/PlayerBarButtonIcon';
 
 type PlayerBarButtonProps = {

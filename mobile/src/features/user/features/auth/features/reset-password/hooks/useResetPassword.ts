@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useCodeInput } from '@/features/user/features/auth/shared/code-input/hooks/useCodeInput';
+import { useCodeInput } from '@/features/user/features/auth/shared/features/code-input/hooks/useCodeInput';
 import { useNewPassword } from '@/features/user/features/auth/features/reset-password/hooks/useNewPassword';
 import { useResetSubmission } from '@/features/user/features/auth/features/reset-password/hooks/useResetSubmission';
 import type {

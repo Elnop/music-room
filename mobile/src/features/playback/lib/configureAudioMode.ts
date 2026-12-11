@@ -1,5 +1,5 @@
 import { setAudioModeAsync } from 'expo-audio';
-import { logger } from '@/shared/logging/logger';
+import { logger } from '@/shared/features/logging/logger';
 
 export function configureAudioMode(): void {
 	setAudioModeAsync({

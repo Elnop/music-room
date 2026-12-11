@@ -9,7 +9,7 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -18,9 +18,9 @@ jest.mock('@/features/shell/components/orchestrators/BackendUrlFieldContainer', 
 	BackendUrlFieldContainer: () => null,
 }));
 
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
-jest.mock('@/shared/backend/hooks/useSession', () => ({
+jest.mock('@/shared/features/backend/hooks/useSession', () => ({
 	useSession: (selector: (s: { isAuthenticated: boolean }) => unknown) =>
 		selector({ isAuthenticated: true }),
 }));
@@ -29,7 +29,7 @@ jest.mock('@/features/subscription/subscriptionApi', () => ({
 	subscriptionApi: { getSubscription: jest.fn(), changePlan: jest.fn() },
 }));
 
-jest.mock('@/shared/theme/lib/toast', () => ({ showError: jest.fn() }));
+jest.mock('@/shared/features/theme/lib/toast', () => ({ showError: jest.fn() }));
 
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
@@ -97,7 +97,7 @@ describe('SettingsContainer', () => {
 
 		await waitFor(() =>
 			expect(
-				jest.requireMock<{ showError: jest.Mock }>('@/shared/theme/lib/toast').showError,
+				jest.requireMock<{ showError: jest.Mock }>('@/shared/features/theme/lib/toast').showError,
 			).toHaveBeenCalledWith("Impossible de changer d'offre"),
 		);
 		expect(screen.getByText('Offre actuelle : Gratuite')).toBeTruthy();

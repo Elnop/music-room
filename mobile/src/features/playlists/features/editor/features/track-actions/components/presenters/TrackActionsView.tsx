@@ -1,5 +1,5 @@
-import { ActionSheet } from '@/features/playlists/features/editor/shared/action-sheet/components/ActionSheet';
-import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
+import { ActionSheet } from '@/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheet';
+import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 import type { TrackActions } from '@/features/playlists/features/editor/features/track-actions/trackActionsTypes';
 import { trackActionsHeading } from '@/features/playlists/features/editor/features/track-actions/lib/trackActionsHeading';
 import { TrackActionsBody } from '@/features/playlists/features/editor/features/track-actions/components/presenters/TrackActionsBody';

@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { Button } from '@/shared/theme/components/Button';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { PasswordScreenFrame } from '@/features/user/features/auth/shared/password-screen/components/PasswordScreenFrame';
-import { ErrorBox } from '@/features/user/features/auth/shared/error-box/ErrorBox';
+import { Button } from '@/shared/features/theme/components/Button';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { PasswordScreenFrame } from '@/features/user/features/auth/shared/features/password-screen/components/PasswordScreenFrame';
+import { ErrorBox } from '@/features/user/features/auth/shared/features/error-box/ErrorBox';
 import { ResetEmailInput } from '@/features/user/features/auth/features/forgot-password/components/presenters/ResetEmailInput';
 import { RememberedPasswordLink } from '@/features/user/features/auth/features/forgot-password/components/presenters/RememberedPasswordLink';
 import type { ForgotPassword } from '@/features/user/features/auth/features/forgot-password/forgotPasswordTypes';

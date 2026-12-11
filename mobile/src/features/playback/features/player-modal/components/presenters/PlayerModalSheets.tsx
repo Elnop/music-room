@@ -1,4 +1,4 @@
-import type { PlayerSheets } from '@/features/playback/shared/full-screen-sheet/playerSheetsTypes';
+import type { PlayerSheets } from '@/features/playback/shared/features/full-screen-sheet/playerSheetsTypes';
 import type { PlayerSheetsState } from '@/features/playback/features/player-modal/playerModalTypes';
 
 type PlayerModalSheetsProps = {

@@ -3,7 +3,7 @@ import { useControllableDevices } from '@/features/playback/features/control-del
 import { useListeningStatuses } from '@/features/playback/features/control-delegation/hooks/useListeningStatuses';
 import { useRemoteActions } from '@/features/playback/features/control-delegation/hooks/useRemoteActions';
 import { friendDevices } from '@/features/playback/features/control-delegation/lib/friendDevices';
-import type { FriendListeningResult } from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+import type { FriendListeningResult } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 
 export function useFriendListening(targetUserId: string | null): FriendListeningResult {
 	const control = useControllableDevices(targetUserId);

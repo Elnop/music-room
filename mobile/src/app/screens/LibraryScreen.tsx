@@ -2,7 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LibraryContainer } from '@/features/playlists/features/browse/features/library/components/LibraryContainer';
 import { PlanContainer } from '@/features/subscription/PlanContainer';
 import { PlaylistCardMenuContainer } from '@/features/playlists/features/editor/features/card-menu/PlaylistCardMenuContainer';
-import type { PlaylistStackParamList } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { PlaylistStackParamList } from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 type LibraryScreenProps = NativeStackScreenProps<PlaylistStackParamList, 'Playlists'>;
 

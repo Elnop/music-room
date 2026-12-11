@@ -1,22 +1,24 @@
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
-import { openExternalUrl } from '@/shared/external-links/openExternalUrl';
+import { openExternalUrl } from '@/shared/features/external-links/openExternalUrl';
 import { WelcomeContainer } from '@/features/user/features/auth/features/welcome/components/WelcomeContainer';
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getBuildLabel: () => 'Zumik 1.0.0 (build 42 · a1b2c3d)',
 }));
 
-jest.mock('@/shared/external-links/openExternalUrl', () => ({ openExternalUrl: jest.fn() }));
+jest.mock('@/shared/features/external-links/openExternalUrl', () => ({
+	openExternalUrl: jest.fn(),
+}));
 
 let mockLandingShown = false;
-jest.mock('@/shared/platform/platformConfig', () => ({
+jest.mock('@/shared/features/platform/platformConfig', () => ({
 	get LANDING_SHOWN() {
 		return mockLandingShown;
 	},

@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
-import { useManualRefresh } from '@/features/playlists/features/browse/shared/manual-refresh/useManualRefresh';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
+import { useManualRefresh } from '@/features/playlists/features/browse/shared/features/manual-refresh/useManualRefresh';
 import { useHomeQueries } from '@/features/playlists/features/browse/features/home/hooks/useHomeQueries';
 import type { HomeScreen } from '@/features/playlists/features/browse/features/home/homeTypes';
 import type {
 	FriendPlaylists,
 	PlaylistStackParamList,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 type Navigation = NativeStackNavigationProp<PlaylistStackParamList, 'Home'>;
 

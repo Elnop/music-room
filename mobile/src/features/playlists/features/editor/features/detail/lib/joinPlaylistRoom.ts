@@ -1,8 +1,8 @@
 import type { RefObject } from 'react';
 import type { QueryClient } from '@tanstack/react-query';
 import type { Socket } from 'socket.io-client';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import type { PlaylistDeletedEvent } from '@/features/playlists/shared/playlist/playlistTypes';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import type { PlaylistDeletedEvent } from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 type PlaylistRoomJoin = {
 	playlistId: string;

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { ArtistLine } from '@/shared/theme/components/ArtistLine';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { ArtistLine } from '@/shared/features/theme/components/ArtistLine';
 import type { NowPlayingTrack } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 import { NowPlayingTitle } from '@/features/user/features/friends/features/user-profile/components/presenters/NowPlayingTitle';
 

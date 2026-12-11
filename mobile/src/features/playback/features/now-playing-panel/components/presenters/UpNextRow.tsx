@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { Artwork } from '@/shared/theme/components/Artwork';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { QueueItem } from '@/shared/playback/types/playbackTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Artwork } from '@/shared/features/theme/components/Artwork';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { UP_NEXT_ARTWORK_SIZE } from '@/features/playback/features/now-playing-panel/nowPlayingPanelConfig';
 
 type UpNextRowProps = {

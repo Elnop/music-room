@@ -2,7 +2,7 @@ import {
 	buildIBeaconPayload,
 	eventBeaconFrame,
 	zumikBeaconMinor,
-} from '@/features/events/shared/beacon/ibeacon';
+} from '@/features/events/shared/features/beacon/ibeacon';
 import { parseIBeacon } from '@/features/events/features/nearby/lib/parseIBeacon';
 
 describe('parseIBeacon', () => {

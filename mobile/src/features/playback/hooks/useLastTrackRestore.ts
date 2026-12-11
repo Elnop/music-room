@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { lastTrackStorage } from '@/shared/playback/lastTrackStorage';
-import { logger } from '@/shared/logging/logger';
+import { lastTrackStorage } from '@/shared/features/playback/lastTrackStorage';
+import { logger } from '@/shared/features/logging/logger';
 import { restoreLastTrack } from '@/features/playback/lib/restoreLastTrack';
 
 export function useLastTrackRestore(userId: string | null): string | null {

@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native';
 import type { ProfileActions } from '@/features/user/features/profile/features/profile-screen/profileScreenTypes';
-import { Button } from '@/shared/theme/components/Button';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Button } from '@/shared/features/theme/components/Button';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import CogSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/cog-solid.svg';
 import PencilSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/pencil-solid.svg';
 

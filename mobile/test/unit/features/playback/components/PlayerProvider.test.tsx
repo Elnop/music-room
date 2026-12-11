@@ -1,23 +1,26 @@
 import { act, render } from '@testing-library/react-native';
 import { PlayerProvider } from '@/features/playback/components/PlayerProvider';
-import { readPositionMs } from '@/features/playback/shared/player/lib/positionReader';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
+import { readPositionMs } from '@/features/playback/shared/features/player/lib/positionReader';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { createStore } from 'zustand';
 import { streamPrefetch } from '@/features/playback/lib/streamPrefetch';
-import { apiRequest } from '@/shared/backend/lib/apiRequest';
-import { trackToSoundCloud } from '@/features/playback/shared/player/lib/trackToSoundCloud';
-import type { SoundCloudTrack, StreamUrlResponse } from '@/shared/tracks/types/soundcloudTypes';
-import type { QueueItem } from '@/shared/playback/types/queueTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
+import { trackToSoundCloud } from '@/features/playback/shared/features/player/lib/trackToSoundCloud';
+import type {
+	SoundCloudTrack,
+	StreamUrlResponse,
+} from '@/shared/features/tracks/types/soundcloudTypes';
+import type { QueueItem } from '@/shared/features/playback/types/queueTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 import { noop } from '@test-support/noop';
 import { flushAct } from '@test-support/flushAct';
 import { inMinutes } from '@test-support/inMinutes';
 import { SeekProbe } from '@test-support/SeekProbe';
-import { ApiError } from '@/shared/backend/lib/ApiError';
+import { ApiError } from '@/shared/features/backend/lib/ApiError';
 
 type MockPlayer = {
 	id: number;
@@ -90,13 +93,13 @@ jest.mock('expo-audio', () => ({
 	setAudioModeAsync: jest.fn(() => Promise.resolve()),
 }));
 
-jest.mock('@/shared/backend/lib/apiRequest', () => ({ apiRequest: jest.fn() }));
+jest.mock('@/shared/features/backend/lib/apiRequest', () => ({ apiRequest: jest.fn() }));
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 }));
 

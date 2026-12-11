@@ -1,10 +1,10 @@
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showSuccess } from '@/shared/theme/lib/toast';
-import { CODE_LENGTH } from '@/features/user/features/auth/shared/code-input/codeInputConfig';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showSuccess } from '@/shared/features/theme/lib/toast';
+import { CODE_LENGTH } from '@/features/user/features/auth/shared/features/code-input/codeInputConfig';
 import {
 	useForgotPasswordMutation,
 	useResetPasswordMutation,
-} from '@/features/user/features/auth/shared/password-reset/usePasswordResetMutations';
+} from '@/features/user/features/auth/shared/features/password-reset/usePasswordResetMutations';
 import { useResendResetCode } from '@/features/user/features/auth/features/reset-password/hooks/useResendResetCode';
 import type {
 	ResetPasswordNavigation,

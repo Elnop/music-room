@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { PANEL_CLOSE_ID, PANEL_ID } from '@/features/playback/shared/player/configs/playerConfig';
+import {
+	PANEL_CLOSE_ID,
+	PANEL_ID,
+} from '@/features/playback/shared/features/player/configs/playerConfig';
 
 type BrowserKeyEvent = {
 	key: string;

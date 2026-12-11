@@ -1,13 +1,13 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { Text } from '@/shared/theme/components/Text';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { useSeparatorColor } from '@/shared/theme/hooks/useSeparatorColor';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { sheetHeaderStyles } from '@/features/playback/shared/sheet-header/sheetHeaderStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { useSeparatorColor } from '@/shared/features/theme/hooks/useSeparatorColor';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { sheetHeaderStyles } from '@/features/playback/shared/features/sheet-header/sheetHeaderStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import ChevronDownSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/chevron-down-solid.svg';
 import TimesSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/times-solid.svg';
 

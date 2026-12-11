@@ -2,7 +2,7 @@ import { matchShortcut } from '@/features/shell/lib/matchShortcut';
 import type {
 	KeyboardShortcut,
 	ShortcutKeyEvent,
-} from '@/shared/keyboard-shortcuts/keyboardShortcutTypes';
+} from '@/shared/features/keyboard-shortcuts/keyboardShortcutTypes';
 
 function shortcut(key: string, shift?: boolean): KeyboardShortcut {
 	return {

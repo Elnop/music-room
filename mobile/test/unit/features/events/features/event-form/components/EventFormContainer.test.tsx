@@ -4,28 +4,28 @@ import * as Location from 'expo-location';
 import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { EventFormContainer } from '@/features/events/features/event-form/components/EventFormContainer';
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { showError } from '@/shared/theme/lib/toast';
-import { logger } from '@/shared/logging/logger';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { logger } from '@/shared/features/logging/logger';
 import type { EventStackParamList } from '@/features/events/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { ok } from '@test-support/fetchResponses';
 import { signIn } from '@test-support/signIn';
 import { musicEvent } from '@test-support/musicEvent';
-import { formatEventDate } from '@/features/events/shared/event-dates/eventDates';
+import { formatEventDate } from '@/features/events/shared/features/event-dates/eventDates';
 import { noop } from '@test-support/noop';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showSuccess: jest.fn(),
 	showError: jest.fn(),
 	showInfo: jest.fn(),

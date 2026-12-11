@@ -1,5 +1,5 @@
 import { NEARBY_RADIUS_M } from '@/features/events/features/nearby/configs/nearbyConfig';
-import { isOngoing } from '@/features/events/shared/event-dates/eventDates';
+import { isOngoing } from '@/features/events/shared/features/event-dates/eventDates';
 import { distanceMeters } from '@/features/events/features/nearby/lib/geo';
 import type { Coordinates, MusicEvent } from '@/features/events/eventTypes';
 

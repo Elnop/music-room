@@ -1,4 +1,4 @@
-import { socketCacheRule } from '@/shared/backend/lib/socketCache';
+import { socketCacheRule } from '@/shared/features/backend/lib/socketCache';
 import type {
 	Playlist,
 	PlaylistDeletedEvent,
@@ -6,8 +6,8 @@ import type {
 	PlaylistUpdatedEvent,
 	PlaylistWithTracks,
 	TracksAvailabilityEvent,
-} from '@/features/playlists/shared/playlist/playlistTypes';
-import { applyPlaylistEvent } from '@/features/playlists/shared/playlist/lib/playlistSync';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
+import { applyPlaylistEvent } from '@/features/playlists/shared/features/playlist/lib/playlistSync';
 import { playlistEventKeys } from '@/features/playlists/features/editor/features/detail/lib/playlistEventKeys';
 
 function detailsPatch(details: PlaylistDetailsEvent) {

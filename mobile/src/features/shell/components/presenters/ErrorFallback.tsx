@@ -1,8 +1,8 @@
 import { View, StyleSheet } from 'react-native';
-import { Pressable } from '@/shared/theme/components/Pressable';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { originalTheme } from '@/features/shell/configs/originalThemeConfig';
-import { Text } from '@/shared/theme/components/Text';
-import { FONT_FAMILIES } from '@/shared/theme/configs/fontsConfig';
+import { Text } from '@/shared/features/theme/components/Text';
+import { FONT_FAMILIES } from '@/shared/features/theme/configs/fontsConfig';
 import { ErrorStack } from '@/features/shell/components/presenters/ErrorStack';
 
 type ErrorFallbackProps = {

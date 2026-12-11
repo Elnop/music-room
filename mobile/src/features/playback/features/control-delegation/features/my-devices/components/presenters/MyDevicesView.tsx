@@ -1,6 +1,6 @@
 import { RefreshControl } from 'react-native';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import type { UserDeviceWithLicenses } from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import type { UserDeviceWithLicenses } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 import { MyDevicesList } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesList';
 import { MyDevicesLoadingView } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesLoadingView';
 import { MyDevicesErrorView } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/MyDevicesErrorView';

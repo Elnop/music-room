@@ -1,13 +1,13 @@
 import type { QueryClient } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { logger } from '@/shared/logging/logger';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import { logger } from '@/shared/features/logging/logger';
 import * as membersApi from '@/features/playlists/features/editor/features/sharing/lib/membersApi';
-import * as peopleApi from '@/features/playlists/shared/playlist/lib/peopleApi';
-import { refreshPlaylist } from '@/features/playlists/shared/playlist/lib/playlistCache';
+import * as peopleApi from '@/features/playlists/shared/features/playlist/lib/peopleApi';
+import { refreshPlaylist } from '@/features/playlists/shared/features/playlist/lib/playlistCache';
 import type {
 	PlaylistMember,
 	UserSummary,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export function toMember(user: UserSummary, canEdit: boolean): PlaylistMember {
 	return {

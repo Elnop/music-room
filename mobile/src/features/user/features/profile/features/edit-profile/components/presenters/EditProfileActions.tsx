@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import type { EditProfileFormState } from '@/features/user/features/profile/features/edit-profile/editProfileTypes';
-import { Button } from '@/shared/theme/components/Button';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Button } from '@/shared/features/theme/components/Button';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type EditProfileActionsProps = {
 	form: EditProfileFormState;

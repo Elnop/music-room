@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { TrackActionsButton } from '@/shared/theme/components/TrackActionsButton';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { TrackActionsButton } from '@/shared/features/theme/components/TrackActionsButton';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { createTrackTableColumns } from '@/features/playlists/features/editor/features/detail/lib/createTrackTableColumns';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { TrackRowActions } from '@/features/playlists/features/editor/features/detail/types/trackRowTypes';
 import BarsSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/bars-solid.svg';
 

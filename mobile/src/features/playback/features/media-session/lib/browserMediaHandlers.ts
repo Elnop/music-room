@@ -3,7 +3,7 @@ import type {
 	LatestRef,
 	MediaHandlers,
 } from '@/features/playback/features/media-session/mediaSessionTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 
 function seekHandler(latest: LatestRef): ActionHandler {
 	return ({ seekTime }) => {

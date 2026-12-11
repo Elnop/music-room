@@ -1,10 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ConnectionBanner } from '@/features/shell/components/presenters/ConnectionBanner';
-import { FIXED_COLORS } from '@/shared/theme/configs/tokensThemeConfig';
+import { FIXED_COLORS } from '@/shared/features/theme/configs/tokensThemeConfig';
 
 const retry = jest.fn();
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });

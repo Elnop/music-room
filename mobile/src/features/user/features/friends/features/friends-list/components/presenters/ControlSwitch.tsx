@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { LoadingSpinner } from '@/shared/theme/components/LoadingSpinner';
-import { ThemedSwitch } from '@/shared/theme/components/ThemedSwitch';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
+import { ThemedSwitch } from '@/shared/features/theme/components/ThemedSwitch';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { FriendControl } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 
 type ControlSwitchProps = {

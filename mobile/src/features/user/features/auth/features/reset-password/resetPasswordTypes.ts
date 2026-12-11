@@ -1,7 +1,7 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
-import type { CodeInputState } from '@/features/user/features/auth/shared/code-input/codeInputTypes';
-import type { FieldBinding } from '@/features/user/features/auth/shared/field-binding/fieldBindingTypes';
+import type { CodeInputState } from '@/features/user/features/auth/shared/features/code-input/codeInputTypes';
+import type { FieldBinding } from '@/features/user/features/auth/shared/features/field-binding/fieldBindingTypes';
 
 export type ResetPasswordNavigation = NativeStackNavigationProp<
 	AuthStackParamList,

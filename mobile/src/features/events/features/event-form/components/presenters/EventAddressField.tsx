@@ -1,6 +1,6 @@
-import { Button } from '@/shared/theme/components/Button';
-import { CappedInput } from '@/shared/theme/components/CappedInput';
-import type { CappedField } from '@/shared/theme/types/cappedFieldTypes';
+import { Button } from '@/shared/features/theme/components/Button';
+import { CappedInput } from '@/shared/features/theme/components/CappedInput';
+import type { CappedField } from '@/shared/features/theme/types/cappedFieldTypes';
 import type { EventPlace } from '@/features/events/features/event-form/types/eventFormTypes';
 
 type EventAddressFieldProps = {

@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import { ProfileIdentity } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileIdentity';
 import { ProfileStatsRow } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileStatsRow';
-import { Avatar } from '@/shared/theme/components/Avatar';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 import type { UserStats } from '@/features/user/features/profile/profileTypes';
 
 type ProfileHeaderProps = {

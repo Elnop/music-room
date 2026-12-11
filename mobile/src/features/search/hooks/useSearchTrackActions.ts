@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react';
-import { toTrackInput } from '@/shared/tracks/lib/toTrackInput';
-import type { PlaybackActions } from '@/shared/playback/types/playbackActionsTypes';
-import type { AddQueueItemBody } from '@/shared/playback/types/playbackTypes';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import { menuAnchorActions } from '@/shared/theme/menuAnchorStore';
-import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
+import { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
+import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import { menuAnchorActions } from '@/shared/features/theme/menuAnchorStore';
+import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 import { useSearchPlayback } from '@/features/search/hooks/useSearchPlayback';
 import type { SearchTrackActions } from '@/features/search/searchTypes';
 

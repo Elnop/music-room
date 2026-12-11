@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { createTrackTableColumns } from '@/features/playlists/features/editor/features/detail/lib/createTrackTableColumns';
 import { TrackPositionMark } from '@/features/playlists/features/editor/features/detail/components/presenters/TrackPositionMark';
 import type { TrackRowState } from '@/features/playlists/features/editor/features/detail/types/trackRowTypes';

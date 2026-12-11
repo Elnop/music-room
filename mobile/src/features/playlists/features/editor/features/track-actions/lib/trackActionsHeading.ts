@@ -1,4 +1,4 @@
-import type { ActionSheetHeading } from '@/features/playlists/features/editor/shared/action-sheet/actionSheetTypes';
+import type { ActionSheetHeading } from '@/features/playlists/features/editor/shared/features/action-sheet/actionSheetTypes';
 import type { TrackActions } from '@/features/playlists/features/editor/features/track-actions/trackActionsTypes';
 
 const TITLES = { playlists: 'Ajouter à une playlist', newPlaylist: 'Nouvelle playlist' } as const;

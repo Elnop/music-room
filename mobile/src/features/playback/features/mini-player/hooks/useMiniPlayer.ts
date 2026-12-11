@@ -1,4 +1,4 @@
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
 import { useMiniPlayerControls } from '@/features/playback/features/mini-player/hooks/useMiniPlayerControls';
 import { useMiniPlayerSwipe } from '@/features/playback/features/mini-player/hooks/useMiniPlayerSwipe';
 import { miniPlayerSummary } from '@/features/playback/features/mini-player/lib/miniPlayerSummary';

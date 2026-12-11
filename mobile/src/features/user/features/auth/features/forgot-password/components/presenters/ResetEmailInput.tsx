@@ -1,4 +1,4 @@
-import { Input } from '@/shared/theme/components/Input';
+import { Input } from '@/shared/features/theme/components/Input';
 import type { ForgotPassword } from '@/features/user/features/auth/features/forgot-password/forgotPasswordTypes';
 
 type ResetEmailInputProps = {

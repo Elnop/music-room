@@ -1,8 +1,8 @@
 import { View, StyleSheet, Modal, KeyboardAvoidingView, Platform } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { DIALOG_MAX_WIDTH } from '@/shared/theme/configs/layoutConfig';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { DIALOG_MAX_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
 import { RenameDeviceForm } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/RenameDeviceForm';
 import type { RenameForm } from '@/features/playback/features/control-delegation/features/my-devices/myDevicesTypes';
 

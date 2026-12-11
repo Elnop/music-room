@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { ActionSheetRow } from '@/features/playlists/features/editor/shared/action-sheet/components/ActionSheetRow';
+import { ActionSheetRow } from '@/features/playlists/features/editor/shared/features/action-sheet/components/ActionSheetRow';
 import type { TrackActions } from '@/features/playlists/features/editor/features/track-actions/trackActionsTypes';
 import { PlaylistPickerList } from '@/features/playlists/features/editor/features/track-actions/components/presenters/PlaylistPickerList';
 import PlusSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/plus-solid.svg';

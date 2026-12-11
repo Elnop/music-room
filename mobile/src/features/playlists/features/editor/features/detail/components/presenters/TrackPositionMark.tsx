@@ -1,8 +1,8 @@
 import { ActivityIndicator, StyleSheet } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { TrackRowState } from '@/features/playlists/features/editor/features/detail/types/trackRowTypes';
 import PlaySolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/play-solid.svg';
 import SoundOnSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/sound-on-solid.svg';

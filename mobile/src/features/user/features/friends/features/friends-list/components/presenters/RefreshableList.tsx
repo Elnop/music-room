@@ -1,9 +1,9 @@
 import { FlatList, StyleSheet } from 'react-native';
 import type { FlatListProps, ViewStyle } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { ThemedRefreshControl } from '@/shared/refresh-control/ThemedRefreshControl';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { ThemedRefreshControl } from '@/shared/features/refresh-control/ThemedRefreshControl';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import type { ListRefresh } from '@/features/user/features/friends/features/friends-list/friendsListTypes';
 
 type RefreshableListProps<T> = Omit<

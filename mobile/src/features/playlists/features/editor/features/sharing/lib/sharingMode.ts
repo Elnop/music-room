@@ -2,7 +2,7 @@ import type { SharingMode } from '@/features/playlists/features/editor/features/
 import type {
 	PlaylistMember,
 	PlaylistWithTracks,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export function sharingModeOf(playlist: PlaylistWithTracks | undefined): SharingMode {
 	return {

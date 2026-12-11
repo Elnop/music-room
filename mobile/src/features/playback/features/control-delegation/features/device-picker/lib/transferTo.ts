@@ -1,18 +1,18 @@
-import { queueApi } from '@/features/playback/shared/player/lib/queueApi';
-import { deviceService } from '@/shared/backend/deviceService';
-import { getSession } from '@/shared/backend/lib/authSession';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import { showError } from '@/shared/theme/lib/toast';
-import { hapticSuccess } from '@/shared/theme/lib/haptics';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { logger } from '@/shared/logging/logger';
+import { queueApi } from '@/features/playback/shared/features/player/lib/queueApi';
+import { deviceService } from '@/shared/features/backend/deviceService';
+import { getSession } from '@/shared/features/backend/lib/authSession';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { hapticSuccess } from '@/shared/features/theme/lib/haptics';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { logger } from '@/shared/features/logging/logger';
 import { currentPlayback } from '@/features/playback/features/control-delegation/features/device-picker/lib/currentPlayback';
 import {
 	isCurrentTarget,
 	switchTarget,
 } from '@/features/playback/features/control-delegation/features/device-picker/lib/transferTarget';
-import type { DevicePickerOwner } from '@/features/playback/features/control-delegation/shared/delegation/types/deviceTypes';
+import type { DevicePickerOwner } from '@/features/playback/features/control-delegation/shared/features/delegation/types/deviceTypes';
 import type {
 	TransferDestination,
 	TransferPlayback,

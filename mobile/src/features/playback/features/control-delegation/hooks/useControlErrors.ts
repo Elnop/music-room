@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import { controlEventHandlers } from '@/features/playback/features/control-delegation/lib/controlEventHandlers';
-import type { ControlError } from '@/shared/control-error/controlErrorTypes';
+import type { ControlError } from '@/shared/features/control-error/controlErrorTypes';
 
 export function useControlErrors(targetUserId: string | null, reload: () => void) {
 	const socket = useSocketState((state) => state.socket);

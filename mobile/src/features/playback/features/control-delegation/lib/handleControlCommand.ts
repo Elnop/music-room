@@ -1,12 +1,12 @@
-import { getSession } from '@/shared/backend/lib/authSession';
+import { getSession } from '@/shared/features/backend/lib/authSession';
 import {
 	queueTrackToSoundCloud,
 	trackToSoundCloud,
-} from '@/features/playback/shared/player/lib/trackToSoundCloud';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import type { DeviceCommand } from '@/shared/playback/types/queueTypes';
+} from '@/features/playback/shared/features/player/lib/trackToSoundCloud';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import type { DeviceCommand } from '@/shared/features/playback/types/queueTypes';
 import type { ControlCommand } from '@/features/playback/features/control-delegation/controlDelegationTypes';
 
 type PlayItemCommand = Extract<DeviceCommand, { action: 'play-item' }>;

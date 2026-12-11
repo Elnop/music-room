@@ -1,8 +1,8 @@
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { STALE } from '@/shared/query-cache/staleQueryConfig';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import { STALE } from '@/shared/features/query-cache/staleQueryConfig';
 import { searchApi } from '@/features/search/searchApi';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 
 export function useSoundCloudSearch(query: string) {
 	const trimmed = query.trim();

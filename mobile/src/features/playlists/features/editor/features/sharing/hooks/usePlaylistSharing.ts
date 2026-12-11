@@ -1,6 +1,6 @@
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
-import { useCachedPlaylist } from '@/features/playlists/shared/playlist/usePlaylistQueries';
-import { useRefetchOnFocus } from '@/features/playlists/shared/refetch-on-focus/useRefetchOnFocus';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
+import { useCachedPlaylist } from '@/features/playlists/shared/features/playlist/usePlaylistQueries';
+import { useRefetchOnFocus } from '@/features/playlists/shared/features/refetch-on-focus/useRefetchOnFocus';
 import {
 	memberIdsOf,
 	sharingModeOf,

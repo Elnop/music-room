@@ -1,7 +1,7 @@
-import { watchPlayerState } from '@/features/playback/shared/player/lib/watchPlayerState';
+import { watchPlayerState } from '@/features/playback/shared/features/player/lib/watchPlayerState';
 import { persistLastTrack } from '@/features/playback/lib/persistLastTrack';
 import { LAST_TRACK_PLAY_SAVE_DELAY_MS } from '@/features/playback/lastTrackConfig';
-import type { PlayerState } from '@/features/playback/shared/player/types/playerStateTypes';
+import type { PlayerState } from '@/features/playback/shared/features/player/types/playerStateTypes';
 
 function saved(state: PlayerState) {
 	return [

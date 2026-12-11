@@ -1,13 +1,13 @@
 import { act, renderHook } from '@testing-library/react-native';
 import type { AlertButton } from 'react-native';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
 import { autoplayStore } from '@/features/playback/autoplayStore';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import { showAlert } from '@/shared/alerts/showAlert';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import { showAlert } from '@/shared/features/alerts/showAlert';
 import { useAutoplayPrompt } from '@/features/playback/hooks/useAutoplayPrompt';
 
-jest.mock('@/shared/alerts/showAlert', () => ({ showAlert: jest.fn() }));
+jest.mock('@/shared/features/alerts/showAlert', () => ({ showAlert: jest.fn() }));
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );

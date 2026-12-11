@@ -1,15 +1,15 @@
 import { Share } from 'react-native';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { PlaylistHeader } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistHeader';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showSuccess: jest.fn(),
 	showError: jest.fn(),
 	showInfo: jest.fn(),

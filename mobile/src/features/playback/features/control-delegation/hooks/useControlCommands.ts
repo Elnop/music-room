@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import { handleControlCommand } from '@/features/playback/features/control-delegation/lib/handleControlCommand';
 
 export function useControlCommands() {

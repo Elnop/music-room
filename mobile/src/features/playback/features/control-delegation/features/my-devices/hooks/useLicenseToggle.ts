@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import { showError } from '@/shared/theme/lib/toast';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
+import { showError } from '@/shared/features/theme/lib/toast';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import {
 	pairKey,
 	setPair,
@@ -10,7 +10,7 @@ import type { PairUpdate } from '@/features/playback/features/control-delegation
 import type {
 	FriendUserSummary,
 	UserDeviceWithLicenses,
-} from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+} from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 
 export function useLicenseToggle(updateLicensed: (update: PairUpdate) => void) {
 	const [pending, setPending] = useState<Set<string>>(new Set());

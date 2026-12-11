@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import { SkeletonBlock } from '@/shared/theme/components/Skeleton';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { SkeletonBlock } from '@/shared/features/theme/components/Skeleton';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { FriendCardSkeleton } from '@/features/playlists/features/browse/features/home/components/presenters/FriendCardSkeleton';
-import { createGridStyles } from '@/features/playlists/features/browse/shared/playlist-grid/lib/listStyles';
+import { createGridStyles } from '@/features/playlists/features/browse/shared/features/playlist-grid/lib/listStyles';
 
 export function HomeSkeletonHeader() {
 	const { styles: grid } = useThemedStyles(createGridStyles);

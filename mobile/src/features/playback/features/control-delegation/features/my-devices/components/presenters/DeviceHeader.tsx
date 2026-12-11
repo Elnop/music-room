@@ -2,11 +2,11 @@ import { View, StyleSheet } from 'react-native';
 import LaptopSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/laptop-solid.svg';
 import PhoneRingingLowSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/phone-ringing-low-solid.svg';
 import PencilSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/pencil-solid.svg';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { UserDeviceWithLicenses } from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { UserDeviceWithLicenses } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 import { DeviceHeaderText } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceHeaderText';
 
 type DeviceHeaderProps = {

@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 import { VisibilityOptions } from '@/features/user/features/profile/features/privacy-settings/components/presenters/VisibilityOptions';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { VisibilityLevel } from '@/shared/users/userTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { VisibilityLevel } from '@/shared/features/users/userTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type VisibilityToggleProps = {
 	label: string;

@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { SearchBar } from '@/shared/theme/components/SearchBar';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
+import { SearchBar } from '@/shared/features/theme/components/SearchBar';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import type {
 	FriendsTabs,
 	UserSearch,

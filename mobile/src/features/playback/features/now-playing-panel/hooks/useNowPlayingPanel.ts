@@ -1,6 +1,6 @@
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
-import { useNowPlaying } from '@/features/playback/shared/player/hooks/useNowPlaying';
-import { THIS_DEVICE_LABEL } from '@/shared/platform/platformConfig';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
+import { useNowPlaying } from '@/features/playback/shared/features/player/hooks/useNowPlaying';
+import { THIS_DEVICE_LABEL } from '@/shared/features/platform/platformConfig';
 import { usePanelArtwork } from '@/features/playback/features/now-playing-panel/hooks/usePanelArtwork';
 import { usePanelNavigation } from '@/features/playback/features/now-playing-panel/hooks/usePanelNavigation';
 import { usePanelTrackActions } from '@/features/playback/features/now-playing-panel/hooks/usePanelTrackActions';

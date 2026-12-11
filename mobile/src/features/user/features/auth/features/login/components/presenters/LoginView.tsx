@@ -1,8 +1,8 @@
-import { Button } from '@/shared/theme/components/Button';
-import { AuthFormFrame } from '@/features/user/features/auth/shared/auth-form/components/AuthFormFrame';
-import { BoundFields } from '@/features/user/features/auth/shared/field-binding/BoundFields';
-import { SocialSignInButtons } from '@/features/user/features/auth/shared/sign-in/components/SocialSignInButtons';
-import type { SocialSignIn } from '@/features/user/features/auth/shared/sign-in/types/socialSignInTypes';
+import { Button } from '@/shared/features/theme/components/Button';
+import { AuthFormFrame } from '@/features/user/features/auth/shared/features/auth-form/components/AuthFormFrame';
+import { BoundFields } from '@/features/user/features/auth/shared/features/field-binding/BoundFields';
+import { SocialSignInButtons } from '@/features/user/features/auth/shared/features/sign-in/components/SocialSignInButtons';
+import type { SocialSignIn } from '@/features/user/features/auth/shared/features/sign-in/types/socialSignInTypes';
 import { ForgotPasswordLink } from '@/features/user/features/auth/features/login/components/presenters/ForgotPasswordLink';
 import {
 	LOGIN_FIELDS,

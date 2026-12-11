@@ -1,4 +1,4 @@
-import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
+import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 
 export type TrackItemState = {
 	disabled?: boolean;

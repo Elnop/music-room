@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import {
 	editModeDescription,
 	visibilityDescription,
 } from '@/features/playlists/features/editor/features/sharing/lib/settingTexts';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { SettingRow } from '@/features/playlists/features/editor/features/sharing/components/presenters/SettingRow';
 import { createSharingStyles } from '@/features/playlists/features/editor/features/sharing/components/presenters/createSharingStyles';
 import type {

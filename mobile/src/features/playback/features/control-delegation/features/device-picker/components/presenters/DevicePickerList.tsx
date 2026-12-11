@@ -1,8 +1,8 @@
 import { ScrollView } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { THIS_DEVICE_LABEL } from '@/shared/platform/platformConfig';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { THIS_DEVICE_LABEL } from '@/shared/features/platform/platformConfig';
 import { DeviceRow } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/DeviceRow';
 import { PickerFriendDevices } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/PickerFriendDevices';
 import { PickerSection } from '@/features/playback/features/control-delegation/features/device-picker/components/presenters/PickerSection';

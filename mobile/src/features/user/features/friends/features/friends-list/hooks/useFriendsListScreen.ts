@@ -1,4 +1,4 @@
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import { useDebouncedUserSearch } from '@/features/user/features/friends/features/friends-list/hooks/useDebouncedUserSearch';
 import { useFriendControl } from '@/features/user/features/friends/features/friends-list/hooks/useFriendControl';
 import { useFriendsListState } from '@/features/user/features/friends/features/friends-list/hooks/useFriendsListState';

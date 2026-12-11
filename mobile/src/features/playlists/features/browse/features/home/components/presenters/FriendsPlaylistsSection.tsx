@@ -1,4 +1,4 @@
-import { SectionHeader } from '@/shared/theme/components/SectionHeader';
+import { SectionHeader } from '@/shared/features/theme/components/SectionHeader';
 import type { HomeScreen } from '@/features/playlists/features/browse/features/home/homeTypes';
 import { FriendPlaylistCarousel } from '@/features/playlists/features/browse/features/home/components/presenters/FriendPlaylistCarousel';
 import { HomeSection } from '@/features/playlists/features/browse/features/home/components/presenters/HomeSection';

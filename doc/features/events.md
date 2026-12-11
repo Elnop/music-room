@@ -56,7 +56,7 @@ The organiser's phone is the beacon. On the page of an ongoing event, « Diffuse
 | Minor | the event's `beaconMinor` |
 | Measured power | `-59` dBm, the expected RSSI at one metre |
 
-The frame is built in `features/events/shared/beacon/ibeacon.ts`. The local Expo module `modules/beacon-advertiser/` (Kotlin, `BluetoothLeAdvertiser`, non-connectable, low latency, high power) only broadcasts the bytes it receives; see [decisions.md](../decisions.md) for why no advertising library was used.
+The frame is built in `features/events/shared/features/beacon/ibeacon.ts`. The local Expo module `modules/beacon-advertiser/` (Kotlin, `BluetoothLeAdvertiser`, non-connectable, low latency, high power) only broadcasts the bytes it receives; see [decisions.md](../decisions.md) for why no advertising library was used.
 
 The other phones scan with `react-native-ble-plx`, which only reports advertisements. The project decodes the manufacturer data, keeps frames with Zumik's UUID and major, and matches the minor with `beaconMinor`. The distance comes from the RSSI with the log-distance model, `d = 10^((measuredPower − rssi) / (10 × 2.5))`, on an RSSI smoothed per beacon (exponential average, 0.3); a beacon unheard for 8 s is dropped (`utils/beaconDistance.ts`).
 

@@ -1,13 +1,13 @@
 import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { ShareLinkButton } from '@/shared/theme/components/ShareLinkButton';
-import { Text } from '@/shared/theme/components/Text';
-import { TrackActionsButton } from '@/shared/theme/components/TrackActionsButton';
-import { useMeasuredPress } from '@/shared/theme/hooks/useMeasuredPress';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { ShareLinkButton } from '@/shared/features/theme/components/ShareLinkButton';
+import { Text } from '@/shared/features/theme/components/Text';
+import { TrackActionsButton } from '@/shared/features/theme/components/TrackActionsButton';
+import { useMeasuredPress } from '@/shared/features/theme/hooks/useMeasuredPress';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { PanelTrackActions as PanelTrackActionsData } from '@/features/playback/features/now-playing-panel/nowPlayingPanelTypes';
 import PlusSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/plus-solid.svg';
 

@@ -1,5 +1,5 @@
-import type { AuthFormSetup } from '@/features/user/features/auth/shared/auth-form/authFormTypes';
-import type { FieldSpec } from '@/features/user/features/auth/shared/field-binding/fieldBindingTypes';
+import type { AuthFormSetup } from '@/features/user/features/auth/shared/features/auth-form/authFormTypes';
+import type { FieldSpec } from '@/features/user/features/auth/shared/features/field-binding/fieldBindingTypes';
 
 export const REGISTER_FIELDS: readonly FieldSpec<'email' | 'username' | 'password'>[] = [
 	{

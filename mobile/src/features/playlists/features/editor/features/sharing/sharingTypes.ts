@@ -1,8 +1,8 @@
-import type { DebouncedText } from '@/features/playlists/features/editor/shared/debounced-text/debouncedTextTypes';
+import type { DebouncedText } from '@/features/playlists/features/editor/shared/features/debounced-text/debouncedTextTypes';
 import type {
 	PlaylistMember,
 	UserSummary,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export type SharingMode = {
 	isPrivate: boolean;

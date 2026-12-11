@@ -1,6 +1,6 @@
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
-import { openExternalUrl } from '@/shared/external-links/openExternalUrl';
-import { showError } from '@/shared/theme/lib/toast';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
+import { openExternalUrl } from '@/shared/features/external-links/openExternalUrl';
+import { showError } from '@/shared/features/theme/lib/toast';
 import { PrivacyPolicyView } from '@/features/legal/components/presenters/PrivacyPolicyView';
 
 export function PrivacyPolicyContainer() {

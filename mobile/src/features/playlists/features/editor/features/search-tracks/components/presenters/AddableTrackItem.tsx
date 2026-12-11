@@ -1,11 +1,11 @@
 import { StyleSheet } from 'react-native';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { Artwork } from '@/shared/theme/components/Artwork';
-import { TrackActionsButton } from '@/shared/theme/components/TrackActionsButton';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import type { MenuAnchor } from '@/shared/theme/types/menuTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { Artwork } from '@/shared/features/theme/components/Artwork';
+import { TrackActionsButton } from '@/shared/features/theme/components/TrackActionsButton';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 import { AddableTrackInfo } from '@/features/playlists/features/editor/features/search-tracks/components/presenters/AddableTrackInfo';
 import { AddTrackBadge } from '@/features/playlists/features/editor/features/search-tracks/components/presenters/AddTrackBadge';
 

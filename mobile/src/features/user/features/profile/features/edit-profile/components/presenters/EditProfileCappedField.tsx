@@ -6,9 +6,9 @@ import type {
 	EditProfileFieldConfig,
 	UpdateProfileInput,
 } from '@/features/user/features/profile/features/edit-profile/editProfileTypes';
-import { Input } from '@/shared/theme/components/Input';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Input } from '@/shared/features/theme/components/Input';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type EditProfileCappedFieldProps = {
 	control: Control<UpdateProfileInput>;

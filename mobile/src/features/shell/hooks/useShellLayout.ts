@@ -1,4 +1,4 @@
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
 
 export function useShellLayout() {
 	const { breakpoint, isWide, isDesktop } = useBreakpoint();

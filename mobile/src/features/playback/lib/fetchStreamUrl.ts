@@ -1,6 +1,6 @@
-import { apiRequest } from '@/shared/backend/lib/apiRequest';
-import type { StreamUrlResponse } from '@/shared/tracks/types/soundcloudTypes';
-import type { StreamFetchResult } from '@/features/playback/shared/player/types/playerTypes';
+import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
+import type { StreamUrlResponse } from '@/shared/features/tracks/types/soundcloudTypes';
+import type { StreamFetchResult } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export async function fetchStreamUrl(
 	permalink: string,

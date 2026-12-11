@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Pressable } from '@/shared/theme/components/Pressable';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { VisibilityLevel } from '@/shared/users/userTypes';
-import { VISIBILITY_LABELS } from '@/shared/users/userConfig';
-import { VISIBILITY_ICONS } from '@/shared/theme/configs/genresConfig';
-import { Text } from '@/shared/theme/components/Text';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Pressable } from '@/shared/features/theme/components/Pressable';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { VisibilityLevel } from '@/shared/features/users/userTypes';
+import { VISIBILITY_LABELS } from '@/shared/features/users/userConfig';
+import { VISIBILITY_ICONS } from '@/shared/features/theme/configs/genresConfig';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type VisibilityOptionProps = {
 	option: VisibilityLevel;

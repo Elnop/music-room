@@ -6,9 +6,9 @@ import {
 	DISPLAY_NAME_FIELD,
 } from '@/features/user/features/profile/features/edit-profile/editProfileConfig';
 import type { UpdateProfileInput } from '@/features/user/features/profile/features/edit-profile/editProfileTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type EditProfileFormFieldsProps = {
 	control: Control<UpdateProfileInput>;

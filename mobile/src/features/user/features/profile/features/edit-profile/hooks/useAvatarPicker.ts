@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { setAvatarUrl } from '@/features/user/features/profile/shared/profile/lib/sessionActions';
-import { profileApi } from '@/features/user/features/profile/shared/profile/lib/profileApi';
-import { pickImage } from '@/shared/image-picker/pickImage';
-import type { ImageSource } from '@/shared/image-picker/imagePickerTypes';
-import { prepareSquareImage } from '@/shared/square-image/prepareSquareImage';
-import { apiErrorMessage } from '@/shared/backend/lib/apiErrorMessage';
-import { showError, showSuccess } from '@/shared/theme/lib/toast';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { setAvatarUrl } from '@/features/user/features/profile/shared/features/profile/lib/sessionActions';
+import { profileApi } from '@/features/user/features/profile/shared/features/profile/lib/profileApi';
+import { pickImage } from '@/shared/features/image-picker/pickImage';
+import type { ImageSource } from '@/shared/features/image-picker/imagePickerTypes';
+import { prepareSquareImage } from '@/shared/features/square-image/prepareSquareImage';
+import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
+import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
 
 const PERMISSION_DENIED: Record<ImageSource, string> = {
 	library: "Autorisez l'accès à vos photos dans les réglages pour choisir une photo de profil.",

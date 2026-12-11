@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { PanelDeviceCard } from '@/features/playback/features/now-playing-panel/components/presenters/PanelDeviceCard';
 import { PanelTrackDetails } from '@/features/playback/features/now-playing-panel/components/presenters/PanelTrackDetails';
 import { UpNextSection } from '@/features/playback/features/now-playing-panel/components/presenters/UpNextSection';

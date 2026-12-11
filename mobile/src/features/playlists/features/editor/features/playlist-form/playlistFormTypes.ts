@@ -1,10 +1,10 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { CappedField } from '@/shared/theme/types/cappedFieldTypes';
-import type { PlaylistInput } from '@/features/playlists/features/editor/shared/playlist-mutations/types/playlistFormTypes';
+import type { CappedField } from '@/shared/features/theme/types/cappedFieldTypes';
+import type { PlaylistInput } from '@/features/playlists/features/editor/shared/features/playlist-mutations/types/playlistFormTypes';
 import type {
 	Playlist,
 	PlaylistStackParamList,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 export type PlaylistFormNavigation = NativeStackNavigationProp<
 	PlaylistStackParamList,

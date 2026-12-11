@@ -1,26 +1,26 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { NowPlayingPanelContainer } from '@/features/playback/features/now-playing-panel/components/NowPlayingPanelContainer';
-import { nowPlayingPanelStore } from '@/features/playback/shared/panel/nowPlayingPanelStore';
-import type { PlayerSheets } from '@/features/playback/shared/full-screen-sheet/playerSheetsTypes';
-import type { TrackActionsSheetProps } from '@/shared/playback/types/trackActionsSheetTypes';
-import { THIS_DEVICE_LABEL } from '@/shared/platform/platformConfig';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
-import type { OwnerQueue, QueueItem } from '@/shared/playback/types/playbackTypes';
-import { Text } from '@/shared/theme/components/Text';
+import { nowPlayingPanelStore } from '@/features/playback/shared/features/panel/nowPlayingPanelStore';
+import type { PlayerSheets } from '@/features/playback/shared/features/full-screen-sheet/playerSheetsTypes';
+import type { TrackActionsSheetProps } from '@/shared/features/playback/types/trackActionsSheetTypes';
+import { THIS_DEVICE_LABEL } from '@/shared/features/platform/platformConfig';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
+import type { OwnerQueue, QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import { Text } from '@/shared/features/theme/components/Text';
 
 let mockNowPlaying: NowPlaying;
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
 
-jest.mock('@/shared/image-colors/useImageColors', () => ({
-	...jest.requireActual('@/shared/image-colors/lib/adaptivePalette'),
+jest.mock('@/shared/features/image-colors/useImageColors', () => ({
+	...jest.requireActual('@/shared/features/image-colors/lib/adaptivePalette'),
 	useImageColors: () => ({ dominantColor: null, isLoading: false }),
 }));
 
-jest.mock('@/features/playback/shared/player/hooks/useNowPlaying', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/useNowPlaying', () => ({
 	useNowPlaying: () => mockNowPlaying,
 }));
 
@@ -45,11 +45,11 @@ function item(id: string, title: string): QueueItem {
 let mockQueue: OwnerQueue;
 const mockPlayItem = jest.fn(async () => 'played' as const);
 
-jest.mock('@/features/playback/shared/player/hooks/useActiveQueue', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/useActiveQueue', () => ({
 	useActiveQueue: () => mockQueue,
 }));
 
-jest.mock('@/features/playback/shared/player/stores/queueStore', () => ({
+jest.mock('@/features/playback/shared/features/player/stores/queueStore', () => ({
 	queueStore: { getState: () => ({ playItem: mockPlayItem }) },
 }));
 

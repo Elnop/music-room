@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { ArtistLine } from '@/shared/theme/components/ArtistLine';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { displayText } from '@/shared/theme/lib/pixelFrame';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { NowPlayingTrack } from '@/features/playback/shared/player/types/playerTypes';
+import { Text } from '@/shared/features/theme/components/Text';
+import { ArtistLine } from '@/shared/features/theme/components/ArtistLine';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { displayText } from '@/shared/features/theme/lib/pixelFrame';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { NowPlayingTrack } from '@/features/playback/shared/features/player/types/playerTypes';
 
 type PanelTrackTitleProps = {
 	track: NowPlayingTrack;

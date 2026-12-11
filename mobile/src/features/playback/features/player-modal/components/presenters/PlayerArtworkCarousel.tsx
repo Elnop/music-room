@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { PlayerCarouselSlot } from '@/features/playback/features/player-modal/components/presenters/PlayerCarouselSlot';
 import { PlayerCarouselEmpty } from '@/features/playback/features/player-modal/components/presenters/PlayerCarouselEmpty';
 import { createCarouselStyles } from '@/features/playback/features/player-modal/lib/createCarouselStyles';

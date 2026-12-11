@@ -1,13 +1,13 @@
 import { StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { PlayerArtworkCarousel } from '@/features/playback/features/player-modal/components/presenters/PlayerArtworkCarousel';
 import { PlayerTrackError } from '@/features/playback/features/player-modal/components/presenters/PlayerTrackError';
 import { PlayerSeekSection } from '@/features/playback/features/player-modal/components/presenters/PlayerSeekSection';
 import { PlayerControls } from '@/features/playback/features/player-modal/components/presenters/PlayerControls';
 import { PlayerBottomBar } from '@/features/playback/features/player-modal/components/presenters/PlayerBottomBar';
 import type { PlayerModalParts } from '@/features/playback/features/player-modal/playerModalTypes';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type PlayerModalBodyProps = {
 	parts: PlayerModalParts;

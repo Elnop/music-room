@@ -2,8 +2,8 @@ import type {
 	AudioPlayer,
 	AudioPlayerStatus,
 	PlaybackEvents,
-} from '@/features/playback/shared/player/types/playerTypes';
-import type { StreamProtocol } from '@/shared/tracks/types/soundcloudTypes';
+} from '@/features/playback/shared/features/player/types/playerTypes';
+import type { StreamProtocol } from '@/shared/features/tracks/types/soundcloudTypes';
 import { mediaElement, setMediaEventHandler } from '@/features/playback/lib/mediaElement';
 import type { MediaElement } from '@/features/playback/types/mediaElementTypes';
 import { attachStream } from '@/features/playback/lib/attachStream';

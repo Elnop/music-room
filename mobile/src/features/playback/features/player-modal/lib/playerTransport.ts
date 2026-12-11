@@ -1,4 +1,4 @@
-import type { usePlaybackControls } from '@/features/playback/shared/player/hooks/usePlaybackControls';
+import type { usePlaybackControls } from '@/features/playback/shared/features/player/hooks/usePlaybackControls';
 import type {
 	PlayerTransportActions,
 	PlayerTransportState,

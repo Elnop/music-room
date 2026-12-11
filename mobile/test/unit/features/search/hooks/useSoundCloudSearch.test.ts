@@ -2,13 +2,13 @@ import { renderHook, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 import { useSoundCloudSearch } from '@/features/search/hooks/useSoundCloudSearch';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.0.0',
 }));
 

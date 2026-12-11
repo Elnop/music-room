@@ -1,15 +1,15 @@
 import { useCallback } from 'react';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { useBottomPadding } from '@/shared/theme/hooks/useBottomPadding';
-import { usePlaylists } from '@/features/playlists/shared/playlist/usePlaylistQueries';
-import { useRefetchOnFocus } from '@/features/playlists/shared/refetch-on-focus/useRefetchOnFocus';
-import { useManualRefresh } from '@/features/playlists/features/browse/shared/manual-refresh/useManualRefresh';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
+import { usePlaylists } from '@/features/playlists/shared/features/playlist/usePlaylistQueries';
+import { useRefetchOnFocus } from '@/features/playlists/shared/features/refetch-on-focus/useRefetchOnFocus';
+import { useManualRefresh } from '@/features/playlists/features/browse/shared/features/manual-refresh/useManualRefresh';
 import type { LibraryScreen } from '@/features/playlists/features/browse/features/library/libraryTypes';
 import type {
 	Playlist,
 	PlaylistStackParamList,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 type Navigation = NativeStackNavigationProp<PlaylistStackParamList, 'Playlists'>;
 

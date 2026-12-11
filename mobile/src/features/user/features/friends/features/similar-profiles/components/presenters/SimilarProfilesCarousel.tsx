@@ -1,4 +1,4 @@
-import { SnapCarousel } from '@/shared/theme/components/SnapCarousel';
+import { SnapCarousel } from '@/shared/features/theme/components/SnapCarousel';
 import type { SimilarProfilesSection } from '@/features/user/features/friends/features/similar-profiles/similarProfilesTypes';
 import { SIMILAR_CARD_WIDTH } from '@/features/user/features/friends/features/similar-profiles/similarProfilesConfig';
 import { SimilarProfileCard } from '@/features/user/features/friends/features/similar-profiles/components/presenters/SimilarProfileCard';

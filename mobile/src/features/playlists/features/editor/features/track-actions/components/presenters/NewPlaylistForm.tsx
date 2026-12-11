@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { Input } from '@/shared/theme/components/Input';
-import { Button } from '@/shared/theme/components/Button';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { Input } from '@/shared/features/theme/components/Input';
+import { Button } from '@/shared/features/theme/components/Button';
 import type { NewPlaylistDraft } from '@/features/playlists/features/editor/features/track-actions/trackActionsTypes';
 import { PLAYLIST_NAME_MAX } from '@/features/playlists/features/editor/features/track-actions/playlistNameConfig';
 

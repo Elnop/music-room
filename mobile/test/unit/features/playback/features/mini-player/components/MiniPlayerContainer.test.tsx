@@ -4,23 +4,23 @@ import type { PanGesture } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { createStore } from 'zustand';
 import { MiniPlayerContainer } from '@/features/playback/features/mini-player/components/MiniPlayerContainer';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import { queueStore } from '@/features/playback/shared/player/stores/queueStore';
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import { registerAuthSession } from '@/shared/backend/lib/authSession';
-import type { SessionView } from '@/shared/backend/types/sessionTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import { hapticTap } from '@/shared/theme/lib/haptics';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import { queueStore } from '@/features/playback/shared/features/player/stores/queueStore';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import { hapticTap } from '@/shared/features/theme/lib/haptics';
 
-jest.mock('@/shared/theme/lib/haptics', () => ({
+jest.mock('@/shared/features/theme/lib/haptics', () => ({
 	hapticTap: jest.fn(),
 	hapticSelection: jest.fn(),
 	hapticSuccess: jest.fn(),
 }));
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -33,24 +33,26 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/backend/deviceService', () => ({
+jest.mock('@/shared/features/backend/deviceService', () => ({
 	getAppVersion: () => '1.2.3',
 }));
 
 jest.mock('react-native-reanimated', () => jest.requireActual('react-native-reanimated/mock'));
 
 let mockNowPlaying: NowPlaying | undefined;
-jest.mock('@/features/playback/shared/player/hooks/useNowPlaying', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/useNowPlaying', () => ({
 	useNowPlaying: () =>
 		mockNowPlaying ??
-		jest.requireActual('@/features/playback/shared/player/hooks/useNowPlaying').useNowPlaying(),
+		jest
+			.requireActual('@/features/playback/shared/features/player/hooks/useNowPlaying')
+			.useNowPlaying(),
 }));
 
-jest.mock('@/features/playback/shared/player/hooks/usePlayer', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/usePlayer', () => ({
 	usePlayer: () => ({ player: { playing: false } }),
 }));
 
-jest.mock('@/features/playback/shared/player/hooks/usePlayerProgress', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/usePlayerProgress', () => ({
 	usePlayerProgress: () => ({ progress: 0, currentTime: 0, duration: 0 }),
 }));
 

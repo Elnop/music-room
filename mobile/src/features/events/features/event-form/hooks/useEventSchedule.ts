@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { defaultSchedule } from '@/features/events/shared/event-dates/eventDates';
+import { defaultSchedule } from '@/features/events/shared/features/event-dates/eventDates';
 import { pickDateTime } from '@/features/events/features/event-form/lib/pickDateTime';
 import type { EventSchedule } from '@/features/events/features/event-form/types/eventFormTypes';
 import type { MusicEvent } from '@/features/events/eventTypes';

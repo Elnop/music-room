@@ -1,6 +1,6 @@
 import { View, StyleSheet } from 'react-native';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { DeviceCardSkeletonHeader } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCardSkeletonHeader';
 import { DeviceCardSkeletonRow } from '@/features/playback/features/control-delegation/features/my-devices/components/presenters/DeviceCardSkeletonRow';
 

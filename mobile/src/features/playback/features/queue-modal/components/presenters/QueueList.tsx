@@ -1,9 +1,9 @@
-import { ReorderableList } from '@/shared/theme/components/ReorderableList';
+import { ReorderableList } from '@/shared/features/theme/components/ReorderableList';
 import { QueueListEmpty } from '@/features/playback/features/queue-modal/components/presenters/QueueListEmpty';
 import { QueueItemRow } from '@/features/playback/features/queue-modal/components/presenters/QueueItemRow';
 import { QueueCurrentSection } from '@/features/playback/features/queue-modal/components/presenters/QueueCurrentSection';
 import { useQueueModalStyles } from '@/features/playback/features/queue-modal/hooks/useQueueModalStyles';
-import type { QueueItem } from '@/features/playback/shared/player/types/queueTypes';
+import type { QueueItem } from '@/features/playback/shared/features/player/types/queueTypes';
 import type {
 	QueueListState,
 	QueueRowActions,

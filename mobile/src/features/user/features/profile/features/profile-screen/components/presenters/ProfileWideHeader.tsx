@@ -1,8 +1,8 @@
-import { WideProfileHeader } from '@/features/user/shared/wide-profile-header/components/WideProfileHeader';
-import type { WideProfileIdentity } from '@/features/user/shared/wide-profile-header/wideProfileHeaderTypes';
+import { WideProfileHeader } from '@/features/user/shared/features/wide-profile-header/components/WideProfileHeader';
+import type { WideProfileIdentity } from '@/features/user/shared/features/wide-profile-header/wideProfileHeaderTypes';
 import { ProfileWideActions } from '@/features/user/features/profile/features/profile-screen/components/presenters/ProfileWideActions';
 import type { ProfileActions } from '@/features/user/features/profile/features/profile-screen/profileScreenTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 import type { UserStats } from '@/features/user/features/profile/profileTypes';
 
 type ProfileWideHeaderProps = {

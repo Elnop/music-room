@@ -1,5 +1,5 @@
-import { connectStore } from '@/features/playback/shared/player/stores/connectStore';
-import type { ConnectTarget } from '@/features/playback/shared/player/types/queueTypes';
+import { connectStore } from '@/features/playback/shared/features/player/stores/connectStore';
+import type { ConnectTarget } from '@/features/playback/shared/features/player/types/queueTypes';
 import type { TransferDestination } from '@/features/playback/features/control-delegation/features/device-picker/devicePickerTypes';
 
 export function isCurrentTarget(target: ConnectTarget, destination: TransferDestination): boolean {

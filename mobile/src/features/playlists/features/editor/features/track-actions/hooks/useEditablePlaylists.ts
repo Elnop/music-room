@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from 'react';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { logger } from '@/shared/logging/logger';
-import { usePlaylists } from '@/features/playlists/shared/playlist/usePlaylistQueries';
-import { canEditPlaylist } from '@/features/playlists/features/editor/shared/permissions/canEditPlaylist';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { logger } from '@/shared/features/logging/logger';
+import { usePlaylists } from '@/features/playlists/shared/features/playlist/usePlaylistQueries';
+import { canEditPlaylist } from '@/features/playlists/features/editor/shared/features/permissions/canEditPlaylist';
 import type { EditablePlaylists } from '@/features/playlists/features/editor/features/track-actions/trackActionsTypes';
 
 export function useEditablePlaylists(enabled: boolean): EditablePlaylists {

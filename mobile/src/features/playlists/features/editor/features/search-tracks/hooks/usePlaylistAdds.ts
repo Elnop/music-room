@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { useAddTrack } from '@/features/playlists/features/editor/shared/track-edits/useTrackEdits';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
+import { useAddTrack } from '@/features/playlists/features/editor/shared/features/track-edits/useTrackEdits';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { sendAdd } from '@/features/playlists/features/editor/features/search-tracks/lib/sendAdd';
 import { useAddedUris } from '@/features/playlists/features/editor/features/search-tracks/hooks/useAddedUris';
 import { usePlaylistUris } from '@/features/playlists/features/editor/features/search-tracks/hooks/usePlaylistUris';

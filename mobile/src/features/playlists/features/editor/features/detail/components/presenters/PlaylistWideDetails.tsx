@@ -1,13 +1,13 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ShareLinkButton } from '@/shared/theme/components/ShareLinkButton';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { displayText } from '@/shared/theme/lib/pixelFrame';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { playlistLink } from '@/shared/share-links/shareLinks';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import { ShareLinkButton } from '@/shared/features/theme/components/ShareLinkButton';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { displayText } from '@/shared/features/theme/lib/pixelFrame';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { playlistLink } from '@/shared/features/share-links/shareLinks';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { PlaylistByline } from '@/features/playlists/features/editor/features/detail/components/presenters/PlaylistByline';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 
 type PlaylistWideDetailsProps = {
 	playlist: PlaylistWithTracks;

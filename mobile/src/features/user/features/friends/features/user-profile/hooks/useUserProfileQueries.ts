@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { friendsApi } from '@/features/user/features/friends/shared/follows/friendsApi';
-import { ON_EVERY_VISIT } from '@/features/user/features/friends/shared/follows/followsQueryConfig';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { friendsApi } from '@/features/user/features/friends/shared/features/follows/friendsApi';
+import { ON_EVERY_VISIT } from '@/features/user/features/friends/shared/features/follows/followsQueryConfig';
 
 export function useFollowStatus(userId: string, enabled = true) {
 	const signedIn = useSession((session) => session.isAuthenticated);

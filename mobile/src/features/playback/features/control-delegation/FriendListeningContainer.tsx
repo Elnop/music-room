@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useFriendListening } from '@/features/playback/features/control-delegation/hooks/useFriendListening';
-import type { FriendListeningResult } from '@/features/playback/features/control-delegation/shared/delegation/types/delegationTypes';
+import type { FriendListeningResult } from '@/features/playback/features/control-delegation/shared/features/delegation/types/delegationTypes';
 
 type FriendListeningContainerProps = {
 	userId: string;

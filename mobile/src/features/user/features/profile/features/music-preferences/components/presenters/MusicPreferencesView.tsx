@@ -4,11 +4,11 @@ import type {
 	GenreSelection,
 	PreferencesSave,
 } from '@/features/user/features/profile/features/music-preferences/musicPreferencesTypes';
-import { ProfileScreenFrame } from '@/features/user/shared/profile-layout/ProfileScreenFrame';
-import { Button } from '@/shared/theme/components/Button';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { MAX_GENRES } from '@/shared/users/userConfig';
+import { ProfileScreenFrame } from '@/features/user/shared/features/profile-layout/ProfileScreenFrame';
+import { Button } from '@/shared/features/theme/components/Button';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { MAX_GENRES } from '@/shared/features/users/userConfig';
 
 type MusicPreferencesViewProps = {
 	bottomPadding: number;

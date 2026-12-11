@@ -1,14 +1,14 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { PlaylistSharingContainer } from '@/features/playlists/features/editor/features/sharing/components/PlaylistSharingContainer';
-import { ThemedSwitch } from '@/shared/theme/components/ThemedSwitch';
-import { resetBackendUrl } from '@/shared/backend/lib/backendUrl';
-import { showError, showSuccess, showWarning } from '@/shared/theme/lib/toast';
-import { logger } from '@/shared/logging/logger';
+import { ThemedSwitch } from '@/shared/features/theme/components/ThemedSwitch';
+import { resetBackendUrl } from '@/shared/features/backend/lib/backendUrl';
+import { showError, showSuccess, showWarning } from '@/shared/features/theme/lib/toast';
+import { logger } from '@/shared/features/logging/logger';
 import type {
 	PlaylistStackParamList,
 	PlaylistWithTracks,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
@@ -19,9 +19,9 @@ import { noop } from '@test-support/noop';
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
+jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.2.3' }));
 jest.mock('socket.io-client', () => ({ io: jest.fn() }));
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme } = jest.requireActual('@/features/shell/configs/originalThemeConfig');
 	return { useTheme: () => ({ theme: originalTheme }) };
 });
@@ -29,7 +29,7 @@ jest.mock('@react-navigation/native', () => {
 	const { useEffect } = jest.requireActual('react');
 	return { useFocusEffect: (effect: () => void) => useEffect(effect, [effect]) };
 });
-jest.mock('@/shared/theme/lib/toast', () => ({
+jest.mock('@/shared/features/theme/lib/toast', () => ({
 	showError: jest.fn(),
 	showSuccess: jest.fn(),
 	showWarning: jest.fn(),

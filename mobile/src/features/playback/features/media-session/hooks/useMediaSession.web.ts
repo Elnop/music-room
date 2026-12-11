@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { usePlayer } from '@/features/playback/shared/player/hooks/usePlayer';
-import { useNowPlaying } from '@/features/playback/shared/player/hooks/useNowPlaying';
+import { usePlayer } from '@/features/playback/shared/features/player/hooks/usePlayer';
+import { useNowPlaying } from '@/features/playback/shared/features/player/hooks/useNowPlaying';
 import { useBrowserMediaHandlers } from '@/features/playback/features/media-session/hooks/useBrowserMediaHandlers';
 import { useBrowserMediaMetadata } from '@/features/playback/features/media-session/hooks/useBrowserMediaMetadata';
 import { useBrowserPlaybackState } from '@/features/playback/features/media-session/hooks/useBrowserPlaybackState';

@@ -1,4 +1,4 @@
-import { useSession } from '@/shared/backend/hooks/useSession';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
 import { SidebarAccount } from '@/features/shell/components/presenters/SidebarAccount';
 
 type SidebarAccountContainerProps = {

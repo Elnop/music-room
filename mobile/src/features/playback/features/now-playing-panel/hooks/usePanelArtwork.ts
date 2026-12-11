@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { hexToRgba, useImageColors } from '@/shared/image-colors/useImageColors';
-import { largeArtwork } from '@/features/playback/shared/artwork/largeArtwork';
-import type { NowPlayingTrack } from '@/features/playback/shared/player/types/playerTypes';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { hexToRgba, useImageColors } from '@/shared/features/image-colors/useImageColors';
+import { largeArtwork } from '@/features/playback/shared/features/artwork/largeArtwork';
+import type { NowPlayingTrack } from '@/features/playback/shared/features/player/types/playerTypes';
 import type { PanelArtwork } from '@/features/playback/features/now-playing-panel/nowPlayingPanelTypes';
 
 export function usePanelArtwork(track: NowPlayingTrack | null): PanelArtwork {

@@ -1,5 +1,5 @@
-import { WideProfileHeader } from '@/features/user/shared/wide-profile-header/components/WideProfileHeader';
-import type { WideProfileIdentity } from '@/features/user/shared/wide-profile-header/wideProfileHeaderTypes';
+import { WideProfileHeader } from '@/features/user/shared/features/wide-profile-header/components/WideProfileHeader';
+import type { WideProfileIdentity } from '@/features/user/shared/features/wide-profile-header/wideProfileHeaderTypes';
 import type { ViewedProfile } from '@/features/user/features/friends/features/user-profile/userProfileTypes';
 import { UserProfileBadges } from '@/features/user/features/friends/features/user-profile/components/presenters/UserProfileBadges';
 import { UserProfileWideNotes } from '@/features/user/features/friends/features/user-profile/components/presenters/UserProfileWideNotes';

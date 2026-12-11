@@ -1,6 +1,6 @@
 import type { Socket } from 'socket.io-client';
-import { readPositionMs } from '@/features/playback/shared/player/lib/positionReader';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
+import { readPositionMs } from '@/features/playback/shared/features/player/lib/positionReader';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 
 function currentPositionMs(): number {
 	const position = readPositionMs();

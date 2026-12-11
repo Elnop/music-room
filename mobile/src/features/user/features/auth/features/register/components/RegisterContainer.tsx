@@ -1,9 +1,9 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { showError } from '@/shared/theme/lib/toast';
+import { showError } from '@/shared/features/theme/lib/toast';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList } from '@/features/user/features/auth/authTypes';
 import { useRegisterForm } from '@/features/user/features/auth/features/register/useRegisterForm';
-import { useSocialSignIn } from '@/features/user/features/auth/shared/sign-in/hooks/useSocialSignIn';
+import { useSocialSignIn } from '@/features/user/features/auth/shared/features/sign-in/hooks/useSocialSignIn';
 import { RegisterView } from '@/features/user/features/auth/features/register/components/presenters/RegisterView';
 
 type RegisterOrchestratorProps = NativeStackScreenProps<AuthStackParamList, 'Register'>;

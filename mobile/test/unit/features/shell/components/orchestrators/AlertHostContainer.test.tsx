@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { pushAlert as push, resetAlertQueue } from '@test-support/alertQueue';
 import { AlertHostContainer } from '@/features/shell/components/orchestrators/AlertHostContainer';
 
-jest.mock('@/shared/theme/hooks/useTheme', () => {
+jest.mock('@/shared/features/theme/hooks/useTheme', () => {
 	const { originalTheme: theme } = jest.requireActual(
 		'@/features/shell/configs/originalThemeConfig',
 	);

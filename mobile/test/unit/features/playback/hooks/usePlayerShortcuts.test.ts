@@ -10,7 +10,7 @@ const mockControls = {
 	handleNext: jest.fn(),
 };
 
-jest.mock('@/features/playback/shared/player/hooks/usePlaybackControls', () => ({
+jest.mock('@/features/playback/shared/features/player/hooks/usePlaybackControls', () => ({
 	usePlaybackControls: () => mockControls,
 }));
 

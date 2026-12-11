@@ -6,10 +6,10 @@ import type {
 	EditProfileFormState,
 	EditProfilePhotoState,
 } from '@/features/user/features/profile/features/edit-profile/editProfileTypes';
-import { FormError } from '@/shared/theme/components/FormError';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { FormError } from '@/shared/features/theme/components/FormError';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type EditProfileBodyProps = {
 	photo: EditProfilePhotoState;

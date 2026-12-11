@@ -1,7 +1,7 @@
-import { showAlert } from '@/shared/alerts/showAlert';
-import { useSession } from '@/shared/backend/hooks/useSession';
-import { ApiError } from '@/shared/backend/lib/ApiError';
-import { useEvent } from '@/features/events/shared/events/hooks/useEventQueries';
+import { showAlert } from '@/shared/features/alerts/showAlert';
+import { useSession } from '@/shared/features/backend/hooks/useSession';
+import { ApiError } from '@/shared/features/backend/lib/ApiError';
+import { useEvent } from '@/features/events/shared/features/events/hooks/useEventQueries';
 import { useEventDeletion } from '@/features/events/features/detail/hooks/useEventDeletion';
 import type {
 	EventDetailNavigation,

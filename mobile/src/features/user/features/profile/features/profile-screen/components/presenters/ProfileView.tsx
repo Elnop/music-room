@@ -8,10 +8,10 @@ import type {
 	ProfileContent,
 	ProfileRefresh,
 } from '@/features/user/features/profile/features/profile-screen/profileScreenTypes';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import type { UserProfile } from '@/shared/users/userTypes';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
 type ProfileViewProps = {
 	bottomPadding: number;

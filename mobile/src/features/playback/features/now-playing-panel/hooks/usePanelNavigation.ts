@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { useNowPlayingPanelState } from '@/features/playback/shared/panel/useNowPlayingPanelState';
+import { useNowPlayingPanelState } from '@/features/playback/shared/features/panel/useNowPlayingPanelState';
 import { usePanelFocus } from '@/features/playback/features/now-playing-panel/hooks/usePanelFocus';
 import type { PanelNavigation } from '@/features/playback/features/now-playing-panel/nowPlayingPanelTypes';
 

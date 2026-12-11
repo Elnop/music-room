@@ -1,5 +1,5 @@
-import { openPlayerLabel } from '@/features/playback/shared/player/lib/openPlayerLabel';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import { openPlayerLabel } from '@/features/playback/shared/features/player/lib/openPlayerLabel';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 import type { MiniPlayerData } from '@/features/playback/features/mini-player/miniPlayerTypes';
 
 type MiniPlayerSummary = Pick<

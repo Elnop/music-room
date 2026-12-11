@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { Button } from '@/shared/theme/components/Button';
-import { BEACON_BROADCAST_AVAILABLE } from '@/shared/platform/platformConfig';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { Button } from '@/shared/features/theme/components/Button';
+import { BEACON_BROADCAST_AVAILABLE } from '@/shared/features/platform/platformConfig';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { BeaconCard } from '@/features/events/features/detail/components/presenters/BeaconCard';
 import { BeaconUnavailableCard } from '@/features/events/features/detail/components/presenters/BeaconUnavailableCard';
 import type {

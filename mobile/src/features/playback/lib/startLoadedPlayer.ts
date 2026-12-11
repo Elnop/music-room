@@ -1,7 +1,7 @@
-import { logger } from '@/shared/logging/logger';
+import { logger } from '@/shared/features/logging/logger';
 import { isLocalTarget } from '@/features/playback/lib/isLocalTarget';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function startLoadedPlayer(player: AudioPlayer): void {
 	const state = playerStore.getState();

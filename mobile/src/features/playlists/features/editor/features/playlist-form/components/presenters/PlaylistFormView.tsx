@@ -1,7 +1,7 @@
 import React from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import type { PlaylistForm } from '@/features/playlists/features/editor/features/playlist-form/playlistFormTypes';
 import { PlaylistFormFields } from '@/features/playlists/features/editor/features/playlist-form/components/presenters/PlaylistFormFields';
 

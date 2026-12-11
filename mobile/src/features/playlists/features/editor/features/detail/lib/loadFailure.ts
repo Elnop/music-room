@@ -1,4 +1,4 @@
-import { ApiError } from '@/shared/backend/lib/ApiError';
+import { ApiError } from '@/shared/features/backend/lib/ApiError';
 import type { LoadFailure } from '@/features/playlists/features/editor/features/detail/types/detailScreenTypes';
 
 type DetailQuery = {

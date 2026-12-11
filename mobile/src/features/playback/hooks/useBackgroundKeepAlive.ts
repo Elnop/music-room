@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { usePlayerState } from '@/features/playback/shared/player/hooks/usePlayerState';
+import { usePlayerState } from '@/features/playback/shared/features/player/hooks/usePlayerState';
 import { jsKeepAlive } from '@/features/playback/lib/jsKeepAlive';
 
 export function useBackgroundKeepAlive(): void {

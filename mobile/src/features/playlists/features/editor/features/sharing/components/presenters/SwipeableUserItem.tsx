@@ -1,10 +1,10 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Swipeable } from 'react-native-gesture-handler';
-import { useTheme } from '@/shared/theme/hooks/useTheme';
-import { useSeparatorColor } from '@/shared/theme/hooks/useSeparatorColor';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { Avatar } from '@/shared/theme/components/Avatar';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { useSeparatorColor } from '@/shared/features/theme/hooks/useSeparatorColor';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
 import { UserIdentity } from '@/features/playlists/features/editor/features/sharing/components/presenters/UserIdentity';
 import { UserRemoveAction } from '@/features/playlists/features/editor/features/sharing/components/presenters/UserRemoveAction';
 import { UserRoleBadge } from '@/features/playlists/features/editor/features/sharing/components/presenters/UserRoleBadge';

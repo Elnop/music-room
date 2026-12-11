@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native';
 import type { QueryClient } from '@tanstack/react-query';
 import { AlertHostContainer } from '@/features/shell/components/orchestrators/AlertHostContainer';
-import { AppToast } from '@/shared/theme/components/AppToast';
+import { AppToast } from '@/shared/features/theme/components/AppToast';
 import { ErrorBoundary } from '@/features/shell/components/presenters/ErrorBoundary';
 import { QueryProvider } from '@/features/shell/components/presenters/QueryProvider';
 import { ThemedSystemUi } from '@/features/shell/components/presenters/ThemedSystemUi';

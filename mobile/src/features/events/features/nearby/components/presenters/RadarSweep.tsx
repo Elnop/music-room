@@ -1,6 +1,6 @@
 import { Animated, StyleSheet } from 'react-native';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { useRadarSweep } from '@/features/events/features/nearby/hooks/useRadarSweep';
 import { RadarUser } from '@/features/events/features/nearby/components/presenters/RadarUser';
 import { RADAR_PING, RADAR_RINGS } from '@/features/events/features/nearby/configs/radarConfig';

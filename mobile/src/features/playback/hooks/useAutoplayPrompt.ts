@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useAutoplayState } from '@/features/playback/hooks/useAutoplayState';
 import { showAutoplayPrompt } from '@/features/playback/lib/showAutoplayPrompt';
-import type { AudioPlayer } from '@/features/playback/shared/player/types/playerTypes';
+import type { AudioPlayer } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export function useAutoplayPrompt(player: AudioPlayer): void {
 	const blocked = useAutoplayState((state) => state.blocked);

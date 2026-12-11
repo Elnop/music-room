@@ -1,6 +1,6 @@
 import type { SharedValue } from 'react-native-reanimated';
 import type { PanGesture } from 'react-native-gesture-handler';
-import type { SeekPosition } from '@/features/playback/shared/seek-bar/seekBarTypes';
+import type { SeekPosition } from '@/features/playback/shared/features/seek-bar/seekBarTypes';
 import type { usePlayerModal } from '@/features/playback/features/player-modal/hooks/usePlayerModal';
 import type { usePlayerModalGestures } from '@/features/playback/features/player-modal/hooks/usePlayerModalGestures';
 

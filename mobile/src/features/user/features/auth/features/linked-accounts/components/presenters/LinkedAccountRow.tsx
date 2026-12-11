@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/shared/theme/components/Text';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { IconTile } from '@/shared/theme/components/IconTile';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { IconTile } from '@/shared/features/theme/components/IconTile';
 import { ProviderLinkAction } from '@/features/user/features/auth/features/linked-accounts/components/presenters/ProviderLinkAction';
 import type { LinkedProvider } from '@/features/user/features/auth/authTypes';
 import type {

@@ -1,6 +1,6 @@
 import { FlatList, StyleSheet } from 'react-native';
 import { SwipeableUserItem } from '@/features/playlists/features/editor/features/sharing/components/presenters/SwipeableUserItem';
-import type { PlaylistMember } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { PlaylistMember } from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 type MembersListProps = {
 	members: PlaylistMember[];

@@ -1,8 +1,8 @@
 import { View, StyleSheet } from 'react-native';
 import { originalTheme } from '@/features/shell/configs/originalThemeConfig';
-import { ERROR_STACK_MAX_HEIGHT } from '@/shared/theme/configs/layoutConfig';
-import { Text } from '@/shared/theme/components/Text';
-import { FONT_FAMILIES } from '@/shared/theme/configs/fontsConfig';
+import { ERROR_STACK_MAX_HEIGHT } from '@/shared/features/theme/configs/layoutConfig';
+import { Text } from '@/shared/features/theme/components/Text';
+import { FONT_FAMILIES } from '@/shared/features/theme/configs/fontsConfig';
 
 type ErrorStackProps = {
 	title: string;

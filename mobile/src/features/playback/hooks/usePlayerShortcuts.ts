@@ -1,6 +1,6 @@
-import { usePlaybackControls } from '@/features/playback/shared/player/hooks/usePlaybackControls';
-import { SEEK_STEP_S } from '@/features/playback/shared/player/configs/playerConfig';
-import type { KeyboardShortcut } from '@/shared/keyboard-shortcuts/keyboardShortcutTypes';
+import { usePlaybackControls } from '@/features/playback/shared/features/player/hooks/usePlaybackControls';
+import { SEEK_STEP_S } from '@/features/playback/shared/features/player/configs/playerConfig';
+import type { KeyboardShortcut } from '@/shared/features/keyboard-shortcuts/keyboardShortcutTypes';
 
 type PlaybackControls = ReturnType<typeof usePlaybackControls>;
 

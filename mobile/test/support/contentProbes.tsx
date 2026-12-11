@@ -1,6 +1,6 @@
-import { useContentColumn } from '@/shared/content-column/useContentColumn';
-import { Text } from '@/shared/theme/components/Text';
-import { useContentWidth } from '@/shared/theme/hooks/useContentWidth';
+import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
+import { Text } from '@/shared/features/theme/components/Text';
+import { useContentWidth } from '@/shared/features/theme/hooks/useContentWidth';
 
 export function WidthProbe() {
 	return <Text>{useContentWidth()}</Text>;

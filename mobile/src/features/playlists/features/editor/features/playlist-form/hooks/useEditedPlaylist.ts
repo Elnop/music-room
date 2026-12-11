@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { queryKeys } from '@/shared/query-keys/queryKeys';
-import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
+import { queryKeys } from '@/shared/features/query-keys/queryKeys';
+import type { Playlist } from '@/features/playlists/shared/features/playlist/playlistTypes';
 
 type EditedPlaylist = Pick<Playlist, 'name' | 'description'>;
 

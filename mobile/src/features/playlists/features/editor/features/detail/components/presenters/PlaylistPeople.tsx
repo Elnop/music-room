@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
-import { Avatar } from '@/shared/theme/components/Avatar';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { Text } from '@/shared/theme/components/Text';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { PlaylistWithTracks } from '@/features/playlists/shared/playlist/playlistTypes';
+import { Avatar } from '@/shared/features/theme/components/Avatar';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { Text } from '@/shared/features/theme/components/Text';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { PlaylistWithTracks } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import type { headerFacts } from '@/features/playlists/features/editor/features/detail/lib/headerFacts';
 import UsersSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/users-solid.svg';
 

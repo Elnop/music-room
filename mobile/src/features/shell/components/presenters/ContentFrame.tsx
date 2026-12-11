@@ -1,13 +1,13 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
-import { CONTENT_MAX_WIDTH } from '@/shared/theme/configs/layoutConfig';
-import type { ContentWidth } from '@/shared/theme/types/layoutTypes';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { ContentColumnContext } from '@/shared/content-column/contentColumnConfig';
-import { ContentWidthContext } from '@/shared/theme/configs/contentWidthConfig';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { CONTENT_MAX_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
+import type { ContentWidth } from '@/shared/features/theme/types/layoutTypes';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { ContentColumnContext } from '@/shared/features/content-column/contentColumnConfig';
+import { ContentWidthContext } from '@/shared/features/theme/configs/contentWidthConfig';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { frameContentWidth } from '@/features/shell/lib/frameContentWidth';
 
 type ContentFrameProps = {

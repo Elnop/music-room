@@ -1,8 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import type { AlertButton } from 'react-native';
-import { Button } from '@/shared/theme/components/Button';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { Button } from '@/shared/features/theme/components/Button';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 
 type AlertButtonsProps = {
 	buttons: AlertButton[];

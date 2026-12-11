@@ -1,6 +1,6 @@
-import type { Playlist } from '@/features/playlists/shared/playlist/playlistTypes';
+import type { Playlist } from '@/features/playlists/shared/features/playlist/playlistTypes';
 import type { LibraryScreen } from '@/features/playlists/features/browse/features/library/libraryTypes';
-import { RefreshableScroll } from '@/features/playlists/features/browse/shared/playlist-grid/components/RefreshableScroll';
+import { RefreshableScroll } from '@/features/playlists/features/browse/shared/features/playlist-grid/components/RefreshableScroll';
 import { LibrarySkeleton } from '@/features/playlists/features/browse/features/library/components/presenters/LibrarySkeleton';
 import { OwnedPlaylistsSection } from '@/features/playlists/features/browse/features/library/components/presenters/OwnedPlaylistsSection';
 import { SharedPlaylistsSection } from '@/features/playlists/features/browse/features/library/components/presenters/SharedPlaylistsSection';

@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import { useSeparatorColor } from '@/shared/theme/hooks/useSeparatorColor';
-import { NOW_PLAYING_PANEL_WIDTH } from '@/shared/theme/configs/layoutConfig';
-import type { Theme } from '@/shared/theme/types/themeTypes';
-import { PANEL_ID } from '@/features/playback/shared/player/configs/playerConfig';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { useSeparatorColor } from '@/shared/features/theme/hooks/useSeparatorColor';
+import { NOW_PLAYING_PANEL_WIDTH } from '@/shared/features/theme/configs/layoutConfig';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { PANEL_ID } from '@/features/playback/shared/features/player/configs/playerConfig';
 import { NowPlayingPanelSheets } from '@/features/playback/features/now-playing-panel/components/presenters/NowPlayingPanelSheets';
 import { PanelBody } from '@/features/playback/features/now-playing-panel/components/presenters/PanelBody';
 import { PanelHeader } from '@/features/playback/features/now-playing-panel/components/presenters/PanelHeader';

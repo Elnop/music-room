@@ -1,8 +1,8 @@
 import { View } from 'react-native';
-import { PixelIcon } from '@/shared/theme/components/PixelIcon';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
+import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { createBeaconCardStyles } from '@/features/events/features/detail/components/presenters/createBeaconCardStyles';
-import { Text } from '@/shared/theme/components/Text';
+import { Text } from '@/shared/features/theme/components/Text';
 import WifiSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/wifi-solid.svg';
 
 export function BeaconUnavailableCard() {

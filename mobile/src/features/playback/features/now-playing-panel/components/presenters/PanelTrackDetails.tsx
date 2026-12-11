@@ -1,5 +1,5 @@
-import { Artwork } from '@/shared/theme/components/Artwork';
-import { EmptyState } from '@/shared/theme/components/EmptyState';
+import { Artwork } from '@/shared/features/theme/components/Artwork';
+import { EmptyState } from '@/shared/features/theme/components/EmptyState';
 import { PanelTrackActions } from '@/features/playback/features/now-playing-panel/components/presenters/PanelTrackActions';
 import { PanelTrackTitle } from '@/features/playback/features/now-playing-panel/components/presenters/PanelTrackTitle';
 import { PANEL_ARTWORK_SIZE } from '@/features/playback/features/now-playing-panel/nowPlayingPanelConfig';

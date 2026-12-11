@@ -1,6 +1,6 @@
 import type { RefObject } from 'react';
 import type { PlaybackState } from 'expo-media-control';
-import type { NowPlaying } from '@/features/playback/shared/player/types/playerTypes';
+import type { NowPlaying } from '@/features/playback/shared/features/player/types/playerTypes';
 
 export type SentState = {
 	state: PlaybackState;

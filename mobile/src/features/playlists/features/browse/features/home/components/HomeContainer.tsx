@@ -3,7 +3,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type {
 	Playlist,
 	PlaylistStackParamList,
-} from '@/features/playlists/shared/playlist/playlistTypes';
+} from '@/features/playlists/shared/features/playlist/playlistTypes';
 import { useHomeScreen } from '@/features/playlists/features/browse/features/home/hooks/useHomeScreen';
 import { HomeView } from '@/features/playlists/features/browse/features/home/components/presenters/HomeView';
 

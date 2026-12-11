@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useSocketCache } from '@/shared/backend/hooks/useSocketCache';
-import { useSocketState } from '@/shared/backend/hooks/useSocketState';
+import { useSocketCache } from '@/shared/features/backend/hooks/useSocketCache';
+import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import { PLAYLIST_SOCKET_RULES } from '@/features/playlists/features/editor/features/detail/playlistSocketConfig';
 import { joinPlaylistRoom } from '@/features/playlists/features/editor/features/detail/lib/joinPlaylistRoom';
 

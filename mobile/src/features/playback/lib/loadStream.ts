@@ -1,10 +1,10 @@
-import { FETCH_TIMEOUT_MS } from '@/features/playback/shared/player/configs/playerConfig';
+import { FETCH_TIMEOUT_MS } from '@/features/playback/shared/features/player/configs/playerConfig';
 import { fetchStreamUrl } from '@/features/playback/lib/fetchStreamUrl';
 import { streamFailureMessage } from '@/features/playback/lib/streamFailureMessage';
 import { streamPrefetch } from '@/features/playback/lib/streamPrefetch';
-import { playerStore } from '@/features/playback/shared/player/stores/playerStore';
-import type { SoundCloudTrack } from '@/shared/tracks/types/soundcloudTypes';
-import type { StreamFetchResult } from '@/features/playback/shared/player/types/playerTypes';
+import { playerStore } from '@/features/playback/shared/features/player/stores/playerStore';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import type { StreamFetchResult } from '@/features/playback/shared/features/player/types/playerTypes';
 
 function applyStream(stream: StreamFetchResult): void {
 	playerStore.getState().setStreamUrl(stream.streamUrl, stream.expiresAt, stream.protocol);

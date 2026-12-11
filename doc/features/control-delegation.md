@@ -2,7 +2,7 @@
 
 Subject IV.2.2 (Music Control Delegation): a user lets friends control their music, with a license specific to each device attached to their account.
 
-Code: `backend/src/features/music-control/`, `backend/src/realtime/handlers/control.handler.ts`, `listening.handler.ts`, `music-control-access.ts`; mobile `src/features/playback/features/control-delegation/` (`features/my-devices/`, `features/device-picker/`, `shared/delegation/`).
+Code: `backend/src/features/music-control/`, `backend/src/realtime/handlers/control.handler.ts`, `listening.handler.ts`, `music-control-access.ts`; mobile `src/features/playback/features/control-delegation/` (`features/my-devices/`, `features/device-picker/`, `shared/features/delegation/`).
 
 ## Devices
 

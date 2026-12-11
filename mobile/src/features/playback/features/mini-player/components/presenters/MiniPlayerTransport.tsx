@@ -1,4 +1,4 @@
-import { KeyButton } from '@/shared/theme/components/KeyButton';
+import { KeyButton } from '@/shared/features/theme/components/KeyButton';
 import { MiniPlayerNextButton } from '@/features/playback/features/mini-player/components/presenters/MiniPlayerNextButton';
 import type { MiniPlayerData } from '@/features/playback/features/mini-player/miniPlayerTypes';
 import PauseSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/pause-solid.svg';

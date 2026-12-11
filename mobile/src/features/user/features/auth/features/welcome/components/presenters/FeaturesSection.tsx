@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
-import { useBreakpoint } from '@/shared/theme/hooks/useBreakpoint';
-import { useThemedStyles } from '@/shared/theme/hooks/useThemedStyles';
-import type { Theme } from '@/shared/theme/types/themeTypes';
+import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { LANDING_FEATURES } from '@/features/user/features/auth/features/welcome/landingContent';
 import { FeatureCard } from '@/features/user/features/auth/features/welcome/components/presenters/FeatureCard';
 import { LandingTitle } from '@/features/user/features/auth/features/welcome/components/presenters/LandingTitle';
