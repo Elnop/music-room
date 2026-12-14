@@ -3,27 +3,25 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useChangePlan, usePlan } from '@/features/subscription/usePlan';
 import { readCachedPlan, seedCachedPlan } from '@test-support/cachedPlan';
+import { subscriptionApi } from '@test-support/mocks/features/subscription/subscriptionApi';
+import { useSession } from '@test-support/mocks/shared/features/backend/hooks/useSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import type { Subscription } from '@/features/subscription/subscriptionTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/hooks/useSession', () => ({
-	useSession: (selector: (s: { isAuthenticated: boolean }) => unknown) =>
-		selector({ isAuthenticated: true }),
-}));
+jest.mock('@/shared/features/backend/hooks/useSession', () =>
+	require('@test-support/mocks/shared/features/backend/hooks/useSession'),
+);
 
-jest.mock('@/features/subscription/subscriptionApi', () => ({
-	subscriptionApi: { getSubscription: jest.fn(), changePlan: jest.fn() },
-}));
+jest.mock('@/features/subscription/subscriptionApi', () =>
+	require('@test-support/mocks/features/subscription/subscriptionApi'),
+);
 
 const FREE: Subscription = { plan: 'free', premiumFeatures: ['playlist_cover'] };
 const PREMIUM: Subscription = { ...FREE, plan: 'premium' };
-
-const subscriptionApi = jest.requireMock<{
-	subscriptionApi: { getSubscription: jest.Mock; changePlan: jest.Mock };
-}>('@/features/subscription/subscriptionApi').subscriptionApi;
 
 let client: QueryClient;
 
@@ -44,13 +42,18 @@ function deferred<T>() {
 beforeEach(() => {
 	jest.clearAllMocks();
 	client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+	jest
+		.mocked(useSession)
+		.mockImplementation(<T>(selector: (state: SessionView) => T) =>
+			selector({ isAuthenticated: true } as SessionView),
+		);
 });
 
 afterEach(() => client.clear());
 
 describe('usePlan', () => {
 	it('reads the plan from GET /api/subscription', async () => {
-		subscriptionApi.getSubscription.mockResolvedValueOnce(PREMIUM);
+		jest.mocked(subscriptionApi.getSubscription).mockResolvedValueOnce(PREMIUM);
 		const { result } = renderHook(() => usePlan(), { wrapper });
 
 		await waitFor(() => expect(result.current.plan).toBe('premium'));
@@ -62,7 +65,7 @@ describe('useChangePlan', () => {
 	it('switches the cached plan at once, then keeps the server answer', async () => {
 		seedCachedPlan(client, FREE);
 		const request = deferred<Subscription>();
-		subscriptionApi.changePlan.mockReturnValueOnce(request.promise);
+		jest.mocked(subscriptionApi.changePlan).mockReturnValueOnce(request.promise);
 		const { result } = renderHook(() => useChangePlan(), { wrapper });
 
 		act(() => result.current.mutate('premium'));
@@ -75,7 +78,7 @@ describe('useChangePlan', () => {
 
 	it('puts the previous plan back when the request fails', async () => {
 		seedCachedPlan(client, FREE);
-		subscriptionApi.changePlan.mockRejectedValueOnce(new Error('offline'));
+		jest.mocked(subscriptionApi.changePlan).mockRejectedValueOnce(new Error('offline'));
 		const { result } = renderHook(() => useChangePlan(), { wrapper });
 
 		act(() => result.current.mutate('premium'));

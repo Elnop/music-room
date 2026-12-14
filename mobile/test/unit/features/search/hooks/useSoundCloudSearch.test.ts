@@ -2,21 +2,16 @@ import { renderHook, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 import { useSoundCloudSearch } from '@/features/search/hooks/useSoundCloudSearch';
+import { searchApi } from '@test-support/mocks/features/search/searchApi';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/features/search/searchApi', () => ({
-	searchApi: {
-		searchTracks: jest.fn(),
-	},
-}));
-
-const mockSearchTracks = jest.requireMock<{ searchApi: { searchTracks: jest.Mock } }>(
-	'@/features/search/searchApi',
-).searchApi.searchTracks;
+jest.mock('@/features/search/searchApi', () =>
+	require('@test-support/mocks/features/search/searchApi'),
+);
 
 const sampleTracks: SoundCloudTrack[] = [
 	{
@@ -62,21 +57,21 @@ describe('useSoundCloudSearch', () => {
 
 		expect(result.current.data).toBeUndefined();
 		expect(result.current.isFetching).toBe(false);
-		expect(mockSearchTracks).not.toHaveBeenCalled();
+		expect(jest.mocked(searchApi.searchTracks)).not.toHaveBeenCalled();
 	});
 
 	it('fetches tracks when query is provided', async () => {
-		mockSearchTracks.mockResolvedValueOnce(sampleTracks);
+		jest.mocked(searchApi.searchTracks).mockResolvedValueOnce(sampleTracks);
 
 		const { result } = renderHook(() => useSoundCloudSearch('daft'), { wrapper });
 
 		await waitFor(() => expect(result.current.isSuccess).toBe(true));
 		expect(result.current.data).toStrictEqual(sampleTracks);
-		expect(mockSearchTracks).toHaveBeenCalledWith('daft');
+		expect(jest.mocked(searchApi.searchTracks)).toHaveBeenCalledWith('daft');
 	});
 
 	it('reports error when fetch fails', async () => {
-		mockSearchTracks.mockRejectedValueOnce(new Error('API error'));
+		jest.mocked(searchApi.searchTracks).mockRejectedValueOnce(new Error('API error'));
 
 		const { result } = renderHook(() => useSoundCloudSearch('fail'), { wrapper });
 

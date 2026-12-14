@@ -3,24 +3,22 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SearchContainer } from '@/features/search/components/SearchContainer';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { testPlayback } from '@test-support/testPlaybackConfig';
+import { searchApi } from '@test-support/mocks/features/search/searchApi';
 import { provideTheme } from '@test-support/provideTheme';
 
 const mockPlayListTrack = testPlayback.playListTrack;
 
-jest.mock('@/features/search/searchApi', () => ({
-	searchApi: {
-		search: jest.fn(),
-		searchTracks: jest.fn(),
-	},
-}));
+jest.mock('@/features/search/searchApi', () =>
+	require('@test-support/mocks/features/search/searchApi'),
+);
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-}));
+jest.mock('@/shared/features/backend/deviceService', () =>
+	require('@test-support/mocks/shared/features/backend/deviceService'),
+);
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
@@ -31,10 +29,6 @@ beforeEach(provideTheme);
 jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
-
-const mockSearchTracks = jest.requireMock<{ searchApi: { searchTracks: jest.Mock } }>(
-	'@/features/search/searchApi',
-).searchApi.searchTracks;
 
 function track(overrides: Partial<SoundCloudTrack>): SoundCloudTrack {
 	return {
@@ -74,7 +68,7 @@ beforeEach(() => {
 			queries: { retry: false },
 		},
 	});
-	mockSearchTracks.mockResolvedValue([]);
+	jest.mocked(searchApi.searchTracks).mockResolvedValue([]);
 });
 
 afterEach(() => {
@@ -89,17 +83,17 @@ describe('SearchScreen loading and debounce (#307)', () => {
 
 		expect(screen.getByTestId('skeleton-list')).toBeTruthy();
 		expect(screen.queryByText('Aucun titre trouvé')).toBeNull();
-		expect(mockSearchTracks).not.toHaveBeenCalled();
+		expect(jest.mocked(searchApi.searchTracks)).not.toHaveBeenCalled();
 	});
 
 	it('says « Aucun titre trouvé » once the search returns nothing', async () => {
-		mockSearchTracks.mockResolvedValueOnce([]);
+		jest.mocked(searchApi.searchTracks).mockResolvedValueOnce([]);
 		await renderScreen();
 
 		fireEvent.changeText(screen.getByPlaceholderText('Rechercher sur SoundCloud...'), 'daft');
 
 		expect(await screen.findByText('Aucun titre trouvé', {}, { timeout: 2500 })).toBeTruthy();
-		expect(mockSearchTracks).toHaveBeenCalledWith('daft');
+		expect(jest.mocked(searchApi.searchTracks)).toHaveBeenCalledWith('daft');
 		expect(screen.queryByTestId('skeleton-list')).toBeNull();
 	});
 
@@ -110,17 +104,19 @@ describe('SearchScreen loading and debounce (#307)', () => {
 		fireEvent.changeText(input, 'daft');
 		fireEvent.press(screen.getByLabelText('Effacer la recherche'));
 
-		expect(mockSearchTracks).not.toHaveBeenCalled();
+		expect(jest.mocked(searchApi.searchTracks)).not.toHaveBeenCalled();
 		expect(screen.queryByTestId('skeleton-list')).toBeNull();
 	});
 });
 
 describe('SearchScreen preview badge and actions', () => {
 	it('marks a preview-only track and leaves a full one alone', async () => {
-		mockSearchTracks.mockResolvedValueOnce([
-			track({ id: 1, title: 'Snip', policy: 'SNIP' }),
-			track({ id: 2, title: 'Full', policy: 'ALLOW' }),
-		]);
+		jest
+			.mocked(searchApi.searchTracks)
+			.mockResolvedValueOnce([
+				track({ id: 1, title: 'Snip', policy: 'SNIP' }),
+				track({ id: 2, title: 'Full', policy: 'ALLOW' }),
+			]);
 		await renderScreen();
 
 		fireEvent.changeText(screen.getByPlaceholderText('Rechercher sur SoundCloud...'), 'sample');
@@ -132,7 +128,7 @@ describe('SearchScreen preview badge and actions', () => {
 
 	it('plays track on press', async () => {
 		const testTrack = track({ id: 42, title: 'Play Me' });
-		mockSearchTracks.mockResolvedValueOnce([testTrack]);
+		jest.mocked(searchApi.searchTracks).mockResolvedValueOnce([testTrack]);
 		await renderScreen();
 
 		fireEvent.changeText(screen.getByPlaceholderText('Rechercher sur SoundCloud...'), 'play');
@@ -144,7 +140,7 @@ describe('SearchScreen preview badge and actions', () => {
 	});
 
 	it('shows failure empty state with retry button when query fails', async () => {
-		mockSearchTracks.mockRejectedValueOnce(new Error('Network failure'));
+		jest.mocked(searchApi.searchTracks).mockRejectedValueOnce(new Error('Network failure'));
 		await renderScreen();
 
 		fireEvent.changeText(screen.getByPlaceholderText('Rechercher sur SoundCloud...'), 'fail');
@@ -152,10 +148,12 @@ describe('SearchScreen preview badge and actions', () => {
 		expect(await screen.findByText('La recherche a échoué', {}, { timeout: 2500 })).toBeTruthy();
 		expect(screen.getByText('Réessayer')).toBeTruthy();
 
-		mockSearchTracks.mockResolvedValueOnce([track({ id: 99, title: 'Recovered' })]);
+		jest
+			.mocked(searchApi.searchTracks)
+			.mockResolvedValueOnce([track({ id: 99, title: 'Recovered' })]);
 		fireEvent.press(screen.getByText('Réessayer'));
 
 		expect(await screen.findByText('Recovered', {}, { timeout: 2500 })).toBeTruthy();
-		expect(mockSearchTracks).toHaveBeenCalledTimes(2);
+		expect(jest.mocked(searchApi.searchTracks)).toHaveBeenCalledTimes(2);
 	});
 });

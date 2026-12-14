@@ -1,4 +1,3 @@
-import type * as ReactNative from 'react-native';
 import { act, renderHook } from '@testing-library/react-native';
 import * as Location from 'expo-location';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
@@ -22,11 +21,9 @@ jest.mock('expo-location', () => ({
 jest.mock('@/domains/events/shared/features/location/lib/geocoder', () =>
 	require('@test-support/mocks/domains/events/shared/features/location/lib/geocoder'),
 );
-jest.mock('react-native', () => {
-	const reactNative = jest.requireActual<typeof ReactNative>('react-native');
-	Object.defineProperty(reactNative.Platform, 'OS', { value: 'web', configurable: true });
-	return reactNative;
-});
+jest.mock('@/domains/events/features/event-form/eventFormConfig', () =>
+	require('@test-support/mocks/domains/events/features/event-form/eventFormConfig'),
+);
 
 const location = jest.mocked(Location);
 const lookup = jest.mocked(geocodeAddress);

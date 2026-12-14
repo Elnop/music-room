@@ -1,16 +1,13 @@
 import { searchApi } from '@/features/search/searchApi';
+import { apiRequest } from '@test-support/mocks/shared/features/backend/lib/apiRequest';
 import type {
 	SoundCloudSearchResult,
 	SoundCloudTrack,
 } from '@/shared/features/tracks/types/soundcloudTypes';
 
-jest.mock('@/shared/features/backend/lib/apiRequest', () => ({
-	apiRequest: jest.fn(),
-}));
-
-const mockApiRequest = jest.requireMock<{ apiRequest: jest.Mock }>(
-	'@/shared/features/backend/lib/apiRequest',
-).apiRequest;
+jest.mock('@/shared/features/backend/lib/apiRequest', () =>
+	require('@test-support/mocks/shared/features/backend/lib/apiRequest'),
+);
 
 const sampleTrack: SoundCloudTrack = {
 	id: 101,
@@ -37,7 +34,7 @@ describe('searchApi', () => {
 	it('returns empty result for blank query without calling API', async () => {
 		const result = await searchApi.search('   ');
 		expect(result).toStrictEqual({ collection: [], total_results: 0 });
-		expect(mockApiRequest).not.toHaveBeenCalled();
+		expect(jest.mocked(apiRequest)).not.toHaveBeenCalled();
 	});
 
 	it('calls apiRequest with encoded query and limit', async () => {
@@ -45,16 +42,18 @@ describe('searchApi', () => {
 			collection: [sampleTrack],
 			total_results: 1,
 		};
-		mockApiRequest.mockResolvedValueOnce(mockResponse);
+		jest.mocked(apiRequest).mockResolvedValueOnce(mockResponse);
 
 		const result = await searchApi.search('daft punk', 15);
 
-		expect(mockApiRequest).toHaveBeenCalledWith('/api/soundcloud/search?q=daft+punk&limit=15');
+		expect(jest.mocked(apiRequest)).toHaveBeenCalledWith(
+			'/api/soundcloud/search?q=daft+punk&limit=15',
+		);
 		expect(result).toStrictEqual(mockResponse);
 	});
 
 	it('searchTracks returns track collection or empty array', async () => {
-		mockApiRequest.mockResolvedValueOnce({
+		jest.mocked(apiRequest).mockResolvedValueOnce({
 			collection: [sampleTrack],
 			total_results: 1,
 		});
@@ -62,7 +61,7 @@ describe('searchApi', () => {
 		const tracks = await searchApi.searchTracks('daft');
 		expect(tracks).toStrictEqual([sampleTrack]);
 
-		mockApiRequest.mockResolvedValueOnce({} as SoundCloudSearchResult);
+		jest.mocked(apiRequest).mockResolvedValueOnce({} as SoundCloudSearchResult);
 		const emptyTracks = await searchApi.searchTracks('none');
 		expect(emptyTracks).toStrictEqual([]);
 	});

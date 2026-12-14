@@ -217,9 +217,7 @@
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
 			"oxlint-suppressions line-width/max-len": 381,
-			"oxlint-suppressions query-conventions/query-key-factory": 3,
-			"oxlint-suppressions testing/mocked-source-uses-double": 23,
-			"oxlint-suppressions testing/no-partial-mock": 7
+			"oxlint-suppressions query-conventions/query-key-factory": 3
 		}
 	},
 	"private": true

@@ -1,16 +1,16 @@
 import { renderHook } from '@testing-library/react-native';
 import { useConnectionStatus } from '@/features/shell/hooks/useConnectionStatus';
-import type { SocketStatus } from '@/shared/features/backend/types/socketTypes';
+import { useSocketState } from '@test-support/mocks/shared/features/backend/hooks/useSocketState';
+import type { SocketState, SocketStatus } from '@/shared/features/backend/types/socketTypes';
 
 let mockNetwork: { isConnected?: boolean; isInternetReachable?: boolean } = {};
 const mockSocketState = { status: 'connected' as SocketStatus, retry: jest.fn() };
 
 jest.mock('expo-network', () => ({ useNetworkState: () => mockNetwork }));
 
-jest.mock('@/shared/features/backend/hooks/useSocketState', () => ({
-	useSocketState: (selector: (state: typeof mockSocketState) => unknown) =>
-		selector(mockSocketState),
-}));
+jest.mock('@/shared/features/backend/hooks/useSocketState', () =>
+	require('@test-support/mocks/shared/features/backend/hooks/useSocketState'),
+);
 
 const ONLINE = { isConnected: true, isInternetReachable: true };
 
@@ -18,6 +18,11 @@ beforeEach(() => {
 	jest.clearAllMocks();
 	mockNetwork = ONLINE;
 	mockSocketState.status = 'connected';
+	jest
+		.mocked(useSocketState)
+		.mockImplementation(<T>(selector: (state: SocketState) => T) =>
+			selector(mockSocketState as unknown as SocketState),
+		);
 });
 
 function render() {

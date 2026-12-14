@@ -999,11 +999,6 @@
       "count": 3
     }
   },
-  "test/integration/domains/user/domains/auth/features/welcome/components/WelcomeContainer.test.tsx": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
   "test/integration/domains/user/domains/auth/shared/features/sign-in/authStore.test.ts": {
     "line-width/max-len": {
       "count": 2
@@ -1052,19 +1047,10 @@
   "test/unit/app/RootNavigator.test.tsx": {
     "line-width/max-len": {
       "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 8
     }
   },
   "test/unit/app/screens/SettingsScreen.test.tsx": {
     "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 4
-    },
-    "testing/no-partial-mock": {
       "count": 1
     }
   },
@@ -1221,57 +1207,21 @@
   "test/unit/features/legal/components/PrivacyPolicyContainer.test.tsx": {
     "line-width/max-len": {
       "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    },
-    "testing/no-partial-mock": {
-      "count": 1
     }
   },
   "test/unit/features/search/components/SearchContainer.test.tsx": {
     "line-width/max-len": {
       "count": 2
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    },
-    "testing/no-partial-mock": {
-      "count": 1
-    }
-  },
-  "test/unit/features/search/hooks/useSoundCloudSearch.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    },
-    "testing/no-partial-mock": {
-      "count": 1
-    }
-  },
-  "test/unit/features/search/searchApi.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    },
-    "testing/no-partial-mock": {
-      "count": 1
     }
   },
   "test/unit/features/shell/components/orchestrators/TabBarLayout.test.tsx": {
     "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
       "count": 1
     }
   },
   "test/unit/features/shell/components/presenters/ContentFrame.test.tsx": {
     "line-width/max-len": {
       "count": 2
-    }
-  },
-  "test/unit/features/shell/hooks/useConnectionStatus.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
     }
   },
   "test/unit/features/shell/lib/linking.test.ts": {
@@ -1282,22 +1232,6 @@
   "test/unit/features/shell/lib/screenPaths.test.ts": {
     "line-width/max-len": {
       "count": 5
-    }
-  },
-  "test/unit/features/subscription/subscriptionApi.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    },
-    "testing/no-partial-mock": {
-      "count": 1
-    }
-  },
-  "test/unit/features/subscription/usePlan.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    },
-    "testing/no-partial-mock": {
-      "count": 1
     }
   },
   "test/unit/shared/features/backend/lib/apiErrorMessage.test.ts": {
