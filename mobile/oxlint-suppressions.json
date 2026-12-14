@@ -912,21 +912,38 @@
       "count": 1
     }
   },
-  "test/integration/domains/playlists/domains/editor/features/search-tracks/lib/searchTracks.test.ts": {
-    "testing/mocked-source-uses-double": {
+  "test/integration/domains/playlists/domains/browse/features/home/components/HomeContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/integration/domains/playlists/domains/editor/features/detail/components/PlaylistDetailContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 5
+    }
+  },
+  "test/integration/domains/playlists/domains/editor/features/search-tracks/components/SearchTracksContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/integration/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer.test.tsx": {
+    "line-width/max-len": {
       "count": 1
     }
   },
   "test/integration/domains/playlists/domains/editor/features/sharing/lib/membersApi.test.ts": {
     "line-width/max-len": {
       "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
     }
   },
-  "test/integration/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistEditsApi.test.ts": {
-    "testing/mocked-source-uses-double": {
+  "test/integration/domains/playlists/domains/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/integration/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts": {
+    "line-width/max-len": {
       "count": 1
     }
   },
@@ -1228,33 +1245,9 @@
       "count": 5
     }
   },
-  "test/unit/domains/playlists/domains/browse/features/home/components/HomeContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playlists/domains/browse/features/library/components/LibraryContainer.test.tsx": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
   "test/unit/domains/playlists/domains/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts": {
     "line-width/max-len": {
       "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 5
-    }
-  },
-  "test/unit/domains/playlists/domains/editor/features/detail/components/PlaylistDetailContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 7
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 3
     }
   },
   "test/unit/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistHeader.test.tsx": {
@@ -1270,35 +1263,6 @@
   "test/unit/domains/playlists/domains/editor/features/detail/lib/playlistSocketRules.test.ts": {
     "line-width/max-len": {
       "count": 2
-    }
-  },
-  "test/unit/domains/playlists/domains/editor/features/playlist-form/components/PlaylistFormContainer.test.tsx": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playlists/domains/editor/features/search-tracks/components/SearchTracksContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 5
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playlists/domains/editor/features/sharing/components/PlaylistSharingContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/playlists/domains/editor/features/track-actions/components/TrackActionsSheetContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
     }
   },
   "test/unit/domains/playlists/domains/editor/shared/features/action-sheet/components/ActionSheet.test.tsx": {
@@ -1324,9 +1288,6 @@
   "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions.test.ts": {
     "line-width/max-len": {
       "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 5
     }
   },
   "test/unit/domains/playlists/domains/editor/shared/features/playlist-mutations/playlistSchemas.test.ts": {
@@ -1334,19 +1295,8 @@
       "count": 1
     }
   },
-  "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves.test.ts": {
+  "test/unit/domains/playlists/shared/features/playlist/lib/playlistApi.test.ts": {
     "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
       "count": 1
     }
   },

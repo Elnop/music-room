@@ -4,48 +4,48 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useCoverActions } from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
 import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
-import * as playlistCoverApi from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCoverApi';
-import { patchPlaylist } from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCacheEdits';
-import type { DetailNavigation } from '@/domains/playlists/domains/editor/features/detail/types/detailScreenTypes';
+import * as playlistCoverApi from '@test-support/mocks/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCoverApi';
+import { patchPlaylist } from '@test-support/mocks/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCacheEdits';
+import { pickImage } from '@test-support/mocks/shared/features/image-picker/pickImage';
+import { prepareSquareImage } from '@test-support/mocks/shared/features/square-image/prepareSquareImage';
+import type { CoverNavigation } from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/types/coverActionsTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () =>
+	require('@test-support/mocks/shared/features/backend/deviceService'),
+);
 jest.mock('@tanstack/react-query', () => ({ useQueryClient: jest.fn(() => ({})) }));
-
-const mockPlan = { isPremium: true, refetch: jest.fn() };
-
-const mockPickImage = jest.fn();
-jest.mock('@/shared/features/image-picker/pickImage', () => ({
-	pickImage: (...args: unknown[]) => mockPickImage(...args),
-}));
-jest.mock('@/shared/features/square-image/prepareSquareImage', () => ({
-	prepareSquareImage: () => Promise.resolve('file:///cover-512.jpg'),
-}));
+jest.mock('@/shared/features/image-picker/pickImage', () =>
+	require('@test-support/mocks/shared/features/image-picker/pickImage'),
+);
+jest.mock('@/shared/features/square-image/prepareSquareImage', () =>
+	require('@test-support/mocks/shared/features/square-image/prepareSquareImage'),
+);
 jest.mock(
 	'@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCoverApi',
-	() => ({
-		uploadCover: jest.fn(),
-		removeCover: jest.fn(),
-	}),
+	() =>
+		require('@test-support/mocks/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCoverApi'),
 );
 jest.mock(
 	'@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCacheEdits',
-	() => ({
-		patchPlaylist: jest.fn(),
-	}),
+	() =>
+		require('@test-support/mocks/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistCacheEdits'),
 );
 jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
 
+const mockPlan = { isPremium: true, refetch: jest.fn() };
+
 const ID = 'p1';
+const PICKED = { uri: 'file:///picked.jpg', width: 800, height: 800 };
 const COVER = 'https://x/storage/v1/object/public/playlist-covers/p1/c.jpg';
 const parentNavigate = jest.fn();
 const navigation = {
 	getParent: () => ({ navigate: parentNavigate }),
-} as unknown as DetailNavigation;
+} as unknown as CoverNavigation;
 
 function setup() {
 	return renderHook(() => useCoverActions(navigation, ID, mockPlan)).result;
@@ -62,7 +62,8 @@ beforeEach(() => {
 	jest.clearAllMocks();
 	jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
 	mockPlan.isPremium = true;
-	mockPickImage.mockResolvedValue({ uri: 'file:///picked.jpg', width: 800, height: 800 });
+	jest.mocked(pickImage).mockResolvedValue(PICKED);
+	jest.mocked(prepareSquareImage).mockResolvedValue('file:///cover-512.jpg');
 });
 
 describe('useCoverActions', () => {
@@ -83,7 +84,7 @@ describe('useCoverActions', () => {
 
 		await act(async () => result.current.change());
 
-		expect(mockPickImage).not.toHaveBeenCalled();
+		expect(pickImage).not.toHaveBeenCalled();
 		expect(playlistCoverApi.uploadCover).not.toHaveBeenCalled();
 		expect(Alert.alert).toHaveBeenCalledWith(
 			'Réservé au Premium',
@@ -136,7 +137,7 @@ describe('useCoverActions', () => {
 	});
 
 	it('does nothing when the picker is cancelled', async () => {
-		mockPickImage.mockResolvedValueOnce(null);
+		jest.mocked(pickImage).mockResolvedValueOnce(null);
 		const result = setup();
 
 		await act(async () => result.current.change());

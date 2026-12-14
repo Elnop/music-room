@@ -1,8 +1,7 @@
 import React from 'react';
-import { Modal, StyleSheet, useWindowDimensions } from 'react-native';
+import { Modal, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ActionSheet } from '@/domains/playlists/domains/editor/shared/features/action-sheet/components/ActionSheet';
-import { Text } from '@/shared/features/theme/components/Text';
 import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
@@ -32,7 +31,7 @@ function renderSheet(placement: React.ComponentProps<typeof ActionSheet>['placem
 	const onClose = jest.fn();
 	render(
 		<ActionSheet visible heading={{ title: 'Playlist' }} onClose={onClose} placement={placement}>
-			<Text>Modifier</Text>
+			<View accessibilityLabel="Modifier" />
 		</ActionSheet>,
 	);
 	return onClose;
@@ -61,6 +60,6 @@ describe('ActionSheet', () => {
 		renderSheet({ anchor });
 		expect(screen.UNSAFE_queryAllByProps({ accessibilityRole: 'menu' })).toHaveLength(0);
 		expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('slide');
-		expect(screen.getByText('Modifier')).toBeTruthy();
+		expect(screen.getByLabelText('Modifier')).toBeTruthy();
 	});
 });

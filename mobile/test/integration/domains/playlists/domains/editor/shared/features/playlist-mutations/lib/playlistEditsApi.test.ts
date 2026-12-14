@@ -1,9 +1,11 @@
 import * as playlistEditsApi from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/playlistEditsApi';
-import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
+import { apiRequest } from '@test-support/mocks/shared/features/backend/lib/apiRequest';
 
-jest.mock('@/shared/features/backend/lib/apiRequest', () => ({ apiRequest: jest.fn() }));
+jest.mock('@/shared/features/backend/lib/apiRequest', () =>
+	require('@test-support/mocks/shared/features/backend/lib/apiRequest'),
+);
 
-const request = apiRequest as jest.MockedFunction<typeof apiRequest>;
+const request = jest.mocked(apiRequest);
 
 beforeEach(() => {
 	request.mockReset();

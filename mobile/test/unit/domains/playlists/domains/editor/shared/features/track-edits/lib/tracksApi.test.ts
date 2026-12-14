@@ -1,11 +1,11 @@
 import * as tracksApi from '@/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi';
-import * as playlistApi from '@/domains/playlists/shared/features/playlist/lib/playlistApi';
-import * as peopleApi from '@/domains/playlists/shared/features/playlist/lib/peopleApi';
-import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
+import { apiRequest } from '@test-support/mocks/shared/features/backend/lib/apiRequest';
 
-jest.mock('@/shared/features/backend/lib/apiRequest', () => ({ apiRequest: jest.fn() }));
+jest.mock('@/shared/features/backend/lib/apiRequest', () =>
+	require('@test-support/mocks/shared/features/backend/lib/apiRequest'),
+);
 
-const request = apiRequest as jest.MockedFunction<typeof apiRequest>;
+const request = jest.mocked(apiRequest);
 
 beforeEach(() => {
 	request.mockReset();
@@ -41,30 +41,6 @@ describe('tracksApi.addTrack', () => {
 		expect(request).toHaveBeenCalledWith('/api/playlists/p/tracks', {
 			method: 'POST',
 			body: JSON.stringify(track),
-		});
-	});
-});
-
-describe('playlistApi', () => {
-	it('unwraps the lists and the playlist', async () => {
-		request.mockResolvedValue({ playlists: [{ id: 'p' }], playlist: { id: 'p' } });
-		await expect(playlistApi.fetchPlaylists()).resolves.toStrictEqual([{ id: 'p' }]);
-		await expect(playlistApi.fetchPublicPlaylists()).resolves.toStrictEqual([{ id: 'p' }]);
-		await expect(playlistApi.fetchUserPublicPlaylists('u')).resolves.toStrictEqual([{ id: 'p' }]);
-		await expect(playlistApi.fetchPlaylistById('p')).resolves.toStrictEqual({ id: 'p' });
-		expect(request).toHaveBeenCalledWith('/api/playlists/user/u');
-	});
-});
-
-describe('peopleApi', () => {
-	it('reads friends, a profile and a user search', async () => {
-		await peopleApi.getFriends();
-		await peopleApi.getUserProfile('u');
-		await peopleApi.searchUsers('bob');
-		expect(request).toHaveBeenNthCalledWith(1, '/api/friends', { method: 'GET' });
-		expect(request).toHaveBeenNthCalledWith(2, '/api/profile/u', { method: 'GET' });
-		expect(request).toHaveBeenNthCalledWith(3, '/api/profile/search?q=bob&limit=20', {
-			method: 'GET',
 		});
 	});
 });
