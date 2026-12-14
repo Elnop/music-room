@@ -201,7 +201,7 @@
 	"check-exceptions": {
 		"newRules": {
 			"dependency-cruiser app-only-to-features": 3,
-			"dependency-cruiser domain-shared-not-to-features": 2,
+			"dependency-cruiser domain-shared-not-to-features": 1,
 			"dependency-cruiser domain-shared-private": 11,
 			"dependency-cruiser domain-shared-private-level-2": 8,
 			"dependency-cruiser features-not-to-app": 3,
@@ -210,9 +210,9 @@
 			"dependency-cruiser no-cross-shared": 8,
 			"dependency-cruiser no-cross-sub-feature": 1,
 			"dependency-cruiser no-cross-sub-shared": 10,
-			"dependency-cruiser no-cross-sub-shared-level-2": 19,
+			"dependency-cruiser no-cross-sub-shared-level-2": 18,
 			"dependency-cruiser presenters-are-pure": 120,
-			"dependency-cruiser unit-test-own-source": 170,
+			"dependency-cruiser unit-test-own-source": 139,
 			"dependency-cruiser value-kinds-are-leaves": 5,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
