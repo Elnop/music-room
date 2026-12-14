@@ -102,13 +102,13 @@
 		"@brutalway/check-exceptions": "0.3.1",
 		"@brutalway/check-repo": "0.1.4",
 		"@brutalway/check-secrets": "0.2.0",
-		"@brutalway/check-tree": "0.20.1",
-		"@brutalway/dependency-cruiser-config": "0.18.0",
+		"@brutalway/check-tree": "0.20.2",
+		"@brutalway/dependency-cruiser-config": "0.18.1",
 		"@brutalway/oxlint-config-react-hook-form": "0.2.4",
 		"@brutalway/oxlint-config-react-native": "0.4.6",
 		"@brutalway/oxlint-config-tanstack-query": "0.2.4",
 		"@brutalway/oxlint-config-testing": "0.3.1",
-		"@brutalway/oxlint-config-typescript": "0.15.0",
+		"@brutalway/oxlint-config-typescript": "0.15.1",
 		"@brutalway/prettier-config": "0.3.0",
 		"@brutalway/tsconfig": "0.4.0",
 		"@expo/ngrok": "4.1.3",
@@ -149,23 +149,54 @@
 		]
 	},
 	"jest": {
-		"preset": "jest-expo",
-		"testMatch": [
-			"<rootDir>/test/{unit,integration}/**/*.test.{ts,tsx}"
+		"projects": [
+			{
+				"displayName": "native",
+				"preset": "jest-expo",
+				"testMatch": [
+					"<rootDir>/test/{unit,integration}/**/*.test.{ts,tsx}"
+				],
+				"testPathIgnorePatterns": [
+					"/node_modules/",
+					"\\.web\\.test\\.tsx?$"
+				],
+				"clearMocks": true,
+				"setupFilesAfterEnv": [
+					"<rootDir>/jest.setup.ts"
+				],
+				"moduleNameMapper": {
+					"\\.svg$": "<rootDir>/test/support/fixtures/SvgMock.tsx",
+					"^@/(.*)$": "<rootDir>/src/$1",
+					"^@test-support/(.*)$": "<rootDir>/test/support/$1"
+				}
+			},
+			{
+				"displayName": "web",
+				"preset": "jest-expo",
+				"testMatch": [
+					"<rootDir>/test/{unit,integration}/**/*.web.test.{ts,tsx}"
+				],
+				"clearMocks": true,
+				"setupFilesAfterEnv": [
+					"<rootDir>/jest.setup.ts"
+				],
+				"moduleNameMapper": {
+					"\\.svg$": "<rootDir>/test/support/fixtures/SvgMock.tsx",
+					"^@/(.*)$": [
+						"<rootDir>/src/$1.web.ts",
+						"<rootDir>/src/$1.web.tsx",
+						"<rootDir>/src/$1"
+					],
+					"^@test-support/(.*)$": "<rootDir>/test/support/$1"
+				}
+			}
 		],
-		"moduleNameMapper": {
-			"\\.svg$": "<rootDir>/test/support/fixtures/SvgMock.tsx"
-		},
-		"resetMocks": true,
-		"setupFilesAfterEnv": [
-			"<rootDir>/jest.setup.ts"
-		],
-		"testTimeout": 15000,
 		"maxWorkers": "50%",
 		"collectCoverageFrom": [
 			"src/**/*.{ts,tsx}",
 			"!src/**/*.d.ts"
-		]
+		],
+		"testTimeout": 15000
 	},
 	"check-exceptions": {
 		"newRules": {
@@ -185,7 +216,7 @@
 			"dependency-cruiser value-kinds-are-leaves": 5,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
-			"oxlint-suppressions line-width/max-len": 390,
+			"oxlint-suppressions line-width/max-len": 389,
 			"oxlint-suppressions query-conventions/query-key-factory": 3,
 			"oxlint-suppressions testing/mocked-source-uses-double": 162,
 			"oxlint-suppressions testing/no-partial-mock": 16
