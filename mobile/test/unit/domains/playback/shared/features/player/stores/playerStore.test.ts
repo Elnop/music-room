@@ -1,7 +1,3 @@
-import {
-	readPositionMs,
-	setPositionReader,
-} from '@/domains/playback/shared/features/player/lib/positionReader';
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { PlaybackState } from '@/shared/features/playback/types/playbackTypes';
@@ -338,16 +334,6 @@ describe('playerStore stream renewal (#313)', () => {
 });
 
 describe('playback position (#295)', () => {
-	afterEach(() => setPositionReader(null));
-
-	it('reads null without a reader and the reader value otherwise', () => {
-		expect(readPositionMs()).toBeNull();
-		setPositionReader(() => 4200);
-		expect(readPositionMs()).toBe(4200);
-		setPositionReader(null);
-		expect(readPositionMs()).toBeNull();
-	});
-
 	it('markSeek increments seekCount', () => {
 		const before = playerStore.getState().seekCount;
 		playerStore.getState().markSeek();

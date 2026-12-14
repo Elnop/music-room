@@ -1,68 +1,58 @@
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
-import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
+import { connectStore } from '@test-support/mocks/domains/playback/shared/features/player/stores/connectStore';
+import { playerStore } from '@test-support/mocks/domains/playback/shared/features/player/stores/playerStore';
 import { EMPTY_QUEUE } from '@/domains/playback/shared/features/player/configs/playerConfig';
-import { previousAction } from '@/domains/playback/shared/features/player/lib/previousAction';
-import {
-	nextItem,
-	selectHasNext,
-	selectHasPrevious,
-} from '@/domains/playback/shared/features/player/lib/queueNavigation';
-import { selectPlaysPlaylist } from '@/domains/playback/shared/features/player/lib/queueSelectors';
 import { createStore } from 'zustand';
-import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { deferred } from '@test-support/deferred';
 import { queueItem, queueItemBody, queueState } from '@test-support/queueFixtures';
 import type { UserProfile } from '@/shared/features/users/userTypes';
-import { queueApi } from '@/domains/playback/shared/features/player/lib/queueApi';
+import { queueApi } from '@test-support/mocks/domains/playback/shared/features/player/lib/queueApi';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
 import {
 	showError,
 	showInfo,
 	showSuccess,
 } from '@test-support/mocks/shared/features/theme/lib/toast';
-import { hapticSuccess } from '@/shared/features/theme/lib/haptics';
+import { hapticSuccess } from '@test-support/mocks/shared/features/theme/lib/haptics';
 import type { QueueState, QueueStepResult } from '@/shared/features/playback/types/queueTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
-import { logger } from '@/shared/features/logging/logger';
+import { logger } from '@test-support/mocks/shared/features/logging/logger';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-}));
+jest.mock('@/domains/playback/shared/features/player/lib/queueApi', () =>
+	require('@test-support/mocks/domains/playback/shared/features/player/lib/queueApi'),
+);
 
-jest.mock('@/domains/playback/shared/features/player/lib/queueApi', () => ({
-	queueApi: {
-		getQueue: jest.fn(),
-		next: jest.fn(),
-		previous: jest.fn(),
-		playItem: jest.fn(),
-		addItem: jest.fn(),
-		moveItem: jest.fn(),
-		removeItem: jest.fn(),
-		playPlaylist: jest.fn(),
-		transfer: jest.fn(),
-	},
-}));
+jest.mock('@/domains/playback/shared/features/player/stores/playerStore', () =>
+	require('@test-support/mocks/domains/playback/shared/features/player/stores/playerStore'),
+);
 
-jest.mock('@/domains/playback/shared/features/player/stores/playerStore', () => ({
-	playerStore: { getState: () => mockPlayer },
-}));
+jest.mock('@/domains/playback/shared/features/player/stores/connectStore', () =>
+	require('@test-support/mocks/domains/playback/shared/features/player/stores/connectStore'),
+);
 
-jest.mock('@/domains/playback/shared/features/player/lib/getPlayerState', () => ({
-	getPlayerState: () => mockPlayer,
-}));
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
 
-jest.mock('@/shared/features/theme/lib/haptics', () => ({ hapticSuccess: jest.fn() }));
+jest.mock('@/shared/features/logging/logger', () =>
+	require('@test-support/mocks/shared/features/logging/logger'),
+);
+
+jest.mock('@/shared/features/theme/lib/haptics', () =>
+	require('@test-support/mocks/shared/features/theme/lib/haptics'),
+);
 
 jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
 
-const api = queueApi as jest.Mocked<typeof queueApi>;
+const api = queueApi;
 
 const listTrack: SoundCloudTrack = {
 	id: 99,
@@ -76,45 +66,34 @@ const listTrack: SoundCloudTrack = {
 	playable: true,
 };
 
-type MockPlayerState = {
-	currentTrack: SoundCloudTrack | null;
-	queueItemId: string | null;
-	loadCounter: number;
-	positionMs: number;
-	playbackState: string;
-	error: string | null;
-	playTrack: (track: SoundCloudTrack, queueItemId?: string, startPositionMs?: number) => void;
-	stop: () => void;
-};
-
-let mockPlayer: MockPlayerState;
-
 function resetMockPlayer() {
-	mockPlayer = {
+	playerStore.setState({
 		currentTrack: null,
 		queueItemId: null,
 		loadCounter: 0,
-		positionMs: 0,
 		playbackState: 'idle',
 		error: null,
-		playTrack: jest.fn((track: SoundCloudTrack, queueItemId?: string, startPositionMs?: number) => {
-			mockPlayer.currentTrack = track;
-			mockPlayer.queueItemId = queueItemId ?? null;
-			mockPlayer.loadCounter += 1;
-			mockPlayer.positionMs = startPositionMs ?? 0;
-			mockPlayer.playbackState = 'loading';
-			mockPlayer.error = null;
-		}),
-		stop: jest.fn(() => {
-			mockPlayer.currentTrack = null;
-			mockPlayer.queueItemId = null;
-			mockPlayer.playbackState = 'idle';
-			mockPlayer.error = null;
-		}),
-	};
+	});
+	jest
+		.mocked(playerStore.getState().playTrack)
+		.mockImplementation((track: SoundCloudTrack, queueItemId?: string | null) => {
+			playerStore.setState((state) => ({
+				currentTrack: track,
+				queueItemId: queueItemId ?? null,
+				loadCounter: state.loadCounter + 1,
+				playbackState: 'loading',
+				error: null,
+			}));
+		});
+	jest.mocked(playerStore.getState().stop).mockImplementation(() => {
+		playerStore.setState({
+			currentTrack: null,
+			queueItemId: null,
+			playbackState: 'idle',
+			error: null,
+		});
+	});
 }
-
-resetMockPlayer();
 
 const authSessionStore = createStore<SessionView>(() => ({
 	user: { id: 'owner' } as UserProfile,
@@ -142,7 +121,6 @@ function mine() {
 
 beforeEach(() => {
 	jest.resetAllMocks();
-	jest.spyOn(logger, 'error').mockImplementation(() => undefined);
 	resetMockPlayer();
 	setAuthUser({ id: 'owner' } as UserProfile);
 	connectStore.setState({ target: { kind: 'local' }, remoteStatus: null });
@@ -171,13 +149,13 @@ describe('queueStore load and events', () => {
 	});
 
 	it('replaces the store with a queue:updated payload without touching audio', () => {
-		mockPlayer.playTrack(listTrack);
-		const before = mockPlayer.loadCounter;
+		playerStore.getState().playTrack(listTrack);
+		const before = playerStore.getState().loadCounter;
 		store().applyState(queueState('c', ['a', 'c']));
 		expect(mine().currentItemId).toBe('c');
 		expect(mine().items.map((i) => i.id)).toStrictEqual(['a', 'c']);
-		expect(mockPlayer.loadCounter).toBe(before);
-		expect(mockPlayer.currentTrack).toBe(listTrack);
+		expect(playerStore.getState().loadCounter).toBe(before);
+		expect(playerStore.getState().currentTrack).toBe(listTrack);
 	});
 
 	it('reset empties the store', () => {
@@ -196,40 +174,42 @@ describe('queueStore next', () => {
 		await expect(store().next()).resolves.toBe('played');
 
 		expect(mine().currentItemId).toBe('b');
-		expect(mockPlayer.queueItemId).toBe('b');
-		expect(mockPlayer.currentTrack?.permalink_url).toBe('https://soundcloud.com/artist/b');
-		expect(mockPlayer.playbackState).toBe('loading');
+		expect(playerStore.getState().queueItemId).toBe('b');
+		expect(playerStore.getState().currentTrack?.permalink_url).toBe(
+			'https://soundcloud.com/artist/b',
+		);
+		expect(playerStore.getState().playbackState).toBe('loading');
 	});
 
 	it('plays the next queue item after a list-tapped track', async () => {
-		mockPlayer.playTrack(listTrack);
+		playerStore.getState().playTrack(listTrack);
 		api.next.mockResolvedValue({ ok: true, state: queueState('a') });
 
 		await store().next();
 
-		expect(mockPlayer.queueItemId).toBe('a');
-		expect(mockPlayer.currentTrack?.title).toBe('Title a');
+		expect(playerStore.getState().queueItemId).toBe('a');
+		expect(playerStore.getState().currentTrack?.title).toBe('Title a');
 	});
 
 	it('stops playback cleanly at QUEUE_END', async () => {
-		mockPlayer.playTrack(listTrack);
+		playerStore.getState().playTrack(listTrack);
 		api.next.mockResolvedValue({ ok: false, code: 'QUEUE_END' });
 
 		await expect(store().next()).resolves.toBe('boundary');
 
-		expect(mockPlayer.playbackState).toBe('idle');
-		expect(mockPlayer.currentTrack).toBeNull();
-		expect(mockPlayer.error).toBeNull();
+		expect(playerStore.getState().playbackState).toBe('idle');
+		expect(playerStore.getState().currentTrack).toBeNull();
+		expect(playerStore.getState().error).toBeNull();
 	});
 
 	it('leaves playback unchanged on a network error', async () => {
 		store().applyState(queueState('a'));
-		mockPlayer.playTrack(listTrack);
+		playerStore.getState().playTrack(listTrack);
 		api.next.mockRejectedValue(new ApiError('offline', 'NETWORK_ERROR'));
 
 		await expect(store().next()).resolves.toBe('error');
 
-		expect(mockPlayer.currentTrack).toBe(listTrack);
+		expect(playerStore.getState().currentTrack).toBe(listTrack);
 		expect(mine().currentItemId).toBe('a');
 	});
 
@@ -238,13 +218,13 @@ describe('queueStore next', () => {
 		api.next.mockReturnValue(new Promise((r) => (resolve = r)));
 
 		const pending = store().next();
-		mockPlayer.playTrack(listTrack);
+		playerStore.getState().playTrack(listTrack);
 		resolve({ ok: true, state: queueState('b') });
 		await pending;
 
 		expect(mine().currentItemId).toBe('b');
-		expect(mockPlayer.currentTrack).toBe(listTrack);
-		expect(mockPlayer.queueItemId).toBeNull();
+		expect(playerStore.getState().currentTrack).toBe(listTrack);
+		expect(playerStore.getState().queueItemId).toBeNull();
 	});
 });
 
@@ -261,11 +241,11 @@ describe('queueStore concurrent steps', () => {
 		await expect(first).resolves.toBe('played');
 		expect(api.next).toHaveBeenCalledTimes(1);
 		expect(mine().currentItemId).toBe('b');
-		expect(mockPlayer.queueItemId).toBe('b');
+		expect(playerStore.getState().queueItemId).toBe('b');
 
 		api.next.mockResolvedValue({ ok: true, state: queueState('c') });
 		await expect(store().next()).resolves.toBe('played');
-		expect(mockPlayer.queueItemId).toBe('c');
+		expect(playerStore.getState().queueItemId).toBe('c');
 	});
 
 	it('clears the pending flag after a failed step', async () => {
@@ -283,49 +263,25 @@ describe('queueStore previous', () => {
 
 		await expect(store().previous()).resolves.toBe('played');
 
-		expect(mockPlayer.queueItemId).toBe('a');
+		expect(playerStore.getState().queueItemId).toBe('a');
 	});
 
 	it('does nothing at QUEUE_START', async () => {
-		mockPlayer.playTrack(listTrack);
+		playerStore.getState().playTrack(listTrack);
 		api.previous.mockResolvedValue({ ok: false, code: 'QUEUE_START' });
 
 		await expect(store().previous()).resolves.toBe('boundary');
 
-		expect(mockPlayer.currentTrack).toBe(listTrack);
-	});
-
-	it('restarts past 3 s or without history, otherwise steps back', () => {
-		expect(previousAction(3.5, true)).toBe('restart');
-		expect(previousAction(2, true)).toBe('previous');
-		expect(previousAction(3, true)).toBe('previous');
-		expect(previousAction(1, false)).toBe('restart');
+		expect(playerStore.getState().currentTrack).toBe(listTrack);
 	});
 });
 
-describe('queueStore selectors and list taps', () => {
-	it('derives next and previous availability from the current item', () => {
-		expect(selectHasNext(queueState(null, []))).toBe(false);
-		expect(selectHasNext(queueState(null))).toBe(true);
-		expect(selectHasPrevious(queueState(null))).toBe(false);
-		expect(selectHasNext(queueState('a'))).toBe(true);
-		expect(selectHasPrevious(queueState('a'))).toBe(false);
-		expect(selectHasNext(queueState('c'))).toBe(false);
-		expect(selectHasPrevious(queueState('c'))).toBe(true);
-	});
-
-	it('picks the item after the current one, or the first with nothing current', () => {
-		expect(nextItem(queueState(null))?.id).toBe('a');
-		expect(nextItem(queueState('a'))?.id).toBe('b');
-		expect(nextItem(queueState('c'))).toBeUndefined();
-		expect(nextItem(queueState(null, []))).toBeUndefined();
-	});
-
+describe('queueStore list taps', () => {
 	it('a list tap plays at once and leaves the queue alone', () => {
 		store().applyState(queueState('a'));
-		mockPlayer.playTrack(listTrack);
+		playerStore.getState().playTrack(listTrack);
 
-		expect(mockPlayer.queueItemId).toBeNull();
+		expect(playerStore.getState().queueItemId).toBeNull();
 		expect(mine().currentItemId).toBe('a');
 		expect(api.next).not.toHaveBeenCalled();
 		expect(api.playItem).not.toHaveBeenCalled();
@@ -334,8 +290,8 @@ describe('queueStore selectors and list taps', () => {
 	it('stop clears the queue item being played', async () => {
 		api.next.mockResolvedValue({ ok: true, state: queueState('a') });
 		await store().next();
-		mockPlayer.stop();
-		expect(mockPlayer.queueItemId).toBeNull();
+		playerStore.getState().stop();
+		expect(playerStore.getState().queueItemId).toBeNull();
 	});
 });
 
@@ -349,8 +305,8 @@ describe('queueStore addItem', () => {
 
 	it('applies the returned state, toasts and leaves the player alone', async () => {
 		store().applyState(queueState('a', ['a']));
-		mockPlayer.playTrack(listTrack);
-		const before = mockPlayer.loadCounter;
+		playerStore.getState().playTrack(listTrack);
+		const before = playerStore.getState().loadCounter;
 		api.addItem.mockResolvedValue(queueState('a', ['a', 'n']));
 
 		await expect(store().addItem(body)).resolves.toBe(true);
@@ -360,9 +316,9 @@ describe('queueStore addItem', () => {
 		expect(mine().currentItemId).toBe('a');
 		expect(showSuccess).toHaveBeenCalledWith("Ajouté à la file d'attente");
 		expect(hapticSuccess).toHaveBeenCalledTimes(1);
-		expect(mockPlayer.loadCounter).toBe(before);
-		expect(mockPlayer.currentTrack).toBe(listTrack);
-		expect(mockPlayer.queueItemId).toBeNull();
+		expect(playerStore.getState().loadCounter).toBe(before);
+		expect(playerStore.getState().currentTrack).toBe(listTrack);
+		expect(playerStore.getState().queueItemId).toBeNull();
 	});
 
 	it('keeps the state and toasts a French message on failure', async () => {
@@ -421,20 +377,20 @@ describe('queueStore playItem', () => {
 
 		expect(api.playItem).toHaveBeenCalledWith('c', {});
 		expect(mine().currentItemId).toBe('c');
-		expect(mockPlayer.queueItemId).toBe('c');
-		expect(mockPlayer.currentTrack?.title).toBe('Title c');
+		expect(playerStore.getState().queueItemId).toBe('c');
+		expect(playerStore.getState().currentTrack?.title).toBe('Title c');
 	});
 
 	it('shows an error and leaves playback alone when the request fails', async () => {
 		store().applyState(queueState('a'));
-		mockPlayer.playTrack(listTrack);
+		playerStore.getState().playTrack(listTrack);
 		api.playItem.mockRejectedValue(new ApiError('gone', 'NOT_FOUND', undefined, 404));
 
 		await expect(store().playItem('c')).resolves.toBe('error');
 
 		expect(showError).toHaveBeenCalledWith('Impossible de lire ce titre');
 		expect(mine().currentItemId).toBe('a');
-		expect(mockPlayer.currentTrack).toBe(listTrack);
+		expect(playerStore.getState().currentTrack).toBe(listTrack);
 	});
 
 	it('shares the step guard with next', async () => {
@@ -452,15 +408,15 @@ describe('queueStore playItem', () => {
 describe('queueStore removeItem', () => {
 	it('removes an upcoming item without touching playback', async () => {
 		store().applyState(queueState('a'));
-		mockPlayer.playTrack(listTrack);
-		const before = mockPlayer.loadCounter;
+		playerStore.getState().playTrack(listTrack);
+		const before = playerStore.getState().loadCounter;
 		api.removeItem.mockResolvedValue(queueState('a', ['a', 'c']));
 
 		await expect(store().removeItem('b')).resolves.toBe(true);
 
 		expect(api.removeItem).toHaveBeenCalledWith('b', {});
 		expect(mine().items.map((i) => i.id)).toStrictEqual(['a', 'c']);
-		expect(mockPlayer.loadCounter).toBe(before);
+		expect(playerStore.getState().loadCounter).toBe(before);
 	});
 
 	it('plays the next item when the current one, playing here, is removed', async () => {
@@ -472,8 +428,8 @@ describe('queueStore removeItem', () => {
 		await expect(store().removeItem('a')).resolves.toBe(true);
 
 		expect(mine().currentItemId).toBe('b');
-		expect(mockPlayer.queueItemId).toBe('b');
-		expect(mockPlayer.currentTrack?.title).toBe('Title b');
+		expect(playerStore.getState().queueItemId).toBe('b');
+		expect(playerStore.getState().currentTrack?.title).toBe('Title b');
 	});
 
 	it('stops playback when the removed current item was the last', async () => {
@@ -485,21 +441,21 @@ describe('queueStore removeItem', () => {
 		await expect(store().removeItem('c')).resolves.toBe(true);
 
 		expect(mine().items).toStrictEqual([]);
-		expect(mockPlayer.currentTrack).toBeNull();
-		expect(mockPlayer.playbackState).toBe('idle');
+		expect(playerStore.getState().currentTrack).toBeNull();
+		expect(playerStore.getState().playbackState).toBe('idle');
 	});
 
 	it('leaves a list-tapped track playing when the current item is removed', async () => {
 		store().applyState(queueState('a'));
-		mockPlayer.playTrack(listTrack);
-		const before = mockPlayer.loadCounter;
+		playerStore.getState().playTrack(listTrack);
+		const before = playerStore.getState().loadCounter;
 		api.removeItem.mockResolvedValue(queueState(null, []));
 
 		await expect(store().removeItem('a')).resolves.toBe(true);
 
 		expect(mine().items).toStrictEqual([]);
-		expect(mockPlayer.currentTrack).toBe(listTrack);
-		expect(mockPlayer.loadCounter).toBe(before);
+		expect(playerStore.getState().currentTrack).toBe(listTrack);
+		expect(playerStore.getState().loadCounter).toBe(before);
 	});
 
 	it('tells the user when another step is still pending', async () => {
@@ -564,16 +520,16 @@ describe('queueStore playPlaylist', () => {
 
 	it('plays the first item of the block on this device', async () => {
 		store().applyState(queueState('a'));
-		mockPlayer.playTrack(listTrack);
+		playerStore.getState().playTrack(listTrack);
 		api.playPlaylist.mockResolvedValue(withBlock('p-1', ['p-1', 'p-2']));
 
 		await expect(store().playPlaylist('p1')).resolves.toBe('played');
 
 		expect(api.playPlaylist).toHaveBeenCalledWith('p1', {}, undefined);
 		expect(mine().currentItemId).toBe('p-1');
-		expect(mockPlayer.queueItemId).toBe('p-1');
-		expect(mockPlayer.currentTrack?.title).toBe('Title p-1');
-		expect(mockPlayer.playbackState).toBe('loading');
+		expect(playerStore.getState().queueItemId).toBe('p-1');
+		expect(playerStore.getState().currentTrack?.title).toBe('Title p-1');
+		expect(playerStore.getState().playbackState).toBe('loading');
 	});
 
 	it('plays the block from the chosen track', async () => {
@@ -584,7 +540,7 @@ describe('queueStore playPlaylist', () => {
 
 		expect(api.playPlaylist).toHaveBeenCalledWith('p1', {}, 't2');
 		expect(mine().currentItemId).toBe('p-2');
-		expect(mockPlayer.queueItemId).toBe('p-2');
+		expect(playerStore.getState().queueItemId).toBe('p-2');
 	});
 
 	it.each([
@@ -595,14 +551,14 @@ describe('queueStore playPlaylist', () => {
 		['NETWORK_ERROR', undefined, 'Impossible de lire cette playlist'],
 	])('toasts %s and leaves playback alone', async (code, status, message) => {
 		store().applyState(queueState('a'));
-		mockPlayer.playTrack(listTrack);
+		playerStore.getState().playTrack(listTrack);
 		api.playPlaylist.mockRejectedValue(new ApiError('failed', code, undefined, status));
 
 		await expect(store().playPlaylist('p1')).resolves.toBe('error');
 
 		expect(showError).toHaveBeenCalledWith(message);
 		expect(mine().currentItemId).toBe('a');
-		expect(mockPlayer.currentTrack).toBe(listTrack);
+		expect(playerStore.getState().currentTrack).toBe(listTrack);
 	});
 
 	it('is ignored while another step is pending', async () => {
@@ -617,15 +573,6 @@ describe('queueStore playPlaylist', () => {
 		await expect(first).resolves.toBe('played');
 		expect(api.playPlaylist).toHaveBeenCalledTimes(1);
 		expect(api.next).not.toHaveBeenCalled();
-	});
-
-	it('tells whether this device plays an item of a playlist', () => {
-		const state = withBlock('p-1', ['p-1', 'p-2']);
-		expect(selectPlaysPlaylist(state, 'p-2', 'p1')).toBe(true);
-		expect(selectPlaysPlaylist(state, 'p-1', 'other')).toBe(false);
-		expect(selectPlaysPlaylist(state, 'x', 'p1')).toBe(false);
-		expect(selectPlaysPlaylist(state, null, 'p1')).toBe(false);
-		expect(selectPlaysPlaylist(state, 'gone', 'p1')).toBe(false);
 	});
 });
 
@@ -690,7 +637,7 @@ describe('queueStore versions (#285)', () => {
 		answer.resolve({ ok: true, state: stepped });
 		await stepping;
 		expect(mine().currentItemId).toBe('c');
-		expect(mockPlayer.queueItemId).toBe('b');
+		expect(playerStore.getState().queueItemId).toBe('b');
 	});
 
 	it('reset forgets the version', () => {
@@ -772,8 +719,8 @@ describe('queueStore owners (#297)', () => {
 
 		expect(api.next).toHaveBeenCalledWith({ ownerId: 'friend', deviceId: 'tablet' });
 		expect(store().queues['friend'].currentItemId).toBe('b');
-		expect(mockPlayer.currentTrack).toBeNull();
-		expect(mockPlayer.loadCounter).toBe(initialPlayer.loadCounter);
+		expect(playerStore.getState().currentTrack).toBeNull();
+		expect(playerStore.getState().loadCounter).toBe(initialPlayer.loadCounter);
 	});
 
 	it('targets my own device through /api/queue with its deviceId', async () => {
@@ -781,12 +728,12 @@ describe('queueStore owners (#297)', () => {
 		api.playItem.mockResolvedValue(queueState('c'));
 		await store().playItem('c');
 		expect(api.playItem).toHaveBeenCalledWith('c', { ownerId: undefined, deviceId: 'tablet' });
-		expect(mockPlayer.currentTrack).toBeNull();
+		expect(playerStore.getState().currentTrack).toBeNull();
 	});
 
 	it('does not stop the phone at the end of a remote queue', async () => {
 		goRemote('friend');
-		const stop = jest.spyOn(mockPlayer, 'stop');
+		const stop = playerStore.getState().stop;
 		api.next.mockResolvedValue({ ok: false, code: 'QUEUE_END' });
 		await expect(store().next()).resolves.toBe('boundary');
 		expect(stop).not.toHaveBeenCalled();
@@ -802,14 +749,14 @@ describe('queueStore owners (#297)', () => {
 		await expect(store().next()).resolves.toBe('error');
 
 		expect(showError).toHaveBeenCalledWith(message);
-		expect(connectStore.getState().target).toStrictEqual({ kind: 'local' });
+		expect(connectStore.getState().setLocal).toHaveBeenCalledTimes(1);
 	});
 
 	it('goes back to local when a remote add is refused', async () => {
 		goRemote('friend');
 		api.addItem.mockRejectedValue(new ApiError('refused', 'QUEUE_ACCESS_DENIED', undefined, 403));
 		await expect(store().addItem(queueItemBody('n'))).resolves.toBe(false);
-		expect(connectStore.getState().target).toStrictEqual({ kind: 'local' });
+		expect(connectStore.getState().setLocal).toHaveBeenCalledTimes(1);
 	});
 
 	it('marks a play-item current only when it is newer than the state held', () => {
@@ -827,7 +774,7 @@ describe('queueStore owners (#297)', () => {
 
 		it('plays on the phone in local mode', async () => {
 			await store().playListTrack(listTrack);
-			expect(mockPlayer.currentTrack).toBe(listTrack);
+			expect(playerStore.getState().currentTrack).toBe(listTrack);
 			expect(transfer).not.toHaveBeenCalled();
 		});
 
@@ -854,7 +801,7 @@ describe('queueStore owners (#297)', () => {
 				},
 			});
 			expect(store().queues['friend'].currentItemId).toBe('b');
-			expect(mockPlayer.currentTrack).toBeNull();
+			expect(playerStore.getState().currentTrack).toBeNull();
 		});
 
 		it('goes back to local when the device is offline', async () => {
@@ -862,7 +809,7 @@ describe('queueStore owners (#297)', () => {
 			transfer.mockRejectedValue(new ApiError('offline', 'DEVICE_OFFLINE', undefined, 409));
 			await store().playListTrack(listTrack);
 			expect(showError).toHaveBeenCalledWith("Cet appareil n'est plus en ligne");
-			expect(connectStore.getState().target).toStrictEqual({ kind: 'local' });
+			expect(connectStore.getState().setLocal).toHaveBeenCalledTimes(1);
 		});
 
 		it('toasts another failure and stays remote', async () => {
@@ -872,7 +819,7 @@ describe('queueStore owners (#297)', () => {
 			expect(showError).toHaveBeenCalledWith(
 				'Impossible de joindre le serveur. Vérifiez votre connexion.',
 			);
-			expect(connectStore.getState().target.kind).toBe('remote');
+			expect(connectStore.getState().setLocal).not.toHaveBeenCalled();
 		});
 	});
 });

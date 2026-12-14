@@ -1,9 +1,9 @@
-import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
+import { apiRequest } from '@test-support/mocks/shared/features/backend/lib/apiRequest';
 import { musicControlApi } from '@/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi';
 
-jest.mock('@/shared/features/backend/lib/apiRequest', () => ({
-	apiRequest: jest.fn(),
-}));
+jest.mock('@/shared/features/backend/lib/apiRequest', () =>
+	require('@test-support/mocks/shared/features/backend/lib/apiRequest'),
+);
 
 describe('musicControlApi', () => {
 	beforeEach(() => {

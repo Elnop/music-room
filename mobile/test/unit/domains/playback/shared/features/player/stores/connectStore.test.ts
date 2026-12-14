@@ -1,8 +1,8 @@
 import { createStore } from 'zustand';
-import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
-import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
-import { notifySessionEnd } from '@/shared/features/backend/lib/sessionEnd';
+import { playerStore } from '@test-support/mocks/domains/playback/shared/features/player/stores/playerStore';
+import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
+import { notifySessionEnd } from '@test-support/mocks/shared/features/backend/lib/sessionEnd';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { showInfo } from '@test-support/mocks/shared/features/theme/lib/toast';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
@@ -12,9 +12,17 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/shared/features/backend/deviceService', () => ({
-	getAppVersion: () => '1.2.3',
-}));
+jest.mock('@/domains/playback/shared/features/player/stores/playerStore', () =>
+	require('@test-support/mocks/domains/playback/shared/features/player/stores/playerStore'),
+);
+
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
+
+jest.mock('@/shared/features/backend/lib/sessionEnd', () =>
+	require('@test-support/mocks/shared/features/backend/lib/sessionEnd'),
+);
 
 jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
@@ -41,15 +49,11 @@ registerAuthSession({
 	refreshAccessToken: async () => true,
 });
 
-const mockStop = jest.fn();
-
 function connect() {
 	return connectStore.getState();
 }
 
 beforeEach(() => {
-	jest.clearAllMocks();
-	playerStore.setState({ stop: mockStop });
 	connectStore.setState({ target: { kind: 'local' }, remoteStatus: null });
 	testSessionStore.setState({ user: { id: 'me' } as UserProfile, isAuthenticated: true });
 });
@@ -72,7 +76,7 @@ describe('connectStore', () => {
 			deviceId: 'tablet',
 			ownerUsername: 'Léa',
 		});
-		expect(mockStop).toHaveBeenCalledTimes(1);
+		expect(playerStore.getState().stop).toHaveBeenCalledTimes(1);
 	});
 
 	it('setLocal drops the status and toasts a message when given one', () => {
@@ -91,11 +95,11 @@ describe('connectStore', () => {
 	it('keeps the status when the current target is selected again', () => {
 		connect().setRemote({ ownerId: 'friend', deviceId: 'tablet' });
 		connect().setRemoteStatus(status);
-		mockStop.mockClear();
+		jest.mocked(playerStore.getState().stop).mockClear();
 		connect().setRemote({ ownerId: 'friend', deviceId: 'tablet', ownerUsername: 'Léa' });
 		expect(connect().remoteStatus).toBe(status);
 		expect(connect().target).toMatchObject({ ownerUsername: 'Léa' });
-		expect(mockStop).not.toHaveBeenCalled();
+		expect(playerStore.getState().stop).not.toHaveBeenCalled();
 	});
 
 	it('goes back to local on logout', () => {
