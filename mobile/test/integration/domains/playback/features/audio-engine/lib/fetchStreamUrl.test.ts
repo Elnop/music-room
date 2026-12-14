@@ -1,9 +1,11 @@
-import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
+import { apiRequest } from '@test-support/mocks/shared/features/backend/lib/apiRequest';
 import { fetchStreamUrl } from '@/domains/playback/features/audio-engine/lib/fetchStreamUrl';
 
-jest.mock('@/shared/features/backend/lib/apiRequest', () => ({ apiRequest: jest.fn() }));
+jest.mock('@/shared/features/backend/lib/apiRequest', () =>
+	require('@test-support/mocks/shared/features/backend/lib/apiRequest'),
+);
 
-const mockApiRequest = apiRequest as jest.Mock;
+const mockApiRequest = jest.mocked(apiRequest);
 const EXPIRES_AT = '2026-01-01T00:30:00.000Z';
 const signal = new AbortController().signal;
 

@@ -1,7 +1,6 @@
-import { Modal, useWindowDimensions } from 'react-native';
+import { Modal, View, useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { FullScreenSheet } from '@/domains/playback/shared/features/full-screen-sheet/FullScreenSheet';
-import { Text } from '@/shared/features/theme/components/Text';
 import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
@@ -24,7 +23,7 @@ function mockWidth(width: number) {
 function renderSheet(onClose = jest.fn()) {
 	render(
 		<FullScreenSheet visible onClose={onClose}>
-			<Text>queue</Text>
+			<View testID="queue" />
 		</FullScreenSheet>,
 	);
 	return onClose;
@@ -34,7 +33,7 @@ describe('FullScreenSheet', () => {
 	it('slides the sheet over the whole phone screen', () => {
 		mockWidth(375);
 		renderSheet();
-		expect(screen.getByText('queue')).toBeTruthy();
+		expect(screen.getByTestId('queue')).toBeTruthy();
 		expect(screen.queryByLabelText('Fermer')).toBeNull();
 		expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('slide');
 	});
@@ -42,7 +41,7 @@ describe('FullScreenSheet', () => {
 	it('centres a dialog on desktop, which its backdrop closes', () => {
 		mockWidth(1440);
 		const onClose = renderSheet();
-		expect(screen.getByText('queue')).toBeTruthy();
+		expect(screen.getByTestId('queue')).toBeTruthy();
 		expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('fade');
 		fireEvent.press(screen.getByLabelText('Fermer'));
 		expect(onClose).toHaveBeenCalledTimes(1);

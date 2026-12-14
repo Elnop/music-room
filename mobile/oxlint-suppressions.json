@@ -899,16 +899,58 @@
       "count": 1
     }
   },
-  "test/integration/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
+  "test/integration/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/integration/domains/playback/domains/control-delegation/features/friend-listening/hooks/useFriendListening.test.ts": {
+    "line-width/max-len": {
+      "count": 3
+    }
+  },
+  "test/integration/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 6
+    }
+  },
+  "test/integration/domains/playback/features/audio-engine/features/media-session/MediaSessionBridgeContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/integration/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts": {
+    "line-width/max-len": {
+      "count": 2
     }
   },
   "test/integration/domains/playback/features/audio-engine/lib/fetchStreamUrl.test.ts": {
     "line-width/max-len": {
       "count": 1
-    },
-    "testing/mocked-source-uses-double": {
+    }
+  },
+  "test/integration/domains/playback/features/mini-player/components/MiniPlayerContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/integration/domains/playback/features/now-playing-panel/components/NowPlayingPanelContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/integration/domains/playback/features/player-bar/components/PlayerBarContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/integration/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/integration/domains/playback/features/queue-modal/components/QueueModalContainer.test.tsx": {
+    "line-width/max-len": {
       "count": 1
     }
   },
@@ -1066,91 +1108,8 @@
       "count": 1
     }
   },
-  "test/unit/domains/playback/domains/control-delegation/features/device-picker/components/DevicePickerSheetContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/playback/domains/control-delegation/features/device-picker/lib/transferTo.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/playback/domains/control-delegation/features/friend-listening/hooks/useFriendListening.test.ts": {
-    "line-width/max-len": {
-      "count": 3
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 6
-    }
-  },
-  "test/unit/domains/playback/features/audio-engine/PlayerProvider.test.tsx": {
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/playback/features/audio-engine/features/media-session/MediaSessionBridgeContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/playback/features/audio-engine/features/media-session/hooks/useMediaSession.web.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 2
-    }
-  },
   "test/unit/domains/playback/features/audio-engine/hooks/useAudioPlayer.web.test.ts": {
     "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playback/features/audio-engine/hooks/useAutoplayPrompt.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playback/features/audio-engine/hooks/useBackgroundKeepAlive.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playback/features/audio-engine/hooks/useLastTrackPersistence.test.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/playback/features/audio-engine/hooks/useMusicControlEmitter.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 7
-    }
-  },
-  "test/unit/domains/playback/features/audio-engine/hooks/usePlayerAudio.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 8
-    },
-    "testing/no-partial-mock": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/playback/features/audio-engine/hooks/useRemoteTarget.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 3
-    },
-    "testing/no-partial-mock": {
       "count": 1
     }
   },
@@ -1159,92 +1118,9 @@
       "count": 2
     }
   },
-  "test/unit/domains/playback/features/mini-player/components/MiniPlayerContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 3
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 4
-    },
-    "testing/no-partial-mock": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playback/features/now-playing-panel/components/NowPlayingPanelContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 4
-    },
-    "testing/no-partial-mock": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playback/features/now-playing-panel/hooks/useIsPanelOpen.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playback/features/player-bar/components/PlayerBarContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 3
-    }
-  },
-  "test/unit/domains/playback/features/player-modal/components/orchestrators/PlayerModalContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 4
-    }
-  },
-  "test/unit/domains/playback/features/player-shortcuts/usePlayerShortcuts.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playback/features/queue-modal/components/QueueModalContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playback/features/queue-sync/hooks/useQueueSync.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 3
-    }
-  },
-  "test/unit/domains/playback/shared/features/player/hooks/useNowPlaying.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 3
-    },
-    "testing/no-partial-mock": {
-      "count": 1
-    }
-  },
-  "test/unit/domains/playback/shared/features/player/stores/connectStore.test.ts": {
-    "testing/mocked-source-uses-double": {
-      "count": 1
-    }
-  },
   "test/unit/domains/playback/shared/features/player/stores/queueStore.test.ts": {
     "line-width/max-len": {
-      "count": 3
-    },
-    "testing/mocked-source-uses-double": {
-      "count": 5
+      "count": 2
     }
   },
   "test/unit/domains/playlists/domains/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts": {

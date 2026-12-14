@@ -1,5 +1,7 @@
 import { act, renderHook } from '@testing-library/react-native';
 import type { NowPlaying } from '@/domains/playback/shared/features/player/types/playerTypes';
+import { useNowPlaying } from '@test-support/mocks/domains/playback/shared/features/player/hooks/useNowPlaying';
+import { usePlayer } from '@test-support/mocks/domains/playback/shared/features/player/hooks/usePlayer';
 import { useMediaSession } from '@/domains/playback/features/audio-engine/features/media-session/hooks/useMediaSession.web';
 
 jest.mock('expo-media-control', () => {
@@ -9,12 +11,12 @@ jest.mock('expo-media-control', () => {
 let mockNowPlaying: NowPlaying;
 const mockSeekTo = jest.fn();
 
-jest.mock('@/domains/playback/shared/features/player/hooks/useNowPlaying', () => ({
-	useNowPlaying: () => mockNowPlaying,
-}));
-jest.mock('@/domains/playback/shared/features/player/hooks/usePlayer', () => ({
-	usePlayer: () => ({ seekTo: mockSeekTo }),
-}));
+jest.mock('@/domains/playback/shared/features/player/hooks/useNowPlaying', () =>
+	require('@test-support/mocks/domains/playback/shared/features/player/hooks/useNowPlaying'),
+);
+jest.mock('@/domains/playback/shared/features/player/hooks/usePlayer', () =>
+	require('@test-support/mocks/domains/playback/shared/features/player/hooks/usePlayer'),
+);
 
 type Handler = ((details: { seekTime?: number }) => void) | null;
 
@@ -83,6 +85,10 @@ beforeEach(() => {
 		session.handlers.set(action, handler);
 	});
 	mockNowPlaying = nowPlaying();
+	jest.mocked(useNowPlaying).mockImplementation(() => mockNowPlaying);
+	jest
+		.mocked(usePlayer)
+		.mockReturnValue({ seekTo: mockSeekTo } as unknown as ReturnType<typeof usePlayer>);
 });
 
 describe('useMediaSession (web)', () => {

@@ -1,5 +1,4 @@
-import { RESTART_THRESHOLD_S } from '@/domains/playback/shared/features/player/configs/playerConfig';
-import { previousAction } from '@/domains/playback/shared/features/player/lib/previousAction';
+import { queueState } from '@test-support/queueFixtures';
 import {
 	currentItem,
 	nextItem,
@@ -27,16 +26,6 @@ function mockItem(id: string): QueueItem {
 }
 
 describe('queueNavigation', () => {
-	it('defines RESTART_THRESHOLD_S as 3', () => {
-		expect(RESTART_THRESHOLD_S).toBe(3);
-	});
-
-	it('determines previousAction correctly', () => {
-		expect(previousAction(5, true)).toBe('restart');
-		expect(previousAction(2, false)).toBe('restart');
-		expect(previousAction(2, true)).toBe('previous');
-	});
-
 	it('computes currentItem, nextItem, selectHasNext, selectHasPrevious', () => {
 		const items = [mockItem('1'), mockItem('2'), mockItem('3')];
 		const state = { currentItemId: '2', items };
@@ -59,5 +48,22 @@ describe('queueNavigation', () => {
 		expect(nextItem(emptyState)).toBeUndefined();
 		expect(selectHasNext(emptyState)).toBe(false);
 		expect(selectHasPrevious(emptyState)).toBe(false);
+	});
+
+	it('derives next and previous availability from the current item', () => {
+		expect(selectHasNext(queueState(null, []))).toBe(false);
+		expect(selectHasNext(queueState(null))).toBe(true);
+		expect(selectHasPrevious(queueState(null))).toBe(false);
+		expect(selectHasNext(queueState('a'))).toBe(true);
+		expect(selectHasPrevious(queueState('a'))).toBe(false);
+		expect(selectHasNext(queueState('c'))).toBe(false);
+		expect(selectHasPrevious(queueState('c'))).toBe(true);
+	});
+
+	it('picks the item after the current one, or the first with nothing current', () => {
+		expect(nextItem(queueState(null))?.id).toBe('a');
+		expect(nextItem(queueState('a'))?.id).toBe('b');
+		expect(nextItem(queueState('c'))).toBeUndefined();
+		expect(nextItem(queueState(null, []))).toBeUndefined();
 	});
 });

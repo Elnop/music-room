@@ -1,10 +1,7 @@
 import { act, renderHook } from '@testing-library/react-native';
-import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
-import { autoplayStore } from '@/domains/playback/features/audio-engine/autoplayStore';
-import type {
-	SoundCloudTrack,
-	StreamProtocol,
-} from '@/shared/features/tracks/types/soundcloudTypes';
+import { playerStore } from '@test-support/mocks/domains/playback/shared/features/player/stores/playerStore';
+import { autoplayStore } from '@test-support/mocks/domains/playback/features/audio-engine/autoplayStore';
+import type { StreamProtocol } from '@/shared/features/tracks/types/soundcloudTypes';
 import {
 	FakeMediaElement,
 	autoplayRefusal,
@@ -29,6 +26,13 @@ jest.mock('hls.js', () => {
 	return { __esModule: true, default: Hls, Events: { ERROR: 'hlsError' } };
 });
 
+jest.mock('@/domains/playback/shared/features/player/stores/playerStore', () =>
+	require('@test-support/mocks/domains/playback/shared/features/player/stores/playerStore'),
+);
+jest.mock('@/domains/playback/features/audio-engine/autoplayStore', () =>
+	require('@test-support/mocks/domains/playback/features/audio-engine/autoplayStore'),
+);
+
 jest.mock('expo-audio', () => {
 	throw new Error('the web variant must not load expo-audio');
 });
@@ -42,12 +46,6 @@ installFakeDocument(media);
 
 const STREAM = 'https://playback.media-streaming.soundcloud.cloud/abc/playlist.m3u8';
 const PROGRESSIVE = 'https://cf-media.sndcdn.com/abc.128.mp3';
-const track = {
-	id: 7,
-	title: 'Song',
-	permalink_url: 'https://soundcloud.com/a/song',
-} as SoundCloudTrack;
-
 function renderPlayer(source = STREAM, protocol: StreamProtocol = 'hls') {
 	return renderHook(
 		({ url, kind }: { url: string; kind: StreamProtocol }) => {
@@ -95,8 +93,6 @@ beforeEach(() => {
 		media.paused = true;
 		media.emit('pause');
 	});
-	playerStore.setState(playerStore.getInitialState());
-	autoplayStore.setState({ blocked: false });
 });
 
 describe('useAudioPlayer (web)', () => {
@@ -206,39 +202,31 @@ describe('useAudioPlayer (web)', () => {
 	});
 
 	it('pauses the store and asks for a click when the browser refuses to play', async () => {
-		act(() => {
-			playerStore.getState().playTrack(track, 'q7');
-			playerStore.getState().setPlaybackPlaying();
-		});
 		media.playResult = autoplayRefusal;
 		const { result, unmount } = renderPlayer();
 		act(() => media.loadStream(180));
 
 		await act(async () => result.current.player.play());
 
-		expect(autoplayStore.getState().blocked).toBe(true);
-		expect(playerStore.getState()).toMatchObject({ playbackState: 'paused', isPlaying: false });
+		expect(autoplayStore.getState().setBlocked).toHaveBeenCalledWith(true);
+		expect(playerStore.getState().pause).toHaveBeenCalledTimes(1);
 		expect(result.current.status.playing).toBe(false);
 
 		media.playResult = () => Promise.resolve();
 		await act(async () => result.current.player.play());
-		expect(autoplayStore.getState().blocked).toBe(false);
+		expect(autoplayStore.getState().setBlocked).toHaveBeenLastCalledWith(false);
 		unmount();
 	});
 
 	it('ignores a play() interrupted by a pause', async () => {
-		act(() => {
-			playerStore.getState().playTrack(track, 'q7');
-			playerStore.getState().setPlaybackPlaying();
-		});
 		media.playResult = () =>
 			Promise.reject(Object.assign(new Error('interrupted'), { name: 'AbortError' }));
 		const { result, unmount } = renderPlayer();
 
 		await act(async () => result.current.player.play());
 
-		expect(autoplayStore.getState().blocked).toBe(false);
-		expect(playerStore.getState().playbackState).toBe('playing');
+		expect(autoplayStore.getState().setBlocked).not.toHaveBeenCalled();
+		expect(playerStore.getState().pause).not.toHaveBeenCalled();
 		unmount();
 	});
 });

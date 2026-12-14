@@ -1,4 +1,5 @@
 import { renderHook } from '@testing-library/react-native';
+import { usePlaybackControls } from '@test-support/mocks/domains/playback/shared/features/player/hooks/usePlaybackControls';
 import { usePlayerShortcuts } from '@/domains/playback/features/player-shortcuts/usePlayerShortcuts';
 
 const mockControls = {
@@ -10,9 +11,9 @@ const mockControls = {
 	handleNext: jest.fn(),
 };
 
-jest.mock('@/domains/playback/shared/features/player/hooks/usePlaybackControls', () => ({
-	usePlaybackControls: () => mockControls,
-}));
+jest.mock('@/domains/playback/shared/features/player/hooks/usePlaybackControls', () =>
+	require('@test-support/mocks/domains/playback/shared/features/player/hooks/usePlaybackControls'),
+);
 
 function run(key: string, shift?: boolean) {
 	const { result } = renderHook(() => usePlayerShortcuts());
@@ -23,6 +24,9 @@ function run(key: string, shift?: boolean) {
 describe('usePlayerShortcuts', () => {
 	beforeEach(() => {
 		jest.clearAllMocks();
+		jest
+			.mocked(usePlaybackControls)
+			.mockReturnValue(mockControls as unknown as ReturnType<typeof usePlaybackControls>);
 		mockControls.sliderDisabled = false;
 		mockControls.playDisabled = false;
 	});
