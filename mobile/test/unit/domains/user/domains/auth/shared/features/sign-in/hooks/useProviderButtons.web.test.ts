@@ -1,17 +1,16 @@
 import { act, renderHook } from '@testing-library/react-native';
 import type { View } from 'react-native';
-import { renderGoogleButton } from '@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web';
-import { preloadFacebookSdk } from '@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web';
-import { logger } from '@/shared/features/logging/logger';
+import { renderGoogleButton } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web';
+import { preloadFacebookSdk } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web';
 import { useProviderButtons } from '@/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web';
 import { noop } from '@test-support/noop';
 
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web', () => ({
-	renderGoogleButton: jest.fn(),
-}));
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web', () => ({
-	preloadFacebookSdk: jest.fn(),
-}));
+jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web'),
+);
+jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web'),
+);
 
 const node = { offsetWidth: 320 } as unknown as View;
 const render = jest.mocked(renderGoogleButton);
@@ -73,7 +72,7 @@ describe('useProviderButtons (web)', () => {
 	});
 
 	it('drops the slot when the Google button cannot render', async () => {
-		jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
+		const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
 		render.mockRejectedValue(new Error('Could not load https://accounts.google.com/gsi/client'));
 		const { result } = renderHook(() => useProviderButtons(jest.fn(), 'form'));
 
@@ -81,7 +80,7 @@ describe('useProviderButtons (web)', () => {
 		await act(async () => undefined);
 
 		expect(result.current).toBeUndefined();
-		expect(logger.warn).toHaveBeenCalledWith('[OAuth] Google button not rendered:', {
+		expect(warn).toHaveBeenCalledWith('[OAuth] Google button not rendered:', {
 			errorMessage: 'Could not load https://accounts.google.com/gsi/client',
 		});
 	});

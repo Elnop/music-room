@@ -1,6 +1,10 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { useAvatarPicker } from '@/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
+import { prepareSquareImage } from '@test-support/mocks/shared/features/square-image/prepareSquareImage';
+import { profileApi } from '@test-support/mocks/domains/user/domains/profile/shared/features/profile/lib/profileApi';
+import { setAvatarUrl } from '@test-support/mocks/domains/user/domains/profile/shared/features/profile/lib/sessionActions';
+import { signIn } from '@test-support/signIn';
 import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -20,28 +24,20 @@ jest.mock('expo-image-picker', () => ({
 	launchCameraAsync: (options: unknown) => mockPicker.launchCameraAsync(options),
 }));
 
-const mockPrepareAvatar = jest.fn();
-jest.mock('@/shared/features/square-image/prepareSquareImage', () => ({
-	prepareSquareImage: (asset: unknown) => mockPrepareAvatar(asset),
-}));
+jest.mock('@/shared/features/square-image/prepareSquareImage', () =>
+	require('@test-support/mocks/shared/features/square-image/prepareSquareImage'),
+);
 
-const mockUploadAvatar = jest.fn();
-const mockRemoveAvatar = jest.fn();
-jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/profileApi', () => ({
-	profileApi: {
-		uploadAvatar: (uri: string) => mockUploadAvatar(uri),
-		removeAvatar: () => mockRemoveAvatar(),
-	},
-}));
+jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/profileApi', () =>
+	require('@test-support/mocks/domains/user/domains/profile/shared/features/profile/lib/profileApi'),
+);
 
-const mockSetAvatarUrl = jest.fn();
-jest.mock('@/shared/features/backend/hooks/useSession', () => ({
-	useSession: (selector: (s: { accessToken: string }) => unknown) =>
-		selector({ accessToken: 'token' }),
-}));
-jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/sessionActions', () => ({
-	setAvatarUrl: (url: string | null) => mockSetAvatarUrl(url),
-}));
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
+jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/sessionActions', () =>
+	require('@test-support/mocks/domains/user/domains/profile/shared/features/profile/lib/sessionActions'),
+);
 
 jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
@@ -51,15 +47,15 @@ const ASSET = { uri: 'file:///picked.jpg', width: 900, height: 900 };
 const NEW_URL = 'https://cdn.example.com/avatars/me/new.jpg';
 
 beforeEach(() => {
-	jest.clearAllMocks();
+	signIn('me');
 	mockPicker.requestMediaLibraryPermissionsAsync.mockResolvedValue({ granted: true });
 	mockPicker.requestCameraPermissionsAsync.mockResolvedValue({ granted: true });
 	mockPicker.launchImageLibraryAsync.mockResolvedValue({ canceled: false, assets: [ASSET] });
 	mockPicker.launchCameraAsync.mockResolvedValue({ canceled: false, assets: [ASSET] });
-	mockPrepareAvatar.mockResolvedValue('file:///cache/avatar-512.jpg');
-	mockUploadAvatar.mockResolvedValue({ avatarUrl: NEW_URL });
-	mockRemoveAvatar.mockResolvedValue({ avatarUrl: null });
-	mockSetAvatarUrl.mockResolvedValue(undefined);
+	jest.mocked(prepareSquareImage).mockResolvedValue('file:///cache/avatar-512.jpg');
+	jest.mocked(profileApi.uploadAvatar).mockResolvedValue({ avatarUrl: NEW_URL });
+	jest.mocked(profileApi.removeAvatar).mockResolvedValue({ avatarUrl: null });
+	jest.mocked(setAvatarUrl).mockResolvedValue(undefined);
 });
 
 async function run(action: (hook: ReturnType<typeof useAvatarPicker>) => Promise<void>) {
@@ -77,9 +73,9 @@ describe('useAvatarPicker', () => {
 		expect(mockPicker.launchImageLibraryAsync).toHaveBeenCalledWith(
 			expect.objectContaining({ allowsEditing: true, aspect: [1, 1], mediaTypes: ['images'] }),
 		);
-		expect(mockPrepareAvatar).toHaveBeenCalledWith(ASSET);
-		expect(mockUploadAvatar).toHaveBeenCalledWith('file:///cache/avatar-512.jpg');
-		expect(mockSetAvatarUrl).toHaveBeenCalledWith(NEW_URL);
+		expect(prepareSquareImage).toHaveBeenCalledWith(ASSET);
+		expect(profileApi.uploadAvatar).toHaveBeenCalledWith('file:///cache/avatar-512.jpg');
+		expect(setAvatarUrl).toHaveBeenCalledWith(NEW_URL);
 		expect(showSuccess).toHaveBeenCalledWith('Photo de profil mise à jour');
 		expect(result.current.isUploading).toBe(false);
 	});
@@ -92,7 +88,7 @@ describe('useAvatarPicker', () => {
 			expect.objectContaining({ mediaTypes: ['images'] }),
 		);
 		expect(mockPicker.launchImageLibraryAsync).not.toHaveBeenCalled();
-		expect(mockUploadAvatar).toHaveBeenCalledWith('file:///cache/avatar-512.jpg');
+		expect(profileApi.uploadAvatar).toHaveBeenCalledWith('file:///cache/avatar-512.jpg');
 	});
 
 	it('sends nothing when the picker is cancelled', async () => {
@@ -100,7 +96,7 @@ describe('useAvatarPicker', () => {
 
 		await run((hook) => hook.pickAndUpload('library'));
 
-		expect(mockUploadAvatar).not.toHaveBeenCalled();
+		expect(profileApi.uploadAvatar).not.toHaveBeenCalled();
 		expect(showError).not.toHaveBeenCalled();
 	});
 
@@ -110,7 +106,7 @@ describe('useAvatarPicker', () => {
 		await run((hook) => hook.pickAndUpload('camera'));
 
 		expect(mockPicker.launchCameraAsync).not.toHaveBeenCalled();
-		expect(mockUploadAvatar).not.toHaveBeenCalled();
+		expect(profileApi.uploadAvatar).not.toHaveBeenCalled();
 		expect(showError).toHaveBeenCalledWith(expect.stringContaining('appareil photo'));
 	});
 
@@ -119,19 +115,21 @@ describe('useAvatarPicker', () => {
 		['FILE_TOO_LARGE', 413, 'La photo ne doit pas dépasser 2 Mo'],
 		['RATE_LIMIT_EXCEEDED', 429, 'Trop de tentatives, réessayez dans un instant.'],
 	])('shows a French toast on %s and keeps the old avatar', async (code, status, message) => {
-		mockUploadAvatar.mockRejectedValue(new ApiError('x', code, undefined, status));
+		jest
+			.mocked(profileApi.uploadAvatar)
+			.mockRejectedValue(new ApiError('x', code, undefined, status));
 
 		const result = await run((hook) => hook.pickAndUpload('library'));
 
 		expect(showError).toHaveBeenCalledWith(message);
-		expect(mockSetAvatarUrl).not.toHaveBeenCalled();
+		expect(setAvatarUrl).not.toHaveBeenCalled();
 		expect(result.current.isUploading).toBe(false);
 	});
 
 	it('removes the photo and clears it in the store', async () => {
 		await run((hook) => hook.remove());
 
-		expect(mockRemoveAvatar).toHaveBeenCalledTimes(1);
-		expect(mockSetAvatarUrl).toHaveBeenCalledWith(null);
+		expect(profileApi.removeAvatar).toHaveBeenCalledTimes(1);
+		expect(setAvatarUrl).toHaveBeenCalledWith(null);
 	});
 });

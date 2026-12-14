@@ -1,18 +1,14 @@
 import type * as FacebookWebModule from '@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web';
-import type * as LoggerModule from '@/shared/features/logging/logger';
-
-const facebookSignInSource =
-	'@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web';
+import type { loadScript } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/loadScript';
 
 type FacebookWeb = typeof FacebookWebModule;
 type LoginResponse = { status?: string; authResponse?: { accessToken?: string } | null };
 
-const mockLoadScript = jest.fn();
 let mockAppId: string | undefined;
 
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/loadScript', () => ({
-	loadScript: (src: string) => mockLoadScript(src),
-}));
+jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/loadScript', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/loadScript'),
+);
 jest.mock('expo-constants', () => ({
 	get expoConfig() {
 		return { extra: { EXPO_PUBLIC_FACEBOOK_APP_ID: mockAppId } };
@@ -29,22 +25,26 @@ function answerLogin(response: LoginResponse): void {
 	login.mockImplementation((callback: (response: LoginResponse) => void) => callback(response));
 }
 
-type Logger = typeof LoggerModule;
+type Loaded = FacebookWeb & { loadScript: typeof loadScript };
 
-function load(): FacebookWeb & Logger {
-	let module: (FacebookWeb & Logger) | undefined;
+function assemble(isolated: Pick<Loaded, 'loadScript'>, web: FacebookWeb): Loaded {
+	jest.mocked(isolated.loadScript).mockResolvedValue(undefined);
+	return { ...web, loadScript: isolated.loadScript };
+}
+
+function load(): Loaded {
+	let module: Loaded | undefined;
 	jest.isolateModules(() => {
-		module = {
-			...jest.requireActual<FacebookWeb>(facebookSignInSource),
-			...jest.requireActual<Logger>('@/shared/features/logging/logger'),
-		};
+		module = assemble(
+			require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/loadScript'),
+			require('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web'),
+		);
 	});
-	return module as FacebookWeb & Logger;
+	return module as Loaded;
 }
 
 beforeEach(() => {
 	mockAppId = 'fb-app-id';
-	mockLoadScript.mockReset().mockResolvedValue(undefined);
 	init.mockReset();
 	login.mockReset();
 	(globalThis as { FB?: unknown }).FB = { init, login };
@@ -57,11 +57,11 @@ afterEach(() => {
 
 describe('facebookSignIn (web)', () => {
 	it('returns the access token of a connected login', async () => {
-		const { signInWithFacebook } = load();
+		const { signInWithFacebook, loadScript } = load();
 		answerLogin({ status: 'connected', authResponse: { accessToken: 'fb-access-token' } });
 
 		await expect(signInWithFacebook()).resolves.toBe('fb-access-token');
-		expect(mockLoadScript).toHaveBeenCalledWith('https://connect.facebook.net/en_US/sdk.js');
+		expect(loadScript).toHaveBeenCalledWith('https://connect.facebook.net/en_US/sdk.js');
 		expect(init).toHaveBeenCalledWith(
 			expect.objectContaining({ appId: 'fb-app-id', version: 'v21.0' }),
 		);
@@ -90,8 +90,8 @@ describe('facebookSignIn (web)', () => {
 	});
 
 	it('rejects when the script does not load', async () => {
-		const { signInWithFacebook } = load();
-		mockLoadScript.mockRejectedValue(
+		const { signInWithFacebook, loadScript } = load();
+		loadScript.mockRejectedValue(
 			new Error('Could not load https://connect.facebook.net/en_US/sdk.js'),
 		);
 
@@ -108,16 +108,16 @@ describe('facebookSignIn (web)', () => {
 
 	it('rejects without an app ID, before loading anything', async () => {
 		mockAppId = undefined;
-		const { signInWithFacebook } = load();
+		const { signInWithFacebook, loadScript } = load();
 
 		await expect(signInWithFacebook()).rejects.toThrow('not configured');
-		expect(mockLoadScript).not.toHaveBeenCalled();
+		expect(loadScript).not.toHaveBeenCalled();
 	});
 
 	it('logs a failed preload without throwing', async () => {
-		const { preloadFacebookSdk, logger } = load();
-		const warn = jest.spyOn(logger, 'warn').mockImplementation(() => undefined);
-		mockLoadScript.mockRejectedValue(new Error('Could not load sdk.js'));
+		const { preloadFacebookSdk, loadScript } = load();
+		const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+		loadScript.mockRejectedValue(new Error('Could not load sdk.js'));
 
 		preloadFacebookSdk();
 
@@ -128,10 +128,10 @@ describe('facebookSignIn (web)', () => {
 	});
 
 	it('loads nothing at app start', () => {
-		const { initializeFacebookSDK } = load();
+		const { initializeFacebookSDK, loadScript } = load();
 
 		initializeFacebookSDK();
 
-		expect(mockLoadScript).not.toHaveBeenCalled();
+		expect(loadScript).not.toHaveBeenCalled();
 	});
 });

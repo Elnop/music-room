@@ -1,7 +1,5 @@
 import type * as GoogleWebModule from '@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web';
-
-const googleSignInSource =
-	'@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web';
+import type { loadScript } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/loadScript';
 
 type GoogleWeb = typeof GoogleWebModule;
 
@@ -11,12 +9,11 @@ type ButtonConfig = {
 	click_listener: () => void;
 };
 
-const mockLoadScript = jest.fn();
 let mockClientId: string | undefined;
 
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/loadScript', () => ({
-	loadScript: (src: string) => mockLoadScript(src),
-}));
+jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/loadScript', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/loadScript'),
+);
 jest.mock('expo-constants', () => ({
 	get expoConfig() {
 		return { extra: { EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID: mockClientId } };
@@ -38,17 +35,26 @@ function buttonConfig(call: number): ButtonConfig {
 	return renderButton.mock.calls[call][1];
 }
 
-function load(): GoogleWeb {
-	let module: GoogleWeb | undefined;
+type Loaded = GoogleWeb & { loadScript: typeof loadScript };
+
+function assemble(isolated: Pick<Loaded, 'loadScript'>, web: GoogleWeb): Loaded {
+	jest.mocked(isolated.loadScript).mockResolvedValue(undefined);
+	return { ...web, loadScript: isolated.loadScript };
+}
+
+function load(): Loaded {
+	let module: Loaded | undefined;
 	jest.isolateModules(() => {
-		module = jest.requireActual<GoogleWeb>(googleSignInSource);
+		module = assemble(
+			require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/loadScript'),
+			require('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web'),
+		);
 	});
-	return module as GoogleWeb;
+	return module as Loaded;
 }
 
 beforeEach(() => {
 	mockClientId = 'web-client-id';
-	mockLoadScript.mockReset().mockResolvedValue(undefined);
 	initialize.mockReset();
 	renderButton.mockReset();
 	(globalThis as { google?: unknown }).google = { accounts: { id: { initialize, renderButton } } };
@@ -60,12 +66,12 @@ afterEach(() => {
 
 describe('googleSignIn (web)', () => {
 	it('loads Google Identity Services once and renders its button', async () => {
-		const { renderGoogleButton } = load();
+		const { renderGoogleButton, loadScript } = load();
 
 		await renderGoogleButton(target, 'form', jest.fn());
 		await renderGoogleButton(target, 'row', jest.fn());
 
-		expect(mockLoadScript).toHaveBeenCalledWith('https://accounts.google.com/gsi/client');
+		expect(loadScript).toHaveBeenCalledWith('https://accounts.google.com/gsi/client');
 		expect(initialize).toHaveBeenCalledTimes(1);
 		expect(initialize).toHaveBeenCalledWith(
 			expect.objectContaining({ client_id: 'web-client-id', ux_mode: 'popup' }),
@@ -119,8 +125,8 @@ describe('googleSignIn (web)', () => {
 	});
 
 	it('rejects when the script does not load', async () => {
-		const { renderGoogleButton, signInWithGoogle } = load();
-		mockLoadScript.mockRejectedValue(
+		const { renderGoogleButton, signInWithGoogle, loadScript } = load();
+		loadScript.mockRejectedValue(
 			new Error('Could not load https://accounts.google.com/gsi/client'),
 		);
 
@@ -138,17 +144,17 @@ describe('googleSignIn (web)', () => {
 
 	it('rejects without a client ID, before loading anything', async () => {
 		mockClientId = undefined;
-		const { renderGoogleButton } = load();
+		const { renderGoogleButton, loadScript } = load();
 
 		await expect(renderGoogleButton(target, 'form', jest.fn())).rejects.toThrow('not configured');
-		expect(mockLoadScript).not.toHaveBeenCalled();
+		expect(loadScript).not.toHaveBeenCalled();
 	});
 
 	it('configures nothing at app start', () => {
-		const { configureGoogleSignIn } = load();
+		const { configureGoogleSignIn, loadScript } = load();
 
 		configureGoogleSignIn();
 
-		expect(mockLoadScript).not.toHaveBeenCalled();
+		expect(loadScript).not.toHaveBeenCalled();
 	});
 });

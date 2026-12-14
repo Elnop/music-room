@@ -1,10 +1,12 @@
-import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
+import { apiRequest } from '@test-support/mocks/shared/features/backend/lib/apiRequest';
 import {
 	forgotPassword,
 	resetPassword,
 } from '@/domains/user/domains/auth/shared/features/password-reset/passwordApi';
 
-jest.mock('@/shared/features/backend/lib/apiRequest', () => ({ apiRequest: jest.fn() }));
+jest.mock('@/shared/features/backend/lib/apiRequest', () =>
+	require('@test-support/mocks/shared/features/backend/lib/apiRequest'),
+);
 
 function bodyOf(call: number): unknown {
 	const init = jest.mocked(apiRequest).mock.calls[call][1] as RequestInit;

@@ -1,15 +1,22 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { LinkedAccountsContainer } from '@/domains/user/domains/auth/features/linked-accounts/components/LinkedAccountsContainer';
-import type { LinkedProvider } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type {
+	GoogleButtonSlot,
+	LinkedProvider,
+} from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
 import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
+import {
+	useLinkedProviders,
+	useLinkProvider,
+	useUnlinkProvider,
+} from '@test-support/mocks/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedProviders';
+import { useProviderButtons } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
-
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
@@ -32,39 +39,49 @@ const google: LinkedProvider = {
 	isPrimary: false,
 };
 
-let mockProvidersData: LinkedProvider[] | undefined = [password, google];
-let mockIsLoading = false;
-let mockError: Error | null = null;
-const mockLinkProvider = jest.fn();
-const mockUnlinkProvider = jest.fn();
-let mockGoogleButton: jest.Mock | undefined;
 let mockGoogleCredential: () => void = noop;
 
-jest.mock('@/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedProviders', () => ({
-	useLinkedProviders: () => ({
-		data: mockProvidersData,
-		isLoading: mockIsLoading,
-		error: mockError,
-		errorUpdatedAt: mockError ? Date.now() : 0,
-		isFetchedAfterMount: Boolean(mockError),
-	}),
-	useLinkProvider: () => ({ mutateAsync: mockLinkProvider }),
-	useUnlinkProvider: () => ({ mutateAsync: mockUnlinkProvider }),
-}));
+jest.mock('@/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedProviders', () =>
+	require('@test-support/mocks/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedProviders'),
+);
 
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons', () => ({
-	useProviderButtons: (onCredential: () => void) => {
+jest.mock('@/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons'),
+);
+
+type ProvidersQuery = ReturnType<typeof useLinkedProviders>;
+type LinkMutation = ReturnType<typeof useLinkProvider>;
+type UnlinkMutation = ReturnType<typeof useUnlinkProvider>;
+
+const mockLinkProvider = jest.fn();
+const mockUnlinkProvider = jest.fn();
+
+function provideProviders(data: LinkedProvider[] | undefined, error: Error | null = null) {
+	jest.mocked(useLinkedProviders).mockReturnValue({
+		data,
+		isLoading: false,
+		error,
+		errorUpdatedAt: error ? Date.now() : 0,
+		isFetchedAfterMount: Boolean(error),
+	} as unknown as ProvidersQuery);
+}
+
+function provideGoogleButton(button: GoogleButtonSlot | undefined) {
+	jest.mocked(useProviderButtons).mockImplementation((onCredential) => {
 		mockGoogleCredential = onCredential;
-		return mockGoogleButton;
-	},
-}));
+		return button;
+	});
+}
 
 beforeEach(() => {
-	jest.clearAllMocks();
-	mockProvidersData = [password, google];
-	mockIsLoading = false;
-	mockError = null;
-	mockGoogleButton = undefined;
+	jest.mocked(useLinkProvider).mockReturnValue({
+		mutateAsync: mockLinkProvider,
+	} as unknown as LinkMutation);
+	jest.mocked(useUnlinkProvider).mockReturnValue({
+		mutateAsync: mockUnlinkProvider,
+	} as unknown as UnlinkMutation);
+	provideProviders([password, google]);
+	provideGoogleButton(undefined);
 });
 
 describe('LinkedAccountsScreen', () => {
@@ -78,8 +95,7 @@ describe('LinkedAccountsScreen', () => {
 	});
 
 	it('shows error state when providers could not be loaded', () => {
-		mockProvidersData = undefined;
-		mockError = new Error('Server exploded');
+		provideProviders(undefined, new Error('Server exploded'));
 
 		render(<LinkedAccountsContainer />);
 
@@ -88,7 +104,7 @@ describe('LinkedAccountsScreen', () => {
 	});
 
 	it('links Google when pressing Lier Google', async () => {
-		mockProvidersData = [password];
+		provideProviders([password]);
 		mockLinkProvider.mockResolvedValueOnce(undefined);
 
 		render(<LinkedAccountsContainer />);
@@ -113,7 +129,7 @@ describe('LinkedAccountsScreen', () => {
 	});
 
 	it('shows error toast when linking fails', async () => {
-		mockProvidersData = [password];
+		provideProviders([password]);
 		mockLinkProvider.mockRejectedValueOnce(new Error('Link failed'));
 
 		render(<LinkedAccountsContainer />);
@@ -136,7 +152,7 @@ describe('LinkedAccountsScreen', () => {
 	});
 
 	it('does not show error toast when sign in was cancelled', async () => {
-		mockProvidersData = [password];
+		provideProviders([password]);
 		mockLinkProvider.mockRejectedValueOnce(new Error('SIGN_IN_CANCELLED'));
 
 		render(<LinkedAccountsContainer />);
@@ -149,8 +165,8 @@ describe('LinkedAccountsScreen', () => {
 	});
 
 	it("links Google from Google's own button on the web", async () => {
-		mockProvidersData = [password];
-		mockGoogleButton = jest.fn();
+		provideProviders([password]);
+		provideGoogleButton(jest.fn());
 		mockLinkProvider.mockResolvedValueOnce(undefined);
 
 		render(<LinkedAccountsContainer />);
@@ -166,7 +182,7 @@ describe('LinkedAccountsScreen', () => {
 	});
 
 	it('unlinks Google with the usual button on the web', () => {
-		mockGoogleButton = jest.fn();
+		provideGoogleButton(jest.fn());
 
 		render(<LinkedAccountsContainer />);
 

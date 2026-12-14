@@ -1,15 +1,11 @@
 import { Alert } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { EditProfileContainer } from '@/domains/user/domains/profile/features/edit-profile/components/EditProfileContainer';
+import type { UserProfile } from '@/shared/features/users/userTypes';
+import { useAvatarPicker } from '@test-support/mocks/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker';
+import { useUpdateProfileMutation } from '@test-support/mocks/domains/user/domains/profile/shared/features/profile/hooks/useProfileMutations';
 import { provideTheme } from '@test-support/provideTheme';
-
-const mockPickAndUpload = jest.fn();
-const mockRemove = jest.fn();
-const mockPicker = { isUploading: false };
-const mockSession: { user: Record<string, unknown> | null; accessToken: string } = {
-	user: { id: 'me', username: 'bob', displayName: 'Bob', createdAt: '2026-10-01' },
-	accessToken: 'token',
-};
+import { signIn } from '@test-support/signIn';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -25,30 +21,29 @@ jest.mock('@react-navigation/native', () => ({
 	useNavigation: () => ({ goBack: jest.fn() }),
 }));
 
-jest.mock('@/shared/features/backend/hooks/useSession', () => ({
-	useSession: (selector: (s: typeof mockSession) => unknown) => selector(mockSession),
-}));
-jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/sessionActions', () => ({
-	setUser: jest.fn(),
-}));
-
-jest.mock('@/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker', () => ({
-	useAvatarPicker: () => ({
-		isUploading: mockPicker.isUploading,
-		pickAndUpload: mockPickAndUpload,
-		remove: mockRemove,
-	}),
-}));
-
-jest.mock(
-	'@/domains/user/domains/profile/shared/features/profile/hooks/useProfileMutations',
-	() => ({
-		useUpdateProfileMutation: () => ({
-			mutateAsync: jest.fn(),
-			isPending: false,
-		}),
-	}),
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
 );
+jest.mock('@/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker', () =>
+	require('@test-support/mocks/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker'),
+);
+
+jest.mock('@/domains/user/domains/profile/shared/features/profile/hooks/useProfileMutations', () =>
+	require('@test-support/mocks/domains/user/domains/profile/shared/features/profile/hooks/useProfileMutations'),
+);
+
+type UpdateProfileMutation = ReturnType<typeof useUpdateProfileMutation>;
+
+const pickAndUpload = jest.fn();
+const remove = jest.fn();
+
+function provideAvatarPicker(isUploading: boolean) {
+	jest.mocked(useAvatarPicker).mockReturnValue({ isUploading, pickAndUpload, remove });
+}
+
+function signInBob(profile: Partial<UserProfile> = {}) {
+	signIn('me', { username: 'bob', displayName: 'Bob', createdAt: '2026-10-01', ...profile });
+}
 
 type AlertButtons = NonNullable<Parameters<typeof Alert.alert>[2]>;
 
@@ -65,10 +60,13 @@ function openMenu(): AlertButtons {
 
 describe('EditProfileScreen profile photo (#351)', () => {
 	beforeEach(() => {
-		jest.clearAllMocks();
 		jest.spyOn(Alert, 'alert').mockImplementation(() => {});
-		mockPicker.isUploading = false;
-		mockSession.user = { id: 'me', username: 'bob', displayName: 'Bob', createdAt: '2026-10-01' };
+		provideAvatarPicker(false);
+		signInBob();
+		jest.mocked(useUpdateProfileMutation).mockReturnValue({
+			mutateAsync: jest.fn(),
+			isPending: false,
+		} as unknown as UpdateProfileMutation);
 	});
 
 	it('offers gallery, camera and cancel when there is no photo', () => {
@@ -77,7 +75,7 @@ describe('EditProfileScreen profile photo (#351)', () => {
 	});
 
 	it('also offers to remove the current photo', () => {
-		mockSession.user = { ...mockSession.user, avatarUrl: 'https://cdn.test/me.jpg' };
+		signInBob({ avatarUrl: 'https://cdn.test/me.jpg' });
 
 		const buttons = openMenu();
 		expect(buttons.map((b) => b.text)).toStrictEqual([
@@ -88,21 +86,21 @@ describe('EditProfileScreen profile photo (#351)', () => {
 		]);
 
 		buttons.find((b) => b.text === 'Retirer la photo')?.onPress?.();
-		expect(mockRemove).toHaveBeenCalledTimes(1);
+		expect(remove).toHaveBeenCalledTimes(1);
 	});
 
 	it('starts the picker from the chosen source', () => {
 		const buttons = openMenu();
 
 		buttons.find((b) => b.text === 'Galerie')?.onPress?.();
-		expect(mockPickAndUpload).toHaveBeenCalledWith('library');
+		expect(pickAndUpload).toHaveBeenCalledWith('library');
 
 		buttons.find((b) => b.text === 'Appareil photo')?.onPress?.();
-		expect(mockPickAndUpload).toHaveBeenCalledWith('camera');
+		expect(pickAndUpload).toHaveBeenCalledWith('camera');
 	});
 
 	it('shows a spinner over the avatar while uploading', () => {
-		mockPicker.isUploading = true;
+		provideAvatarPicker(true);
 		render(<EditProfileContainer />);
 		expect(screen.getByTestId('avatar-uploading')).toBeTruthy();
 	});
