@@ -1243,7 +1243,7 @@
   },
   "test/unit/domains/playlists/domains/editor/features/card-menu/hooks/usePlaylistCardMenu.test.ts": {
     "line-width/max-len": {
-      "count": 2
+      "count": 1
     },
     "testing/mocked-source-uses-double": {
       "count": 5
