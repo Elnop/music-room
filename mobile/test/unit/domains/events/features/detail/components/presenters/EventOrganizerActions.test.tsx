@@ -1,4 +1,3 @@
-import type * as ReactNative from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { EventOrganizerActions } from '@/domains/events/features/detail/components/presenters/EventOrganizerActions';
 import type {
@@ -6,18 +5,22 @@ import type {
 	EventDetailScreen,
 } from '@/domains/events/features/detail/eventDetailTypes';
 import { noop } from '@test-support/noop';
+import * as platformConfig from '@test-support/mocks/shared/features/platform/platformConfig';
 import { provideTheme } from '@test-support/provideTheme';
 
-jest.mock('react-native', () => {
-	const reactNative = jest.requireActual<typeof ReactNative>('react-native');
-	Object.defineProperty(reactNative.Platform, 'OS', { value: 'web', configurable: true });
-	return reactNative;
-});
+jest.mock('@/shared/features/platform/platformConfig', () =>
+	require('@test-support/mocks/shared/features/platform/platformConfig'),
+);
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
 );
 
-beforeEach(provideTheme);
+beforeEach(() => {
+	provideTheme();
+	jest.replaceProperty(platformConfig, 'BEACON_BROADCAST_AVAILABLE', false);
+});
+
+afterEach(() => jest.restoreAllMocks());
 
 const screenState: EventDetailScreen = {
 	event: undefined,

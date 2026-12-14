@@ -1,5 +1,8 @@
 import React from 'react';
-import { Linking } from 'react-native';
+import { Linking, View } from 'react-native';
+import type { ParamListBase, RouteProp } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, render, screen } from '@testing-library/react-native';
 import { RootNavigator } from '@/app/RootNavigator';
@@ -16,6 +19,14 @@ import {
 import { silenceLogger } from '@test-support/silenceLogger';
 import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 import { provideTheme } from '@test-support/provideTheme';
+import { AppNavigator } from '@test-support/mocks/app/AppNavigator';
+import { AuthNavigator } from '@test-support/mocks/app/AuthNavigator';
+import { LoadingSpinner } from '@test-support/mocks/shared/features/theme/components/LoadingSpinner';
+import { stubSocketState } from '@test-support/stubSocketState';
+import {
+	getBackendUrl,
+	loadBackendUrl,
+} from '@test-support/mocks/shared/features/backend/lib/backendUrl';
 
 const ID = '3f2b8c1e-9a4d-4e7b-8c2a-1d5e6f7a8b9c';
 
@@ -29,12 +40,12 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn', () => ({
-	configureGoogleSignIn: jest.fn(),
-}));
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn', () => ({
-	initializeFacebookSDK: jest.fn(),
-}));
+jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn'),
+);
+jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn'),
+);
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
@@ -42,68 +53,25 @@ jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 
 beforeEach(provideTheme);
 
-jest.mock('@/shared/features/backend/lib/backendUrl', () => ({
-	loadBackendUrl: () => Promise.resolve(),
-	getBackendUrl: () => 'http://backend.test',
-}));
+jest.mock('@/shared/features/backend/lib/backendUrl', () =>
+	require('@test-support/mocks/shared/features/backend/lib/backendUrl'),
+);
 
-jest.mock('@/shared/features/backend/hooks/useSocketState', () => {
-	const state = { connect: jest.fn(), disconnect: jest.fn() };
-	return { useSocketState: (select: (s: typeof state) => unknown) => select(state) };
-});
+jest.mock('@/shared/features/backend/hooks/useSocketState', () =>
+	require('@test-support/mocks/shared/features/backend/hooks/useSocketState'),
+);
 
-jest.mock('@/domains/playback/features/audio-engine/hooks/useMusicControlEmitter', () => ({
-	useMusicControlEmitter: jest.fn(),
-}));
+jest.mock('@/domains/playback/features/audio-engine/hooks/useMusicControlEmitter', () =>
+	require('@test-support/mocks/domains/playback/features/audio-engine/hooks/useMusicControlEmitter'),
+);
 
-jest.mock('@/shared/features/theme/components/LoadingSpinner', () => ({
-	LoadingSpinner: () => null,
-}));
+jest.mock('@/shared/features/theme/components/LoadingSpinner', () =>
+	require('@test-support/mocks/shared/features/theme/components/LoadingSpinner'),
+);
 
-jest.mock('@/app/AppNavigator', () => {
-	const { Text } = jest.requireActual('react-native');
-	const { createNativeStackNavigator } = jest.requireActual('@react-navigation/native-stack');
-	const { createBottomTabNavigator } = jest.requireActual('@react-navigation/bottom-tabs');
-	const Tab = createBottomTabNavigator();
-	const Playlists = createNativeStackNavigator();
-	const Friends = createNativeStackNavigator();
-	function show(label: string) {
-		return ({ route }: { route: { params?: Record<string, string> } }) => (
-			<Text>{`${label} ${JSON.stringify(route.params ?? {})}`}</Text>
-		);
-	}
-	function PlaylistsNavigator() {
-		return (
-			<Playlists.Navigator>
-				<Playlists.Screen name="Playlists" component={show('playlists')} />
-				<Playlists.Screen name="PlaylistDetail" component={show('playlist-detail')} />
-			</Playlists.Navigator>
-		);
-	}
-	function FriendsNavigator() {
-		return (
-			<Friends.Navigator>
-				<Friends.Screen name="Friends" component={show('friends')} />
-				<Friends.Screen name="UserProfile" component={show('user-profile')} />
-			</Friends.Navigator>
-		);
-	}
-	return {
-		AppNavigator: () => (
-			<Tab.Navigator>
-				<Tab.Screen name="PlaylistsTab" component={PlaylistsNavigator} />
-				<Tab.Screen name="SearchTab" component={show('search')} />
-				<Tab.Screen name="FriendsTab" component={FriendsNavigator} />
-				<Tab.Screen name="ProfileTab" component={show('profile')} />
-			</Tab.Navigator>
-		),
-	};
-});
+jest.mock('@/app/AppNavigator', () => require('@test-support/mocks/app/AppNavigator'));
 
-jest.mock('@/app/AuthNavigator', () => {
-	const { Text } = jest.requireActual('react-native');
-	return { AuthNavigator: () => <Text>sign-in</Text> };
-});
+jest.mock('@/app/AuthNavigator', () => require('@test-support/mocks/app/AuthNavigator'));
 
 jest.mock('react-native-safe-area-context', () => {
 	const actual = jest.requireActual('react-native-safe-area-context');
@@ -115,6 +83,49 @@ jest.mock('react-native-safe-area-context', () => {
 		SafeAreaProvider: ({ children }: { children: React.ReactNode }) => children,
 	};
 });
+
+function show(label: string) {
+	return ({ route }: { route: RouteProp<ParamListBase> }) => (
+		<View testID={`${label} ${JSON.stringify(route.params ?? {})}`} />
+	);
+}
+
+function configureNavigators() {
+	function PlaylistsNavigator() {
+		const Playlists = createNativeStackNavigator();
+		return (
+			<Playlists.Navigator>
+				<Playlists.Screen name="Playlists" component={show('playlists')} />
+				<Playlists.Screen name="PlaylistDetail" component={show('playlist-detail')} />
+			</Playlists.Navigator>
+		);
+	}
+
+	function FriendsNavigator() {
+		const Friends = createNativeStackNavigator();
+		return (
+			<Friends.Navigator>
+				<Friends.Screen name="Friends" component={show('friends')} />
+				<Friends.Screen name="UserProfile" component={show('user-profile')} />
+			</Friends.Navigator>
+		);
+	}
+
+	const Tab = createBottomTabNavigator();
+	jest.mocked(AppNavigator).mockImplementation(() => (
+		<Tab.Navigator>
+			<Tab.Screen name="PlaylistsTab" component={PlaylistsNavigator} />
+			<Tab.Screen name="SearchTab" component={show('search')} />
+			<Tab.Screen name="FriendsTab" component={FriendsNavigator} />
+			<Tab.Screen name="ProfileTab" component={show('profile')} />
+		</Tab.Navigator>
+	));
+	jest.mocked(AuthNavigator).mockImplementation(() => <View testID="sign-in" />);
+	jest.mocked(LoadingSpinner).mockImplementation(() => <></>);
+	stubSocketState({ connect: jest.fn(), disconnect: jest.fn() });
+	jest.mocked(loadBackendUrl).mockResolvedValue('http://backend.test');
+	jest.mocked(getBackendUrl).mockReturnValue('http://backend.test');
+}
 
 function signIn() {
 	return act(() => {
@@ -131,6 +142,7 @@ async function renderWithUrl(url: string | null, signedIn: boolean) {
 
 beforeEach(() => {
 	jest.restoreAllMocks();
+	configureNavigators();
 	let pendingPath: string | null = null;
 	jest.mocked(keepPendingLink).mockImplementation((path) => {
 		pendingPath = path;
@@ -145,16 +157,16 @@ beforeEach(() => {
 describe('RootNavigator share links', () => {
 	it('opens a playlist link on start when signed in', async () => {
 		await renderWithUrl(`zumik://playlist/${ID}`, true);
-		expect(await screen.findByText(`playlist-detail {"id":"${ID}"}`)).toBeTruthy();
+		expect(await screen.findByTestId(`playlist-detail {"id":"${ID}"}`)).toBeTruthy();
 	});
 
 	it('opens a link received while signed out once signed in', async () => {
 		await renderWithUrl(`zumik://user/${ID}`, false);
-		expect(screen.getByText('sign-in')).toBeTruthy();
+		expect(screen.getByTestId('sign-in')).toBeTruthy();
 
 		signIn();
 
-		expect(await screen.findByText(`user-profile {"userId":"${ID}"}`)).toBeTruthy();
+		expect(await screen.findByTestId(`user-profile {"userId":"${ID}"}`)).toBeTruthy();
 	});
 
 	it('opens a link received while the app is open', async () => {
@@ -164,16 +176,16 @@ describe('RootNavigator share links', () => {
 			return { remove: jest.fn() } as unknown as ReturnType<typeof Linking.addEventListener>;
 		});
 		await renderWithUrl(null, true);
-		expect(await screen.findByText('playlists {}')).toBeTruthy();
+		expect(await screen.findByTestId('playlists {}')).toBeTruthy();
 
 		act(() => onUrl?.({ url: `zumik://user/${ID}` }));
 
-		expect(await screen.findByText(`user-profile {"userId":"${ID}"}`)).toBeTruthy();
+		expect(await screen.findByTestId(`user-profile {"userId":"${ID}"}`)).toBeTruthy();
 	});
 
 	it('ignores a malformed link and starts normally', async () => {
 		await renderWithUrl('zumik://playlist/abc', true);
-		expect(await screen.findByText('playlists {}')).toBeTruthy();
+		expect(await screen.findByTestId('playlists {}')).toBeTruthy();
 	});
 });
 
@@ -250,7 +262,7 @@ describe('RootNavigator session restore', () => {
 
 		await renderColdStart();
 
-		expect(await screen.findByText('playlists {}')).toBeTruthy();
+		expect(await screen.findByTestId('playlists {}')).toBeTruthy();
 		expect(fetchMock).toHaveBeenCalledTimes(1);
 		const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
 		expect(url).toBe('http://backend.test/api/auth/refresh');
@@ -274,7 +286,7 @@ describe('RootNavigator session restore', () => {
 
 		await renderColdStart();
 
-		expect(await screen.findByText('sign-in')).toBeTruthy();
+		expect(await screen.findByTestId('sign-in')).toBeTruthy();
 		expect(fetchMock).toHaveBeenCalledTimes(1);
 		expect(fetchMock.mock.calls[0][0]).toBe('http://backend.test/api/auth/refresh');
 		expect(getAuthState()).toMatchObject({

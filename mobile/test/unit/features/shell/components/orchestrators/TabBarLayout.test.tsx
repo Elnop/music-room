@@ -2,6 +2,8 @@ import { View, useWindowDimensions } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { TabBarLayout } from '@/features/shell/components/orchestrators/TabBarLayout';
+import { useSession } from '@test-support/mocks/shared/features/backend/hooks/useSession';
+import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { provideTheme } from '@test-support/provideTheme';
 
 const mockNavigate = jest.fn();
@@ -20,12 +22,18 @@ jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
 );
 
-beforeEach(provideTheme);
+beforeEach(() => {
+	provideTheme();
+	jest
+		.mocked(useSession)
+		.mockImplementation(<T,>(selector: (state: SessionView) => T) =>
+			selector({ user: { id: 'me', username: 'bob', displayName: 'Bob' } } as SessionView),
+		);
+});
 
-jest.mock('@/shared/features/backend/hooks/useSession', () => ({
-	useSession: (selector: (s: { user: object }) => unknown) =>
-		selector({ user: { id: 'me', username: 'bob', displayName: 'Bob' } }),
-}));
+jest.mock('@/shared/features/backend/hooks/useSession', () =>
+	require('@test-support/mocks/shared/features/backend/hooks/useSession'),
+);
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	__esModule: true,

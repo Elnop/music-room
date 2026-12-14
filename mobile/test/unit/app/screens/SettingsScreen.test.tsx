@@ -4,6 +4,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { testTheme } from '@test-support/testThemeConfig';
 import type { Subscription } from '@/features/subscription/subscriptionTypes';
 import { SettingsScreen } from '@/app/screens/SettingsScreen';
+import { subscriptionApi } from '@test-support/mocks/features/subscription/subscriptionApi';
+import { BackendUrlFieldContainer } from '@test-support/mocks/features/shell/components/orchestrators/BackendUrlFieldContainer';
+import { getAppVersion } from '@test-support/mocks/shared/features/backend/deviceService';
+import { stubSession } from '@test-support/stubSession';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { provideTheme } from '@test-support/provideTheme';
 
@@ -17,20 +21,21 @@ jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 
 beforeEach(provideTheme);
 
-jest.mock('@/features/shell/components/orchestrators/BackendUrlFieldContainer', () => ({
-	BackendUrlFieldContainer: () => null,
-}));
+jest.mock('@/features/shell/components/orchestrators/BackendUrlFieldContainer', () =>
+	require('@test-support/mocks/features/shell/components/orchestrators/BackendUrlFieldContainer'),
+);
 
-jest.mock('@/shared/features/backend/deviceService', () => ({ getAppVersion: () => '1.0.0' }));
+jest.mock('@/shared/features/backend/deviceService', () =>
+	require('@test-support/mocks/shared/features/backend/deviceService'),
+);
 
-jest.mock('@/shared/features/backend/hooks/useSession', () => ({
-	useSession: (selector: (s: { isAuthenticated: boolean }) => unknown) =>
-		selector({ isAuthenticated: true }),
-}));
+jest.mock('@/shared/features/backend/hooks/useSession', () =>
+	require('@test-support/mocks/shared/features/backend/hooks/useSession'),
+);
 
-jest.mock('@/features/subscription/subscriptionApi', () => ({
-	subscriptionApi: { getSubscription: jest.fn(), changePlan: jest.fn() },
-}));
+jest.mock('@/features/subscription/subscriptionApi', () =>
+	require('@test-support/mocks/features/subscription/subscriptionApi'),
+);
 
 jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
@@ -41,10 +46,6 @@ jest.mock('@react-navigation/native', () => ({
 	...jest.requireActual('@react-navigation/native'),
 	useNavigation: () => ({ navigate: mockNavigate }),
 }));
-
-const subscriptionApi = jest.requireMock<{
-	subscriptionApi: { getSubscription: jest.Mock; changePlan: jest.Mock };
-}>('@/features/subscription/subscriptionApi').subscriptionApi;
 
 const FREE: Subscription = { plan: 'free', premiumFeatures: ['playlist_cover'] };
 const PREMIUM: Subscription = { ...FREE, plan: 'premium' };
@@ -62,7 +63,10 @@ function renderSettings() {
 beforeEach(() => {
 	jest.clearAllMocks();
 	client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-	subscriptionApi.getSubscription.mockResolvedValue(FREE);
+	jest.mocked(subscriptionApi.getSubscription).mockResolvedValue(FREE);
+	jest.mocked(BackendUrlFieldContainer).mockReturnValue(<></>);
+	jest.mocked(getAppVersion).mockReturnValue('1.0.0');
+	stubSession({ isAuthenticated: true });
 });
 
 afterEach(() => client.clear());
@@ -78,7 +82,7 @@ describe('SettingsContainer', () => {
 	});
 
 	it('switches to Premium and back', async () => {
-		subscriptionApi.changePlan.mockResolvedValueOnce(PREMIUM);
+		jest.mocked(subscriptionApi.changePlan).mockResolvedValueOnce(PREMIUM);
 		renderSettings();
 		await screen.findByText('Offre actuelle : Gratuite');
 
@@ -86,7 +90,7 @@ describe('SettingsContainer', () => {
 		expect(await screen.findByText('Offre actuelle : Premium')).toBeTruthy();
 		expect(subscriptionApi.changePlan).toHaveBeenCalledWith('premium');
 
-		subscriptionApi.changePlan.mockResolvedValueOnce(FREE);
+		jest.mocked(subscriptionApi.changePlan).mockResolvedValueOnce(FREE);
 		await waitFor(() => expect(screen.getByLabelText('Premium').props.disabled).toBeFalsy());
 		fireEvent(screen.getByLabelText('Premium'), 'valueChange', false);
 		expect(await screen.findByText('Offre actuelle : Gratuite')).toBeTruthy();
@@ -94,7 +98,7 @@ describe('SettingsContainer', () => {
 	});
 
 	it('puts the switch back and shows an error when the request fails', async () => {
-		subscriptionApi.changePlan.mockRejectedValueOnce(new Error('offline'));
+		jest.mocked(subscriptionApi.changePlan).mockRejectedValueOnce(new Error('offline'));
 		renderSettings();
 		await screen.findByText('Offre actuelle : Gratuite');
 

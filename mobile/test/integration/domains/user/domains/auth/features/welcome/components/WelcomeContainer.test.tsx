@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
 import { WelcomeContainer } from '@/domains/user/domains/auth/features/welcome/components/WelcomeContainer';
+import * as platformConfig from '@test-support/mocks/shared/features/platform/platformConfig';
 import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
@@ -20,16 +21,14 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+	jest.restoreAllMocks();
 	delete process.env['EXPO_PUBLIC_BUILD_NUMBER'];
 	delete process.env['EXPO_PUBLIC_COMMIT_SHA'];
 });
 
-let mockLandingShown = false;
-jest.mock('@/shared/features/platform/platformConfig', () => ({
-	get LANDING_SHOWN() {
-		return mockLandingShown;
-	},
-}));
+jest.mock('@/shared/features/platform/platformConfig', () =>
+	require('@test-support/mocks/shared/features/platform/platformConfig'),
+);
 
 type Props = NativeStackScreenProps<AuthStackParamList, 'Welcome'>;
 
@@ -46,7 +45,6 @@ function renderWelcome() {
 
 beforeEach(() => {
 	jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
-	mockLandingShown = false;
 });
 
 describe('WelcomeContainer', () => {
@@ -88,7 +86,7 @@ describe('WelcomeContainer', () => {
 	});
 
 	it('presents the app and its download on the web, without a contact address', () => {
-		mockLandingShown = true;
+		jest.replaceProperty(platformConfig, 'LANDING_SHOWN', true);
 		renderWelcome();
 
 		expect(screen.getByText('Playlist Editor')).toBeTruthy();
