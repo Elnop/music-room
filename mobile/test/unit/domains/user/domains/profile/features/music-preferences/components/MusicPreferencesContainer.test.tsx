@@ -1,8 +1,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MusicPreferencesContainer } from '@/domains/user/domains/profile/features/music-preferences/components/MusicPreferencesContainer';
-import { privacyApi } from '@/domains/user/domains/profile/shared/features/profile/lib/privacyApi';
+import { privacyApi } from '@test-support/mocks/domains/user/domains/profile/shared/features/profile/lib/privacyApi';
 import type { MusicGenre } from '@/shared/features/users/userTypes';
+import { signIn } from '@test-support/signIn';
 import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -15,16 +16,13 @@ jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 
 beforeEach(provideTheme);
 
-jest.mock('@/shared/features/backend/hooks/useSession', () => ({
-	useSession: () => true,
-}));
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
 
-jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/privacyApi', () => ({
-	privacyApi: {
-		getMusicPreferences: jest.fn(),
-		updateMusicPreferences: jest.fn(),
-	},
-}));
+jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/privacyApi', () =>
+	require('@test-support/mocks/domains/user/domains/profile/shared/features/profile/lib/privacyApi'),
+);
 
 const mockGoBack = jest.fn();
 jest.mock('@react-navigation/native', () => ({
@@ -45,7 +43,7 @@ function renderLoaded(): Promise<void> {
 
 describe('MusicPreferencesScreen', () => {
 	beforeEach(() => {
-		jest.clearAllMocks();
+		signIn('me');
 		jest.mocked(privacyApi.getMusicPreferences).mockResolvedValue({
 			userId: 'me',
 			genres: ['rock'] as MusicGenre[],

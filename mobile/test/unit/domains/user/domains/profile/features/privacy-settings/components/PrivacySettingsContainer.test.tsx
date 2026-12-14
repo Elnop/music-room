@@ -2,9 +2,11 @@ import { Alert } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PrivacySettingsContainer } from '@/domains/user/domains/profile/features/privacy-settings/components/PrivacySettingsContainer';
-import { privacyApi } from '@/domains/user/domains/profile/shared/features/profile/lib/privacyApi';
+import { privacyApi } from '@test-support/mocks/domains/user/domains/profile/shared/features/profile/lib/privacyApi';
+import { apiErrorMessage } from '@test-support/mocks/shared/features/backend/lib/apiErrorMessage';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { noop } from '@test-support/noop';
+import { signIn } from '@test-support/signIn';
 import { provideTheme } from '@test-support/provideTheme';
 import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
@@ -18,27 +20,21 @@ jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 
 beforeEach(provideTheme);
 
-jest.mock('@/shared/features/backend/hooks/useSession', () => ({
-	useSession: () => true,
-}));
-jest.mock('@/shared/features/backend/lib/authSession', () => ({
-	getSession: () => ({ isAuthenticated: true, accessToken: 'token' }),
-}));
+jest.mock('@/shared/features/backend/lib/authSession', () =>
+	require('@test-support/mocks/shared/features/backend/lib/authSession'),
+);
 
-jest.mock('@/shared/features/backend/lib/apiErrorMessage', () => ({
-	apiErrorMessage: (_error: unknown, fallback: string) => fallback,
-}));
+jest.mock('@/shared/features/backend/lib/apiErrorMessage', () =>
+	require('@test-support/mocks/shared/features/backend/lib/apiErrorMessage'),
+);
 
 jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
 
-jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/privacyApi', () => ({
-	privacyApi: {
-		getPrivacySettings: jest.fn(),
-		updatePrivacySettings: jest.fn(),
-	},
-}));
+jest.mock('@/domains/user/domains/profile/shared/features/profile/lib/privacyApi', () =>
+	require('@test-support/mocks/domains/user/domains/profile/shared/features/profile/lib/privacyApi'),
+);
 
 type LeaveEvent = { data: { action: { type: string } } };
 
@@ -78,7 +74,8 @@ function renderLoaded(): Promise<void> {
 
 describe('PrivacySettingsScreen leave guard', () => {
 	beforeEach(() => {
-		jest.clearAllMocks();
+		signIn('me');
+		jest.mocked(apiErrorMessage).mockImplementation((_error, fallback) => fallback);
 		restoreAsyncStorageImplementations();
 		mockGoBack.mockImplementation(() => pressBack());
 		mockPreventRemove = false;

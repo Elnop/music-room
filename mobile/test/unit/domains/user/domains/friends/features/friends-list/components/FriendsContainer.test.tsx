@@ -1,8 +1,9 @@
 import { act, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { createStore } from 'zustand';
-import { registerAuthSession } from '@/shared/features/backend/lib/authSession';
+import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
-import { friendsApi } from '@/domains/user/domains/friends/shared/features/follows/friendsApi';
+import { friendsApi } from '@test-support/mocks/domains/user/domains/friends/shared/features/follows/friendsApi';
+import { apiErrorMessage } from '@test-support/mocks/shared/features/backend/lib/apiErrorMessage';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
 import { FriendsContainer } from '@/domains/user/domains/friends/features/friends-list/components/FriendsContainer';
@@ -22,9 +23,9 @@ jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 
 beforeEach(provideTheme);
 
-jest.mock('@/shared/features/backend/lib/apiErrorMessage', () => ({
-	apiErrorMessage: (_error: unknown, fallback: string) => fallback,
-}));
+jest.mock('@/shared/features/backend/lib/apiErrorMessage', () =>
+	require('@test-support/mocks/shared/features/backend/lib/apiErrorMessage'),
+);
 
 jest.mock('@react-navigation/native', () => {
 	const { useEffect } = jest.requireActual('react');
@@ -40,15 +41,9 @@ jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
 
-jest.mock('@/domains/user/domains/friends/shared/features/follows/friendsApi', () => ({
-	friendsApi: {
-		getFriends: jest.fn(),
-		getMyPermissions: jest.fn(),
-		grantControl: jest.fn(),
-		revokeControl: jest.fn(),
-		searchUsers: jest.fn(),
-	},
-}));
+jest.mock('@/domains/user/domains/friends/shared/features/follows/friendsApi', () =>
+	require('@test-support/mocks/domains/user/domains/friends/shared/features/follows/friendsApi'),
+);
 
 const SEARCH_EMPTY = 'Commencez à taper pour trouver des utilisateurs';
 const BOB = { id: 'f1', username: 'bob', displayName: 'Bob' };
@@ -69,7 +64,7 @@ function signedOutSession() {
 
 describe('FriendsContainer', () => {
 	beforeEach(() => {
-		jest.clearAllMocks();
+		jest.mocked(apiErrorMessage).mockImplementation((_error, fallback) => fallback);
 		jest.mocked(friendsApi.getMyPermissions).mockResolvedValue([]);
 		jest.mocked(friendsApi.grantControl).mockResolvedValue(undefined);
 		jest.mocked(friendsApi.revokeControl).mockResolvedValue(undefined);

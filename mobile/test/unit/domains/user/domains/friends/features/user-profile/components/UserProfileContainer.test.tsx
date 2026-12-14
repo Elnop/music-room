@@ -1,6 +1,6 @@
 import { Share, useWindowDimensions } from 'react-native';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { friendsApi } from '@/domains/user/domains/friends/shared/features/follows/friendsApi';
+import { friendsApi } from '@test-support/mocks/domains/user/domains/friends/shared/features/follows/friendsApi';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
 import { UserProfileContainer } from '@/domains/user/domains/friends/features/user-profile/components/UserProfileContainer';
@@ -32,9 +32,9 @@ jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
 
-jest.mock('@/shared/features/control-error/controlErrorMessage', () => ({
-	controlErrorMessage: jest.fn(),
-}));
+jest.mock('@/shared/features/control-error/controlErrorMessage', () =>
+	require('@test-support/mocks/shared/features/control-error/controlErrorMessage'),
+);
 
 const profile = {
 	id: ID,
@@ -45,15 +45,9 @@ const profile = {
 	isFriend: false,
 };
 
-jest.mock('@/domains/user/domains/friends/shared/features/follows/friendsApi', () => ({
-	friendsApi: {
-		getProfile: jest.fn(),
-		getFollowStatus: jest.fn(),
-		getUserPublicPlaylists: jest.fn(),
-		followUser: jest.fn(),
-		unfollowUser: jest.fn(),
-	},
-}));
+jest.mock('@/domains/user/domains/friends/shared/features/follows/friendsApi', () =>
+	require('@test-support/mocks/domains/user/domains/friends/shared/features/follows/friendsApi'),
+);
 
 function provideFriendsApi() {
 	jest

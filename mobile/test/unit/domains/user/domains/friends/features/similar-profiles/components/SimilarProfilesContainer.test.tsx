@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
-import { friendsApi } from '@/domains/user/domains/friends/shared/features/follows/friendsApi';
+import { friendsApi } from '@test-support/mocks/domains/user/domains/friends/shared/features/follows/friendsApi';
 import type { RecommendedProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
@@ -26,9 +26,9 @@ jest.mock('@react-navigation/native', () => ({
 	useNavigation: () => ({ navigate: jest.fn(), getParent: () => ({ navigate: mockTabNavigate }) }),
 }));
 
-jest.mock('@/domains/user/domains/friends/shared/features/follows/friendsApi', () => ({
-	friendsApi: { getRecommendations: jest.fn() },
-}));
+jest.mock('@/domains/user/domains/friends/shared/features/follows/friendsApi', () =>
+	require('@test-support/mocks/domains/user/domains/friends/shared/features/follows/friendsApi'),
+);
 
 const PEARL: RecommendedProfile = {
 	id: 'u-pearl',
