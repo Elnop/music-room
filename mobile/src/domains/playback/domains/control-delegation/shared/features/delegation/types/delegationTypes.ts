@@ -44,10 +44,3 @@ export type FriendListeningResult = {
 	remotePlay: (targetDeviceId: string) => void;
 	remotePause: (targetDeviceId: string) => void;
 };
-
-export type FriendUserSummary = {
-	id: string;
-	username: string;
-	displayName?: string | null;
-	avatarUrl?: string | null;
-};

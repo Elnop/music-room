@@ -1,11 +1,9 @@
 import { Share } from 'react-native';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { PlaylistHeader } from '@/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistHeader';
-import type {
-	PlaylistOwner,
-	PlaylistWithTracks,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { provideTheme } from '@test-support/provideTheme';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
@@ -31,7 +29,7 @@ const playlist = {
 	updatedAt: '',
 	tracks: [],
 	tracksVersion: 0,
-	owner: { id: 'owner', username: 'alice', displayName: 'Alice' } as PlaylistOwner,
+	owner: { id: 'owner', username: 'alice', displayName: 'Alice' } as UserSummary,
 } as unknown as PlaylistWithTracks;
 
 describe('PlaylistHeader', () => {
@@ -64,7 +62,7 @@ describe('PlaylistHeader', () => {
 				onAddTrack={jest.fn()}
 				playlist={{
 					...playlist,
-					owner: { id: 'owner', username: 'alice', displayName: null } as unknown as PlaylistOwner,
+					owner: { id: 'owner', username: 'alice', displayName: null } as unknown as UserSummary,
 				}}
 			/>,
 		);

@@ -2,9 +2,9 @@ import { FlatList, StyleSheet } from 'react-native';
 import { EmptyState } from '@/shared/features/theme/components/EmptyState';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
-import type { UserSummary } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { UserResultRow } from '@/domains/playlists/domains/editor/features/sharing/components/presenters/UserResultRow';
 import SearchSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/search-solid.svg';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 type UserResultsListProps = {
 	results: UserSummary[];

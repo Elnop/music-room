@@ -1,5 +1,5 @@
 import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
-import type { UserSummary } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 export async function addCollaborator(playlistId: string, userId: string): Promise<void> {
 	await apiRequest(`/api/playlists/${playlistId}/collaborators`, {

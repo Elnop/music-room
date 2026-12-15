@@ -2,10 +2,10 @@ import { StyleSheet, View } from 'react-native';
 import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
-import type { UserSummary } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { createSharingStyles } from '@/domains/playlists/domains/editor/features/sharing/components/presenters/createSharingStyles';
 import { UserResultsList } from '@/domains/playlists/domains/editor/features/sharing/components/presenters/UserResultsList';
 import { Text } from '@/shared/features/theme/components/Text';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 type UserResultsProps = {
 	results: UserSummary[];

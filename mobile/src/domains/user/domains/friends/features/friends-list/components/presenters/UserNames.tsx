@@ -1,10 +1,10 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { UserNameLines } from '@/shared/features/theme/components/UserNameLines';
-import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 type UserNamesProps = {
-	user: Pick<FriendProfile, 'username' | 'displayName'>;
+	user: Pick<UserSummary, 'username' | 'displayName'>;
 	singleLine?: boolean;
 	children?: React.ReactNode;
 };

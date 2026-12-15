@@ -22,13 +22,6 @@ export type FollowStatus = {
 	followingCount: number;
 };
 
-export type FriendProfile = {
-	id: string;
-	username: string;
-	displayName?: string | undefined;
-	avatarUrl?: string | undefined;
-};
-
 export type RecommendedProfile = {
 	id: string;
 	username: string;

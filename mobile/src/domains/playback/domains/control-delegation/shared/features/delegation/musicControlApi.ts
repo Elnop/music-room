@@ -3,7 +3,6 @@ import type {
 	CanControlResponse,
 	ControllableDevicesResponse,
 	DevicePickerResponse,
-	FriendUserSummary,
 	GrantDeviceLicenseResponse,
 	MusicControlPermissionsResponse,
 	MyDevicesResponse,
@@ -12,6 +11,7 @@ import type {
 	UserDevice,
 	UserDeviceWithLicenses,
 } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 function licensePath(deviceId: string, userId: string): string {
 	return `/api/music-control/devices/${encodeURIComponent(deviceId)}/licenses/${encodeURIComponent(userId)}`;
@@ -56,8 +56,8 @@ export const musicControlApi = {
 		);
 	},
 
-	async getFriends(): Promise<FriendUserSummary[]> {
-		return apiRequest<FriendUserSummary[]>('/api/friends');
+	async getFriends(): Promise<UserSummary[]> {
+		return apiRequest<UserSummary[]>('/api/friends');
 	},
 
 	async getDevicePicker(): Promise<DevicePickerResponse> {

@@ -34,7 +34,7 @@ export function DeviceFriendRow({ license, deviceName, onToggle }: DeviceFriendR
 
 	return (
 		<View style={styles.friendRow} testID={`license-row-${license.key}`}>
-			<Avatar size="sm" name={name} uri={friend.avatarUrl ?? undefined} />
+			<Avatar size="sm" name={name} uri={friend.avatarUrl} />
 			<View style={styles.textContainer}>
 				<Text style={styles.friendName}>{name}</Text>
 				{license.allDevices && <Text style={styles.hint}>Contrôle tous mes appareils</Text>}

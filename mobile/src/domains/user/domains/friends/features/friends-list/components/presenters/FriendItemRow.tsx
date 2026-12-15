@@ -1,14 +1,14 @@
 import { StyleSheet, View } from 'react-native';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { FriendControl } from '@/domains/user/domains/friends/features/friends-list/friendsListTypes';
 import { ControlSwitch } from '@/domains/user/domains/friends/features/friends-list/components/presenters/ControlSwitch';
 import { FriendControlHint } from '@/domains/user/domains/friends/features/friends-list/components/presenters/FriendControlHint';
 import { UserRow } from '@/domains/user/domains/friends/features/friends-list/components/presenters/UserRow';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 type FriendItemRowProps = {
-	friend: FriendProfile;
+	friend: UserSummary;
 	control: FriendControl;
 	onPress: (userId: string) => void;
 };

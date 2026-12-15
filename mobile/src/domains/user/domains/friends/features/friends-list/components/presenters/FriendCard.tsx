@@ -4,14 +4,14 @@ import { Avatar } from '@/shared/features/theme/components/Avatar';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { FriendControl } from '@/domains/user/domains/friends/features/friends-list/friendsListTypes';
 import { FriendCardFooter } from '@/domains/user/domains/friends/features/friends-list/components/presenters/FriendCardFooter';
 import { UserNames } from '@/domains/user/domains/friends/features/friends-list/components/presenters/UserNames';
 import AngleRightSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/angle-right-solid.svg';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 type FriendCardProps = {
-	friend: FriendProfile;
+	friend: UserSummary;
 	control: FriendControl;
 	onPress: (userId: string) => void;
 };

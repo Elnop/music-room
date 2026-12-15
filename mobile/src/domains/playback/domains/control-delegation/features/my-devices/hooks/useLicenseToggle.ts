@@ -7,16 +7,14 @@ import {
 } from '@/domains/playback/domains/control-delegation/features/my-devices/lib/devicePermissions';
 import { requestLicense } from '@/domains/playback/domains/control-delegation/features/my-devices/lib/requestLicense';
 import type { PairUpdate } from '@/domains/playback/domains/control-delegation/features/my-devices/myDevicesTypes';
-import type {
-	FriendUserSummary,
-	UserDeviceWithLicenses,
-} from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { UserDeviceWithLicenses } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 export function useLicenseToggle(updateLicensed: (update: PairUpdate) => void) {
 	const [pending, setPending] = useState<Set<string>>(new Set());
 
 	const onToggle = useCallback(
-		async (device: UserDeviceWithLicenses, friend: FriendUserSummary, grant: boolean) => {
+		async (device: UserDeviceWithLicenses, friend: UserSummary, grant: boolean) => {
 			const key = pairKey(device.deviceId, friend.id);
 			setPending((current) => setPair(current, key, true));
 			updateLicensed((current) => setPair(current, key, grant));
