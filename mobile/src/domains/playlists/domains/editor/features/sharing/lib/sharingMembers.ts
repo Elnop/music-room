@@ -4,10 +4,8 @@ import { logger } from '@/shared/features/logging/logger';
 import * as membersApi from '@/domains/playlists/domains/editor/features/sharing/lib/membersApi';
 import * as peopleApi from '@/domains/playlists/shared/features/playlist/lib/peopleApi';
 import { refreshPlaylist } from '@/domains/playlists/shared/features/playlist/lib/playlistCache';
-import type {
-	PlaylistMember,
-	UserSummary,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { PlaylistMember } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 export function toMember(user: UserSummary, canEdit: boolean): PlaylistMember {
 	return {

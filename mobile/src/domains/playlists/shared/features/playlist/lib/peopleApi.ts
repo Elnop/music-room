@@ -1,5 +1,5 @@
 import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
-import type { UserSummary } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 export function getFriends(): Promise<UserSummary[]> {
 	return apiRequest<UserSummary[]>('/api/friends', { method: 'GET' });

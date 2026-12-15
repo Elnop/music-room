@@ -2,14 +2,14 @@ import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
 import type {
 	FollowStatus,
 	FriendPlaylistSummary,
-	FriendProfile,
 	ProfileRecommendations,
 	FilteredProfile,
 } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 export const friendsApi = {
-	getFriends(): Promise<FriendProfile[]> {
-		return apiRequest<FriendProfile[]>('/api/friends');
+	getFriends(): Promise<UserSummary[]> {
+		return apiRequest<UserSummary[]>('/api/friends');
 	},
 
 	getFollowStatus(userId: string): Promise<FollowStatus> {
@@ -28,9 +28,9 @@ export const friendsApi = {
 		});
 	},
 
-	searchUsers(query: string, limit = 20): Promise<FriendProfile[]> {
+	searchUsers(query: string, limit = 20): Promise<UserSummary[]> {
 		const params = new URLSearchParams({ q: query, limit: limit.toString() });
-		return apiRequest<FriendProfile[]>(`/api/profile/search?${params.toString()}`);
+		return apiRequest<UserSummary[]>(`/api/profile/search?${params.toString()}`);
 	},
 
 	getRecommendations(limit = 10): Promise<ProfileRecommendations> {

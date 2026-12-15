@@ -1,11 +1,9 @@
-import type {
-	FriendUserSummary,
-	UserDeviceWithLicenses,
-} from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { UserDeviceWithLicenses } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 export type MyDevicesData = {
 	devices: UserDeviceWithLicenses[];
-	friends: FriendUserSummary[];
+	friends: UserSummary[];
 	allDevicesFriendIds: Set<string>;
 	currentDeviceId: string | null;
 	licensed: Set<string>;
@@ -22,14 +20,14 @@ export type MyDevicesState = MyDevicesStatus & { data: MyDevicesData };
 export type PairUpdate = (pairs: Set<string>) => Set<string>;
 
 export type DeviceAccess = {
-	friends: FriendUserSummary[];
+	friends: UserSummary[];
 	allDevicesFriendIds: Set<string>;
 	licensed: Set<string>;
 	pending: Set<string>;
 };
 
 export type FriendLicense = {
-	friend: FriendUserSummary;
+	friend: UserSummary;
 	key: string;
 	value: boolean;
 	disabled: boolean;
@@ -39,7 +37,7 @@ export type FriendLicense = {
 
 export type DeviceActions = {
 	onRefresh: () => void;
-	onToggle: (device: UserDeviceWithLicenses, friend: FriendUserSummary, grant: boolean) => void;
+	onToggle: (device: UserDeviceWithLicenses, friend: UserSummary, grant: boolean) => void;
 	onOpenRename: (device: UserDeviceWithLicenses) => void;
 	onNavigateFriends: () => void;
 };

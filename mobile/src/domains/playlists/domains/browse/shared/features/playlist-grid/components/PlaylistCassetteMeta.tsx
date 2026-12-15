@@ -3,15 +3,13 @@ import { Avatar } from '@/shared/features/theme/components/Avatar';
 import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
-import type {
-	Playlist,
-	UserSummary,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { ownerName } from '@/domains/playlists/domains/browse/shared/features/playlist-grid/lib/playlistLabels';
 import EyeCrossSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/eye-cross-solid.svg';
 import GlobeSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/globe-solid.svg';
 import LockSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/lock-solid.svg';
 import PencilSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/pencil-solid.svg';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 type PlaylistCassetteMetaProps = {
 	playlist: Playlist;

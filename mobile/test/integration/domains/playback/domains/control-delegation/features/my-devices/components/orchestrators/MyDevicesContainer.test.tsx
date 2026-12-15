@@ -6,10 +6,7 @@ import type { StoreApi } from 'zustand';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type {
-	FriendUserSummary,
-	UserDeviceWithLicenses,
-} from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { UserDeviceWithLicenses } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
 import { MyDevicesContainer } from '@/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer';
 import { silenceLogger } from '@test-support/silenceLogger';
 import { noop } from '@test-support/noop';
@@ -18,6 +15,7 @@ import { fail, ok } from '@test-support/fetchResponses';
 import { stubDeviceId } from '@test-support/stubDeviceId';
 import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 import { provideTheme } from '@test-support/provideTheme';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -45,14 +43,14 @@ jest.mock('@react-navigation/native', () => ({
 
 const fetchMock = jest.fn();
 
-const alice: FriendUserSummary = { id: 'user-a', username: 'alice' };
-const bob: FriendUserSummary = { id: 'user-b', username: 'bob', displayName: 'Bob' };
-const carol: FriendUserSummary = { id: 'user-c', username: 'carol' };
+const alice: UserSummary = { id: 'user-a', username: 'alice' };
+const bob: UserSummary = { id: 'user-b', username: 'bob', displayName: 'Bob' };
+const carol: UserSummary = { id: 'user-c', username: 'carol' };
 
 function device(
 	deviceId: string,
 	deviceName: string,
-	licensed: FriendUserSummary[] = [],
+	licensed: UserSummary[] = [],
 ): UserDeviceWithLicenses {
 	return {
 		deviceId,
@@ -78,7 +76,7 @@ const tablet = device('device-2', 'Tablet');
 const FRIENDS_PATH = '/api/friends';
 const PERMISSIONS_PATH = '/api/music-control/permissions';
 
-const getFriends = jest.fn<Promise<FriendUserSummary[]>, []>();
+const getFriends = jest.fn<Promise<UserSummary[]>, []>();
 const getPermissions = jest.fn<Promise<string[]>, []>();
 
 function requests(): {
@@ -106,7 +104,7 @@ let sessionStore: StoreApi<SessionView>;
 
 async function renderLoaded(
 	devices: UserDeviceWithLicenses[],
-	friends: FriendUserSummary[],
+	friends: UserSummary[],
 	allDevicesFriendIds: string[] = [],
 ): Promise<void> {
 	fetchMock.mockResolvedValueOnce(ok({ devices }));

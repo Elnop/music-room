@@ -1,11 +1,5 @@
 import type { MusicGenre } from '@/shared/features/genres/genresTypes';
-
-export type EventOrganizer = {
-	id: string;
-	username: string;
-	displayName?: string;
-	avatarUrl?: string;
-};
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 export type EventPlaylist = {
 	id: string;
@@ -25,7 +19,7 @@ export type MusicEvent = {
 	startsAt: string;
 	endsAt: string;
 	beaconMinor: number;
-	organizer: EventOrganizer;
+	organizer: UserSummary;
 	playlist: EventPlaylist | null;
 	createdAt: string;
 	updatedAt: string;

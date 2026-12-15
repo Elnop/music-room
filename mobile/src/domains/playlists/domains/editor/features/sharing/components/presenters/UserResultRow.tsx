@@ -4,10 +4,10 @@ import { Avatar } from '@/shared/features/theme/components/Avatar';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
-import type { UserSummary } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { createSharingStyles } from '@/domains/playlists/domains/editor/features/sharing/components/presenters/createSharingStyles';
 import { UserNameLines } from '@/shared/features/theme/components/UserNameLines';
 import PlusSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/plus-solid.svg';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 type UserResultRowProps = {
 	user: UserSummary;

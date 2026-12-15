@@ -1,4 +1,4 @@
-import type { UserSummary } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 export function ownerName(owner: UserSummary) {
 	return owner.displayName || owner.username;

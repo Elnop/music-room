@@ -4,12 +4,10 @@ import { Text } from '@/shared/features/theme/components/Text';
 import { pixelFrame } from '@/shared/features/theme/lib/pixelFrame';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
-import type {
-	Playlist,
-	UserSummary,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { widthStyle } from '@/domains/playlists/domains/browse/shared/features/playlist-grid/lib/sizedStyles';
 import { PlaylistCassetteMeta } from '@/domains/playlists/domains/browse/shared/features/playlist-grid/components/PlaylistCassetteMeta';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 type PlaylistCassetteProps = {
 	playlist: Playlist;

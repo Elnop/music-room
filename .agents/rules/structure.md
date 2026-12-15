@@ -29,6 +29,7 @@ Where a file goes is set by the target layout in `doc/architecture/code-layout.m
   - `backend/`: the connection to the server: `apiRequest.ts` and its `apiClient.ts`, `backendUrl.ts`, the session (`authSession.ts`), the device identity, `socketStore.ts`, `socketCache.ts`, and `onBackendError`, through which `features/shell/lib/startApp.ts` logs what goes wrong in there;
   - `query-keys/`: the TanStack Query key factory ([state.md](state.md)); `query-cache/`: the `STALE` freshness profiles;
   - `genres/`: the music genres (`MusicGenre`, `MUSIC_GENRES`, labels, icons and colours in `GENRE_INFO`), which a feature composes with the generic `TagChip` of `theme/`;
+  - `user-summary/`: `UserSummary` (`{id, username, displayName?, avatarUrl?}`), the one type of a user shown in a list or a row (owner, member, friend, organizer, search result), matching `userSummarySchema` of the backend;
   - `tracks/`: the track and what a feature can do with it (`PlaybackActions`, `TrackActionsSheetComponent`, the track types); `subscription/`: the plan types;
   - `navigation-routes/`: `AppRoutes`, the global param list as a plain object type, which members use to type `navigation` and `route`;
   - `control-error/`: the types and messages of a playback control error; `list-reorder/`: the index maths of a drag and drop; `refresh-control/`: `ThemedRefreshControl`;

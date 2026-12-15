@@ -1,9 +1,9 @@
 import { useFriendsList } from '@/domains/user/domains/friends/shared/features/follows/hooks/useFriendsQueries';
 import { useFriendsRefresh } from '@/domains/user/domains/friends/features/friends-list/hooks/useFriendsRefresh';
-import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { FriendsListState } from '@/domains/user/domains/friends/features/friends-list/friendsListTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
-const NO_FRIENDS: FriendProfile[] = [];
+const NO_FRIENDS: UserSummary[] = [];
 
 export function useFriendsListState(refetchPermissions: () => unknown) {
 	const query = useFriendsList();

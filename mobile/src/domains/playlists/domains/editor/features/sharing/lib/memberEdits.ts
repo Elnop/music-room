@@ -4,7 +4,7 @@ import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
 import * as membersApi from '@/domains/playlists/domains/editor/features/sharing/lib/membersApi';
 import { toMember } from '@/domains/playlists/domains/editor/features/sharing/lib/sharingMembers';
 import type { MemberEdits } from '@/domains/playlists/domains/editor/features/sharing/sharingTypes';
-import type { UserSummary } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 export function addMember(
 	edits: MemberEdits,
