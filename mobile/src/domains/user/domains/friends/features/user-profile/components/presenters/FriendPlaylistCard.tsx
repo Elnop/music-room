@@ -4,7 +4,7 @@ import { Artwork } from '@/shared/features/theme/components/Artwork';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { FriendPlaylistSummary } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FriendPlaylistSummary } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import { Text } from '@/shared/features/theme/components/Text';
 
 type FriendPlaylistCardProps = {

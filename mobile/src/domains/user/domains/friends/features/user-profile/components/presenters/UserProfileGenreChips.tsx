@@ -3,7 +3,7 @@ import type { StyleProp, ViewStyle } from 'react-native';
 import { GenreChip } from '@/shared/features/theme/components/GenreChip';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { MusicGenre } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { MusicGenre } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 
 type UserProfileGenreChipsProps = {
 	genres: MusicGenre[];

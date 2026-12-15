@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { PROFILE_LIMITS } from '@/domains/user/domains/profile/features/edit-profile/editProfileConfig';
+import { PROFILE_LIMITS } from '@/domains/user/domains/profile/features/edit-profile/configs/profileLimitsConfig';
 
 export const updateProfileSchema = z.object({
 	displayName: z

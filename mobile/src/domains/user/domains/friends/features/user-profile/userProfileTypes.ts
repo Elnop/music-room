@@ -3,7 +3,8 @@ import type {
 	FollowStatus,
 	FriendListeningDevice,
 	FriendPlaylistSummary,
-} from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+} from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
+import type { ControlError } from '@/shared/features/control-error/controlErrorTypes';
 
 export type ProfileFollow = {
 	status: FollowStatus | null;
@@ -17,6 +18,16 @@ export type ProfileListening = {
 	isLoading: boolean;
 	onRemotePlay: (deviceId: string) => void;
 	onRemotePause: (deviceId: string) => void;
+};
+
+export type FriendListeningInput = {
+	devices: FriendListeningDevice[];
+	canControl: boolean;
+	isLoading: boolean;
+	error: string | null;
+	controlError: ControlError | null;
+	remotePlay: (targetDeviceId: string) => void;
+	remotePause: (targetDeviceId: string) => void;
 };
 
 export type ProfilePlaylists = {

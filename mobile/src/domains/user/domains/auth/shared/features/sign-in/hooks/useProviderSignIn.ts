@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { signInWithProvider } from '@/domains/user/domains/auth/shared/features/sign-in/lib/signIn';
 import { oauthErrorMessage } from '@/domains/user/domains/auth/shared/features/sign-in/lib/oauthErrorMessage';
 import { isSignInCancelled } from '@/domains/user/domains/auth/shared/features/sign-in/lib/isSignInCancelled';
-import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 type ProviderSignIn = {
 	signIn: (provider: OAuthProvider) => void;

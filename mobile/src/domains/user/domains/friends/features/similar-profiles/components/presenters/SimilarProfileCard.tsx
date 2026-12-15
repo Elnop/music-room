@@ -4,7 +4,7 @@ import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { NameLabel } from '@/shared/features/theme/components/NameLabel';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { RecommendedProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { RecommendedProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import {
 	profileName,
 	similarProfileLabel,

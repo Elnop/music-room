@@ -1,5 +1,5 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { useEmailVerification } from '@/domains/user/domains/auth/features/email-verification/hooks/useEmailVerification';
 import { EmailVerificationView } from '@/domains/user/domains/auth/features/email-verification/components/presenters/EmailVerificationView';
 

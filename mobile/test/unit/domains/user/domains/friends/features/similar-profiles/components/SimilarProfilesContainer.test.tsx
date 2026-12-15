@@ -1,7 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
 import { friendsApi } from '@test-support/mocks/domains/user/domains/friends/shared/features/follows/friendsApi';
-import type { RecommendedProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { RecommendedProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
 import { SimilarProfilesContainer } from '@/domains/user/domains/friends/features/similar-profiles/components/SimilarProfilesContainer';

@@ -1,7 +1,7 @@
 import { Linking, View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { WelcomeContainer } from '@/domains/user/domains/auth/features/welcome/components/WelcomeContainer';
 import * as platformConfig from '@test-support/mocks/shared/features/platform/platformConfig';
 import { provideTheme } from '@test-support/provideTheme';

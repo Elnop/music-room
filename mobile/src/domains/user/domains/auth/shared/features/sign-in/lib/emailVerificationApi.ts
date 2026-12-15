@@ -2,7 +2,7 @@ import { postJson } from '@/domains/user/domains/auth/shared/features/sign-in/li
 import type {
 	AuthResponse,
 	MessageResponse,
-} from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 export function verifyEmail(userId: string, code: string): Promise<AuthResponse> {
 	return postJson('/api/auth/verify-email', { userId, code });

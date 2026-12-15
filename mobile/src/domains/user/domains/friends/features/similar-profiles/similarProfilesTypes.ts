@@ -1,4 +1,4 @@
-import type { RecommendedProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { RecommendedProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 
 export type SimilarProfilesStatus = 'loading' | 'error' | 'needsPreferences' | 'empty' | 'ready';
 

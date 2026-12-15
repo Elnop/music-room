@@ -2,7 +2,7 @@ import { apiRequest } from '@test-support/mocks/shared/features/backend/lib/apiR
 import {
 	forgotPassword,
 	resetPassword,
-} from '@/domains/user/domains/auth/shared/features/password-reset/passwordApi';
+} from '@/domains/user/domains/auth/shared/features/sign-in/lib/passwordApi';
 
 jest.mock('@/shared/features/backend/lib/apiRequest', () =>
 	require('@test-support/mocks/shared/features/backend/lib/apiRequest'),

@@ -3,7 +3,7 @@ import type { ViewStyle } from 'react-native';
 import { pixelFrame } from '@/shared/features/theme/lib/pixelFrame';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { FriendCell } from '@/domains/user/domains/friends/features/friends-list/friendsListTypes';
 import { FriendCard } from '@/domains/user/domains/friends/features/friends-list/components/presenters/FriendCard';
 import { FriendItemRow } from '@/domains/user/domains/friends/features/friends-list/components/presenters/FriendItemRow';

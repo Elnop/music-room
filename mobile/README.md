@@ -162,7 +162,7 @@ mobile/src/
 ├── domains/
 │   ├── user/                   # IV.1
 │   │   ├── domains/auth/       # members welcome, login, register, email-verification, forgot-password, reset-password, linked-accounts, session;
-│   │   │                       # shared/features/sign-in (authStore, Google and Facebook sign-in), password-reset, code-input…
+│   │   │                       # shared/features/sign-in (authStore, Google and Facebook sign-in, password reset), code-input…
 │   │   ├── domains/profile/    # profile-screen, edit-profile, music-preferences, privacy-settings
 │   │   ├── domains/friends/    # friends-list, user-profile, similar-profiles; shared/features/follows
 │   │   ├── features/settings/

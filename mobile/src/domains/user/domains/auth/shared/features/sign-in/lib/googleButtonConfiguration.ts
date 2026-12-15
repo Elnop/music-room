@@ -1,5 +1,5 @@
 import { GOOGLE_FORM_BUTTON } from '@/domains/user/domains/auth/shared/features/sign-in/configs/googleButtonConfig';
-import type { GoogleButtonVariant } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { GoogleButtonVariant } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import type {
 	GoogleButtonConfiguration,
 	GoogleButtonTarget,

@@ -6,7 +6,7 @@ import { LoginContainer } from '@/domains/user/domains/auth/features/login/compo
 import { authStore } from '@/domains/user/domains/auth/shared/features/sign-in/authStore';
 import { signInWithGoogle } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn';
 import { signInWithFacebook } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { showError, showWarning } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { renderWithQuery } from '@test-support/renderWithQuery';
 import { fail, ok } from '@test-support/fetchResponses';

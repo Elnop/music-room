@@ -1,4 +1,4 @@
-import type { FollowStatus } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FollowStatus } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import { FollowsYouBadge } from '@/domains/user/domains/friends/features/user-profile/components/presenters/FollowsYouBadge';
 import { OnlineStatusBadge } from '@/domains/user/domains/friends/features/user-profile/components/presenters/OnlineStatusBadge';
 

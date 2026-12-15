@@ -1,7 +1,7 @@
 import type {
 	FriendProfile,
 	UserProfile,
-} from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+} from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 
 export type FriendsTab = 'friends' | 'search';
 

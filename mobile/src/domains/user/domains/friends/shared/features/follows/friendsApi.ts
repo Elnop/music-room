@@ -6,7 +6,7 @@ import type {
 	ProfileRecommendations,
 	UserProfile,
 	FilteredProfile,
-} from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+} from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 
 export const friendsApi = {
 	getFriends(): Promise<FriendProfile[]> {

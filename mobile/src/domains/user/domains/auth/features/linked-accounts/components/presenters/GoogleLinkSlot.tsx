@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import type { GoogleButtonSlot } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { GoogleButtonSlot } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 type GoogleLinkSlotProps = {
 	slot: GoogleButtonSlot;

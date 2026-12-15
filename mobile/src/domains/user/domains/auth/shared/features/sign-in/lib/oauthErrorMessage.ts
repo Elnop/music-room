@@ -1,6 +1,6 @@
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
 import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
-import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { isScriptLoadError } from '@/domains/user/domains/auth/shared/features/sign-in/lib/loadScript';
 
 const NETWORK_MESSAGE = 'Impossible de joindre le serveur. Vérifiez votre connexion.';

@@ -9,7 +9,7 @@ import type { RegisterInput } from '@/domains/user/domains/auth/shared/features/
 import type {
 	AuthStackParamList,
 	RegisterResult,
-} from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { useRegisterMutation } from '@/domains/user/domains/auth/shared/features/sign-in/hooks/useSignInMutations';
 import { useFieldBinding } from '@/domains/user/domains/auth/shared/features/field-binding/useFieldBinding';
 import type { RegisterForm } from '@/domains/user/domains/auth/features/register/registerTypes';

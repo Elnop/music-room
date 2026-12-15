@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 
 export function usePlaylistNavigation(
 	navigation: NativeStackNavigationProp<FriendsStackParamList, 'UserProfile'> | undefined,

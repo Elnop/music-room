@@ -4,7 +4,7 @@ import { friendsApi } from '@test-support/mocks/domains/user/domains/friends/sha
 import { renderWithClient } from '@test-support/renderWithClient';
 import { signIn } from '@test-support/signIn';
 import { UserProfileContainer } from '@/domains/user/domains/friends/features/user-profile/components/UserProfileContainer';
-import type { FriendListeningResult } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { FriendListeningInput } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
 import { provideTheme } from '@test-support/provideTheme';
 import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
@@ -90,7 +90,7 @@ function provideFriendsApi() {
 	);
 }
 
-const listening: FriendListeningResult = {
+const listening: FriendListeningInput = {
 	devices: [],
 	canControl: false,
 	remotePlay: jest.fn(),

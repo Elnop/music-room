@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { Button } from '@/shared/features/theme/components/Button';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { FollowStatus } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FollowStatus } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { ProfileFollow } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
 import { FriendBadge } from '@/domains/user/domains/friends/features/user-profile/components/presenters/FriendBadge';
 

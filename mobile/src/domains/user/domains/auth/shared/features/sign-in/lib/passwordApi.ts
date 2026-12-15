@@ -2,7 +2,7 @@ import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
 import type {
 	MessageResponse,
 	ResendStatus,
-} from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 export function forgotPassword(email: string): Promise<MessageResponse> {
 	return apiRequest('/api/auth/forgot-password', {

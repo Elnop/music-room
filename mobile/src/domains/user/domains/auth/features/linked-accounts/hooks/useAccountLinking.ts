@@ -7,7 +7,7 @@ import {
 	useUnlinkProvider,
 } from '@/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedProviders';
 import { PROVIDER_LABELS } from '@/domains/user/domains/auth/features/linked-accounts/linkedAccountsConfig';
-import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import type { SetPendingProvider } from '@/domains/user/domains/auth/features/linked-accounts/linkedAccountsTypes';
 
 type ProviderCall = (provider: OAuthProvider) => Promise<unknown>;
