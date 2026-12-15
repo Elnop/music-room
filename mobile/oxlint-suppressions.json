@@ -1308,10 +1308,5 @@
     "line-width/max-len": {
       "count": 1
     }
-  },
-  "test/unit/shared/features/tracks/lib/lastTrackStorage.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
   }
 }
