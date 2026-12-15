@@ -115,11 +115,11 @@ describe('read and add', () => {
 		expect(await queue.getQueue(userId, userId)).toEqual(state);
 	});
 
-	it('reuses the tracks row of a known track_uri', async () => {
+	it('reuses the tracks row of a known track_uri without renaming it', async () => {
 		const track = dto();
 		await queue.addItem(userId, userId, track);
 		const state = await queue.addItem(userId, userId, { ...track, title: 'Renamed' });
-		expect(state.items.map(item => item.track.title)).toEqual(['Renamed', 'Renamed']);
+		expect(state.items.map(item => item.track.title)).toEqual([track.title, track.title]);
 		const { count } = await supabaseAdmin
 			.from('tracks')
 			.select('id', { count: 'exact', head: true })
