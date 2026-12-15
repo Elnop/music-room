@@ -37,3 +37,5 @@ export type AddContext = {
 	tracker: AddTracker;
 	mutate: (variables: { playlistId: string; track: AddQueueItemBody }) => Promise<void>;
 };
+
+export type SearchTracksParams = { playlistId: string };

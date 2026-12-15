@@ -3,15 +3,13 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { CappedField } from '@/shared/features/theme/types/cappedFieldTypes';
 import type { MusicGenre } from '@/shared/features/users/userTypes';
 import type { eventFormSchema } from '@/domains/events/features/event-form/eventFormSchemas';
-import type {
-	EventStackParamList,
-	PlaylistChoice,
-} from '@/domains/events/shared/features/events/eventTypes';
+import type { PlaylistChoice } from '@/domains/events/shared/features/events/eventTypes';
 import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 export type EventFormInput = z.infer<typeof eventFormSchema>;
 
-export type EventFormNavigation = NativeStackNavigationProp<EventStackParamList, 'EventForm'>;
+export type EventFormNavigation = NativeStackNavigationProp<AppRoutes, 'EventForm'>;
 
 export type Located = Coordinates & {
 	address: string;
@@ -58,3 +56,5 @@ export type EventForm = EventFormFields &
 		submit: () => void;
 		isSubmitting: boolean;
 	};
+
+export type EventFormParams = { eventId?: string } | undefined;

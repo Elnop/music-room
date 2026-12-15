@@ -14,3 +14,5 @@ export type EmailField = {
 	emailError: string | null;
 	validate: () => boolean;
 };
+
+export type ForgotPasswordParams = { email?: string } | undefined;

@@ -1,12 +1,11 @@
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { ComponentProps } from 'react';
 import { HomeContainer } from '@/domains/playlists/domains/browse/features/home/components/HomeContainer';
 import { NearbyEventsContainer } from '@/domains/events/features/nearby/components/NearbyEventsContainer';
 import { SimilarProfilesContainer } from '@/domains/user/domains/friends/features/similar-profiles/components/SimilarProfilesContainer';
 import { PlanContainer } from '@/features/subscription/PlanContainer';
 import { PlaylistCardMenuContainer } from '@/domains/playlists/domains/editor/features/card-menu/PlaylistCardMenuContainer';
 
-type HomeScreenProps = NativeStackScreenProps<PlaylistStackParamList, 'Home'>;
+type HomeScreenProps = Pick<ComponentProps<typeof HomeContainer>, 'navigation' | 'route'>;
 
 export function HomeScreen(props: HomeScreenProps) {
 	return (

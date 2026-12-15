@@ -1,24 +1,13 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import type { NavigatorScreenParams } from '@react-navigation/native';
 import { PlaylistsNavigator } from '@/app/stacks/PlaylistsStack';
 import { ProfileNavigator } from '@/app/stacks/ProfileStack';
 import { SearchNavigator } from '@/app/stacks/SearchStack';
 import { FriendsNavigator } from '@/app/stacks/FriendsStack';
-import type { FriendsStackParamList } from '@/app/stacks/FriendsStack';
 import { MiniPlayerContainer } from '@/domains/playback/features/mini-player/components/MiniPlayerContainer';
 import { TabBarLayout } from '@/features/shell/components/orchestrators/TabBarLayout';
 import { useTabOptions } from '@/features/shell/hooks/useTabOptions';
-import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
-import type { ProfileStackParamList } from '@/domains/user/shared/features/profile-types/profileTypes';
-
-export type AppTabsParamList = {
-	HomeTab: NavigatorScreenParams<PlaylistStackParamList> | undefined;
-	PlaylistsTab: NavigatorScreenParams<PlaylistStackParamList> | undefined;
-	SearchTab: undefined;
-	FriendsTab: NavigatorScreenParams<FriendsStackParamList> | undefined;
-	ProfileTab: NavigatorScreenParams<ProfileStackParamList> | undefined;
-};
+import type { AppTabsParamList } from '@/app/navigationTypes';
 
 const Tab = createBottomTabNavigator<AppTabsParamList>();
 

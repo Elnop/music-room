@@ -1,10 +1,9 @@
-import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { ComponentProps } from 'react';
 import { LibraryContainer } from '@/domains/playlists/domains/browse/features/library/components/LibraryContainer';
 import { PlanContainer } from '@/features/subscription/PlanContainer';
 import { PlaylistCardMenuContainer } from '@/domains/playlists/domains/editor/features/card-menu/PlaylistCardMenuContainer';
-import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 
-type LibraryScreenProps = NativeStackScreenProps<PlaylistStackParamList, 'Playlists'>;
+type LibraryScreenProps = Pick<ComponentProps<typeof LibraryContainer>, 'navigation' | 'route'>;
 
 export function LibraryScreen(props: LibraryScreenProps) {
 	return (

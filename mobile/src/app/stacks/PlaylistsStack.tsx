@@ -1,6 +1,4 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
-import type { EventStackParamList } from '@/domains/events/shared/features/events/eventTypes';
 import { HomeScreen } from '@/app/screens/HomeScreen';
 import { LibraryScreen } from '@/app/screens/LibraryScreen';
 import { PlaylistDetailScreen } from '@/app/screens/PlaylistDetailScreen';
@@ -12,6 +10,7 @@ import { EventDetailContainer } from '@/domains/events/features/detail/component
 import { EventFormContainer } from '@/domains/events/features/event-form/components/EventFormContainer';
 import { screenLayout } from '@/features/shell/screenLayout';
 import { useStackOptions } from '@/features/shell/hooks/useStackOptions';
+import type { EventStackParamList, PlaylistStackParamList } from '@/app/navigationTypes';
 
 const PlaylistStack = createNativeStackNavigator<PlaylistStackParamList & EventStackParamList>();
 const layout = screenLayout(true);

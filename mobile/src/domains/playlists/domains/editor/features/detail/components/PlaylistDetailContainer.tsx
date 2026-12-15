@@ -1,5 +1,4 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { usePlaylistDetailPage } from '@/domains/playlists/domains/editor/features/detail/hooks/usePlaylistDetailPage';
 import { useHeaderSheetButton } from '@/domains/playlists/domains/editor/features/detail/hooks/useHeaderSheetButton';
 import { useDetailHeader } from '@/domains/playlists/domains/editor/features/detail/hooks/useDetailHeader';
@@ -13,11 +12,9 @@ import type {
 } from '@/shared/features/tracks/types/playbackActionsTypes';
 import type { HeaderSheetButton } from '@/domains/playlists/domains/editor/features/detail/types/detailPageTypes';
 import type { PlanState } from '@/shared/features/subscription/subscriptionTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-type PlaylistDetailContainerProps = NativeStackScreenProps<
-	PlaylistStackParamList,
-	'PlaylistDetail'
-> & {
+type PlaylistDetailContainerProps = NativeStackScreenProps<AppRoutes, 'PlaylistDetail'> & {
 	premium: Pick<PlanState, 'isPremium' | 'refetch'>;
 	TrackActionsSheet: TrackActionsSheetComponent;
 	playback: PlaybackActions & PlaylistPlayback;

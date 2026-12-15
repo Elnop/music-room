@@ -1,10 +1,10 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { useLoginForm } from '@/domains/user/domains/auth/features/login/hooks/useLoginForm';
 import { useSocialSignIn } from '@/domains/user/domains/auth/shared/features/sign-in/hooks/useSocialSignIn';
 import { LoginView } from '@/domains/user/domains/auth/features/login/components/presenters/LoginView';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-type LoginOrchestratorProps = NativeStackScreenProps<AuthStackParamList, 'Login'>;
+type LoginOrchestratorProps = NativeStackScreenProps<AppRoutes, 'Login'>;
 
 export function LoginContainer({ navigation }: LoginOrchestratorProps) {
 	const form = useLoginForm(navigation);

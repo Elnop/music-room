@@ -5,7 +5,7 @@ import { Avatar } from '@/shared/features/theme/components/Avatar';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { UserProfile } from '@/shared/features/users/userTypes';
-import type { UserStats } from '@/domains/user/shared/features/profile-types/profileTypes';
+import type { UserStats } from '@/domains/user/domains/profile/features/profile-screen/types/profileTypes';
 
 type ProfileHeaderProps = {
 	user: UserProfile;

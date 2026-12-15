@@ -55,3 +55,5 @@ export type MemberEdits = {
 	processing: string | null;
 	run: (userId: string, request: () => Promise<void>) => Promise<void>;
 };
+
+export type PlaylistSharingParams = { playlistId: string };

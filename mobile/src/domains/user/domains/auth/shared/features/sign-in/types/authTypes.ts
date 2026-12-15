@@ -43,13 +43,3 @@ export type ResendStatus = {
 
 export type RegisterResult =
 	{ requiresVerification: true; userId: string; email: string } | { requiresVerification: false };
-
-export type AuthStackParamList = {
-	Welcome: undefined;
-	Login: undefined;
-	Register: undefined;
-	EmailVerification: { userId: string; email: string };
-	ForgotPassword: { email?: string } | undefined;
-	ResetPassword: { email: string };
-	PrivacyPolicy: undefined;
-};

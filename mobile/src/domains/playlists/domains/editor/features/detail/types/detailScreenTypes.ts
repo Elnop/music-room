@@ -1,11 +1,9 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type {
-	PlaylistStackParamList,
-	PlaylistWithTracks,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-export type DetailNavigation = NativeStackNavigationProp<PlaylistStackParamList, 'PlaylistDetail'>;
+export type DetailNavigation = NativeStackNavigationProp<AppRoutes, 'PlaylistDetail'>;
 
 export type LoadFailure = 'notFound' | 'error' | null;
 
@@ -37,3 +35,5 @@ export type OwnerActions = {
 	sharing: () => void;
 	remove: () => void;
 };
+
+export type PlaylistDetailParams = { id: string };

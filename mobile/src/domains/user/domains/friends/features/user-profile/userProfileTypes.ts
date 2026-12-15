@@ -48,3 +48,5 @@ export type NowPlayingTrack = {
 	artist: string;
 	artworkUrl?: string | null;
 };
+
+export type UserProfileParams = { userId: string };

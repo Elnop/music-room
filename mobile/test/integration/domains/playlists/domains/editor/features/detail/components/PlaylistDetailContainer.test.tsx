@@ -18,10 +18,7 @@ import {
 	showInfo,
 	showSuccess,
 } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type {
-	PlaylistStackParamList,
-	PlaylistWithTracks,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
@@ -30,6 +27,7 @@ import { playlistTrack, playlistWithTracks } from '@test-support/playlistFixture
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
 import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -66,7 +64,7 @@ jest.mock(
 		require('@test-support/mocks/domains/playlists/domains/editor/features/detail/components/presenters/SwipeableTrackItem'),
 );
 
-type Props = NativeStackScreenProps<PlaylistStackParamList, 'PlaylistDetail'>;
+type Props = NativeStackScreenProps<AppRoutes, 'PlaylistDetail'>;
 
 const ID = 'p1';
 const URI = 'https://soundcloud.com/artist/song';

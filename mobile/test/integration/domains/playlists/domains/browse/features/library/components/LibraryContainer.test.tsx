@@ -3,16 +3,14 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LibraryContainer } from '@/domains/playlists/domains/browse/features/library/components/LibraryContainer';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type {
-	Playlist,
-	PlaylistStackParamList,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
 import { signIn } from '@test-support/signIn';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -43,7 +41,7 @@ jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
 
-type Props = NativeStackScreenProps<PlaylistStackParamList, 'Playlists'>;
+type Props = NativeStackScreenProps<AppRoutes, 'Playlists'>;
 
 function playlist(id: string, overrides: Partial<Playlist> = {}): Playlist {
 	return {

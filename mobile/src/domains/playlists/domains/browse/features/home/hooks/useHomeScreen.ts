@@ -4,12 +4,10 @@ import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding
 import { useManualRefresh } from '@/domains/playlists/domains/browse/shared/features/manual-refresh/useManualRefresh';
 import { useHomeQueries } from '@/domains/playlists/domains/browse/features/home/hooks/useHomeQueries';
 import type { HomeScreen } from '@/domains/playlists/domains/browse/features/home/homeTypes';
-import type {
-	FriendPlaylists,
-	PlaylistStackParamList,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { FriendPlaylists } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-type Navigation = NativeStackNavigationProp<PlaylistStackParamList, 'Home'>;
+type Navigation = NativeStackNavigationProp<AppRoutes, 'Home'>;
 
 function countAll(friendsPlaylists: FriendPlaylists[]) {
 	return friendsPlaylists.reduce((total, entry) => total + entry.playlists.length, 0);

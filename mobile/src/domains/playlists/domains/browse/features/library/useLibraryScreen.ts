@@ -6,12 +6,10 @@ import { usePlaylists } from '@/domains/playlists/shared/features/playlist/usePl
 import { useRefetchOnFocus } from '@/domains/playlists/shared/features/refetch-on-focus/useRefetchOnFocus';
 import { useManualRefresh } from '@/domains/playlists/domains/browse/shared/features/manual-refresh/useManualRefresh';
 import type { LibraryScreen } from '@/domains/playlists/domains/browse/features/library/libraryTypes';
-import type {
-	Playlist,
-	PlaylistStackParamList,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-type Navigation = NativeStackNavigationProp<PlaylistStackParamList, 'Playlists'>;
+type Navigation = NativeStackNavigationProp<AppRoutes, 'Playlists'>;
 
 function splitByOwner(playlists: Playlist[], userId: string | undefined) {
 	return {

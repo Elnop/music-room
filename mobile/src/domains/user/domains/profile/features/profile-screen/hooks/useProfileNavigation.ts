@@ -1,10 +1,10 @@
 import { useCallback } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { ProfileStackParamList } from '@/domains/user/shared/features/profile-types/profileTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 export function useProfileNavigation() {
-	const navigation = useNavigation<NativeStackNavigationProp<ProfileStackParamList>>();
+	const navigation = useNavigation<NativeStackNavigationProp<AppRoutes>>();
 
 	const onEditProfile = useCallback(() => {
 		navigation.navigate('EditProfile');

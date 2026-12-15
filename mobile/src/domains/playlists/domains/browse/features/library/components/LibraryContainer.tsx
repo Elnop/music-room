@@ -1,15 +1,13 @@
 import { useLayoutEffect } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type {
-	Playlist,
-	PlaylistStackParamList,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { useLibraryScreen } from '@/domains/playlists/domains/browse/features/library/useLibraryScreen';
 import { LibraryView } from '@/domains/playlists/domains/browse/features/library/components/presenters/LibraryView';
 import { HeaderIconButton } from '@/domains/playlists/shared/features/header-button/HeaderIconButton';
 import PlusSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/plus-solid.svg';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-type LibraryOrchestratorProps = NativeStackScreenProps<PlaylistStackParamList, 'Playlists'> & {
+type LibraryOrchestratorProps = NativeStackScreenProps<AppRoutes, 'Playlists'> & {
 	onPlaylistActions: (playlist: Playlist) => (() => void) | undefined;
 };
 

@@ -6,15 +6,13 @@ import { showError } from '@/shared/features/theme/lib/toast';
 import { logger } from '@/shared/features/logging/logger';
 import { registerSchema } from '@/domains/user/domains/auth/shared/features/sign-in/authSchemas';
 import type { RegisterInput } from '@/domains/user/domains/auth/shared/features/sign-in/types/authInputTypes';
-import type {
-	AuthStackParamList,
-	RegisterResult,
-} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
+import type { RegisterResult } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { useRegisterMutation } from '@/domains/user/domains/auth/shared/features/sign-in/hooks/useSignInMutations';
 import { useFieldBinding } from '@/domains/user/domains/auth/shared/features/field-binding/useFieldBinding';
 import type { RegisterForm } from '@/domains/user/domains/auth/features/register/registerTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-type RegisterNavigation = NativeStackNavigationProp<AuthStackParamList, 'Register'>;
+type RegisterNavigation = NativeStackNavigationProp<AppRoutes, 'Register'>;
 
 function registerCallbacks(navigation: RegisterNavigation) {
 	return {

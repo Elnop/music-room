@@ -2,7 +2,6 @@ import { useEffect, useMemo } from 'react';
 import { useNavigationContainerRef } from '@react-navigation/native';
 import { AuthNavigator } from '@/app/AuthNavigator';
 import { AppNavigator } from '@/app/AppNavigator';
-import type { AppTabsParamList } from '@/app/AppTabs';
 import { useIsAuthenticated } from '@/domains/user/domains/auth/features/session/useIsAuthenticated';
 import {
 	isSignedIn,
@@ -13,6 +12,7 @@ import { createLinking, openPendingLink } from '@/features/shell/lib/linking';
 import { NavigationRootLayout } from '@/features/shell/components/orchestrators/NavigationRootLayout';
 import { useAppStartup } from '@/features/shell/hooks/useAppStartup';
 import { useSocketConnection } from '@/features/shell/hooks/useSocketConnection';
+import type { AppTabsParamList } from '@/app/navigationTypes';
 
 export function RootNavigator() {
 	const isAuthenticated = useIsAuthenticated();

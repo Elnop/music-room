@@ -1,8 +1,8 @@
 import type { QueryClient } from '@tanstack/react-query';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-export type CoverNavigation = Pick<NativeStackNavigationProp<PlaylistStackParamList>, 'getParent'>;
+export type CoverNavigation = Pick<NativeStackNavigationProp<AppRoutes>, 'getParent'>;
 
 export type CoverTask = {
 	run: () => Promise<string | null>;

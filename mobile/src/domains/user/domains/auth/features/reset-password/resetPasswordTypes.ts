@@ -1,12 +1,9 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import type { CodeInputState } from '@/domains/user/domains/auth/shared/features/code-input/codeInputTypes';
 import type { FieldBinding } from '@/domains/user/domains/auth/shared/features/field-binding/fieldBindingTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-export type ResetPasswordNavigation = NativeStackNavigationProp<
-	AuthStackParamList,
-	'ResetPassword'
->;
+export type ResetPasswordNavigation = NativeStackNavigationProp<AppRoutes, 'ResetPassword'>;
 
 export type NewPassword = {
 	newPassword: FieldBinding;
@@ -35,3 +32,5 @@ export type ResetRequest = {
 	password: NewPassword;
 	navigation: ResetPasswordNavigation;
 };
+
+export type ResetPasswordParams = { email: string };
