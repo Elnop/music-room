@@ -44,15 +44,3 @@ export type FriendPlaylistSummary = {
 	trackCount: number;
 	visibility: 'public' | 'private';
 };
-
-export type FriendListeningDevice = {
-	device: { deviceId: string };
-	track?: {
-		id: number;
-		title: string;
-		artist: string;
-		artworkUrl: string | null;
-	} | null;
-	isPlaying: boolean;
-	controllable: boolean;
-};

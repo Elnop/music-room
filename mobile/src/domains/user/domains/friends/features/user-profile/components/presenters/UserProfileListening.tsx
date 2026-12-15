@@ -8,14 +8,14 @@ type UserProfileListeningProps = {
 export function UserProfileListening({ listening }: UserProfileListeningProps) {
 	return (
 		<>
-			{listening.devices.map(({ device, track, isPlaying, controllable }) =>
+			{listening.devices.map(({ deviceId, track, isPlaying, controllable }) =>
 				track ? (
 					<NowPlayingInline
-						key={device.deviceId}
+						key={deviceId}
 						track={track}
 						isPlaying={isPlaying}
-						onPlay={() => listening.onRemotePlay(device.deviceId)}
-						onPause={() => listening.onRemotePause(device.deviceId)}
+						onPlay={() => listening.onRemotePlay(deviceId)}
+						onPause={() => listening.onRemotePause(deviceId)}
 						controllable={controllable}
 					/>
 				) : null,

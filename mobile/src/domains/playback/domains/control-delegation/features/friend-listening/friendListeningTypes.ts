@@ -1,5 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
 import type { ControlError } from '@/shared/features/control-error/controlErrorTypes';
+import type { FriendDeviceStatus } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
 
 export type PermissionChangedEvent = {
@@ -32,3 +33,13 @@ export type ListeningState = {
 };
 
 export type SetListening = Dispatch<SetStateAction<ListeningState>>;
+
+export type FriendListeningResult = {
+	devices: FriendDeviceStatus[];
+	canControl: boolean;
+	isLoading: boolean;
+	error: string | null;
+	controlError: ControlError | null;
+	remotePlay: (targetDeviceId: string) => void;
+	remotePause: (targetDeviceId: string) => void;
+};
