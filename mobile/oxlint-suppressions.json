@@ -1089,11 +1089,6 @@
       "count": 1
     }
   },
-  "test/unit/domains/playback/features/audio-engine/hooks/useAudioPlayer.web.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
   "test/unit/domains/playback/features/audio-engine/lib/lastTrackStorage.test.ts": {
     "line-width/max-len": {
       "count": 1

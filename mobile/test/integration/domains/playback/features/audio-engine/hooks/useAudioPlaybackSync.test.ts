@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react-native';
-import type { useAudioPlayer } from 'expo-audio';
+import type { AudioPlayer } from '@/domains/playback/shared/features/player/types/playerTypes';
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import { PLAYER_LOAD_TIMEOUT_MS } from '@/domains/playback/shared/features/player/configs/playerConfig';
@@ -23,7 +23,7 @@ const neverLoadingPlayer = {
 	play: jest.fn(),
 	pause: jest.fn(),
 	seekTo: jest.fn(),
-} as unknown as ReturnType<typeof useAudioPlayer>;
+} as unknown as AudioPlayer;
 
 function startLoading() {
 	act(() => {
