@@ -19,60 +19,6 @@
 	},
 	{
 		"type": "dependency",
-		"from": "src/shared/features/theme/components/GenreChip.tsx",
-		"to": "src/shared/features/users/userTypes.ts",
-		"unresolvedTo": "@/shared/features/users/userTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-shared"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/shared/features/theme/components/GenreChipBody.tsx",
-		"to": "src/shared/features/users/userTypes.ts",
-		"unresolvedTo": "@/shared/features/users/userTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-shared"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/shared/features/theme/configs/genresConfig.ts",
-		"to": "src/shared/features/users/userTypes.ts",
-		"unresolvedTo": "@/shared/features/users/userTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-shared"
-		}
-	},
-	{
-		"type": "dependency",
 		"from": "test/unit/domains/playback/features/audio-engine/hooks/useAudioPlayer.web.test.ts",
 		"to": "src/domains/playback/features/audio-engine/hooks/useAudioPlayerStatus.web.ts",
 		"unresolvedTo": "@/domains/playback/features/audio-engine/hooks/useAudioPlayerStatus.web",

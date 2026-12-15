@@ -1,4 +1,4 @@
-import type { MusicGenre } from '@/shared/features/users/userTypes';
+import type { MusicGenre } from '@/shared/features/genres/genresTypes';
 
 export type GenreSelection = {
 	selectedGenres: MusicGenre[];

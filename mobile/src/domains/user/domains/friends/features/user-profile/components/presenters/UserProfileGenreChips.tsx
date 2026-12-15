@@ -1,9 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
-import { GenreChip } from '@/shared/features/theme/components/GenreChip';
+import { GENRE_INFO } from '@/shared/features/genres/configs/genresConfig';
+import { TagChip } from '@/shared/features/theme/components/TagChip';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { MusicGenre } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
+import type { MusicGenre } from '@/shared/features/genres/genresTypes';
 
 type UserProfileGenreChipsProps = {
 	genres: MusicGenre[];
@@ -16,7 +17,7 @@ export function UserProfileGenreChips({ genres, style }: UserProfileGenreChipsPr
 	return (
 		<View style={[styles.genres, style]}>
 			{genres.map((genre) => (
-				<GenreChip key={genre} genre={genre} selected size="sm" />
+				<TagChip key={genre} {...GENRE_INFO[genre]} selected size="sm" />
 			))}
 		</View>
 	);

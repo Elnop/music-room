@@ -4,7 +4,7 @@ import { GenreSelectorIntro } from '@/domains/user/domains/profile/features/musi
 import type { GenreSelection } from '@/domains/user/domains/profile/features/music-preferences/musicPreferencesTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import { MAX_GENRES } from '@/shared/features/users/userConfig';
+import { MAX_GENRES } from '@/shared/features/genres/configs/genresConfig';
 import { Text } from '@/shared/features/theme/components/Text';
 
 type GenreSelectorProps = {

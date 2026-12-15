@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import type { MusicGenre } from '@/shared/features/users/userTypes';
-import { MAX_GENRES } from '@/shared/features/users/userConfig';
+import type { MusicGenre } from '@/shared/features/genres/genresTypes';
+import { MAX_GENRES } from '@/shared/features/genres/configs/genresConfig';
 
 const NO_GENRES: MusicGenre[] = [];
 

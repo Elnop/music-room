@@ -1,17 +1,5 @@
 export type VisibilityLevel = 'public' | 'friends_only' | 'private';
 
-export type MusicGenre =
-	| 'pop'
-	| 'rock'
-	| 'hiphop'
-	| 'rnb'
-	| 'jazz'
-	| 'classical'
-	| 'electronic'
-	| 'country'
-	| 'latin'
-	| 'metal';
-
 export type ProfilePrivacy = {
 	userId: string;
 	emailVisibility: VisibilityLevel;
@@ -27,16 +15,6 @@ export type UpdatePrivacyData = {
 	bioVisibility?: VisibilityLevel;
 	avatarVisibility?: VisibilityLevel;
 	musicPreferencesVisibility?: VisibilityLevel;
-};
-
-export type MusicPreferences = {
-	userId: string;
-	genres: MusicGenre[];
-	updatedAt: string;
-};
-
-export type UpdateMusicPreferencesData = {
-	genres: MusicGenre[];
 };
 
 type User = {
@@ -63,18 +41,4 @@ export type UpdateProfileData = {
 
 export type AvatarResponse = {
 	avatarUrl: string | null;
-};
-
-export type FilteredProfile = {
-	id: string;
-	username: string;
-	displayName?: string;
-	avatarUrl?: string;
-	bio?: string;
-	email?: string | null;
-	favoriteArtist?: string;
-	musicPreferences?: MusicGenre[];
-	createdAt: string;
-	isOwnProfile: boolean;
-	isFriend: boolean;
 };

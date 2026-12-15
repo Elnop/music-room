@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { Text } from '@/shared/features/theme/components/Text';
-import type { MusicGenre } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
+import type { MusicGenre } from '@/shared/features/genres/genresTypes';
 import { HiddenFieldNote } from '@/domains/user/domains/friends/features/user-profile/components/presenters/HiddenFieldNote';
 import { UserProfileGenreChips } from '@/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileGenreChips';
 

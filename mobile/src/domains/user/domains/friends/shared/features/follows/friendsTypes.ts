@@ -1,6 +1,21 @@
-import type { FilteredProfile, MusicGenre, UserProfile } from '@/shared/features/users/userTypes';
+import type { MusicGenre } from '@/shared/features/genres/genresTypes';
+import type { UserProfile } from '@/shared/features/users/userTypes';
 
-export type { FilteredProfile, MusicGenre, UserProfile };
+export type { UserProfile };
+
+export type FilteredProfile = {
+	id: string;
+	username: string;
+	displayName?: string;
+	avatarUrl?: string;
+	bio?: string;
+	email?: string | null;
+	favoriteArtist?: string;
+	musicPreferences?: MusicGenre[];
+	createdAt: string;
+	isOwnProfile: boolean;
+	isFriend: boolean;
+};
 
 export type FollowStatus = {
 	isFollowing: boolean;

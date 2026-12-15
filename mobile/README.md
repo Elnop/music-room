@@ -184,7 +184,7 @@ mobile/src/
 │   └── shell/                  # AppProvidersContainer, AppFrameLayout, TabBarLayout, NavigationRootLayout, startup, linking,
 │                               # alert host, keyboard shortcuts help
 └── shared/features/            # theme (design system), backend (apiRequest.ts, apiClient.ts, session, socketStore, queryClient), query-keys,
-                                # playback, tracks (a track and its actions; the queue is in domains/playback), list-reorder, users, alerts, logging, formatting, platform, share-links…
+                                # playback, tracks (a track and its actions; the queue is in domains/playback), list-reorder, users, genres, alerts, logging, formatting, platform, share-links…
 ```
 
 ## Navigation

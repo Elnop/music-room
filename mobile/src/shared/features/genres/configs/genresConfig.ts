@@ -1,8 +1,5 @@
-import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
-import { GENRE_COLORS } from '@/shared/features/theme/configs/tokensThemeConfig';
-import type { MusicGenre, VisibilityLevel } from '@/shared/features/users/userTypes';
-import GlobeSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/globe-solid.svg';
-import LockSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/lock-solid.svg';
+import type { GenreInfo, MusicGenre } from '@/shared/features/genres/genresTypes';
+import { GENRE_COLORS } from '@/shared/features/genres/configs/genresThemeConfig';
 import BoltSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/bolt-solid.svg';
 import CrownSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/crown-solid.svg';
 import FireSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/fire-solid.svg';
@@ -13,12 +10,23 @@ import MoonSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/moon-solid
 import RobotSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/robot-solid.svg';
 import SparklesSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/sparkles-solid.svg';
 import SunSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/sun-solid.svg';
-import UsersSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/users-solid.svg';
 
-export const GENRE_INFO: Record<
-	MusicGenre,
-	{ label: string; color: string; icon: PixelIconSource }
-> = {
+export const MUSIC_GENRES: MusicGenre[] = [
+	'pop',
+	'rock',
+	'hiphop',
+	'rnb',
+	'jazz',
+	'classical',
+	'electronic',
+	'country',
+	'latin',
+	'metal',
+];
+
+export const MAX_GENRES = 5;
+
+export const GENRE_INFO: Record<MusicGenre, GenreInfo> = {
 	pop: { label: 'Pop', color: GENRE_COLORS.pop, icon: SparklesSolid },
 	rock: { label: 'Rock', color: GENRE_COLORS.rock, icon: BoltSolid },
 	hiphop: { label: 'Hip-Hop', color: GENRE_COLORS.hiphop, icon: HeadphonesSolid },
@@ -29,10 +37,4 @@ export const GENRE_INFO: Record<
 	country: { label: 'Country', color: GENRE_COLORS.country, icon: SunSolid },
 	latin: { label: 'Latino', color: GENRE_COLORS.latin, icon: FireSolid },
 	metal: { label: 'Metal', color: GENRE_COLORS.metal, icon: HockeyMaskSolid },
-};
-
-export const VISIBILITY_ICONS: Record<VisibilityLevel, PixelIconSource> = {
-	public: GlobeSolid,
-	friends_only: UsersSolid,
-	private: LockSolid,
 };
