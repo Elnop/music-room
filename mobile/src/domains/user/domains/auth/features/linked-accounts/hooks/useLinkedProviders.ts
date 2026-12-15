@@ -1,15 +1,15 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { STALE } from '@/shared/features/query-cache/staleQueryConfig';
-import { authStore } from '@/domains/user/domains/auth/shared/features/sign-in/authStore';
-import { useAuthState } from '@/domains/user/domains/auth/shared/features/sign-in/hooks/useAuthState';
+import { authStore } from '@/domains/user/domains/auth/shared/features/auth-client/authStore';
+import { useAuthState } from '@/domains/user/domains/auth/shared/features/auth-client/hooks/useAuthState';
 import * as providersApi from '@/domains/user/domains/auth/features/linked-accounts/providersApi';
-import { signInWithGoogle } from '@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn';
-import { signInWithFacebook } from '@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn';
+import { signInWithGoogle } from '@/domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn';
+import { signInWithFacebook } from '@/domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn';
 import type {
 	LinkedProvidersResponse,
 	OAuthProvider,
-} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/auth-client/types/authTypes';
 
 function accessToken(): string {
 	const token = authStore.getState().accessToken;

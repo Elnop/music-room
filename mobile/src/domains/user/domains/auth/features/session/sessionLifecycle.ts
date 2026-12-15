@@ -1,6 +1,6 @@
-import { authStore } from '@/domains/user/domains/auth/shared/features/sign-in/authStore';
-import { configureGoogleSignIn } from '@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn';
-import { initializeFacebookSDK } from '@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn';
+import { authStore } from '@/domains/user/domains/auth/shared/features/auth-client/authStore';
+import { configureGoogleSignIn } from '@/domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn';
+import { initializeFacebookSDK } from '@/domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn';
 
 export function isSignedIn(): boolean {
 	return authStore.getState().isAuthenticated;

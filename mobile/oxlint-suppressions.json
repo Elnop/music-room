@@ -489,19 +489,69 @@
       "count": 1
     }
   },
-  "src/domains/user/domains/auth/features/email-verification/components/presenters/EmailVerificationView.tsx": {
+  "src/domains/user/domains/auth/domains/password-reset/features/forgot-password/components/presenters/ForgotPasswordView.tsx": {
     "line-width/max-len": {
       "count": 1
     }
   },
-  "src/domains/user/domains/auth/features/forgot-password/components/presenters/ForgotPasswordView.tsx": {
+  "src/domains/user/domains/auth/domains/password-reset/features/forgot-password/hooks/useForgotPassword.ts": {
     "line-width/max-len": {
       "count": 1
     }
   },
-  "src/domains/user/domains/auth/features/forgot-password/hooks/useForgotPassword.ts": {
+  "src/domains/user/domains/auth/domains/password-reset/features/reset-password/components/presenters/ResendCodeLine.tsx": {
     "line-width/max-len": {
       "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/domains/password-reset/features/reset-password/components/presenters/ResetPasswordActions.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/domains/password-reset/features/reset-password/hooks/useResetSubmission.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/domains/password-reset/shared/features/password-reset/usePasswordResetMutations.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/domains/password-reset/shared/features/password-screen/components/PasswordScreenFrame.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/domains/sign-in/features/email-verification/components/presenters/EmailVerificationView.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/domains/sign-in/features/login/hooks/useLoginForm.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "src/domains/user/domains/auth/domains/sign-in/features/register/components/presenters/RegisterView.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/components/ProviderSignInButton.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/components/SocialSignInButtons.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/lib/oauthErrorMessage.ts": {
+    "line-width/max-len": {
+      "count": 2
     }
   },
   "src/domains/user/domains/auth/features/linked-accounts/components/presenters/LinkToggleButton.tsx": {
@@ -519,31 +569,6 @@
       "count": 2
     }
   },
-  "src/domains/user/domains/auth/features/login/hooks/useLoginForm.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "src/domains/user/domains/auth/features/register/components/presenters/RegisterView.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/domains/user/domains/auth/features/reset-password/components/presenters/ResendCodeLine.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/domains/user/domains/auth/features/reset-password/components/presenters/ResetPasswordActions.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/domains/user/domains/auth/features/reset-password/hooks/useResetSubmission.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
   "src/domains/user/domains/auth/features/welcome/components/presenters/DownloadSection.tsx": {
     "line-width/max-len": {
       "count": 1
@@ -559,49 +584,24 @@
       "count": 2
     }
   },
-  "src/domains/user/domains/auth/shared/features/password-screen/components/PasswordScreenFrame.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/domains/user/domains/auth/shared/features/sign-in/components/ProviderSignInButton.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/domains/user/domains/auth/shared/features/sign-in/components/SocialSignInButtons.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/domains/user/domains/auth/shared/features/sign-in/hooks/usePasswordResetMutations.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.ts": {
+  "src/domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn.ts": {
     "line-width/max-len": {
       "count": 2
     }
   },
-  "src/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn.web.ts": {
+  "src/domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn.web.ts": {
     "line-width/max-len": {
       "count": 1
     }
   },
-  "src/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.ts": {
+  "src/domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn.ts": {
     "line-width/max-len": {
       "count": 2
     }
   },
-  "src/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web.ts": {
+  "src/domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn.web.ts": {
     "line-width/max-len": {
       "count": 1
-    }
-  },
-  "src/domains/user/domains/auth/shared/features/sign-in/lib/oauthErrorMessage.ts": {
-    "line-width/max-len": {
-      "count": 2
     }
   },
   "src/domains/user/domains/friends/features/friends-list/components/presenters/FriendItemRow.tsx": {
@@ -989,17 +989,17 @@
       "count": 1
     }
   },
-  "test/integration/domains/user/domains/auth/features/login/components/LoginContainer.test.tsx": {
-    "line-width/max-len": {
-      "count": 4
-    }
-  },
-  "test/integration/domains/user/domains/auth/features/reset-password/components/ResetPasswordContainer.test.tsx": {
+  "test/integration/domains/user/domains/auth/domains/password-reset/features/reset-password/components/ResetPasswordContainer.test.tsx": {
     "line-width/max-len": {
       "count": 3
     }
   },
-  "test/integration/domains/user/domains/auth/shared/features/sign-in/authStore.test.ts": {
+  "test/integration/domains/user/domains/auth/domains/sign-in/features/login/components/LoginContainer.test.tsx": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
+  "test/integration/domains/user/domains/auth/shared/features/auth-client/authStore.test.ts": {
     "line-width/max-len": {
       "count": 2
     }
@@ -1169,19 +1169,19 @@
       "count": 3
     }
   },
+  "test/unit/domains/user/domains/auth/shared/features/auth-client/hooks/useProviderButtons.web.test.ts": {
+    "line-width/max-len": {
+      "count": 2
+    }
+  },
+  "test/unit/domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn.web.test.ts": {
+    "line-width/max-len": {
+      "count": 4
+    }
+  },
   "test/unit/domains/user/domains/auth/shared/features/code-input/fillCodeDigits.test.ts": {
     "line-width/max-len": {
       "count": 2
-    }
-  },
-  "test/unit/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web.test.ts": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
-  "test/unit/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web.test.ts": {
-    "line-width/max-len": {
-      "count": 4
     }
   },
   "test/unit/domains/user/domains/friends/features/friends-list/components/FriendsContainer.test.tsx": {
@@ -1264,11 +1264,6 @@
       "count": 1
     }
   },
-  "test/unit/shared/features/tracks/lib/lastTrackStorage.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
   "test/unit/shared/features/square-image/prepareSquareImage.test.ts": {
     "line-width/max-len": {
       "count": 2
@@ -1305,6 +1300,11 @@
     }
   },
   "test/unit/shared/features/tracks/lib/isPreviewOnly.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "test/unit/shared/features/tracks/lib/lastTrackStorage.test.ts": {
     "line-width/max-len": {
       "count": 1
     }

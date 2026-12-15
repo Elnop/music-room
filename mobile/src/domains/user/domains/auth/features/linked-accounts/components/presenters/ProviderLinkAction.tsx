@@ -1,6 +1,6 @@
 import { GoogleLinkSlot } from '@/domains/user/domains/auth/features/linked-accounts/components/presenters/GoogleLinkSlot';
 import { LinkToggleButton } from '@/domains/user/domains/auth/features/linked-accounts/components/presenters/LinkToggleButton';
-import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
+import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/auth-client/types/authTypes';
 import type { LinkActions } from '@/domains/user/domains/auth/features/linked-accounts/linkedAccountsTypes';
 
 type ProviderLinkActionProps = {

@@ -1,4 +1,4 @@
-import type { authStore } from '@/domains/user/domains/auth/shared/features/sign-in/authStore';
+import type { authStore } from '@/domains/user/domains/auth/shared/features/auth-client/authStore';
 import { getAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 
 type AuthStore = typeof authStore;
