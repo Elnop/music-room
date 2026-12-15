@@ -75,7 +75,7 @@ describe('TabBarLayout', () => {
 		expect(screen.getByLabelText('Zumik')).toBeTruthy();
 	});
 
-	it('puts the logo above the desktop side bar and the user below it, a link to the profile', () => {
+	it('puts the logo above the desktop side bar and the user below it, linked to profile', () => {
 		setWidth(1440);
 		render(<TabBarLayout {...props} miniPlayer={<View testID="mini-player" />} />);
 		expect(screen.getByLabelText('Zumik')).toBeTruthy();

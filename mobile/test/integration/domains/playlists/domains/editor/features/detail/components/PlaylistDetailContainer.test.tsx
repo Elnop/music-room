@@ -165,7 +165,7 @@ describe('PlaylistDetailContainer header button', () => {
 		expect(screen.getByLabelText('Supprimer')).toBeTruthy();
 	});
 
-	it('locks « Changer la cover » on the free plan and offers removal only with a cover (#485)', async () => {
+	it('locks « Changer la cover » on the free plan, removal only with a cover (#485)', async () => {
 		await renderScreen();
 		openOwnerSheet();
 		expect(await screen.findByText('Réservé au Premium')).toBeTruthy();
@@ -247,7 +247,7 @@ describe('PlaylistDetailContainer tracks (#307)', () => {
 		expect(showError).toHaveBeenCalledWith('Vous ne pouvez pas éditer cette playlist');
 	});
 
-	it('plays the playlist from the tapped track, with feedback on the row while it starts', async () => {
+	it('plays the playlist from the tapped track, with feedback on the row', async () => {
 		let settle: (outcome: string) => void = noop;
 		testPlayback.playPlaylist.mockReturnValueOnce(new Promise((resolve) => (settle = resolve)));
 		await renderScreen({ tracks });

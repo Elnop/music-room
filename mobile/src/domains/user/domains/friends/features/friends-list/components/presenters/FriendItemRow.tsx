@@ -15,6 +15,7 @@ type FriendItemRowProps = {
 
 export function FriendItemRow({ friend, control, onPress }: FriendItemRowProps) {
 	const { styles } = useThemedStyles(createStyles);
+	const name = friend.displayName || friend.username;
 
 	return (
 		<UserRow
@@ -27,7 +28,7 @@ export function FriendItemRow({ friend, control, onPress }: FriendItemRowProps) 
 					<ControlSwitch
 						friendId={friend.id}
 						control={control}
-						accessibilityLabel={`${friend.displayName || friend.username} peut contrôler ma musique`}
+						accessibilityLabel={`${name} peut contrôler ma musique`}
 					/>
 				</View>
 			}

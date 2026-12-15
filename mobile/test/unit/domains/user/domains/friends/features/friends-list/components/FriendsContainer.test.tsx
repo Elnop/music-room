@@ -114,7 +114,7 @@ describe('FriendsContainer', () => {
 		});
 	});
 
-	it('shows the friends once the session signs in, instead of switching to the search', async () => {
+	it('shows the friends once the session signs in, not the search', async () => {
 		const session = signedOutSession();
 		jest.mocked(friendsApi.getFriends).mockResolvedValue([BOB]);
 

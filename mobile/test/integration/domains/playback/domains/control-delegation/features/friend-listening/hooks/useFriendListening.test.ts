@@ -131,7 +131,7 @@ describe('useFriendListening', () => {
 		unmount();
 	});
 
-	it('all devices: a device absent from the loaded list is controllable and commanded', async () => {
+	it('all devices: a device absent from the list is controllable and commanded', async () => {
 		mockGetControllable.mockResolvedValue(controllable(['A'], true));
 		const { result, unmount } = await renderFriend();
 

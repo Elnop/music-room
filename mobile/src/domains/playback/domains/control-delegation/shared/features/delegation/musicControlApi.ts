@@ -14,7 +14,9 @@ import type {
 import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
 function licensePath(deviceId: string, userId: string): string {
-	return `/api/music-control/devices/${encodeURIComponent(deviceId)}/licenses/${encodeURIComponent(userId)}`;
+	const device = encodeURIComponent(deviceId);
+	const user = encodeURIComponent(userId);
+	return `/api/music-control/devices/${device}/licenses/${user}`;
 }
 
 export const musicControlApi = {

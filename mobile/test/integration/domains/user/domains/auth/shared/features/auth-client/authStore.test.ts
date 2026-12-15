@@ -227,7 +227,7 @@ describe('logout', () => {
 		expect(socketStore.getState()).toMatchObject({ socket: null, isConnected: false });
 	}
 
-	it('revokes the session on the backend, disconnects the socket and clears the session', async () => {
+	it('revokes the backend session, disconnects the socket and clears the session', async () => {
 		fetchMock.mockResolvedValue(ok({}));
 
 		await authStore.getState().logout();
@@ -305,7 +305,7 @@ describe('refresh during use', () => {
 		await expectPersisted();
 	});
 
-	it('gives every concurrent caller false and clears the session when the refresh is refused', async () => {
+	it('gives every concurrent caller false and clears the session on refused refresh', async () => {
 		fetchMock.mockResolvedValue(
 			fail(401, 'INVALID_REFRESH_TOKEN', 'Invalid or expired refresh token'),
 		);

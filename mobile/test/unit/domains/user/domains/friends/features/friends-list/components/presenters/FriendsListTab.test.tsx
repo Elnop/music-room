@@ -58,7 +58,7 @@ describe('FriendsListTab', () => {
 		expect(screen.queryByText(/sur tous mes appareils/u)).toBeNull();
 	});
 
-	it('spells out what the switch grants on desktop, and spreads a short list over the width', async () => {
+	it('spells out what the switch grants on desktop, spreads a short list over the width', async () => {
 		mockWidth(1440);
 		const onToggleControl = renderTab();
 		await act(async () => {});
