@@ -8,7 +8,7 @@ import { registerSchema } from '@/domains/user/domains/auth/domains/sign-in/shar
 import type { RegisterInput } from '@/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/types/authInputTypes';
 import type { RegisterResult } from '@/domains/user/domains/auth/shared/features/auth-client/types/authTypes';
 import { useRegisterMutation } from '@/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/hooks/useSignInMutations';
-import { useFieldBinding } from '@/domains/user/domains/auth/domains/sign-in/shared/features/field-binding/useFieldBinding';
+import { useFieldBinding } from '@/domains/user/domains/auth/shared/features/field-binding/useFieldBinding';
 import type { RegisterForm } from '@/domains/user/domains/auth/domains/sign-in/features/register/registerTypes';
 import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
