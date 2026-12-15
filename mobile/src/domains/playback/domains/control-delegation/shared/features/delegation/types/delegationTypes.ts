@@ -1,5 +1,4 @@
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
-import type { ControlError } from '@/shared/features/control-error/controlErrorTypes';
 import type {
 	ControllableDevicesResponse,
 	DevicePickerResponse,
@@ -33,14 +32,4 @@ export type CanControlResponse = {
 
 export type FriendDeviceStatus = ListeningStatus & {
 	controllable: boolean;
-};
-
-export type FriendListeningResult = {
-	devices: FriendDeviceStatus[];
-	canControl: boolean;
-	isLoading: boolean;
-	error: string | null;
-	controlError: ControlError | null;
-	remotePlay: (targetDeviceId: string) => void;
-	remotePause: (targetDeviceId: string) => void;
 };

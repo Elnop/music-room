@@ -1,7 +1,6 @@
 import type {
 	FilteredProfile,
 	FollowStatus,
-	FriendListeningDevice,
 	FriendPlaylistSummary,
 } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { ControlError } from '@/shared/features/control-error/controlErrorTypes';
@@ -12,22 +11,20 @@ export type ProfileFollow = {
 	onToggle: () => void;
 };
 
-export type ProfileListening = {
-	canControlMusic: boolean;
-	devices: FriendListeningDevice[];
-	isLoading: boolean;
-	onRemotePlay: (deviceId: string) => void;
-	onRemotePause: (deviceId: string) => void;
+export type ProfileListeningDevice = {
+	deviceId: string;
+	track: NowPlayingTrack | null;
+	isPlaying: boolean;
+	controllable: boolean;
 };
 
-export type FriendListeningInput = {
-	devices: FriendListeningDevice[];
-	canControl: boolean;
+export type ProfileListening = {
+	canControlMusic: boolean;
+	devices: ProfileListeningDevice[];
 	isLoading: boolean;
-	error: string | null;
 	controlError: ControlError | null;
-	remotePlay: (targetDeviceId: string) => void;
-	remotePause: (targetDeviceId: string) => void;
+	onRemotePlay: (deviceId: string) => void;
+	onRemotePause: (deviceId: string) => void;
 };
 
 export type ProfilePlaylists = {

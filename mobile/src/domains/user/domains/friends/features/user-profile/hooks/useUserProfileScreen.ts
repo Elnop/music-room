@@ -1,10 +1,7 @@
 import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import { useScreenTitle } from '@/shared/features/screen-title/useScreenTitle';
 import type { FriendPlaylistSummary } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
-import type {
-	FriendListeningInput,
-	ProfileListening,
-} from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
+import type { ProfileListening } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
 import {
 	useFollowStatus,
 	useUserProfile,
@@ -15,17 +12,7 @@ import { useControlErrorToast } from '@/domains/user/domains/friends/features/us
 
 const NO_PLAYLISTS: FriendPlaylistSummary[] = [];
 
-function profileListening(listening: FriendListeningInput): ProfileListening {
-	return {
-		canControlMusic: listening.canControl,
-		devices: listening.devices,
-		isLoading: listening.isLoading,
-		onRemotePlay: listening.remotePlay,
-		onRemotePause: listening.remotePause,
-	};
-}
-
-export function useUserProfileScreen(userId: string, listening: FriendListeningInput) {
+export function useUserProfileScreen(userId: string, listening: ProfileListening) {
 	const { data: profile, isLoading: isProfileLoading, error } = useUserProfile(userId);
 	const { data: followStatus, isLoading: isStatusLoading } = useFollowStatus(userId);
 	useScreenTitle(profile ? profile.displayName || profile.username : undefined);
@@ -38,7 +25,7 @@ export function useUserProfileScreen(userId: string, listening: FriendListeningI
 		isLoading: isProfileLoading || isStatusLoading,
 		error: error ? 'Impossible de charger le profil' : null,
 		follow: useProfileFollow(userId, followStatus ?? null),
-		listening: profileListening(listening),
+		listening: listening,
 		bottomPadding: useBottomPadding(),
 	};
 }
