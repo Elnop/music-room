@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Avatar } from '@/shared/features/theme/components/Avatar';
-import { GenreChip } from '@/shared/features/theme/components/GenreChip';
+import { GENRE_INFO } from '@/shared/features/genres/configs/genresConfig';
+import { TagChip } from '@/shared/features/theme/components/TagChip';
 import { Text } from '@/shared/features/theme/components/Text';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
@@ -27,7 +28,7 @@ export function EventDetailHeader({ event }: EventDetailHeaderProps) {
 			</View>
 			<View style={styles.genres}>
 				{event.genres.map((genre) => (
-					<GenreChip key={genre} genre={genre} size="sm" selected />
+					<TagChip key={genre} {...GENRE_INFO[genre]} size="sm" selected />
 				))}
 			</View>
 		</>

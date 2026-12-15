@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { VisibilityOption } from '@/domains/user/domains/profile/features/privacy-settings/components/presenters/VisibilityOption';
-import { VISIBILITY_OPTIONS } from '@/domains/user/domains/profile/features/privacy-settings/privacyTogglesConfig';
+import { VISIBILITY_OPTIONS } from '@/domains/user/domains/profile/features/privacy-settings/configs/privacyTogglesConfig';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { VisibilityLevel } from '@/shared/features/users/userTypes';

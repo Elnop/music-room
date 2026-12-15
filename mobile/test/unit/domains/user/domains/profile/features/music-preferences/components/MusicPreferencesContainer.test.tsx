@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react-nativ
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MusicPreferencesContainer } from '@/domains/user/domains/profile/features/music-preferences/components/MusicPreferencesContainer';
 import { privacyApi } from '@test-support/mocks/domains/user/domains/profile/shared/features/profile/lib/privacyApi';
-import type { MusicGenre } from '@/shared/features/users/userTypes';
+import type { MusicGenre } from '@/shared/features/genres/genresTypes';
 import { signIn } from '@test-support/signIn';
 import { provideTheme } from '@test-support/provideTheme';
 

@@ -844,16 +844,6 @@
       "count": 1
     }
   },
-  "src/shared/features/theme/components/GenreChip.tsx": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "src/shared/features/theme/components/GenreChipBody.tsx": {
-    "line-width/max-len": {
-      "count": 2
-    }
-  },
   "src/shared/features/theme/components/InputText.tsx": {
     "line-width/max-len": {
       "count": 2
@@ -882,6 +872,11 @@
   "src/shared/features/theme/components/ShareLinkButton.tsx": {
     "line-width/max-len": {
       "count": 1
+    }
+  },
+  "src/shared/features/theme/components/TagChipBody.tsx": {
+    "line-width/max-len": {
+      "count": 2
     }
   },
   "src/shared/features/theme/components/TrackActionsButton.tsx": {

@@ -8,7 +8,7 @@ import { ProfileScreenFrame } from '@/domains/user/shared/features/profile-layou
 import { Button } from '@/shared/features/theme/components/Button';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import { MAX_GENRES } from '@/shared/features/users/userConfig';
+import { MAX_GENRES } from '@/shared/features/genres/configs/genresConfig';
 
 type MusicPreferencesViewProps = {
 	bottomPadding: number;

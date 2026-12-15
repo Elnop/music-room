@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 import type { GenreSelection } from '@/domains/user/domains/profile/features/music-preferences/musicPreferencesTypes';
-import { GenreChip } from '@/shared/features/theme/components/GenreChip';
+import { TagChip } from '@/shared/features/theme/components/TagChip';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import { MUSIC_GENRES } from '@/shared/features/users/userConfig';
+import { GENRE_INFO, MUSIC_GENRES } from '@/shared/features/genres/configs/genresConfig';
 
 type GenreGridProps = {
 	selection: GenreSelection;
@@ -19,9 +19,9 @@ export function GenreGrid({ selection, isMaxReached }: GenreGridProps) {
 				const isSelected = selection.selectedGenres.includes(genre);
 
 				return (
-					<GenreChip
+					<TagChip
 						key={genre}
-						genre={genre}
+						{...GENRE_INFO[genre]}
 						selected={isSelected}
 						disabled={!isSelected && isMaxReached}
 						onPress={() => selection.onGenreToggle(genre)}

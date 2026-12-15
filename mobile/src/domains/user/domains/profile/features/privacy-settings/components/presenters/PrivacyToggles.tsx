@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { VisibilityToggle } from '@/domains/user/domains/profile/features/privacy-settings/components/presenters/VisibilityToggle';
 import type { PrivacyEditing } from '@/domains/user/domains/profile/features/privacy-settings/privacySettingsTypes';
-import { PRIVACY_TOGGLES } from '@/domains/user/domains/profile/features/privacy-settings/privacyTogglesConfig';
+import { PRIVACY_TOGGLES } from '@/domains/user/domains/profile/features/privacy-settings/configs/privacyTogglesConfig';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type { ProfilePrivacy } from '@/shared/features/users/userTypes';

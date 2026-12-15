@@ -1,10 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import type { ViewStyle } from 'react-native';
-import { GENRE_INFO } from '@/shared/features/theme/configs/genresConfig';
+import { GENRE_INFO } from '@/shared/features/genres/configs/genresConfig';
 import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { pixelFrame } from '@/shared/features/theme/lib/pixelFrame';
-import { GENRE_COLORS } from '@/shared/features/theme/configs/tokensThemeConfig';
+import { GENRE_COLORS } from '@/shared/features/genres/configs/genresThemeConfig';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { radarSpot } from '@/domains/events/features/nearby/lib/radarSpot';

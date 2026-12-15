@@ -1,10 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 import { ProfilePreferencesEmpty } from '@/domains/user/domains/profile/features/profile-screen/components/presenters/ProfilePreferencesEmpty';
 import { ProfileSection } from '@/domains/user/shared/features/profile-section/ProfileSection';
-import { GenreChip } from '@/shared/features/theme/components/GenreChip';
+import { GENRE_INFO } from '@/shared/features/genres/configs/genresConfig';
+import { TagChip } from '@/shared/features/theme/components/TagChip';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { MusicGenre } from '@/shared/features/users/userTypes';
+import type { MusicGenre } from '@/shared/features/genres/genresTypes';
 
 type ProfilePreferencesSectionProps = {
 	genres: MusicGenre[];
@@ -27,7 +28,7 @@ export function ProfilePreferencesSection(props: ProfilePreferencesSectionProps)
 			{props.genres.length > 0 ? (
 				<View style={styles.genresContainer}>
 					{props.genres.map((genre) => (
-						<GenreChip key={genre} genre={genre} selected size="sm" />
+						<TagChip key={genre} {...GENRE_INFO[genre]} selected size="sm" />
 					))}
 				</View>
 			) : (

@@ -5,7 +5,7 @@ import { Text } from '@/shared/features/theme/components/Text';
 import { keycap } from '@/shared/features/theme/lib/pixelFrame';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
-import { GENRE_INFO } from '@/shared/features/theme/configs/genresConfig';
+import { GENRE_INFO } from '@/shared/features/genres/configs/genresConfig';
 import {
 	formatEventDate,
 	isOngoing,
