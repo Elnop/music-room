@@ -58,6 +58,16 @@ The rules of `@brutalway/dependency-cruiser-config/layers` on the mobile (`npm r
 | `no-unresolvable` | an import that resolves to no file | fix the path or the alias |
 | `no-circular` | an import cycle | see [no-circular](#no-circular) |
 
+## approutes-the-type-bridge-to-app
+
+`src/shared/features/navigation-routes/routeTypes.ts` is the only type bridge from a feature to `src/app/`. A feature never imports `app/` (`features-not-to-app`), and no other ambient global links a feature to it.
+
+- `src/app/navigationTypes.ts` builds the param lists from what each member declares, then augments the global `ReactNavigation.RootParamList` (`declare global`), as React Navigation 7 expects.
+- A member types its `navigation` and `route` props on that global list, through `AppRoutes`.
+- `AppRoutes` is a mapped type over `ReactNavigation.RootParamList`. It adds nothing but the index signature that `ParamListBase` requires (an interface does not satisfy it: TS2344).
+
+Do not add another global or a second bridge; extend `RootParamList` in `src/app/navigationTypes.ts`.
+
 ## unit-test-own-source
 
 A unit test of `mobile/test/unit/` sits at the path of its source and imports from `src/` that file (`.ts`, `.tsx` or `.json`), a platform variant of it, and the value kinds (`xConfig.ts`, `xTypes.ts`, `xKeys.ts`, `xError.ts`), nothing else; it also follows the layer rules of its source. A test that drives several files is not a unit test: split it, or move the setup it shares into `test/support/`. The rule is in [brutalway](https://brutalway.elnop.dev/) (`@brutalway/dependency-cruiser-config` 0.14.0).
