@@ -1,3 +1,4 @@
+import texts from '@/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/locales/fr/oauthErrors.json';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
 import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/auth-client/types/authTypes';
@@ -33,7 +34,7 @@ export function oauthErrorMessage(provider: OAuthProvider, error: unknown): stri
 	if (error instanceof ApiError) return apiErrorMessage(error, fallback);
 	if (!(error instanceof Error)) return fallback;
 	if (isScriptLoadError(error)) {
-		return `Le service de connexion ${PROVIDER_NAMES[provider]} n'a pas pu être chargé. Vérifiez votre connexion ou votre bloqueur de contenu.`;
+		return texts.scriptLoad.replace('{provider}', PROVIDER_NAMES[provider]);
 	}
 	const native = NATIVE_MESSAGES[provider](error.message);
 	if (native) return native;

@@ -1,3 +1,4 @@
+import texts from '@/domains/playlists/domains/editor/features/sharing/locales/fr/sharingTexts.json';
 import type { SharingMode } from '@/domains/playlists/domains/editor/features/sharing/sharingTypes';
 
 export function sharingHeader({ isPrivate, isEditRestricted }: SharingMode) {
@@ -10,8 +11,7 @@ export function sharingHeader({ isPrivate, isEditRestricted }: SharingMode) {
 	if (isPrivate) {
 		return {
 			title: 'Accès',
-			subtitle:
-				'Gérez qui peut voir et modifier cette playlist privée. Tous les invités peuvent la modifier.',
+			subtitle: texts.privateSubtitle,
 		};
 	}
 	if (isEditRestricted) {

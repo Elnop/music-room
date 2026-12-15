@@ -1,3 +1,4 @@
+import texts from '@/domains/events/features/detail/locales/fr/beaconAdvertiser.json';
 import { PermissionsAndroid, Platform } from 'react-native';
 import { requireOptionalNativeModule } from 'expo';
 import {
@@ -25,8 +26,7 @@ async function requestAdvertisePermission(): Promise<boolean> {
 		PermissionsAndroid.PERMISSIONS.BLUETOOTH_ADVERTISE,
 		{
 			title: 'Diffuser la balise',
-			message:
-				"Zumik utilise le Bluetooth pour annoncer votre événement aux téléphones proches. Il n'envoie aucune donnée personnelle.",
+			message: texts.permissionMessage,
 			buttonPositive: 'Continuer',
 		},
 	);

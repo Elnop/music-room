@@ -1,3 +1,4 @@
+import texts from '@/domains/playback/domains/control-delegation/features/my-devices/locales/fr/deviceFriendList.json';
 import { DeviceEmptyState } from '@/domains/playback/domains/control-delegation/features/my-devices/components/presenters/DeviceEmptyState';
 import type { UserDeviceWithLicenses } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
 import { DeviceFriendRow } from '@/domains/playback/domains/control-delegation/features/my-devices/components/presenters/DeviceFriendRow';
@@ -17,7 +18,7 @@ export function DeviceFriendList({ device, access, actions }: DeviceFriendListPr
 	if (access.friends.length === 0) {
 		return (
 			<DeviceEmptyState
-				message="Aucun ami pour l'instant. Suivez des personnes qui vous suivent en retour : elles deviendront vos amis et vous pourrez leur confier cet appareil."
+				message={texts.empty}
 				action={{ label: 'Trouver des amis', onPress: actions.onNavigateFriends }}
 			/>
 		);

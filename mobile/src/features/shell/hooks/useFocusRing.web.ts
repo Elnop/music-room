@@ -15,7 +15,10 @@ const browser = globalThis as unknown as { document?: BrowserDocument };
 const STYLE_ID = 'zumik-focus-ring';
 
 function focusRingCss(color: string) {
-	return `:focus-visible { outline: 2px solid ${color}; outline-offset: 2px; } input:focus, textarea:focus { outline: none; }`;
+	return [
+		`:focus-visible { outline: 2px solid ${color}; outline-offset: 2px; }`,
+		'input:focus, textarea:focus { outline: none; }',
+	].join(' ');
 }
 
 export function useFocusRing(color: string): void {
