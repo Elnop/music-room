@@ -1,3 +1,4 @@
+import texts from '@/domains/user/domains/auth/domains/password-reset/features/forgot-password/locales/fr/forgotPassword.json';
 import { StyleSheet, View } from 'react-native';
 import { Button } from '@/shared/features/theme/components/Button';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
@@ -16,10 +17,7 @@ export function ForgotPasswordView({ form }: ForgotPasswordViewProps) {
 	const { styles } = useThemedStyles(createStyles);
 
 	return (
-		<PasswordScreenFrame
-			title="Mot de passe oublié ?"
-			subtitle="Saisissez votre adresse email : nous vous enverrons un code pour réinitialiser votre mot de passe."
-		>
+		<PasswordScreenFrame title="Mot de passe oublié ?" subtitle={texts.subtitle}>
 			<View style={styles.form}>
 				<ResetEmailInput form={form} />
 				{form.error && <ErrorBox message={form.error} />}

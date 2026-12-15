@@ -1,3 +1,4 @@
+import texts from '@/domains/user/domains/auth/shared/features/auth-client/locales/en/googleSignIn.json';
 import Constants from 'expo-constants';
 import { loadScript } from '@/domains/user/domains/auth/shared/features/auth-client/lib/loadScript';
 import { googleButtonConfiguration } from '@/domains/user/domains/auth/shared/features/auth-client/lib/googleButtonConfiguration';
@@ -38,9 +39,7 @@ function receiveCredential({ credential }: { credential?: string }): void {
 
 async function loadIdentity(): Promise<GoogleIdentity> {
 	if (!WEB_CLIENT_ID) {
-		throw new Error(
-			'Google Sign-In is not configured. Please set EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID in your .env file.',
-		);
+		throw new Error(texts.notConfigured);
 	}
 	await loadScript(GIS_SCRIPT);
 	const identity = (globalThis as { google?: { accounts?: { id?: GoogleIdentity } } }).google

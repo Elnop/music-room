@@ -1,20 +1,19 @@
 import { Platform } from 'react-native';
+import texts from '@/domains/events/features/nearby/locales/fr/nearbyNotice.json';
 import type { NearbyNotice, PositionState } from '@/domains/events/features/nearby/nearbyTypes';
 
 function privacy(): string {
-	return Platform.OS === 'web'
-		? 'Votre position reste dans votre navigateur.'
-		: 'Votre position reste sur votre téléphone.';
+	return Platform.OS === 'web' ? texts.privacyWeb : texts.privacyNative;
 }
 
 function denied(): NearbyNotice {
 	if (Platform.OS === 'web') {
 		return {
-			message: `La localisation est refusée : autorisez-la dans les paramètres du site, depuis la barre d'adresse du navigateur. ${privacy()}`,
+			message: `${texts.deniedWeb} ${privacy()}`,
 		};
 	}
 	return {
-		message: `La localisation est refusée : autorisez-la dans les réglages pour voir les événements autour de vous. ${privacy()}`,
+		message: `${texts.deniedNative} ${privacy()}`,
 		action: 'settings',
 	};
 }
@@ -23,23 +22,22 @@ export function nearbyNotice(state: PositionState): NearbyNotice {
 	switch (state.status) {
 		case 'needs-permission':
 			return {
-				message: `Autorisez la localisation pour voir les événements autour de vous. ${privacy()}`,
+				message: `${texts.needsPermission} ${privacy()}`,
 				action: 'request',
 			};
 		case 'denied':
 			return denied();
 		case 'disabled':
-			return { message: 'Activez la localisation (GPS) pour voir les événements autour de vous.' };
+			return { message: texts.disabled };
 		case 'timed-out':
 			return {
-				message:
-					"Position introuvable : votre navigateur n'a pas pu vous localiser. Vérifiez que la localisation de l'appareil est activée.",
+				message: texts.timedOut,
 				action: 'retry',
 			};
 		case 'checking':
 		case 'waiting':
-			return { message: 'Recherche de votre position…' };
+			return { message: texts.checking };
 		case 'located':
-			return { message: 'Aucun événement à proximité' };
+			return { message: texts.located };
 	}
 }

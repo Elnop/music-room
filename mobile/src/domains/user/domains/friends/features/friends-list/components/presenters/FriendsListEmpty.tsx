@@ -1,3 +1,4 @@
+import texts from '@/domains/user/domains/friends/features/friends-list/locales/fr/friendsListEmpty.json';
 import { StyleSheet } from 'react-native';
 import { EmptyState } from '@/shared/features/theme/components/EmptyState';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
@@ -25,7 +26,7 @@ export function FriendsListEmpty({ friendsList, onGoToSearch }: FriendsListEmpty
 		<EmptyState
 			style={styles.emptyState}
 			icon={UsersSolid}
-			message="Aucun ami pour l'instant. Suivez des utilisateurs qui vous suivent en retour pour devenir amis."
+			message={texts.message}
 			action={{
 				label: 'Rechercher des utilisateurs',
 				onPress: onGoToSearch,
