@@ -125,6 +125,18 @@ describe('playlist-track.service on atomic operations', () => {
 		expect(error).toMatchObject({ statusCode: 409, code: 'TRACK_DUPLICATE' });
 	});
 
+	it('leaves the shared track row untouched on a duplicate add', async () => {
+		const forged = { ...dto(0), title: 'Forged', artist: 'Forger', durationMs: 9999 };
+		await rejection(service.addTrack(playlistId, ownerId, forged));
+		const { data, error } = await supabaseAdmin
+			.from('tracks')
+			.select('title, artist, duration_ms')
+			.eq('track_uri', dto(0).trackUri)
+			.single();
+		if (error) throw error;
+		expect(data).toEqual({ title: 'T0', artist: 'A', duration_ms: 1000 });
+	});
+
 	it('refuses every operation to a user without the edit right', async () => {
 		const calls = [
 			() => service.addTrack(playlistId, strangerId, dto(4)),
