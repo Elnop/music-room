@@ -1,4 +1,4 @@
-import { watchPlayerState } from '@/domains/playback/features/audio-engine/lib/watchPlayerState';
+import { watchPlayerState } from '@/domains/playback/shared/features/player/lib/watchPlayerState';
 import { persistLastTrack } from '@/domains/playback/features/audio-engine/lib/persistLastTrack';
 import { LAST_TRACK_PLAY_SAVE_DELAY_MS } from '@/domains/playback/features/audio-engine/lastTrackConfig';
 import type { PlayerState } from '@/domains/playback/shared/features/player/types/playerStateTypes';

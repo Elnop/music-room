@@ -1,7 +1,7 @@
 import {
 	acquireListening,
 	releaseListening,
-} from '@/domains/playback/shared/features/listening-rooms/listeningRooms';
+} from '@/domains/playback/domains/control-delegation/shared/features/listening-rooms/listeningRooms';
 
 function socket(connected = true) {
 	return { connected, emit: jest.fn() };

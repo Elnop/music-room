@@ -2,11 +2,11 @@ import { useEffect } from 'react';
 import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import { useSession } from '@/shared/features/backend/hooks/useSession';
 import { useConnectState } from '@/domains/playback/shared/features/player/hooks/useConnectState';
-import { useRemoteQueue } from '@/domains/playback/features/audio-engine/hooks/useRemoteQueue';
+import { useRemoteQueue } from '@/domains/playback/domains/control-delegation/features/remote-device/hooks/useRemoteQueue';
 import {
 	bindControl,
 	bindListening,
-} from '@/domains/playback/features/audio-engine/lib/remoteListening';
+} from '@/domains/playback/domains/control-delegation/features/remote-device/lib/remoteListening';
 
 export function useRemoteTarget(): void {
 	const socket = useSocketState((state) => state.socket);

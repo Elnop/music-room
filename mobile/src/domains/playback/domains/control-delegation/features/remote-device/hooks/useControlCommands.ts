@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
-import { handleControlCommand } from '@/domains/playback/features/audio-engine/lib/handleControlCommand';
+import { handleControlCommand } from '@/domains/playback/domains/control-delegation/features/remote-device/lib/handleControlCommand';
 
 export function useControlCommands() {
 	const socket = useSocketState((state) => state.socket);

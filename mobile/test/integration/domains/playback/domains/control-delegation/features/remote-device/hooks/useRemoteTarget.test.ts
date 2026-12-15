@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { createStore } from 'zustand';
-import { useRemoteTarget } from '@/domains/playback/features/audio-engine/hooks/useRemoteTarget';
+import { useRemoteTarget } from '@/domains/playback/domains/control-delegation/features/remote-device/hooks/useRemoteTarget';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';

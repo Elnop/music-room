@@ -7,7 +7,7 @@ import { playerStore } from '@/domains/playback/shared/features/player/stores/pl
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import type { DeviceCommand } from '@/domains/playback/shared/features/player/types/queueTypes';
-import type { ControlCommand } from '@/domains/playback/features/audio-engine/types/playbackEngineTypes';
+import type { ControlCommand } from '@/domains/playback/domains/control-delegation/features/remote-device/remoteDeviceTypes';
 
 type PlayItemCommand = Extract<DeviceCommand, { action: 'play-item' }>;
 

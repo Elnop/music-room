@@ -6,13 +6,13 @@ import type { ControlError } from '@/shared/features/control-error/controlErrorT
 import {
 	acquireListening,
 	releaseListening,
-} from '@/domains/playback/shared/features/listening-rooms/listeningRooms';
+} from '@/domains/playback/domains/control-delegation/shared/features/listening-rooms/listeningRooms';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import type { UserListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
 import type {
 	ControlRevokedPayload,
 	RemoteDevice,
-} from '@/domains/playback/features/audio-engine/types/playbackEngineTypes';
+} from '@/domains/playback/domains/control-delegation/features/remote-device/remoteDeviceTypes';
 
 function applyListeningStatus(device: RemoteDevice, status: UserListeningStatus): void {
 	if (status.ownerId !== device.ownerId) return;

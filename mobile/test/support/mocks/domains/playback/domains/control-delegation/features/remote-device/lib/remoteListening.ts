@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import type * as Real from '@/domains/playback/features/audio-engine/lib/remoteListening';
+import type * as Real from '@/domains/playback/domains/control-delegation/features/remote-device/lib/remoteListening';
 
 export const bindListening = jest.fn<typeof Real.bindListening>();
 

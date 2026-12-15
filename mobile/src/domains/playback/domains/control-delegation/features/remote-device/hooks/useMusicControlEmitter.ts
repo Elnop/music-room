@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import { useSession } from '@/shared/features/backend/hooks/useSession';
-import { watchListeningStatus } from '@/domains/playback/features/audio-engine/lib/watchListeningStatus';
-import { useControlCommands } from '@/domains/playback/features/audio-engine/hooks/useControlCommands';
-import { useDeviceInfo } from '@/domains/playback/features/audio-engine/hooks/useDeviceInfo';
+import { watchListeningStatus } from '@/domains/playback/domains/control-delegation/features/remote-device/lib/watchListeningStatus';
+import { useControlCommands } from '@/domains/playback/domains/control-delegation/features/remote-device/hooks/useControlCommands';
+import { useDeviceInfo } from '@/domains/playback/domains/control-delegation/features/remote-device/hooks/useDeviceInfo';
 
 export function useMusicControlEmitter() {
 	const deviceInfo = useDeviceInfo();
