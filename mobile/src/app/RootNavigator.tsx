@@ -7,7 +7,7 @@ import {
 	isSignedIn,
 	loadSession,
 } from '@/domains/user/domains/auth/features/session/sessionLifecycle';
-import { useMusicControlEmitter } from '@/domains/playback/features/audio-engine/hooks/useMusicControlEmitter';
+import { useMusicControlEmitter } from '@/domains/playback/domains/control-delegation/features/remote-device/hooks/useMusicControlEmitter';
 import { createLinking, openPendingLink } from '@/features/shell/lib/linking';
 import { NavigationRootLayout } from '@/features/shell/components/orchestrators/NavigationRootLayout';
 import { useAppStartup } from '@/features/shell/hooks/useAppStartup';

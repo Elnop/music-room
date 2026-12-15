@@ -61,8 +61,10 @@ jest.mock('@/shared/features/backend/hooks/useSocketState', () =>
 	require('@test-support/mocks/shared/features/backend/hooks/useSocketState'),
 );
 
-jest.mock('@/domains/playback/features/audio-engine/hooks/useMusicControlEmitter', () =>
-	require('@test-support/mocks/domains/playback/features/audio-engine/hooks/useMusicControlEmitter'),
+jest.mock(
+	'@/domains/playback/domains/control-delegation/features/remote-device/hooks/useMusicControlEmitter',
+	() =>
+		require('@test-support/mocks/domains/playback/domains/control-delegation/features/remote-device/hooks/useMusicControlEmitter'),
 );
 
 jest.mock('@/shared/features/theme/components/LoadingSpinner', () =>

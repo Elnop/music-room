@@ -1,6 +1,6 @@
 import type { Socket } from 'socket.io-client';
-import { watchPlayerState } from '@/domains/playback/features/audio-engine/lib/watchPlayerState';
-import { emitListeningStatus } from '@/domains/playback/features/audio-engine/lib/emitListeningStatus';
+import { watchPlayerState } from '@/domains/playback/shared/features/player/lib/watchPlayerState';
+import { emitListeningStatus } from '@/domains/playback/domains/control-delegation/features/remote-device/lib/emitListeningStatus';
 import type { PlayerState } from '@/domains/playback/shared/features/player/types/playerStateTypes';
 
 const STATUS_DELAY_MS = 200;

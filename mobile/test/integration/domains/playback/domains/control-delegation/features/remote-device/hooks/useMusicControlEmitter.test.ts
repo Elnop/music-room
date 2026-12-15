@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { createStore } from 'zustand';
-import { useMusicControlEmitter } from '@/domains/playback/features/audio-engine/hooks/useMusicControlEmitter';
+import { useMusicControlEmitter } from '@/domains/playback/domains/control-delegation/features/remote-device/hooks/useMusicControlEmitter';
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
