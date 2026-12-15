@@ -30,7 +30,7 @@ Where a file goes is set by the target layout in `doc/architecture/code-layout.m
   - `query-keys/`: the TanStack Query key factory ([state.md](state.md)); `query-cache/`: the `STALE` freshness profiles;
   - `genres/`: the music genres (`MusicGenre`, `MUSIC_GENRES`, labels, icons and colours in `GENRE_INFO`), which a feature composes with the generic `TagChip` of `theme/`;
   - `tracks/`: the track and what a feature can do with it (`PlaybackActions`, `TrackActionsSheetComponent`, the track types); `subscription/`: the plan types;
-  - `navigation-routes/`: `AppRoutes`, the global param list as a plain object type, which members use to type `navigation` and `route`;
+  - `navigation-routes/`: `AppRoutes`, the global param list as a plain object type, which members use to type `navigation` and `route` ([architecture.md](architecture.md#approutes-the-type-bridge-to-app));
   - `control-error/`: the types and messages of a playback control error; `list-reorder/`: the index maths of a drag and drop; `refresh-control/`: `ThemedRefreshControl`;
   - `logging/`, `formatting/`, `debounce/`, `platform/`, `alerts/`, `content-column/`, `image-colors/`, `image-picker/`, `square-image/`, `external-links/`, `project-links/`, `share-links/`, `keyboard-shortcuts/`, `screen-title/`: one small utility concept each, named by its folder.
 
