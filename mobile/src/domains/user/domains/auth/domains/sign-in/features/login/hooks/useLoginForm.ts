@@ -8,7 +8,7 @@ import { logger } from '@/shared/features/logging/logger';
 import { loginSchema } from '@/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/authSchemas';
 import type { LoginInput } from '@/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/types/authInputTypes';
 import { useLoginMutation } from '@/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/hooks/useSignInMutations';
-import { useFieldBinding } from '@/domains/user/domains/auth/domains/sign-in/shared/features/field-binding/useFieldBinding';
+import { useFieldBinding } from '@/domains/user/domains/auth/shared/features/field-binding/useFieldBinding';
 import { useFocusedErrorToast } from '@/domains/user/domains/auth/domains/sign-in/features/login/hooks/useFocusedErrorToast';
 import type {
 	EmailVerificationParams,
