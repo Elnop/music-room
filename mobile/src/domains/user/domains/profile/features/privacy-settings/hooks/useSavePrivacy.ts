@@ -6,7 +6,7 @@ import { useUnsavedPrivacyGuard } from '@/domains/user/domains/profile/features/
 import type { PrivacySave } from '@/domains/user/domains/profile/features/privacy-settings/privacySettingsTypes';
 import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import { showError } from '@/shared/features/theme/lib/toast';
-import type { ProfilePrivacy } from '@/shared/features/users/userTypes';
+import type { ProfilePrivacy } from '@/domains/user/domains/profile/shared/features/profile/types/privacyTypes';
 
 export function useSavePrivacy(draft: ReturnType<typeof usePrivacyDraft>): PrivacySave {
 	const navigation = useNavigation();

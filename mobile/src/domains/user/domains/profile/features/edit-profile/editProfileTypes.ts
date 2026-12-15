@@ -1,12 +1,12 @@
 import type { Control, FieldErrors } from 'react-hook-form';
 import type { z } from 'zod';
 import type { updateProfileSchema } from '@/domains/user/domains/profile/features/edit-profile/profileSchemas';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 
 export type EditProfilePhotoState = {
-	user: UserProfile | null;
+	user: SessionUser | null;
 	isUploading: boolean;
 	isLoading: boolean;
 	onOpenMenu: () => void;

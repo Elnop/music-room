@@ -1,10 +1,13 @@
 import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
-import type { ProfilePrivacy, UpdatePrivacyData } from '@/shared/features/users/userTypes';
+import type {
+	ProfilePrivacy,
+	UpdatePrivacyData,
+} from '@/domains/user/domains/profile/shared/features/profile/types/privacyTypes';
 import type { MusicGenre } from '@/shared/features/genres/genresTypes';
 import type {
 	MusicPreferences,
 	UpdateMusicPreferencesData,
-} from '@/domains/user/domains/profile/shared/features/profile/musicPreferencesTypes';
+} from '@/domains/user/domains/profile/shared/features/profile/types/musicPreferencesTypes';
 
 export const privacyApi = {
 	getPrivacySettings(): Promise<ProfilePrivacy> {

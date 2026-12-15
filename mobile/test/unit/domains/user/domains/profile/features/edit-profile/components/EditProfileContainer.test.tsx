@@ -1,7 +1,7 @@
 import { Alert } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { EditProfileContainer } from '@/domains/user/domains/profile/features/edit-profile/components/EditProfileContainer';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 import { useAvatarPicker } from '@test-support/mocks/domains/user/domains/profile/features/edit-profile/hooks/useAvatarPicker';
 import { useUpdateProfileMutation } from '@test-support/mocks/domains/user/domains/profile/shared/features/profile/hooks/useProfileMutations';
 import { provideTheme } from '@test-support/provideTheme';
@@ -41,7 +41,7 @@ function provideAvatarPicker(isUploading: boolean) {
 	jest.mocked(useAvatarPicker).mockReturnValue({ isUploading, pickAndUpload, remove });
 }
 
-function signInBob(profile: Partial<UserProfile> = {}) {
+function signInBob(profile: Partial<SessionUser> = {}) {
 	signIn('me', { username: 'bob', displayName: 'Bob', createdAt: '2026-10-01', ...profile });
 }
 

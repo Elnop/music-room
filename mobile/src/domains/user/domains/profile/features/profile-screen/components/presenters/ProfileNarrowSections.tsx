@@ -7,10 +7,10 @@ import type {
 	ProfileActions,
 	ProfileContent,
 } from '@/domains/user/domains/profile/features/profile-screen/types/profileScreenTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 
 type ProfileNarrowSectionsProps = {
-	user: UserProfile;
+	user: SessionUser;
 	content: ProfileContent;
 	actions: ProfileActions;
 };

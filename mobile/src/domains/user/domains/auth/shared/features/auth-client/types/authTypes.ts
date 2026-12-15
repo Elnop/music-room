@@ -1,4 +1,4 @@
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 import type { RefCallback } from 'react';
 import type { View } from 'react-native';
 
@@ -26,7 +26,7 @@ export type AuthSessionTokens = {
 };
 
 export type AuthResponse = {
-	user: UserProfile;
+	user: SessionUser;
 	session?: AuthSessionTokens;
 	requiresVerification?: boolean;
 	message?: string;

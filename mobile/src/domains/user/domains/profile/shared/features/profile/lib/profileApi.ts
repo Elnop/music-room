@@ -1,14 +1,14 @@
 import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
 import { jpegFormData } from '@/shared/features/backend/lib/jpegFormData';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 import type {
 	AvatarResponse,
 	UpdateProfileData,
-	UserProfile,
-} from '@/shared/features/users/userTypes';
+} from '@/domains/user/domains/profile/shared/features/profile/types/profileTypes';
 
 export const profileApi = {
-	updateProfile(data: UpdateProfileData): Promise<UserProfile> {
-		return apiRequest<UserProfile>('/api/profile', {
+	updateProfile(data: UpdateProfileData): Promise<SessionUser> {
+		return apiRequest<SessionUser>('/api/profile', {
 			method: 'PATCH',
 			body: JSON.stringify(data),
 		});
@@ -25,8 +25,8 @@ export const profileApi = {
 		return apiRequest<AvatarResponse>('/api/profile/avatar', { method: 'DELETE' });
 	},
 
-	getOwnProfile(): Promise<UserProfile> {
-		return apiRequest<UserProfile>('/api/profile');
+	getOwnProfile(): Promise<SessionUser> {
+		return apiRequest<SessionUser>('/api/profile');
 	},
 
 	getMyStats(): Promise<{ followersCount: number; followingCount: number }> {

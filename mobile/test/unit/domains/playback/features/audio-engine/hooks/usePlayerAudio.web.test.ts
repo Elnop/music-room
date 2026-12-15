@@ -11,9 +11,8 @@ import { fetchStreamUrl } from '@test-support/mocks/domains/playback/features/au
 import { useSession } from '@test-support/mocks/shared/features/backend/hooks/useSession';
 import { useSocketState } from '@test-support/mocks/shared/features/backend/hooks/useSocketState';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 import type { SocketState } from '@/shared/features/backend/types/socketTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 import type { DeviceCommand } from '@/domains/playback/shared/features/player/types/queueTypes';
 import {
 	FakeMediaElement,
@@ -46,7 +45,7 @@ jest.mock('@/shared/features/backend/lib/sessionEnd', () =>
 
 const mockSocket = { connected: true, on: jest.fn(), off: jest.fn(), emit: jest.fn() };
 const sessionStore = createStore<SessionView>(() => ({
-	user: { id: 'owner' } as UserProfile,
+	user: { id: 'owner' } as SessionUser,
 	accessToken: 'token',
 	isAuthenticated: true,
 }));

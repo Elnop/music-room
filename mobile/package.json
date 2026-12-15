@@ -200,7 +200,6 @@
 	},
 	"check-exceptions": {
 		"newRules": {
-			"dependency-cruiser no-cross-shared": 1,
 			"dependency-cruiser unit-test-own-source": 5,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,

@@ -3,7 +3,7 @@ import { VisibilityOption } from '@/domains/user/domains/profile/features/privac
 import { VISIBILITY_OPTIONS } from '@/domains/user/domains/profile/features/privacy-settings/configs/privacyTogglesConfig';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { VisibilityLevel } from '@/shared/features/users/userTypes';
+import type { VisibilityLevel } from '@/domains/user/domains/profile/shared/features/profile/types/privacyTypes';
 
 type VisibilityOptionsProps = {
 	value: VisibilityLevel;

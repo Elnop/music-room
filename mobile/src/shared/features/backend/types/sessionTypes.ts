@@ -1,8 +1,19 @@
 import type { StoreApi } from 'zustand';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+
+export type SessionUser = {
+	id: string;
+	email: string;
+	username: string;
+	avatarUrl?: string | undefined;
+	createdAt: string;
+	displayName?: string | undefined;
+	bio?: string | undefined;
+	favoriteArtist?: string | undefined;
+	updatedAt: string;
+};
 
 export type SessionView = {
-	user: UserProfile | null;
+	user: SessionUser | null;
 	accessToken: string | null;
 	isAuthenticated: boolean;
 };
@@ -13,5 +24,5 @@ export type AuthSession = {
 	refreshAccessToken: () => Promise<boolean>;
 	logout?: () => Promise<void>;
 	setAvatarUrl?: (url: string | null) => Promise<void>;
-	setUser?: (user: UserProfile) => void | Promise<void>;
+	setUser?: (user: SessionUser) => void | Promise<void>;
 };

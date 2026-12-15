@@ -1,5 +1,8 @@
 import { useCallback, useState } from 'react';
-import type { ProfilePrivacy, VisibilityLevel } from '@/shared/features/users/userTypes';
+import type {
+	ProfilePrivacy,
+	VisibilityLevel,
+} from '@/domains/user/domains/profile/shared/features/profile/types/privacyTypes';
 
 export function usePrivacyDraft(data: ProfilePrivacy | undefined) {
 	const [customPrivacy, setCustomPrivacy] = useState<ProfilePrivacy | null>(null);

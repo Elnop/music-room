@@ -6,7 +6,7 @@ import { playerStore } from '@/domains/playback/shared/features/player/stores/pl
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { createStore } from 'zustand';
 import { STREAM_RENEW_MARGIN_MS } from '@/domains/playback/shared/features/player/configs/playerConfig';
 import {
@@ -20,7 +20,6 @@ import type {
 	StreamUrlResponse,
 } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { QueueItem } from '@/domains/playback/shared/features/player/types/queueTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 import { noop } from '@test-support/noop';
 import { flushAct } from '@test-support/flushAct';
 import { inMinutes } from '@test-support/inMinutes';
@@ -143,7 +142,7 @@ const seekProbe = (
 );
 
 const testSessionStore = createStore<SessionView>(() => ({
-	user: { id: 'me' } as UserProfile,
+	user: { id: 'me' } as SessionUser,
 	accessToken: 'test-token',
 	isAuthenticated: true,
 }));
@@ -701,7 +700,7 @@ describe('PlayerProvider next track prefetch (#314)', () => {
 	}
 
 	beforeEach(() => {
-		testSessionStore.setState({ user: { id: 'me' } as UserProfile });
+		testSessionStore.setState({ user: { id: 'me' } as SessionUser });
 	});
 
 	it('fetches the next stream once after 3 s of play and plays it with no request', async () => {

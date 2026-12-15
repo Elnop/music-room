@@ -4,7 +4,7 @@ import type { PrivacyEditing } from '@/domains/user/domains/profile/features/pri
 import { PRIVACY_TOGGLES } from '@/domains/user/domains/profile/features/privacy-settings/configs/privacyTogglesConfig';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { ProfilePrivacy } from '@/shared/features/users/userTypes';
+import type { ProfilePrivacy } from '@/domains/user/domains/profile/shared/features/profile/types/privacyTypes';
 
 type PrivacyTogglesProps = {
 	privacy: ProfilePrivacy;

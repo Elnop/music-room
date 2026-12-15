@@ -1,10 +1,10 @@
 import { ProfileSection } from '@/domains/user/shared/features/profile-section/ProfileSection';
 import { ProfileInfoRows } from '@/domains/user/shared/features/profile-info-rows/ProfileInfoRows';
 import { memberSinceLabel } from '@/domains/user/shared/features/member-since/memberSinceLabel';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 
 type ProfileInfoSectionProps = {
-	user: UserProfile;
+	user: SessionUser;
 	prominent?: boolean;
 };
 

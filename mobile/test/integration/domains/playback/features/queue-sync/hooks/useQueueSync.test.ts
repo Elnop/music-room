@@ -6,9 +6,8 @@ import { connectStore } from '@/domains/playback/shared/features/player/stores/c
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 import { useSocketState } from '@test-support/mocks/shared/features/backend/hooks/useSocketState';
 import type { SocketState } from '@/shared/features/backend/types/socketTypes';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 import type { QueueState } from '@/domains/playback/shared/features/player/types/queueTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 
 const mockSocket = {
 	connected: true,
@@ -41,7 +40,7 @@ jest.mock('@/shared/features/backend/lib/authSession', () =>
 );
 
 const testSessionStore = createStore<SessionView>(() => ({
-	user: { id: 'me' } as UserProfile,
+	user: { id: 'me' } as SessionUser,
 	accessToken: 'test-token',
 	isAuthenticated: true,
 }));
@@ -73,7 +72,7 @@ beforeEach(() => {
 		);
 	queueStore.setState({ ...initialQueueState, ...mockQueueState }, true);
 	setTarget({ kind: 'local' });
-	testSessionStore.setState({ user: { id: 'me' } as UserProfile, isAuthenticated: true });
+	testSessionStore.setState({ user: { id: 'me' } as SessionUser, isAuthenticated: true });
 });
 
 afterEach(() => {

@@ -6,9 +6,9 @@ import type {
 	EditProfileFormState,
 	UpdateProfileInput,
 } from '@/domains/user/domains/profile/features/edit-profile/editProfileTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 
-export function useEditProfileForm(user: UserProfile | null): EditProfileFormState {
+export function useEditProfileForm(user: SessionUser | null): EditProfileFormState {
 	const submission = useProfileSubmit(user);
 	const form = useForm<UpdateProfileInput>({
 		resolver: zodResolver(updateProfileSchema),
