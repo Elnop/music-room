@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { logger } from '@/shared/features/logging/logger';
 import { useFollowMutation } from '@/domains/user/domains/friends/shared/features/follows/hooks/useFriendsMutations';
-import type { FollowStatus } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FollowStatus } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { ProfileFollow } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
 
 export function useProfileFollow(userId: string, followStatus: FollowStatus | null): ProfileFollow {

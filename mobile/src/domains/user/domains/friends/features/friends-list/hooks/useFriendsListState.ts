@@ -1,6 +1,6 @@
 import { useFriendsList } from '@/domains/user/domains/friends/shared/features/follows/hooks/useFriendsQueries';
 import { useFriendsRefresh } from '@/domains/user/domains/friends/features/friends-list/hooks/useFriendsRefresh';
-import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { FriendsListState } from '@/domains/user/domains/friends/features/friends-list/friendsListTypes';
 
 const NO_FRIENDS: FriendProfile[] = [];

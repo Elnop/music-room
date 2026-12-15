@@ -6,7 +6,7 @@ import { Avatar } from '@/shared/features/theme/components/Avatar';
 import { pixelRow } from '@/shared/features/theme/lib/pixelFrame';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import { UserNames } from '@/domains/user/domains/friends/features/friends-list/components/presenters/UserNames';
 import AngleRightSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/angle-right-solid.svg';
 

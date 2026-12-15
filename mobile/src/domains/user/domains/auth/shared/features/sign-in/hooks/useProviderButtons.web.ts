@@ -6,7 +6,7 @@ import type { GoogleButtonTarget } from '@/domains/user/domains/auth/shared/feat
 import type {
 	GoogleButtonSlot,
 	GoogleButtonVariant,
-} from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 export function useProviderButtons(
 	onGoogleCredential: () => void,

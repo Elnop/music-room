@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import * as passwordApi from '@/domains/user/domains/auth/shared/features/password-reset/passwordApi';
+import * as passwordApi from '@/domains/user/domains/auth/shared/features/sign-in/lib/passwordApi';
 
 export function useForgotPasswordMutation() {
 	return useMutation({ mutationFn: (email: string) => passwordApi.forgotPassword(email) });

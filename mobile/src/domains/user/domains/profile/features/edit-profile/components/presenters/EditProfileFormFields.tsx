@@ -4,7 +4,7 @@ import { EditProfileCappedField } from '@/domains/user/domains/profile/features/
 import {
 	BIO_FIELD,
 	DISPLAY_NAME_FIELD,
-} from '@/domains/user/domains/profile/features/edit-profile/editProfileConfig';
+} from '@/domains/user/domains/profile/features/edit-profile/configs/editProfileConfig';
 import type { UpdateProfileInput } from '@/domains/user/domains/profile/features/edit-profile/editProfileTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';

@@ -1,8 +1,10 @@
 import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import { useScreenTitle } from '@/shared/features/screen-title/useScreenTitle';
-import type { FriendListeningResult } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
-import type { FriendPlaylistSummary } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
-import type { ProfileListening } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
+import type { FriendPlaylistSummary } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
+import type {
+	FriendListeningInput,
+	ProfileListening,
+} from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
 import {
 	useFollowStatus,
 	useUserProfile,
@@ -13,7 +15,7 @@ import { useControlErrorToast } from '@/domains/user/domains/friends/features/us
 
 const NO_PLAYLISTS: FriendPlaylistSummary[] = [];
 
-function profileListening(listening: FriendListeningResult): ProfileListening {
+function profileListening(listening: FriendListeningInput): ProfileListening {
 	return {
 		canControlMusic: listening.canControl,
 		devices: listening.devices,
@@ -23,7 +25,7 @@ function profileListening(listening: FriendListeningResult): ProfileListening {
 	};
 }
 
-export function useUserProfileScreen(userId: string, listening: FriendListeningResult) {
+export function useUserProfileScreen(userId: string, listening: FriendListeningInput) {
 	const { data: profile, isLoading: isProfileLoading, error } = useUserProfile(userId);
 	const { data: followStatus, isLoading: isStatusLoading } = useFollowStatus(userId);
 	useScreenTitle(profile ? profile.displayName || profile.username : undefined);

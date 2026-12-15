@@ -1,6 +1,6 @@
 import type { StoreApi } from 'zustand';
 import type { UserProfile } from '@/shared/features/users/userTypes';
-import type { AuthSessionTokens } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { AuthSessionTokens } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 export type SessionState = {
 	user: UserProfile | null;

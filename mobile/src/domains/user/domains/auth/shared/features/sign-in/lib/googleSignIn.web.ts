@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { loadScript } from '@/domains/user/domains/auth/shared/features/sign-in/lib/loadScript';
 import { googleButtonConfiguration } from '@/domains/user/domains/auth/shared/features/sign-in/lib/googleButtonConfiguration';
-import type { GoogleButtonVariant } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { GoogleButtonVariant } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import type {
 	GoogleButtonConfiguration,
 	GoogleButtonTarget,

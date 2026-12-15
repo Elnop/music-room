@@ -3,7 +3,7 @@ import type {
 	GoogleButtonSlot,
 	LinkedProvider,
 	OAuthProvider,
-} from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 export type SignInMethod = {
 	type: LinkedProvider['type'];

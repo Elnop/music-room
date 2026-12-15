@@ -559,11 +559,6 @@
       "count": 2
     }
   },
-  "src/domains/user/domains/auth/shared/features/password-reset/usePasswordResetMutations.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
   "src/domains/user/domains/auth/shared/features/password-screen/components/PasswordScreenFrame.tsx": {
     "line-width/max-len": {
       "count": 1
@@ -575,6 +570,11 @@
     }
   },
   "src/domains/user/domains/auth/shared/features/sign-in/components/SocialSignInButtons.tsx": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
+  "src/domains/user/domains/auth/shared/features/sign-in/hooks/usePasswordResetMutations.ts": {
     "line-width/max-len": {
       "count": 1
     }

@@ -5,7 +5,7 @@ import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import type {
 	FilteredProfile,
 	FollowStatus,
-} from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+} from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import { ProfileStat } from '@/domains/user/shared/features/profile-stat/ProfileStat';
 
 type UserProfileTopRowProps = {

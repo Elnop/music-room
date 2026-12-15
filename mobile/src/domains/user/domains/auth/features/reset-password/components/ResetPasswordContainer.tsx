@@ -1,5 +1,5 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { useResetPassword } from '@/domains/user/domains/auth/features/reset-password/hooks/useResetPassword';
 import { ResetPasswordView } from '@/domains/user/domains/auth/features/reset-password/components/presenters/ResetPasswordView';
 

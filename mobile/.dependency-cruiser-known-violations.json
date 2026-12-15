@@ -272,8 +272,8 @@
 	{
 		"type": "dependency",
 		"from": "src/app/AuthNavigator.tsx",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/types/authTypes.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/types/authTypes",
 		"dependencyTypes": [
 			"aliased",
 			"aliased-tsconfig",
@@ -290,8 +290,8 @@
 	{
 		"type": "dependency",
 		"from": "src/app/screens/UserProfileScreen.tsx",
-		"to": "src/domains/user/domains/friends/shared/features/friends-types/friendsTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/friends/shared/features/friends-types/friendsTypes",
+		"to": "src/domains/user/domains/friends/shared/features/follows/friendsTypes.ts",
+		"unresolvedTo": "@/domains/user/domains/friends/shared/features/follows/friendsTypes",
 		"dependencyTypes": [
 			"aliased",
 			"aliased-tsconfig",
@@ -308,8 +308,8 @@
 	{
 		"type": "dependency",
 		"from": "src/app/screens/WelcomeScreen.tsx",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
+		"to": "src/domains/user/domains/auth/shared/features/sign-in/types/authTypes.ts",
+		"unresolvedTo": "@/domains/user/domains/auth/shared/features/sign-in/types/authTypes",
 		"dependencyTypes": [
 			"aliased",
 			"aliased-tsconfig",
@@ -326,62 +326,8 @@
 	{
 		"type": "dependency",
 		"from": "src/app/stacks/FriendsStack.tsx",
-		"to": "src/domains/user/domains/friends/shared/features/friends-types/friendsTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/friends/shared/features/friends-types/friendsTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "domain-shared-private-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/friends/features/user-profile/components/UserProfileContainer.tsx",
-		"to": "src/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes.ts",
-		"unresolvedTo": "@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "domain-shared-private-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/friends/features/user-profile/hooks/useUserProfileScreen.ts",
-		"to": "src/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes.ts",
-		"unresolvedTo": "@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "domain-shared-private-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/unit/domains/user/domains/friends/features/user-profile/components/UserProfileContainer.test.tsx",
-		"to": "src/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes.ts",
-		"unresolvedTo": "@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes",
+		"to": "src/domains/user/domains/friends/shared/features/follows/friendsTypes.ts",
+		"unresolvedTo": "@/domains/user/domains/friends/shared/features/follows/friendsTypes",
 		"dependencyTypes": [
 			"aliased",
 			"aliased-tsconfig",
@@ -448,58 +394,6 @@
 			"severity": "error",
 			"name": "features-not-to-app"
 		}
-	},
-	{
-		"type": "cycle",
-		"from": "src/domains/user/domains/profile/features/edit-profile/editProfileConfig.ts",
-		"to": "src/domains/user/domains/profile/features/edit-profile/editProfileTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/profile/features/edit-profile/editProfileTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-circular"
-		},
-		"cycle": [
-			{
-				"name": "src/domains/user/domains/profile/features/edit-profile/editProfileTypes.ts",
-				"dependencyTypes": [
-					"aliased",
-					"aliased-tsconfig",
-					"aliased-tsconfig-paths",
-					"local",
-					"type-only",
-					"import"
-				]
-			},
-			{
-				"name": "src/domains/user/domains/profile/features/edit-profile/profileSchemas.ts",
-				"dependencyTypes": [
-					"aliased",
-					"aliased-tsconfig",
-					"aliased-tsconfig-paths",
-					"local",
-					"type-only",
-					"import"
-				]
-			},
-			{
-				"name": "src/domains/user/domains/profile/features/edit-profile/editProfileConfig.ts",
-				"dependencyTypes": [
-					"aliased",
-					"aliased-tsconfig",
-					"aliased-tsconfig-paths",
-					"local",
-					"import"
-				]
-			}
-		]
 	},
 	{
 		"type": "dependency",
@@ -805,330 +699,6 @@
 		"rule": {
 			"severity": "error",
 			"name": "no-cross-shared"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/password-reset/passwordApi.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/components/GoogleRenderedButton.tsx",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/components/ProviderSignInButton.tsx",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons.web.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderSignIn.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/lib/authApi.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/lib/emailVerificationApi.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/lib/googleButtonConfiguration.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/lib/mountGoogleButton.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/lib/oauthErrorMessage.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/lib/providerAuthApi.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/lib/signIn.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/types/authStateTypes.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/auth/shared/features/sign-in/types/socialSignInTypes.ts",
-		"to": "src/domains/user/domains/auth/shared/features/auth-types/authTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/auth/shared/features/auth-types/authTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "src/domains/user/domains/friends/shared/features/follows/friendsApi.ts",
-		"to": "src/domains/user/domains/friends/shared/features/friends-types/friendsTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/friends/shared/features/friends-types/friendsTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
-		}
-	},
-	{
-		"type": "dependency",
-		"from": "test/integration/domains/user/domains/friends/shared/features/follows/friendsApi.test.ts",
-		"to": "src/domains/user/domains/friends/shared/features/friends-types/friendsTypes.ts",
-		"unresolvedTo": "@/domains/user/domains/friends/shared/features/friends-types/friendsTypes",
-		"dependencyTypes": [
-			"aliased",
-			"aliased-tsconfig",
-			"aliased-tsconfig-paths",
-			"local",
-			"type-only",
-			"import"
-		],
-		"rule": {
-			"severity": "error",
-			"name": "no-cross-sub-shared-level-2"
 		}
 	},
 	{

@@ -4,7 +4,7 @@ import { PlaylistDetailScreen } from '@/app/screens/PlaylistDetailScreen';
 import { playbackActions } from '@/domains/playback/features/playlist-playback/playbackActions';
 import { SearchTracksScreen } from '@/app/screens/SearchTracksScreen';
 import { UserProfileScreen } from '@/app/screens/UserProfileScreen';
-import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import { screenLayout } from '@/features/shell/screenLayout';
 import { useStackOptions } from '@/features/shell/hooks/useStackOptions';
 

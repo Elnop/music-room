@@ -4,7 +4,7 @@ import { CODE_LENGTH } from '@/domains/user/domains/auth/shared/features/code-in
 import {
 	useForgotPasswordMutation,
 	useResetPasswordMutation,
-} from '@/domains/user/domains/auth/shared/features/password-reset/usePasswordResetMutations';
+} from '@/domains/user/domains/auth/shared/features/sign-in/hooks/usePasswordResetMutations';
 import { useResendResetCode } from '@/domains/user/domains/auth/features/reset-password/hooks/useResendResetCode';
 import type {
 	ResetPasswordNavigation,

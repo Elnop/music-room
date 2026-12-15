@@ -1,6 +1,6 @@
 import { logger } from '@/shared/features/logging/logger';
 import { renderGoogleButton } from '@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn.web';
-import type { GoogleButtonVariant } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { GoogleButtonVariant } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import type {
 	GoogleButtonCallbacks,
 	GoogleButtonTarget,

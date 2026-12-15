@@ -4,7 +4,7 @@ import { Avatar } from '@/shared/features/theme/components/Avatar';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { FriendControl } from '@/domains/user/domains/friends/features/friends-list/friendsListTypes';
 import { FriendCardFooter } from '@/domains/user/domains/friends/features/friends-list/components/presenters/FriendCardFooter';
 import { UserNames } from '@/domains/user/domains/friends/features/friends-list/components/presenters/UserNames';

@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { UserNameLines } from '@/shared/features/theme/components/UserNameLines';
-import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 
 type UserNamesProps = {
 	user: Pick<FriendProfile, 'username' | 'displayName'>;

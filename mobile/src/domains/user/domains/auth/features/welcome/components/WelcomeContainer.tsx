@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { getBuildLabel } from '@/shared/features/backend/deviceService';
 import { openExternalUrl } from '@/shared/features/external-links/openExternalUrl';
 import { showError } from '@/shared/features/theme/lib/toast';

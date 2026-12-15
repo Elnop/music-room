@@ -1,7 +1,7 @@
 import { ProfileInfoRows } from '@/domains/user/shared/features/profile-info-rows/ProfileInfoRows';
 import type { ProfileInfoRow } from '@/domains/user/shared/features/profile-info-rows/profileInfoRowsTypes';
 import { memberSinceLabel } from '@/domains/user/shared/features/member-since/memberSinceLabel';
-import type { FilteredProfile } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FilteredProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import type { ViewedProfile } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
 import { UserProfileGenres } from '@/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileGenres';
 import { UserProfileListening } from '@/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileListening';

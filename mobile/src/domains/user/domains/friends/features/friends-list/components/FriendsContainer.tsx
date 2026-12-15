@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import { useFriendsListScreen } from '@/domains/user/domains/friends/features/friends-list/hooks/useFriendsListScreen';
 import { FriendsListView } from '@/domains/user/domains/friends/features/friends-list/components/presenters/FriendsListView';
 

@@ -1,5 +1,5 @@
 import { apiRequest } from '@test-support/mocks/shared/features/backend/lib/apiRequest';
-import type { FollowStatus } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
+import type { FollowStatus } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import { friendsApi } from '@/domains/user/domains/friends/shared/features/follows/friendsApi';
 
 jest.mock('@/shared/features/backend/lib/apiRequest', () =>

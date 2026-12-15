@@ -4,7 +4,7 @@ import type {
 	LoginInput,
 	RegisterInput,
 } from '@/domains/user/domains/auth/shared/features/sign-in/types/authInputTypes';
-import type { AuthResponse } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { AuthResponse } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 export function register(data: RegisterInput): Promise<AuthResponse> {
 	const { email, password, username, displayName } = data;

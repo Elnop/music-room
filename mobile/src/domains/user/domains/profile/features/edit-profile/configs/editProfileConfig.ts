@@ -1,9 +1,5 @@
+import { PROFILE_LIMITS } from '@/domains/user/domains/profile/features/edit-profile/configs/profileLimitsConfig';
 import type { EditProfileFieldConfig } from '@/domains/user/domains/profile/features/edit-profile/editProfileTypes';
-
-export const PROFILE_LIMITS = {
-	DISPLAY_NAME_MAX: 15,
-	BIO_MAX: 300,
-} as const;
 
 export const DISPLAY_NAME_FIELD: EditProfileFieldConfig = {
 	label: 'Nom affiché',

@@ -1,8 +1,8 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
 import { ProfileScreenFrame } from '@/domains/user/shared/features/profile-layout/ProfileScreenFrame';
-import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/friends-types/friendsTypes';
-import type { FriendListeningResult } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/delegationTypes';
+import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
+import type { FriendListeningInput } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
 import { useUserProfileScreen } from '@/domains/user/domains/friends/features/user-profile/hooks/useUserProfileScreen';
 import { usePlaylistNavigation } from '@/domains/user/domains/friends/features/user-profile/hooks/usePlaylistNavigation';
 import { UserProfileView } from '@/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileView';
@@ -11,7 +11,7 @@ type UserProfileContainerProps = Partial<
 	NativeStackScreenProps<FriendsStackParamList, 'UserProfile'>
 > & {
 	userId?: string;
-	listening: FriendListeningResult;
+	listening: FriendListeningInput;
 	onNavigateToPlaylist?: (playlistId: string) => void;
 };
 

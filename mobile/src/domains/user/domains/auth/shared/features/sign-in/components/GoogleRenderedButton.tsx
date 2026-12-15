@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { GoogleButtonSlot } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { GoogleButtonSlot } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 type GoogleRenderedButtonProps = {
 	slot: GoogleButtonSlot;

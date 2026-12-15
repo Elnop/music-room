@@ -9,7 +9,7 @@ import { signInWithFacebook } from '@/domains/user/domains/auth/shared/features/
 import type {
 	LinkedProvidersResponse,
 	OAuthProvider,
-} from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 function accessToken(): string {
 	const token = authStore.getState().accessToken;

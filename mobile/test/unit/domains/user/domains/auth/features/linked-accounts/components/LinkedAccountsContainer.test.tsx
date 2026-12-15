@@ -3,7 +3,7 @@ import { LinkedAccountsContainer } from '@/domains/user/domains/auth/features/li
 import type {
 	GoogleButtonSlot,
 	LinkedProvider,
-} from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 import {
 	useLinkedProviders,

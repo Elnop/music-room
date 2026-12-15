@@ -9,7 +9,7 @@ import {
 	providerLabel,
 	providerMark,
 } from '@/domains/user/domains/auth/shared/features/sign-in/lib/providerButtonStyle';
-import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 
 const LABELS: Record<OAuthProvider, string> = {
 	google: 'Continuer avec Google',

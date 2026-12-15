@@ -3,7 +3,7 @@ import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { LinkedAccountRow } from '@/domains/user/domains/auth/features/linked-accounts/components/presenters/LinkedAccountRow';
 import { SIGN_IN_METHODS } from '@/domains/user/domains/auth/features/linked-accounts/linkedAccountsConfig';
-import type { LinkedProvider } from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+import type { LinkedProvider } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import type { LinkActions } from '@/domains/user/domains/auth/features/linked-accounts/linkedAccountsTypes';
 
 type LinkedAccountsListProps = {

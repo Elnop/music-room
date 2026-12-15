@@ -9,7 +9,7 @@ import type {
 	AuthResponse,
 	OAuthProvider,
 	RegisterResult,
-} from '@/domains/user/domains/auth/shared/features/auth-types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import * as authApi from '@/domains/user/domains/auth/shared/features/sign-in/lib/authApi';
 import * as providerAuthApi from '@/domains/user/domains/auth/shared/features/sign-in/lib/providerAuthApi';
 import * as emailVerificationApi from '@/domains/user/domains/auth/shared/features/sign-in/lib/emailVerificationApi';
