@@ -1,7 +1,7 @@
 import type { NavigatorScreenParams } from '@react-navigation/native';
-import type { EmailVerificationParams } from '@/domains/user/domains/auth/features/email-verification/emailVerificationTypes';
-import type { ForgotPasswordParams } from '@/domains/user/domains/auth/features/forgot-password/forgotPasswordTypes';
-import type { ResetPasswordParams } from '@/domains/user/domains/auth/features/reset-password/resetPasswordTypes';
+import type { EmailVerificationParams } from '@/domains/user/domains/auth/domains/sign-in/features/email-verification/emailVerificationTypes';
+import type { ForgotPasswordParams } from '@/domains/user/domains/auth/domains/password-reset/features/forgot-password/forgotPasswordTypes';
+import type { ResetPasswordParams } from '@/domains/user/domains/auth/domains/password-reset/features/reset-password/resetPasswordTypes';
 import type { UserProfileParams } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
 import type { PlaylistDetailParams } from '@/domains/playlists/domains/editor/features/detail/types/detailScreenTypes';
 import type { PlaylistFormParams } from '@/domains/playlists/domains/editor/features/playlist-form/playlistFormTypes';

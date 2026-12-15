@@ -113,7 +113,7 @@ Mobile, oxlint `fetch-placement` (brutalway preset): `fetch(` appears only in a 
 
 ## no-asyncstorage-outside-storage
 
-Mobile, oxlint `storage-placement/no-restricted-syntax` (brutalway preset): `@react-native-async-storage/async-storage` is imported only by storage modules and tests. A storage module is named `<thing>Storage.ts` (`src/shared/features/tracks/lib/lastTrackStorage.ts`, `src/domains/user/domains/auth/shared/features/sign-in/lib/sessionStorage.ts`). Other code calls a storage module, so keys and formats live in one place. A test may seed or clear the AsyncStorage mock.
+Mobile, oxlint `storage-placement/no-restricted-syntax` (brutalway preset): `@react-native-async-storage/async-storage` is imported only by storage modules and tests. A storage module is named `<thing>Storage.ts` (`src/shared/features/tracks/lib/lastTrackStorage.ts`, `src/domains/user/domains/auth/shared/features/auth-client/lib/sessionStorage.ts`). Other code calls a storage module, so keys and formats live in one place. A test may seed or clear the AsyncStorage mock.
 
 ## no-non-null-assertion-on-env
 

@@ -4,7 +4,7 @@ import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { IconTile } from '@/shared/features/theme/components/IconTile';
 import { ProviderLinkAction } from '@/domains/user/domains/auth/features/linked-accounts/components/presenters/ProviderLinkAction';
-import type { LinkedProvider } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
+import type { LinkedProvider } from '@/domains/user/domains/auth/shared/features/auth-client/types/authTypes';
 import type {
 	LinkActions,
 	SignInMethod,

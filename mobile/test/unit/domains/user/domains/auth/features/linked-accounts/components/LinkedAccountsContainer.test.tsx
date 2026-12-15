@@ -3,14 +3,14 @@ import { LinkedAccountsContainer } from '@/domains/user/domains/auth/features/li
 import type {
 	GoogleButtonSlot,
 	LinkedProvider,
-} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/auth-client/types/authTypes';
 import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
 import {
 	useLinkedProviders,
 	useLinkProvider,
 	useUnlinkProvider,
 } from '@test-support/mocks/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedProviders';
-import { useProviderButtons } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons';
+import { useProviderButtons } from '@test-support/mocks/domains/user/domains/auth/shared/features/auth-client/hooks/useProviderButtons';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
 
@@ -45,8 +45,8 @@ jest.mock('@/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedP
 	require('@test-support/mocks/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedProviders'),
 );
 
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons', () =>
-	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/hooks/useProviderButtons'),
+jest.mock('@/domains/user/domains/auth/shared/features/auth-client/hooks/useProviderButtons', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/auth-client/hooks/useProviderButtons'),
 );
 
 type ProvidersQuery = ReturnType<typeof useLinkedProviders>;

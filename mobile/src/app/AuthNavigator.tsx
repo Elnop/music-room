@@ -1,10 +1,10 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { WelcomeScreen } from '@/app/screens/WelcomeScreen';
-import { LoginContainer } from '@/domains/user/domains/auth/features/login/components/LoginContainer';
-import { RegisterContainer } from '@/domains/user/domains/auth/features/register/components/RegisterContainer';
-import { EmailVerificationContainer } from '@/domains/user/domains/auth/features/email-verification/components/EmailVerificationContainer';
-import { ForgotPasswordContainer } from '@/domains/user/domains/auth/features/forgot-password/components/ForgotPasswordContainer';
-import { ResetPasswordContainer } from '@/domains/user/domains/auth/features/reset-password/components/ResetPasswordContainer';
+import { LoginContainer } from '@/domains/user/domains/auth/domains/sign-in/features/login/components/LoginContainer';
+import { RegisterContainer } from '@/domains/user/domains/auth/domains/sign-in/features/register/components/RegisterContainer';
+import { EmailVerificationContainer } from '@/domains/user/domains/auth/domains/sign-in/features/email-verification/components/EmailVerificationContainer';
+import { ForgotPasswordContainer } from '@/domains/user/domains/auth/domains/password-reset/features/forgot-password/components/ForgotPasswordContainer';
+import { ResetPasswordContainer } from '@/domains/user/domains/auth/domains/password-reset/features/reset-password/components/ResetPasswordContainer';
 import { PrivacyPolicyContainer } from '@/features/legal/components/PrivacyPolicyContainer';
 import { screenLayout } from '@/features/shell/screenLayout';
 import { useStackOptions } from '@/features/shell/hooks/useStackOptions';

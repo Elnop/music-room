@@ -40,11 +40,11 @@ jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
 );
 
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn', () =>
-	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn'),
+jest.mock('@/domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn'),
 );
-jest.mock('@/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn', () =>
-	require('@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn'),
+jest.mock('@/domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn', () =>
+	require('@test-support/mocks/domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn'),
 );
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>

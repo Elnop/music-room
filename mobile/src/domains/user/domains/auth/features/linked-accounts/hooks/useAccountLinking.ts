@@ -1,13 +1,13 @@
 import { useCallback } from 'react';
 import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
-import { isSignInCancelled } from '@/domains/user/domains/auth/shared/features/sign-in/lib/isSignInCancelled';
+import { isSignInCancelled } from '@/domains/user/domains/auth/shared/features/auth-client/lib/isSignInCancelled';
 import {
 	useLinkProvider,
 	useUnlinkProvider,
 } from '@/domains/user/domains/auth/features/linked-accounts/hooks/useLinkedProviders';
 import { PROVIDER_LABELS } from '@/domains/user/domains/auth/features/linked-accounts/linkedAccountsConfig';
-import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
+import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/auth-client/types/authTypes';
 import type { SetPendingProvider } from '@/domains/user/domains/auth/features/linked-accounts/linkedAccountsTypes';
 
 type ProviderCall = (provider: OAuthProvider) => Promise<unknown>;

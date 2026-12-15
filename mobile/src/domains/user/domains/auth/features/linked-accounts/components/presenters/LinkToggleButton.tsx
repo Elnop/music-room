@@ -6,7 +6,7 @@ import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { displayText } from '@/shared/features/theme/lib/pixelFrame';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { PROVIDER_LABELS } from '@/domains/user/domains/auth/features/linked-accounts/linkedAccountsConfig';
-import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
+import type { OAuthProvider } from '@/domains/user/domains/auth/shared/features/auth-client/types/authTypes';
 
 type LinkToggleButtonProps = {
 	provider: OAuthProvider;

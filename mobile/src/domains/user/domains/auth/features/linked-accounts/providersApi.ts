@@ -3,7 +3,7 @@ import type {
 	LinkedProvidersResponse,
 	MessageResponse,
 	OAuthProvider,
-} from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
+} from '@/domains/user/domains/auth/shared/features/auth-client/types/authTypes';
 
 function bearer(accessToken: string) {
 	return { Authorization: `Bearer ${accessToken}` };
