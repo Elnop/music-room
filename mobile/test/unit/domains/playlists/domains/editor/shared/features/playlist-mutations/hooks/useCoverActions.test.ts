@@ -100,7 +100,7 @@ describe('useCoverActions', () => {
 		});
 	});
 
-	it('refreshes the plan and shows the lock on PREMIUM_REQUIRED (downgraded elsewhere)', async () => {
+	it('refreshes the plan and shows the lock on PREMIUM_REQUIRED (downgraded)', async () => {
 		jest
 			.mocked(playlistCoverApi.uploadCover)
 			.mockRejectedValueOnce(new ApiError('Premium', 'PREMIUM_REQUIRED', undefined, 403));

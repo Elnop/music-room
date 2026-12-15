@@ -81,7 +81,7 @@ describe('ContentFrame', () => {
 		).toBeTruthy();
 	});
 
-	it('lets a screen scroll across the whole area and hands it the column to centre its content in', () => {
+	it('lets a screen scroll across the whole area and hands it the column to centre in', () => {
 		mockWidth(1440);
 		render(
 			<ContentFrame width="content" besideSidebar scrollsAtEdge>

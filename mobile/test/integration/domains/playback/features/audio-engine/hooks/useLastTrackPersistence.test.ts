@@ -356,7 +356,7 @@ describe('logout (#312)', () => {
 		expect(await loadEntry('me')).not.toBeNull();
 	});
 
-	it("restores the next user's entry, never saving the previous user's track for them", async () => {
+	it("restores the next user's entry, never saving the previous user's track", async () => {
 		const bTrack = { ...saved.track, trackUri: 'https://soundcloud.com/b/song', title: 'B song' };
 		await saveEntry('b', { ...saved, track: bTrack });
 		const view = await mount();

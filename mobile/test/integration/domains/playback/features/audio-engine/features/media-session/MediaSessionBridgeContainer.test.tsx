@@ -260,7 +260,7 @@ describe('MediaSessionBridgeContainer', () => {
 			});
 		});
 
-		it('shows the remote track without seek and without progress when its duration is unknown', () => {
+		it('shows the remote track without seek or progress when its duration is unknown', () => {
 			render(<MediaSessionBridgeContainer />);
 
 			expect(MediaControl.enableMediaControls).toHaveBeenCalledWith({
@@ -282,7 +282,7 @@ describe('MediaSessionBridgeContainer', () => {
 			});
 		});
 
-		it('sends play / pause and next to the remote device through useNowPlaying, and ignores seek', () => {
+		it('sends play, pause and next to the remote device via useNowPlaying, ignores seek', () => {
 			render(<MediaSessionBridgeContainer />);
 
 			emit('pause');

@@ -24,7 +24,7 @@ beforeEach(() => {
 });
 
 describe('startEventBeacon', () => {
-	it('asks for "Nearby devices", then advertises the iBeacon frame under Apple’s company ID', async () => {
+	it('asks for "Nearby devices", then advertises the iBeacon frame under Apple’s ID', async () => {
 		await startEventBeacon(42);
 		expect(mockRequest).toHaveBeenCalledWith('advertise', expect.anything());
 		const [companyId, data] = mockNative.start.mock.calls[0];
