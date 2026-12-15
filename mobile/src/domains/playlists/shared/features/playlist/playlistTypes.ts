@@ -1,5 +1,4 @@
 import type { TrackInPlaylist } from '@/shared/features/tracks/types/trackTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 
 export type EditMode = 'open' | 'restricted';
 
@@ -22,7 +21,7 @@ export type Playlist = {
 
 export type PlaylistWithTracks = Omit<Playlist, 'trackCount'> & {
 	tracks: TrackInPlaylist[];
-	owner: UserProfile;
+	owner: PlaylistOwner;
 	tracksVersion: number;
 };
 
@@ -84,6 +83,8 @@ export type UserSummary = {
 	displayName?: string | undefined;
 	avatarUrl?: string | undefined;
 };
+
+export type PlaylistOwner = UserSummary;
 
 export type PlaylistMember = UserSummary & {
 	canEdit: boolean;

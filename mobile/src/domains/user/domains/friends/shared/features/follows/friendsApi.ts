@@ -4,7 +4,6 @@ import type {
 	FriendPlaylistSummary,
 	FriendProfile,
 	ProfileRecommendations,
-	UserProfile,
 	FilteredProfile,
 } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 
@@ -29,9 +28,9 @@ export const friendsApi = {
 		});
 	},
 
-	searchUsers(query: string, limit = 20): Promise<UserProfile[]> {
+	searchUsers(query: string, limit = 20): Promise<FriendProfile[]> {
 		const params = new URLSearchParams({ q: query, limit: limit.toString() });
-		return apiRequest<UserProfile[]>(`/api/profile/search?${params.toString()}`);
+		return apiRequest<FriendProfile[]>(`/api/profile/search?${params.toString()}`);
 	},
 
 	getRecommendations(limit = 10): Promise<ProfileRecommendations> {

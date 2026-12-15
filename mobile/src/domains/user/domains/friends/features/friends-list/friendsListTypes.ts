@@ -1,7 +1,4 @@
-import type {
-	FriendProfile,
-	UserProfile,
-} from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
+import type { FriendProfile } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 
 export type FriendsTab = 'friends' | 'search';
 
@@ -28,7 +25,7 @@ export type FriendControl = {
 export type UserSearch = {
 	searchQuery: string;
 	onSearchChange: (text: string) => void;
-	searchResults: UserProfile[];
+	searchResults: FriendProfile[];
 	isSearching: boolean;
 	searchFailed: boolean;
 	isRefreshing: boolean;
@@ -37,7 +34,7 @@ export type UserSearch = {
 };
 
 export type UserSearchRequest = {
-	results: UserProfile[];
+	results: FriendProfile[];
 	isSearching: boolean;
 	failed: boolean;
 };

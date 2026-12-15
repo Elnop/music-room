@@ -6,7 +6,7 @@ import { queueStore } from '@/domains/playback/shared/features/player/stores/que
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import { queueApi } from '@test-support/mocks/domains/playback/shared/features/player/lib/queueApi';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { hapticSuccess } from '@test-support/mocks/shared/features/theme/lib/haptics';
@@ -17,7 +17,6 @@ import type {
 } from '@/domains/playback/shared/features/player/types/queueTypes';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 import { silenceLogger } from '@test-support/silenceLogger';
 import { stubDeviceId } from '@test-support/stubDeviceId';
 import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
@@ -145,7 +144,7 @@ const stop = jest.fn();
 let position = 0;
 
 const testSessionStore = createStore<SessionView>(() => ({
-	user: { id: 'me' } as UserProfile,
+	user: { id: 'me' } as SessionUser,
 	accessToken: 'test-token',
 	isAuthenticated: true,
 }));
@@ -163,7 +162,7 @@ beforeEach(() => {
 	restoreAsyncStorageImplementations();
 	stubDeviceId('phone');
 	silenceLogger();
-	testSessionStore.setState({ user: { id: 'me' } as UserProfile, isAuthenticated: true });
+	testSessionStore.setState({ user: { id: 'me' } as SessionUser, isAuthenticated: true });
 	queueStore.getState().reset();
 	connectStore.setState({
 		target: { kind: 'local' },

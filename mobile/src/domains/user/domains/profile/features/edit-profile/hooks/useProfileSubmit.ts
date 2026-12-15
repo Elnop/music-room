@@ -4,16 +4,17 @@ import { useUpdateProfileMutation } from '@/domains/user/domains/profile/shared/
 import type { UpdateProfileInput } from '@/domains/user/domains/profile/features/edit-profile/editProfileTypes';
 import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import { showError } from '@/shared/features/theme/lib/toast';
-import type { UpdateProfileData, UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
+import type { UpdateProfileData } from '@/domains/user/domains/profile/shared/features/profile/types/profileTypes';
 
 type ProfileSave = {
-	user: UserProfile | null;
+	user: SessionUser | null;
 	save: (data: Partial<UpdateProfileData>) => Promise<unknown>;
 	onSaved: () => void;
 	setError: (error: string | null) => void;
 };
 
-export function useProfileSubmit(user: UserProfile | null) {
+export function useProfileSubmit(user: SessionUser | null) {
 	const navigation = useNavigation();
 	const [error, setError] = useState<string | null>(null);
 	const updateMutation = useUpdateProfileMutation();

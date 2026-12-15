@@ -3,7 +3,7 @@ import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { VisibilityLevel } from '@/shared/features/users/userTypes';
+import type { VisibilityLevel } from '@/domains/user/domains/profile/shared/features/profile/types/privacyTypes';
 import {
 	VISIBILITY_ICONS,
 	VISIBILITY_LABELS,

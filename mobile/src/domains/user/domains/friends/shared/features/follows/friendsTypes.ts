@@ -1,7 +1,4 @@
 import type { MusicGenre } from '@/shared/features/genres/genresTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
-
-export type { UserProfile };
 
 export type FilteredProfile = {
 	id: string;

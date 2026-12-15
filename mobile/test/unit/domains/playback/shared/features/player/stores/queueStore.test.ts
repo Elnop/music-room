@@ -4,10 +4,9 @@ import { playerStore } from '@test-support/mocks/domains/playback/shared/feature
 import { EMPTY_QUEUE } from '@/domains/playback/shared/features/player/configs/playerConfig';
 import { createStore } from 'zustand';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { deferred } from '@test-support/deferred';
 import { queueItem, queueItemBody, queueState } from '@test-support/queueFixtures';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 import { queueApi } from '@test-support/mocks/domains/playback/shared/features/player/lib/queueApi';
 import { ApiError } from '@/shared/features/backend/lib/ApiError';
 import {
@@ -99,7 +98,7 @@ function resetMockPlayer() {
 }
 
 const authSessionStore = createStore<SessionView>(() => ({
-	user: { id: 'owner' } as UserProfile,
+	user: { id: 'owner' } as SessionUser,
 	accessToken: 'test-token',
 	isAuthenticated: true,
 }));
@@ -111,7 +110,7 @@ registerAuthSession({
 });
 
 const initialPlayer = { loadCounter: 0 };
-function setAuthUser(user: UserProfile | null) {
+function setAuthUser(user: SessionUser | null) {
 	authSessionStore.setState({ user, isAuthenticated: user !== null });
 }
 
@@ -125,7 +124,7 @@ function mine() {
 beforeEach(() => {
 	jest.resetAllMocks();
 	resetMockPlayer();
-	setAuthUser({ id: 'owner' } as UserProfile);
+	setAuthUser({ id: 'owner' } as SessionUser);
 	connectStore.setState({ target: { kind: 'local' }, remoteStatus: null });
 	store().reset();
 });
@@ -684,10 +683,10 @@ describe('queueStore owners (#297)', () => {
 	});
 
 	it('applies the new account state after a late state of the old one', () => {
-		setAuthUser({ id: 'A' } as UserProfile);
+		setAuthUser({ id: 'A' } as SessionUser);
 		store().applyState(ownedBy('A', 56, 'a'));
 		store().reset();
-		setAuthUser({ id: 'B' } as UserProfile);
+		setAuthUser({ id: 'B' } as SessionUser);
 		store().applyState(ownedBy('A', 57, 'b'));
 		store().applyState(ownedBy('B', 3, 'c'));
 		expect(store().queues['A']).toBeUndefined();

@@ -7,9 +7,8 @@ import { connectStore } from '@/domains/playback/shared/features/player/stores/c
 import { socketStore } from '@/shared/features/backend/socketStore';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 import { readPositionMs } from '@test-support/mocks/domains/playback/shared/features/player/lib/positionReader';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 import type { SocketState } from '@/shared/features/backend/types/socketTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -35,7 +34,7 @@ let mockReader: (() => number) | null = null;
 
 registerAuthSession({
 	store: createStore<SessionView>(() => ({
-		user: { id: 'user-1' } as UserProfile,
+		user: { id: 'user-1' } as SessionUser,
 		accessToken: 'token',
 		isAuthenticated: true,
 	})),

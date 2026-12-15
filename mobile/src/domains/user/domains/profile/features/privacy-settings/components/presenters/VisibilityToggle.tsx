@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { VisibilityOptions } from '@/domains/user/domains/profile/features/privacy-settings/components/presenters/VisibilityOptions';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { VisibilityLevel } from '@/shared/features/users/userTypes';
+import type { VisibilityLevel } from '@/domains/user/domains/profile/shared/features/profile/types/privacyTypes';
 import { Text } from '@/shared/features/theme/components/Text';
 
 type VisibilityToggleProps = {

@@ -3,10 +3,9 @@ import { connectStore } from '@/domains/playback/shared/features/player/stores/c
 import { playerStore } from '@test-support/mocks/domains/playback/shared/features/player/stores/playerStore';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 import { notifySessionEnd } from '@test-support/mocks/shared/features/backend/lib/sessionEnd';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { showInfo } from '@test-support/mocks/shared/features/theme/lib/toast';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -38,7 +37,7 @@ const status: ListeningStatus = {
 };
 
 const testSessionStore = createStore<SessionView>(() => ({
-	user: { id: 'me' } as UserProfile,
+	user: { id: 'me' } as SessionUser,
 	accessToken: 'test-token',
 	isAuthenticated: true,
 }));
@@ -55,7 +54,7 @@ function connect() {
 
 beforeEach(() => {
 	connectStore.setState({ target: { kind: 'local' }, remoteStatus: null });
-	testSessionStore.setState({ user: { id: 'me' } as UserProfile, isAuthenticated: true });
+	testSessionStore.setState({ user: { id: 'me' } as SessionUser, isAuthenticated: true });
 });
 
 afterEach(() => {

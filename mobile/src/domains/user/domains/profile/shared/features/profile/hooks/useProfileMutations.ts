@@ -3,8 +3,9 @@ import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { setUser } from '@/domains/user/domains/profile/shared/features/profile/lib/sessionActions';
 import { privacyApi } from '@/domains/user/domains/profile/shared/features/profile/lib/privacyApi';
 import { profileApi } from '@/domains/user/domains/profile/shared/features/profile/lib/profileApi';
-import type { UpdatePrivacyData, UpdateProfileData } from '@/shared/features/users/userTypes';
-import type { UpdateMusicPreferencesData } from '@/domains/user/domains/profile/shared/features/profile/musicPreferencesTypes';
+import type { UpdatePrivacyData } from '@/domains/user/domains/profile/shared/features/profile/types/privacyTypes';
+import type { UpdateProfileData } from '@/domains/user/domains/profile/shared/features/profile/types/profileTypes';
+import type { UpdateMusicPreferencesData } from '@/domains/user/domains/profile/shared/features/profile/types/musicPreferencesTypes';
 
 export function useUpdateProfileMutation() {
 	const queryClient = useQueryClient();

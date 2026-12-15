@@ -2,11 +2,11 @@ import { WideProfileHeader } from '@/domains/user/shared/features/wide-profile-h
 import type { WideProfileIdentity } from '@/domains/user/shared/features/wide-profile-header/wideProfileHeaderTypes';
 import { ProfileWideActions } from '@/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileWideActions';
 import type { ProfileActions } from '@/domains/user/domains/profile/features/profile-screen/types/profileScreenTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 import type { UserStats } from '@/domains/user/domains/profile/features/profile-screen/types/profileTypes';
 
 type ProfileWideHeaderProps = {
-	user: UserProfile;
+	user: SessionUser;
 	stats?: UserStats | null | undefined;
 	actions: ProfileActions;
 };
@@ -20,7 +20,7 @@ export function ProfileWideHeader({ user, stats, actions }: ProfileWideHeaderPro
 	);
 }
 
-function profileIdentity(user: UserProfile, stats?: UserStats | null): WideProfileIdentity {
+function profileIdentity(user: SessionUser, stats?: UserStats | null): WideProfileIdentity {
 	return {
 		kind: 'Mon profil',
 		name: user.displayName || user.username,

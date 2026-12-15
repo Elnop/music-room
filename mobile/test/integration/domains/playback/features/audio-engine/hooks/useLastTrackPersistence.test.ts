@@ -15,8 +15,7 @@ import { connectStore } from '@/domains/playback/shared/features/player/stores/c
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 import { notifySessionEnd } from '@test-support/mocks/shared/features/backend/lib/sessionEnd';
 import { readPositionMs } from '@test-support/mocks/domains/playback/shared/features/player/lib/positionReader';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -77,7 +76,7 @@ let appStateSpy: jest.SpyInstance | null = null;
 let appStateListener: ((state: AppStateStatus) => void) | null = null;
 
 const testSessionStore = createStore<SessionView>(() => ({
-	user: { id: 'me' } as UserProfile,
+	user: { id: 'me' } as SessionUser,
 	accessToken: 'test-token',
 	isAuthenticated: true,
 }));
@@ -131,7 +130,7 @@ beforeEach(() => {
 		controlPending: false,
 	});
 	testSessionStore.setState({
-		user: { id: 'me' } as UserProfile,
+		user: { id: 'me' } as SessionUser,
 		accessToken: 'test-token',
 		isAuthenticated: true,
 	});
@@ -370,7 +369,7 @@ describe('logout (#312)', () => {
 		await act(async () => mockLogout());
 		expect(playerStore.getState().currentTrack).toBeNull();
 		await act(async () =>
-			testSessionStore.setState({ user: { id: 'b' } as UserProfile, isAuthenticated: true }),
+			testSessionStore.setState({ user: { id: 'b' } as SessionUser, isAuthenticated: true }),
 		);
 		view.rerender({});
 		await flush();

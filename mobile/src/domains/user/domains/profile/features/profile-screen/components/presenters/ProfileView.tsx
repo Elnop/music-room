@@ -11,11 +11,11 @@ import type {
 import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 
 type ProfileViewProps = {
 	bottomPadding: number;
-	user: UserProfile | null;
+	user: SessionUser | null;
 	content: ProfileContent;
 	refresh: ProfileRefresh;
 	actions: ProfileActions;

@@ -1,9 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 import { logger } from '@/shared/features/logging/logger';
 
 type StoredSession = {
-	user: UserProfile;
+	user: SessionUser;
 	accessToken: string;
 	refreshToken: string | null;
 	tokenExpiresAt: number | null;
@@ -36,7 +36,7 @@ export async function load(): Promise<StoredSession | null> {
 	]);
 	if (!userJson || !accessToken || isAuthenticated !== 'true') return null;
 	return {
-		user: JSON.parse(userJson) as UserProfile,
+		user: JSON.parse(userJson) as SessionUser,
 		accessToken,
 		refreshToken,
 		tokenExpiresAt: expiresAt ? Number.parseInt(expiresAt, 10) : null,

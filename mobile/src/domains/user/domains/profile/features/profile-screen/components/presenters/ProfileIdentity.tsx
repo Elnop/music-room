@@ -3,10 +3,10 @@ import { Text } from '@/shared/features/theme/components/Text';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { displayText } from '@/shared/features/theme/lib/pixelFrame';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 
 type ProfileIdentityProps = {
-	user: UserProfile;
+	user: SessionUser;
 };
 
 export function ProfileIdentity({ user }: ProfileIdentityProps) {

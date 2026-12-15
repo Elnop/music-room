@@ -1,12 +1,11 @@
 import { createStore } from 'zustand';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 
-export function signIn(userId: string, profile: Partial<UserProfile> = {}): void {
+export function signIn(userId: string, profile: Partial<SessionUser> = {}): void {
 	registerAuthSession({
 		store: createStore<SessionView>(() => ({
-			user: { id: userId, username: userId, ...profile } as UserProfile,
+			user: { id: userId, username: userId, ...profile } as SessionUser,
 			accessToken: 'access',
 			isAuthenticated: true,
 		})),

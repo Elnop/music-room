@@ -5,13 +5,12 @@ import { connectStore } from '@/domains/playback/shared/features/player/stores/c
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
 import { registerAuthSession } from '@test-support/mocks/shared/features/backend/lib/authSession';
 import { useSocketState } from '@test-support/mocks/shared/features/backend/hooks/useSocketState';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { showError, showInfo } from '@test-support/mocks/shared/features/theme/lib/toast';
 import type {
 	ListeningStatus,
 	UserListeningStatus,
 } from '@/domains/playback/shared/features/player/types/listeningTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 import type { SocketState } from '@/shared/features/backend/types/socketTypes';
 
 const mockSocket = {
@@ -40,7 +39,7 @@ jest.mock('@/shared/features/theme/lib/toast', () =>
 );
 
 const testSessionStore = createStore<SessionView>(() => ({
-	user: { id: 'me' } as UserProfile,
+	user: { id: 'me' } as SessionUser,
 	accessToken: 'test-token',
 	isAuthenticated: true,
 }));
@@ -82,7 +81,7 @@ beforeEach(() => {
 			selector(mockSocketState as unknown as SocketState),
 		);
 	queueStore.setState({ ...initialQueueState, load: mockLoad, forget: mockForget }, true);
-	testSessionStore.setState({ user: { id: 'me' } as UserProfile, isAuthenticated: true });
+	testSessionStore.setState({ user: { id: 'me' } as SessionUser, isAuthenticated: true });
 	connectStore.setState({
 		target: { kind: 'local' },
 		remoteStatus: null,

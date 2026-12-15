@@ -12,10 +12,10 @@ import { useContentColumn } from '@/shared/features/content-column/useContentCol
 import { Text } from '@/shared/features/theme/components/Text';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 
 type ProfileWideSectionsProps = {
-	user: UserProfile;
+	user: SessionUser;
 	content: ProfileContent;
 	actions: ProfileActions;
 };

@@ -1,8 +1,10 @@
 import { Share } from 'react-native';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { PlaylistHeader } from '@/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistHeader';
-import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
+import type {
+	PlaylistOwner,
+	PlaylistWithTracks,
+} from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { provideTheme } from '@test-support/provideTheme';
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
@@ -29,7 +31,7 @@ const playlist = {
 	updatedAt: '',
 	tracks: [],
 	tracksVersion: 0,
-	owner: { id: 'owner', username: 'alice', displayName: 'Alice' } as UserProfile,
+	owner: { id: 'owner', username: 'alice', displayName: 'Alice' } as PlaylistOwner,
 } as unknown as PlaylistWithTracks;
 
 describe('PlaylistHeader', () => {
@@ -62,7 +64,7 @@ describe('PlaylistHeader', () => {
 				onAddTrack={jest.fn()}
 				playlist={{
 					...playlist,
-					owner: { id: 'owner', username: 'alice', displayName: null } as unknown as UserProfile,
+					owner: { id: 'owner', username: 'alice', displayName: null } as unknown as PlaylistOwner,
 				}}
 			/>,
 		);

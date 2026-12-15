@@ -6,14 +6,13 @@ import { socketStore } from '@test-support/mocks/shared/features/backend/socketS
 import { usePlayer } from '@test-support/mocks/domains/playback/shared/features/player/hooks/usePlayer';
 import { usePlayerProgress } from '@test-support/mocks/domains/playback/shared/features/player/hooks/usePlayerProgress';
 import { hashStringToNumber } from '@test-support/mocks/domains/playback/shared/features/player/lib/trackToSoundCloud';
-import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
+import type { SessionUser, SessionView } from '@/shared/features/backend/types/sessionTypes';
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
 import type { QueueItem } from '@/domains/playback/shared/features/player/types/queueTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
-import type { UserProfile } from '@/shared/features/users/userTypes';
 
 const mockSocket = { connected: true, on: jest.fn(), off: jest.fn(), emit: jest.fn() };
 const mockSeekTo = jest.fn();
@@ -88,7 +87,7 @@ function remoteStatus(overrides: Partial<ListeningStatus> = {}): ListeningStatus
 }
 
 const testSessionStore = createStore<SessionView>(() => ({
-	user: { id: 'me' } as UserProfile,
+	user: { id: 'me' } as SessionUser,
 	accessToken: 'test-token',
 	isAuthenticated: true,
 }));
@@ -111,7 +110,7 @@ beforeEach(() => {
 	jest.mocked(hashStringToNumber).mockImplementation((value) => value.length);
 	socketStore.setState({ socket: mockSocket as never });
 	testSessionStore.setState({
-		user: { id: 'me' } as UserProfile,
+		user: { id: 'me' } as SessionUser,
 		accessToken: 'test-token',
 		isAuthenticated: true,
 	});
