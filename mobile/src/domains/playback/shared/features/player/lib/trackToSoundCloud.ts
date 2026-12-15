@@ -1,5 +1,5 @@
 import type { Track } from '@/shared/features/tracks/types/trackTypes';
-import type { QueueItem, QueueTrack } from '@/shared/features/playback/types/queueTypes';
+import type { QueueItem, QueueTrack } from '@/shared/features/tracks/types/queueTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 
 export function hashStringToNumber(str: string): number {

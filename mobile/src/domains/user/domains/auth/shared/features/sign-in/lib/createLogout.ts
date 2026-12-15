@@ -1,5 +1,5 @@
 import * as authApi from '@/domains/user/domains/auth/shared/features/sign-in/lib/authApi';
-import { lastTrackStorage } from '@/shared/features/playback/lastTrackStorage';
+import { lastTrackStorage } from '@/shared/features/tracks/lib/lastTrackStorage';
 import { logger } from '@/shared/features/logging/logger';
 import type { SessionAccess } from '@/domains/user/domains/auth/shared/features/sign-in/types/authStateTypes';
 

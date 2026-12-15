@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { z } from 'zod';
-import type { LastTrackEntry } from '@/shared/features/playback/types/playbackTypes';
+import type { LastTrackEntry } from '@/shared/features/tracks/types/playbackTypes';
 
 const entrySchema = z.object({
 	track: z.object({

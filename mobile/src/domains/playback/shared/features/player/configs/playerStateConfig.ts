@@ -1,5 +1,5 @@
 import type { StreamProtocol } from '@/shared/features/tracks/types/soundcloudTypes';
-import type { PlaybackState } from '@/shared/features/playback/types/playbackTypes';
+import type { PlaybackState } from '@/shared/features/tracks/types/playbackTypes';
 
 export const initialPlayerState = {
 	currentTrack: null,

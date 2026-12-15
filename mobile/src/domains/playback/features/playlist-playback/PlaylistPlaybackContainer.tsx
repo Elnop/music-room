@@ -6,7 +6,7 @@ import { playbackActions } from '@/domains/playback/features/playlist-playback/p
 import type {
 	PlaybackActions,
 	PlaylistPlayback,
-} from '@/shared/features/playback/types/playbackActionsTypes';
+} from '@/shared/features/tracks/types/playbackActionsTypes';
 
 type PlaylistPlaybackContainerProps = {
 	playlistId: string;

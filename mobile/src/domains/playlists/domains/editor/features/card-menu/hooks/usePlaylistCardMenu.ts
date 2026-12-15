@@ -1,4 +1,4 @@
-import type { PlanState } from '@/features/subscription/subscriptionTypes';
+import type { PlanState } from '@/shared/features/subscription/subscriptionTypes';
 import { useCoverActions } from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/hooks/useCoverActions';
 import { confirmPlaylistDelete } from '@/domains/playlists/domains/editor/shared/features/delete-confirmation/confirmPlaylistDelete';
 import { useCardMenuSelection } from '@/domains/playlists/domains/editor/features/card-menu/hooks/useCardMenuSelection';

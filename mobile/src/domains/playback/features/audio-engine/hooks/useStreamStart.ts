@@ -9,7 +9,7 @@ import type {
 	AudioPlayer,
 	StreamLoadWatch,
 } from '@/domains/playback/shared/features/player/types/playerTypes';
-import type { PlaybackState } from '@/shared/features/playback/types/playbackTypes';
+import type { PlaybackState } from '@/shared/features/tracks/types/playbackTypes';
 
 export function useStreamStart(player: AudioPlayer, playbackState: PlaybackState): void {
 	const trackId = usePlayerState((state) => state.currentTrack?.id ?? null);

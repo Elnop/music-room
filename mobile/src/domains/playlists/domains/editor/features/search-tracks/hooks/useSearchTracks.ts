@@ -1,4 +1,4 @@
-import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import type { PlaybackActions } from '@/shared/features/tracks/types/playbackActionsTypes';
 import { useDebouncedText } from '@/domains/playlists/domains/editor/shared/features/debounced-text/useDebouncedText';
 import { useTrackResults } from '@/domains/playlists/domains/editor/features/search-tracks/hooks/useTrackResults';
 import { usePlaylistAdds } from '@/domains/playlists/domains/editor/features/search-tracks/hooks/usePlaylistAdds';

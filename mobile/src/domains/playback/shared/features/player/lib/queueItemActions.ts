@@ -17,7 +17,7 @@ import { showError, showInfo, showSuccess } from '@/shared/features/theme/lib/to
 import { hapticSuccess } from '@/shared/features/theme/lib/haptics';
 import { logger } from '@/shared/features/logging/logger';
 import type { QueueState } from '@/domains/playback/shared/features/player/types/queueTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 
 export async function addItemAction(

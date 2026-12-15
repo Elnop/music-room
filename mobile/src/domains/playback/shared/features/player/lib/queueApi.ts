@@ -8,7 +8,7 @@ import type {
 	TransferRequest,
 	TransferResult,
 } from '@/domains/playback/shared/features/player/types/queueTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 
 function base({ ownerId }: QueueCallTarget = {}): string {
 	return ownerId ? `/api/users/${encodeURIComponent(ownerId)}/queue` : '/api/queue';

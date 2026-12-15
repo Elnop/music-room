@@ -1,6 +1,5 @@
-import type { NavigationContainerRef } from '@react-navigation/native';
+import type { NavigationContainerRef, ParamListBase } from '@react-navigation/native';
 import { Platform } from 'react-native';
-import type { AppTabsParamList } from '@/app/AppNavigator';
 import { createLinking, openPendingLink } from '@/features/shell/lib/linking';
 import {
 	keepPendingLink,
@@ -47,7 +46,7 @@ function fakeRef(ready = true) {
 		dispatch: jest.fn(),
 		resetRoot: jest.fn(),
 	};
-	return ref as typeof ref & NavigationContainerRef<AppTabsParamList>;
+	return ref as typeof ref & NavigationContainerRef<ParamListBase>;
 }
 
 describe('createLinking', () => {

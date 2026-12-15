@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useNavigationContainerRef } from '@react-navigation/native';
 import { AuthNavigator } from '@/app/AuthNavigator';
 import { AppNavigator } from '@/app/AppNavigator';
-import type { AppTabsParamList } from '@/app/AppNavigator';
+import type { AppTabsParamList } from '@/app/AppTabs';
 import { useIsAuthenticated } from '@/domains/user/domains/auth/features/session/useIsAuthenticated';
 import {
 	isSignedIn,
@@ -17,7 +17,7 @@ import { useSocketConnection } from '@/features/shell/hooks/useSocketConnection'
 export function RootNavigator() {
 	const isAuthenticated = useIsAuthenticated();
 	const navigationRef = useNavigationContainerRef<AppTabsParamList>();
-	const linking = useMemo(() => createLinking(isSignedIn), []);
+	const linking = useMemo(() => createLinking<AppTabsParamList>(isSignedIn), []);
 	const ready = useAppStartup(loadSession);
 	useSocketConnection(isAuthenticated);
 	useMusicControlEmitter();

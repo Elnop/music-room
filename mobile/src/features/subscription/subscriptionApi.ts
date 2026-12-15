@@ -1,5 +1,5 @@
 import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
-import type { Plan, Subscription } from '@/features/subscription/subscriptionTypes';
+import type { Plan, Subscription } from '@/shared/features/subscription/subscriptionTypes';
 
 export const subscriptionApi = {
 	getSubscription: () => apiRequest<Subscription>('/api/subscription'),

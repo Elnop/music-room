@@ -3,7 +3,7 @@ import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import { logger } from '@/shared/features/logging/logger';
 import { showError, showSuccess } from '@/shared/features/theme/lib/toast';
 import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { NewPlaylistContext } from '@/domains/playlists/domains/editor/features/track-actions/trackActionsTypes';
 
 export async function addToPlaylist(

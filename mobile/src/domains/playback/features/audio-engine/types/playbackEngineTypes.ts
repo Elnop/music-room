@@ -1,4 +1,4 @@
-import type { DeviceCommand } from '@/shared/features/playback/types/queueTypes';
+import type { DeviceCommand } from '@/shared/features/tracks/types/queueTypes';
 
 export type RemoteDevice = {
 	ownerId: string;

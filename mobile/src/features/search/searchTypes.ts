@@ -1,7 +1,7 @@
 import type { RefObject } from 'react';
 import type { TextInput } from 'react-native';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 
 export type SearchQueryState = {

@@ -1,5 +1,5 @@
 import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 
 export type TrackActionsStep = 'actions' | 'playlists' | 'newPlaylist';
 

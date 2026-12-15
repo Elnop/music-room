@@ -3,7 +3,7 @@ import type {
 	SoundCloudTrack,
 	StreamProtocol,
 } from '@/shared/features/tracks/types/soundcloudTypes';
-import type { PlaybackState } from '@/shared/features/playback/types/playbackTypes';
+import type { PlaybackState } from '@/shared/features/tracks/types/playbackTypes';
 
 export type PlayerState = {
 	currentTrack: SoundCloudTrack | null;

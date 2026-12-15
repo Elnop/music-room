@@ -1,4 +1,4 @@
-import type { QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import type { QueueItem } from '@/shared/features/tracks/types/playbackTypes';
 
 type QueueItemsView = {
 	currentItemId: string | null;

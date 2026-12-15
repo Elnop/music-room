@@ -1,4 +1,4 @@
-import type { QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import type { QueueItem } from '@/shared/features/tracks/types/playbackTypes';
 import { hashStringToNumber } from '@/domains/playback/shared/features/player/lib/trackToSoundCloud';
 import { displayedQueueIndex } from '@/domains/playback/features/player-modal/lib/displayedQueueIndex';
 

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { ThemedSwitch } from '@/shared/features/theme/components/ThemedSwitch';
-import type { Plan } from '@/features/subscription/subscriptionTypes';
+import type { Plan } from '@/shared/features/subscription/subscriptionTypes';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { Text } from '@/shared/features/theme/components/Text';

@@ -2,7 +2,7 @@ import type {
 	AddQueueItemBody,
 	QueueItem,
 	QueueTrack,
-} from '@/shared/features/playback/types/playbackTypes';
+} from '@/shared/features/tracks/types/playbackTypes';
 
 export type { AddQueueItemBody, QueueItem, QueueTrack };
 

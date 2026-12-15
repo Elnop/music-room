@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { lastTrackStorage } from '@/shared/features/playback/lastTrackStorage';
+import { lastTrackStorage } from '@/shared/features/tracks/lib/lastTrackStorage';
 import { logger } from '@/shared/features/logging/logger';
 import { restoreLastTrack } from '@/domains/playback/features/audio-engine/lib/restoreLastTrack';
 

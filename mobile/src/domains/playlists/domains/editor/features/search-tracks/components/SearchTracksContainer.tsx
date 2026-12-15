@@ -3,8 +3,8 @@ import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding
 import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { useSearchTracks } from '@/domains/playlists/domains/editor/features/search-tracks/hooks/useSearchTracks';
 import { SearchTracksView } from '@/domains/playlists/domains/editor/features/search-tracks/components/presenters/SearchTracksView';
-import type { TrackActionsSheetComponent } from '@/shared/features/playback/types/trackActionsSheetTypes';
-import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import type { TrackActionsSheetComponent } from '@/shared/features/tracks/types/trackActionsSheetTypes';
+import type { PlaybackActions } from '@/shared/features/tracks/types/playbackActionsTypes';
 
 type SearchTracksOrchestratorProps = NativeStackScreenProps<
 	PlaylistStackParamList,

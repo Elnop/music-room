@@ -1,6 +1,6 @@
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
-import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import type { PlaybackActions } from '@/shared/features/tracks/types/playbackActionsTypes';
 
 export const playbackActions: PlaybackActions = {
 	addToQueue: (track) => queueStore.getState().addItem(track),

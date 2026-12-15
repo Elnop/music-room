@@ -1,5 +1,5 @@
-import type { QueueTrack } from '@/shared/features/playback/types/queueTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { QueueTrack } from '@/shared/features/tracks/types/queueTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { Track } from '@/shared/features/tracks/types/trackTypes';
 

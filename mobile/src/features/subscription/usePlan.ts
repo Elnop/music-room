@@ -3,7 +3,7 @@ import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { STALE } from '@/shared/features/query-cache/staleQueryConfig';
 import { useSession } from '@/shared/features/backend/hooks/useSession';
 import { subscriptionApi } from '@/features/subscription/subscriptionApi';
-import type { Plan, Subscription } from '@/features/subscription/subscriptionTypes';
+import type { Plan, Subscription } from '@/shared/features/subscription/subscriptionTypes';
 
 export function usePlan({ enabled = true }: { enabled?: boolean } = {}) {
 	const authenticated = useSession((s) => s.isAuthenticated);

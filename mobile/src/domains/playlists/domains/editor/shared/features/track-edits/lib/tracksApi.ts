@@ -4,7 +4,7 @@ import type {
 	MoveTrackResult,
 	RemoveTrackResult,
 } from '@/domains/playlists/shared/features/playlist/playlistTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 
 export function addTrack(playlistId: string, track: AddQueueItemBody): Promise<AddTrackResult> {
 	return apiRequest<AddTrackResult>(`/api/playlists/${playlistId}/tracks`, {

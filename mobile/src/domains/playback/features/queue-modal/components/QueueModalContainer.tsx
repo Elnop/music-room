@@ -1,4 +1,4 @@
-import type { TrackActionsSheetComponent } from '@/shared/features/playback/types/trackActionsSheetTypes';
+import type { TrackActionsSheetComponent } from '@/shared/features/tracks/types/trackActionsSheetTypes';
 import { useQueueModal } from '@/domains/playback/features/queue-modal/hooks/useQueueModal';
 import { QueueModalView } from '@/domains/playback/features/queue-modal/components/presenters/QueueModalView';
 

@@ -3,7 +3,7 @@ import { Artwork } from '@/shared/features/theme/components/Artwork';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { Text } from '@/shared/features/theme/components/Text';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
-import type { QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import type { QueueItem } from '@/shared/features/tracks/types/playbackTypes';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { UP_NEXT_ARTWORK_SIZE } from '@/domains/playback/features/now-playing-panel/nowPlayingPanelConfig';
 

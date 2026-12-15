@@ -1,5 +1,5 @@
 import type React from 'react';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 
 export type TrackActionsStart = 'actions' | 'playlists';
 

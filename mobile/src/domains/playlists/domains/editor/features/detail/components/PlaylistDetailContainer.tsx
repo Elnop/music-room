@@ -6,13 +6,13 @@ import { useDetailHeader } from '@/domains/playlists/domains/editor/features/det
 import { PlaylistDetailBody } from '@/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistDetailBody';
 import { DetailHeaderButton } from '@/domains/playlists/domains/editor/features/detail/components/presenters/DetailHeaderButton';
 import { DetailFallback } from '@/domains/playlists/domains/editor/features/detail/components/presenters/DetailFallback';
-import type { TrackActionsSheetComponent } from '@/shared/features/playback/types/trackActionsSheetTypes';
+import type { TrackActionsSheetComponent } from '@/shared/features/tracks/types/trackActionsSheetTypes';
 import type {
 	PlaybackActions,
 	PlaylistPlayback,
-} from '@/shared/features/playback/types/playbackActionsTypes';
+} from '@/shared/features/tracks/types/playbackActionsTypes';
 import type { HeaderSheetButton } from '@/domains/playlists/domains/editor/features/detail/types/detailPageTypes';
-import type { PlanState } from '@/features/subscription/subscriptionTypes';
+import type { PlanState } from '@/shared/features/subscription/subscriptionTypes';
 
 type PlaylistDetailContainerProps = NativeStackScreenProps<
 	PlaylistStackParamList,

@@ -1,6 +1,6 @@
-import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
-import type { TrackActionsStart } from '@/shared/features/playback/types/trackActionsSheetTypes';
+import type { PlaybackActions } from '@/shared/features/tracks/types/playbackActionsTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
+import type { TrackActionsStart } from '@/shared/features/tracks/types/trackActionsSheetTypes';
 import { useNewPlaylistFromTrack } from '@/domains/playlists/domains/editor/features/track-actions/hooks/useNewPlaylistFromTrack';
 import { useActionFlow } from '@/domains/playlists/domains/editor/features/track-actions/hooks/useActionFlow';
 import { useEditablePlaylists } from '@/domains/playlists/domains/editor/features/track-actions/hooks/useEditablePlaylists';

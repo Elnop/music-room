@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { lastTrackStorage } from '@/shared/features/playback/lastTrackStorage';
-import type { LastTrackEntry } from '@/shared/features/playback/types/playbackTypes';
+import { lastTrackStorage } from '@/shared/features/tracks/lib/lastTrackStorage';
+import type { LastTrackEntry } from '@/shared/features/tracks/types/playbackTypes';
 import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
 
 jest.mock('@react-native-async-storage/async-storage', () =>

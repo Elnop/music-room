@@ -9,8 +9,8 @@ import type {
 	ConnectTarget,
 	RemoteTarget,
 } from '@/domains/playback/shared/features/player/types/queueTypes';
-import type { QueueTrack } from '@/shared/features/playback/types/queueTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { QueueTrack } from '@/shared/features/tracks/types/queueTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { TransferPlayback } from '@/domains/playback/domains/control-delegation/features/device-picker/devicePickerTypes';
 
 function fromQueueTrack(track: QueueTrack): AddQueueItemBody {

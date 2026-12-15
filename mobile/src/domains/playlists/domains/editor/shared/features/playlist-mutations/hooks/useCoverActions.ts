@@ -1,4 +1,4 @@
-import type { PlanState } from '@/features/subscription/subscriptionTypes';
+import type { PlanState } from '@/shared/features/subscription/subscriptionTypes';
 import { showCoverLocked } from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/lib/showCoverLocked';
 import {
 	pickUploadTask,
