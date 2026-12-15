@@ -1,12 +1,12 @@
 import type { PlayerSheets } from '@/domains/playback/shared/features/full-screen-sheet/playerSheetsTypes';
 import type { NowPlayingTrack } from '@/domains/playback/shared/features/player/types/playerTypes';
-import type { AddQueueItemBody, QueueItem } from '@/shared/features/tracks/types/playbackTypes';
+import type { QueueItem } from '@/domains/playback/shared/features/player/types/queueTypes';
+import type { AddQueueItemBody, QueueTrack } from '@/shared/features/tracks/types/playbackTypes';
 import type {
 	TrackActionsSheetComponent,
 	TrackActionsStart,
 } from '@/shared/features/tracks/types/trackActionsSheetTypes';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
-import type { QueueTrack } from '@/shared/features/tracks/types/queueTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { Track } from '@/shared/features/tracks/types/trackTypes';
 

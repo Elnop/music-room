@@ -1,5 +1,5 @@
-import { lastTrackStorage } from '@/shared/features/tracks/lib/lastTrackStorage';
-import type { LastTrackEntry } from '@/shared/features/tracks/types/playbackTypes';
+import { lastTrackStorage } from '@/domains/playback/features/audio-engine/lib/lastTrackStorage';
+import type { LastTrackEntry } from '@/domains/playback/shared/features/player/types/queueTypes';
 import { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { logger } from '@/shared/features/logging/logger';

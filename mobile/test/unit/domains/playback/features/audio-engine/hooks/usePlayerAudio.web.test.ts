@@ -14,7 +14,7 @@ import { registerAuthSession } from '@test-support/mocks/shared/features/backend
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
 import type { SocketState } from '@/shared/features/backend/types/socketTypes';
 import type { UserProfile } from '@/shared/features/users/userTypes';
-import type { DeviceCommand } from '@/shared/features/tracks/types/queueTypes';
+import type { DeviceCommand } from '@/domains/playback/shared/features/player/types/queueTypes';
 import {
 	FakeMediaElement,
 	autoplayRefusal,

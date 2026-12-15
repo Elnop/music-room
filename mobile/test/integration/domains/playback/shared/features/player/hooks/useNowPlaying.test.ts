@@ -11,7 +11,7 @@ import { playerStore } from '@/domains/playback/shared/features/player/stores/pl
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
-import type { QueueItem } from '@/shared/features/tracks/types/queueTypes';
+import type { QueueItem } from '@/domains/playback/shared/features/player/types/queueTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { UserProfile } from '@/shared/features/users/userTypes';
 

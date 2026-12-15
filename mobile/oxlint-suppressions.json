@@ -1099,6 +1099,11 @@
       "count": 1
     }
   },
+  "test/unit/domains/playback/features/audio-engine/lib/lastTrackStorage.test.ts": {
+    "line-width/max-len": {
+      "count": 1
+    }
+  },
   "test/unit/domains/playback/features/audio-engine/lib/streamPrefetch.test.ts": {
     "line-width/max-len": {
       "count": 2
@@ -1300,11 +1305,6 @@
     }
   },
   "test/unit/shared/features/tracks/lib/isPreviewOnly.test.ts": {
-    "line-width/max-len": {
-      "count": 1
-    }
-  },
-  "test/unit/shared/features/tracks/lib/lastTrackStorage.test.ts": {
     "line-width/max-len": {
       "count": 1
     }

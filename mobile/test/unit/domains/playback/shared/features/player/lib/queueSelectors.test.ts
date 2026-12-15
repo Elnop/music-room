@@ -1,6 +1,6 @@
 import { selectPlaysPlaylist } from '@/domains/playback/shared/features/player/lib/queueSelectors';
 import { queueItem, queueState } from '@test-support/queueFixtures';
-import type { QueueState } from '@/shared/features/tracks/types/queueTypes';
+import type { QueueState } from '@/domains/playback/shared/features/player/types/queueTypes';
 
 function withBlock(currentItemId: string | null, ids: string[]): QueueState {
 	return {

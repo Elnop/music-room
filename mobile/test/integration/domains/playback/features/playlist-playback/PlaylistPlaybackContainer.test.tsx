@@ -2,7 +2,7 @@ import { render } from '@testing-library/react-native';
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
 import type { PlaylistPlayback } from '@/shared/features/tracks/types/playbackActionsTypes';
-import type { QueueItem } from '@/shared/features/tracks/types/queueTypes';
+import type { QueueItem } from '@/domains/playback/shared/features/player/types/queueTypes';
 import { PlaylistPlaybackContainer } from '@/domains/playback/features/playlist-playback/PlaylistPlaybackContainer';
 import { signIn } from '@test-support/signIn';
 

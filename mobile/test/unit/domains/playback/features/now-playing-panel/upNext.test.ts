@@ -1,4 +1,7 @@
-import type { OwnerQueue, QueueItem } from '@/shared/features/tracks/types/playbackTypes';
+import type {
+	OwnerQueue,
+	QueueItem,
+} from '@/domains/playback/shared/features/player/types/queueTypes';
 import { upNext } from '@/domains/playback/features/now-playing-panel/upNext';
 
 function item(id: string): QueueItem {

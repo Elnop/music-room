@@ -5,7 +5,10 @@ import type { PlayerSheets } from '@/domains/playback/shared/features/full-scree
 import type { TrackActionsSheetProps } from '@/shared/features/tracks/types/trackActionsSheetTypes';
 import { THIS_DEVICE_LABEL } from '@/shared/features/platform/platformConfig';
 import type { NowPlaying } from '@/domains/playback/shared/features/player/types/playerTypes';
-import type { OwnerQueue, QueueItem } from '@/shared/features/tracks/types/playbackTypes';
+import type {
+	OwnerQueue,
+	QueueItem,
+} from '@/domains/playback/shared/features/player/types/queueTypes';
 import { View } from 'react-native';
 import { queueStore } from '@/domains/playback/shared/features/player/stores/queueStore';
 import { useNowPlaying } from '@test-support/mocks/domains/playback/shared/features/player/hooks/useNowPlaying';

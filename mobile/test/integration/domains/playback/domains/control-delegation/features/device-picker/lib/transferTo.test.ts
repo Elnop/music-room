@@ -11,7 +11,10 @@ import { ApiError } from '@/shared/features/backend/lib/ApiError';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { hapticSuccess } from '@test-support/mocks/shared/features/theme/lib/haptics';
 import type { DevicePickerOwner } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/deviceTypes';
-import type { QueueItem, QueueState } from '@/shared/features/tracks/types/queueTypes';
+import type {
+	QueueItem,
+	QueueState,
+} from '@/domains/playback/shared/features/player/types/queueTypes';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { UserProfile } from '@/shared/features/users/userTypes';
