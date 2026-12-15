@@ -1,4 +1,5 @@
 import { AccessibilityInfo, AppState } from 'react-native';
+import { abortPendingFetches } from '@test-support/mockFetchRoutes';
 
 const nativeComponentRegistry = jest.requireMock<{
 	get: jest.Mock;
@@ -16,4 +17,8 @@ beforeEach(() => {
 	jest.mocked(AccessibilityInfo.isReduceMotionEnabled).mockResolvedValue(false);
 	jest.mocked(AppState.addEventListener).mockReturnValue({ remove: () => {} });
 	jest.mocked(AccessibilityInfo.addEventListener).mockReturnValue({ remove: () => {} });
+});
+
+afterEach(() => {
+	abortPendingFetches();
 });

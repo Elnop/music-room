@@ -1,3 +1,4 @@
+import { TEST_CACHE } from '@test-support/QueryConfig';
 import React from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -41,7 +42,12 @@ function deferred<T>() {
 
 beforeEach(() => {
 	jest.clearAllMocks();
-	client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+	client = new QueryClient({
+		defaultOptions: {
+			queries: { retry: false, ...TEST_CACHE },
+			mutations: { ...TEST_CACHE },
+		},
+	});
 	jest
 		.mocked(useSession)
 		.mockImplementation(<T>(selector: (state: SessionView) => T) =>

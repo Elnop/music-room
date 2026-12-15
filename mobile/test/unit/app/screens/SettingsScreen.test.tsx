@@ -1,3 +1,4 @@
+import { TEST_CACHE } from '@test-support/QueryConfig';
 import { ScrollView, StyleSheet } from 'react-native';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -63,7 +64,12 @@ function renderSettings() {
 
 beforeEach(() => {
 	jest.clearAllMocks();
-	client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+	client = new QueryClient({
+		defaultOptions: {
+			queries: { retry: false, ...TEST_CACHE },
+			mutations: { ...TEST_CACHE },
+		},
+	});
 	jest.mocked(subscriptionApi.getSubscription).mockResolvedValue(FREE);
 	jest.mocked(BackendUrlFieldContainer).mockReturnValue(<></>);
 	jest.mocked(getAppVersion).mockReturnValue('1.0.0');

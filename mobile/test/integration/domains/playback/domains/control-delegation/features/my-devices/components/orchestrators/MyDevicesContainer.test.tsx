@@ -13,6 +13,7 @@ import type {
 import { MyDevicesContainer } from '@/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer';
 import { silenceLogger } from '@test-support/silenceLogger';
 import { noop } from '@test-support/noop';
+import { deferred } from '@test-support/deferred';
 import { fail, ok } from '@test-support/fetchResponses';
 import { stubDeviceId } from '@test-support/stubDeviceId';
 import { restoreAsyncStorageImplementations } from '@test-support/restoreAsyncStorageImplementations';
@@ -327,7 +328,8 @@ describe('MyDevicesScreen', () => {
 	});
 
 	it('shows skeletons, not a spinner, while the first load runs', async () => {
-		fetchMock.mockReturnValueOnce(new Promise(() => undefined));
+		const firstLoad = deferred<Response>();
+		fetchMock.mockReturnValueOnce(firstLoad.promise);
 		getFriends.mockResolvedValue([alice]);
 		getPermissions.mockResolvedValue([]);
 
@@ -335,6 +337,7 @@ describe('MyDevicesScreen', () => {
 
 		expect(await screen.findByLabelText('Chargement', {}, FIRST_RENDER)).toBeTruthy();
 		expect(screen.queryByTestId('device-device-1')).toBeNull();
+		firstLoad.resolve(ok({ devices: [] }));
 	});
 
 	it('reloads devices, friends and permissions in place when pulled down', async () => {
