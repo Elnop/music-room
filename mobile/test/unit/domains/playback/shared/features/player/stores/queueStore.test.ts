@@ -16,7 +16,7 @@ import {
 	showSuccess,
 } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { hapticSuccess } from '@test-support/mocks/shared/features/theme/lib/haptics';
-import type { QueueState, QueueStepResult } from '@/shared/features/playback/types/queueTypes';
+import type { QueueState, QueueStepResult } from '@/shared/features/tracks/types/queueTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { logger } from '@test-support/mocks/shared/features/logging/logger';
 

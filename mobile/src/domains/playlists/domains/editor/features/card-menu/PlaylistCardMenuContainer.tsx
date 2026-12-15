@@ -6,7 +6,7 @@ import type {
 } from '@/domains/playlists/domains/editor/features/card-menu/cardMenuTypes';
 import { PlaylistActionsSheet } from '@/domains/playlists/domains/editor/shared/features/action-sheet/components/PlaylistActionsSheet';
 import { useMenuAnchor } from '@/domains/playlists/domains/editor/shared/features/menu-anchor/hooks/useMenuAnchor';
-import type { PlanState } from '@/features/subscription/subscriptionTypes';
+import type { PlanState } from '@/shared/features/subscription/subscriptionTypes';
 
 type PlaylistCardMenuContainerProps = {
 	navigation: CardMenuNavigation;

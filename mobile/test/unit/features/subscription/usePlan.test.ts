@@ -6,7 +6,7 @@ import { readCachedPlan, seedCachedPlan } from '@test-support/cachedPlan';
 import { subscriptionApi } from '@test-support/mocks/features/subscription/subscriptionApi';
 import { useSession } from '@test-support/mocks/shared/features/backend/hooks/useSession';
 import type { SessionView } from '@/shared/features/backend/types/sessionTypes';
-import type { Subscription } from '@/features/subscription/subscriptionTypes';
+import type { Subscription } from '@/shared/features/subscription/subscriptionTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),

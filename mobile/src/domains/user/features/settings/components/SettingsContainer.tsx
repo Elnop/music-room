@@ -1,7 +1,7 @@
 import React from 'react';
 import { useSettingsScreen } from '@/domains/user/features/settings/useSettingsScreen';
 import { SettingsView } from '@/domains/user/features/settings/components/presenters/SettingsView';
-import type { PlanState } from '@/features/subscription/subscriptionTypes';
+import type { PlanState } from '@/shared/features/subscription/subscriptionTypes';
 
 type SettingsContainerProps = {
 	subscription: PlanState;

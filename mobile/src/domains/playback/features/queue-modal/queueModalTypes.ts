@@ -1,5 +1,5 @@
 import type { QueueItem } from '@/domains/playback/shared/features/player/types/queueTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 
 export type QueueSplit = {

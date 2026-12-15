@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import * as trackEdits from '@/domains/playlists/domains/editor/shared/features/track-edits/lib/trackEdits';
 import { moveTrack } from '@/domains/playlists/domains/editor/shared/features/track-edits/lib/trackMoves';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 
 export function useAddTrack() {
 	const client = useQueryClient();

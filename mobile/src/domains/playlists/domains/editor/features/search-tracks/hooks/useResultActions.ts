@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { PlaybackActions } from '@/shared/features/tracks/types/playbackActionsTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
 import { menuAnchorActions } from '@/shared/features/theme/menuAnchorStore';

@@ -1,7 +1,10 @@
 import { getActionFromState } from '@react-navigation/native';
-import type { LinkingOptions, NavigationContainerRef } from '@react-navigation/native';
+import type {
+	LinkingOptions,
+	NavigationContainerRef,
+	ParamListBase,
+} from '@react-navigation/native';
 import { Platform } from 'react-native';
-import type { AppTabsParamList } from '@/app/AppNavigator';
 import { logger } from '@/shared/features/logging/logger';
 import { LINK_PREFIX } from '@/shared/features/share-links/shareLinksConfig';
 import { stripBasePath, webBasePath } from '@/features/shell/lib/webBasePath';
@@ -12,8 +15,8 @@ import { keepPendingLink, takePendingLink } from '@/features/shell/lib/pendingLi
 
 type LinkAction = NonNullable<ReturnType<typeof getActionFromState>>;
 
-function dispatchLinkAction(
-	navigation: NavigationContainerRef<AppTabsParamList>,
+function dispatchLinkAction<ParamList extends ParamListBase>(
+	navigation: NavigationContainerRef<ParamList>,
 	action: LinkAction,
 ) {
 	if (action.type !== 'RESET') {
@@ -24,7 +27,7 @@ function dispatchLinkAction(
 	navigation.dispatch(payload === undefined ? rest : { ...rest, payload });
 }
 
-function webLinking(): Partial<LinkingOptions<AppTabsParamList>> {
+function webLinking<ParamList extends ParamListBase>(): Partial<LinkingOptions<ParamList>> {
 	const origin = (globalThis as { location?: { origin?: string } }).location?.origin;
 	if (Platform.OS !== 'web' || !origin) return {};
 	const base = webBasePath();
@@ -34,7 +37,9 @@ function webLinking(): Partial<LinkingOptions<AppTabsParamList>> {
 	};
 }
 
-export function createLinking(isSignedIn: () => boolean): LinkingOptions<AppTabsParamList> {
+export function createLinking<ParamList extends ParamListBase>(
+	isSignedIn: () => boolean,
+): LinkingOptions<ParamList> {
 	return {
 		prefixes: [LINK_PREFIX],
 		getStateFromPath: (fullPath) => {
@@ -53,7 +58,9 @@ export function createLinking(isSignedIn: () => boolean): LinkingOptions<AppTabs
 	};
 }
 
-export function openPendingLink(navigation: NavigationContainerRef<AppTabsParamList>): boolean {
+export function openPendingLink<ParamList extends ParamListBase>(
+	navigation: NavigationContainerRef<ParamList>,
+): boolean {
 	if (!navigation.isReady()) return false;
 	const path = takePendingLink();
 	if (!path) return false;

@@ -1,4 +1,4 @@
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { TrackInPlaylist } from '@/shared/features/tracks/types/trackTypes';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 

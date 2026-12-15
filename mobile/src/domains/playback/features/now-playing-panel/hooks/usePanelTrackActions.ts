@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
 import { menuAnchorActions } from '@/shared/features/theme/menuAnchorStore';
-import type { TrackActionsStart } from '@/shared/features/playback/types/trackActionsSheetTypes';
+import type { TrackActionsStart } from '@/shared/features/tracks/types/trackActionsSheetTypes';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 import type {
 	PanelOpenActions,

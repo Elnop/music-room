@@ -2,7 +2,7 @@ import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { bottomPaddingStyle } from '@/domains/user/shared/features/profile-layout/bottomPaddingStyle';
 import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
-import type { Plan } from '@/features/subscription/subscriptionTypes';
+import type { Plan } from '@/shared/features/subscription/subscriptionTypes';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { SubscriptionSection } from '@/domains/user/features/settings/components/presenters/SubscriptionSection';

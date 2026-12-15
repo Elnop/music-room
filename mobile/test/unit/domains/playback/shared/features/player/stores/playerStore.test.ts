@@ -1,6 +1,6 @@
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
-import type { PlaybackState } from '@/shared/features/playback/types/playbackTypes';
+import type { PlaybackState } from '@/shared/features/tracks/types/playbackTypes';
 
 const initialState = playerStore.getState();
 

@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import type * as Real from '@/shared/features/playback/lastTrackStorage';
+import type * as Real from '@/shared/features/tracks/lib/lastTrackStorage';
 
 export const lastTrackStorage = {
 	save: jest.fn<typeof Real.lastTrackStorage.save>(),

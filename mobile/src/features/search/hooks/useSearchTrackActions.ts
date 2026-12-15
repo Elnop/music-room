@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
-import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { PlaybackActions } from '@/shared/features/tracks/types/playbackActionsTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { menuAnchorActions } from '@/shared/features/theme/menuAnchorStore';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';

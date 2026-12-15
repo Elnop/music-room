@@ -3,7 +3,7 @@ import { useSession } from '@/shared/features/backend/hooks/useSession';
 import type {
 	PlaybackActions,
 	PlaylistPlayback,
-} from '@/shared/features/playback/types/playbackActionsTypes';
+} from '@/shared/features/tracks/types/playbackActionsTypes';
 import { showInfo } from '@/shared/features/theme/lib/toast';
 import { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
 import { usePendingMovesState } from '@/domains/playlists/domains/editor/features/detail/hooks/usePendingMovesState';
@@ -11,7 +11,7 @@ import { useTrackDelete } from '@/domains/playlists/domains/editor/features/deta
 import { useTrackReorder } from '@/domains/playlists/domains/editor/features/detail/hooks/useTrackReorder';
 import { canEditPlaylist } from '@/domains/playlists/domains/editor/shared/features/permissions/canEditPlaylist';
 import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import { menuAnchorActions } from '@/shared/features/theme/menuAnchorStore';
 import type { PlaylistTracks } from '@/domains/playlists/domains/editor/features/detail/types/playlistTracksTypes';
 

@@ -2,7 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import * as tracksApi from '@/domains/playlists/domains/editor/shared/features/track-edits/lib/tracksApi';
 import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import { reloadIfOnScreen } from '@/domains/playlists/shared/features/playlist/lib/playlistCache';
 import { settleTrackEvent } from '@/domains/playlists/domains/editor/shared/features/track-edits/lib/settleTrackEvent';
 

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
-import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import type { PlaybackActions } from '@/shared/features/tracks/types/playbackActionsTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { SearchPlaybackHandlers } from '@/features/search/searchTypes';
 

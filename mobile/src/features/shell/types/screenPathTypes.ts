@@ -1,6 +1,4 @@
-import type { AppTabsParamList } from '@/app/AppNavigator';
-
-export type AppTab = keyof AppTabsParamList;
+export type AppTab = 'HomeTab' | 'PlaylistsTab' | 'SearchTab' | 'FriendsTab' | 'ProfileTab';
 
 export type StackRoute = {
 	name: string;

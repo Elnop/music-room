@@ -2,7 +2,6 @@ import { ScrollView, StyleSheet } from 'react-native';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { testTheme } from '@test-support/testThemeConfig';
-import type { Subscription } from '@/features/subscription/subscriptionTypes';
 import { SettingsScreen } from '@/app/screens/SettingsScreen';
 import { subscriptionApi } from '@test-support/mocks/features/subscription/subscriptionApi';
 import { BackendUrlFieldContainer } from '@test-support/mocks/features/shell/components/orchestrators/BackendUrlFieldContainer';
@@ -46,6 +45,8 @@ jest.mock('@react-navigation/native', () => ({
 	...jest.requireActual('@react-navigation/native'),
 	useNavigation: () => ({ navigate: mockNavigate }),
 }));
+
+type Subscription = Awaited<ReturnType<typeof subscriptionApi.getSubscription>>;
 
 const FREE: Subscription = { plan: 'free', premiumFeatures: ['playlist_cover'] };
 const PREMIUM: Subscription = { ...FREE, plan: 'premium' };

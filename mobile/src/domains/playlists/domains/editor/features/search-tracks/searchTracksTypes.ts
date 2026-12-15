@@ -1,5 +1,5 @@
 import type { DebouncedText } from '@/domains/playlists/domains/editor/shared/features/debounced-text/debouncedTextTypes';
-import type { AddQueueItemBody } from '@/shared/features/playback/types/playbackTypes';
+import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 

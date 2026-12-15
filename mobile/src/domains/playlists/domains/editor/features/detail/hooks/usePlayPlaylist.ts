@@ -1,7 +1,7 @@
 import type {
 	PlaybackActions,
 	PlaylistPlayback,
-} from '@/shared/features/playback/types/playbackActionsTypes';
+} from '@/shared/features/tracks/types/playbackActionsTypes';
 import { usePlayStart } from '@/domains/playlists/domains/editor/features/detail/hooks/usePlayStart';
 import type {
 	PlayableTrack,

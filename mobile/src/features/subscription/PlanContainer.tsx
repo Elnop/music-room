@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useChangePlan, usePlan } from '@/features/subscription/usePlan';
-import type { PlanState } from '@/features/subscription/subscriptionTypes';
+import type { PlanState } from '@/shared/features/subscription/subscriptionTypes';
 
 type PlanContainerProps = {
 	children: (plan: PlanState) => ReactNode;

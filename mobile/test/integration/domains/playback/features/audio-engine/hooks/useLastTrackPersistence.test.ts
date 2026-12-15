@@ -8,7 +8,7 @@ import {
 	LAST_TRACK_PLAY_SAVE_DELAY_MS,
 	LAST_TRACK_SAVE_INTERVAL_MS,
 } from '@/domains/playback/features/audio-engine/lastTrackConfig';
-import type { LastTrackEntry } from '@/shared/features/playback/types/playbackTypes';
+import type { LastTrackEntry } from '@/shared/features/tracks/types/playbackTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';

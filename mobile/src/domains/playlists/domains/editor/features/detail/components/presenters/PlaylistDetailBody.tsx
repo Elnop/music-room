@@ -3,7 +3,7 @@ import { PlaylistDetailView } from '@/domains/playlists/domains/editor/features/
 import { DetailHeader } from '@/domains/playlists/domains/editor/features/detail/components/presenters/DetailHeader';
 import { ownerMenu } from '@/domains/playlists/domains/editor/features/detail/lib/ownerMenu';
 import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
-import type { TrackActionsSheetComponent } from '@/shared/features/playback/types/trackActionsSheetTypes';
+import type { TrackActionsSheetComponent } from '@/shared/features/tracks/types/trackActionsSheetTypes';
 import type { DetailPage } from '@/domains/playlists/domains/editor/features/detail/types/detailPageTypes';
 
 type PlaylistDetailBodyProps = {

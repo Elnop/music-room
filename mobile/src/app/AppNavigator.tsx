@@ -12,12 +12,8 @@ import { NowPlayingPanelContainer } from '@/domains/playback/features/now-playin
 import { useIsPanelOpen } from '@/domains/playback/features/now-playing-panel/hooks/useIsPanelOpen';
 import { useEventsSync } from '@/domains/events/features/events-sync/useEventsSync';
 import { AppFrameLayout } from '@/features/shell/components/orchestrators/AppFrameLayout';
-import type { PlayerSheets } from '@/domains/playback/shared/features/full-screen-sheet/playerSheetsTypes';
 
-export type { AppTabsParamList } from '@/app/AppTabs';
-export type { FriendsStackParamList } from '@/app/stacks/FriendsStack';
-
-const PLAYER_SHEETS: PlayerSheets = {
+const PLAYER_SHEETS = {
 	QueueModal: QueueSheet,
 	DevicePicker: DevicePickerSheetContainer,
 };

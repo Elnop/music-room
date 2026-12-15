@@ -5,13 +5,13 @@ import type {
 	QueueStepResult,
 	TransferRequest,
 	TransferResult,
-} from '@/shared/features/playback/types/queueTypes';
+} from '@/shared/features/tracks/types/queueTypes';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
 import type {
 	AddQueueItemBody,
 	OwnerQueue,
 	QueueStepOutcome,
-} from '@/shared/features/playback/types/playbackTypes';
+} from '@/shared/features/tracks/types/playbackTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { StoreApi } from 'zustand';
 

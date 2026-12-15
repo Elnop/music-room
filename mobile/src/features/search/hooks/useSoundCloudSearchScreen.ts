@@ -1,4 +1,4 @@
-import type { PlaybackActions } from '@/shared/features/playback/types/playbackActionsTypes';
+import type { PlaybackActions } from '@/shared/features/tracks/types/playbackActionsTypes';
 import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import { useSearchInputFocus } from '@/features/search/hooks/useSearchInputFocus';
 import { useSearchQuery } from '@/features/search/hooks/useSearchQuery';

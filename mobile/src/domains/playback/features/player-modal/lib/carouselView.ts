@@ -1,6 +1,6 @@
 import { largeArtwork } from '@/domains/playback/shared/features/artwork/largeArtwork';
 import { displayedQueueIndex } from '@/domains/playback/features/player-modal/lib/displayedQueueIndex';
-import type { OwnerQueue, QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import type { OwnerQueue, QueueItem } from '@/shared/features/tracks/types/playbackTypes';
 import type { NowPlayingTrack } from '@/domains/playback/shared/features/player/types/playerTypes';
 import type { CarouselSlot } from '@/domains/playback/features/player-modal/playerModalTypes';
 

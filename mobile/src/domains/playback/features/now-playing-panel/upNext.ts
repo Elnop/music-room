@@ -1,4 +1,4 @@
-import type { OwnerQueue, QueueItem } from '@/shared/features/playback/types/playbackTypes';
+import type { OwnerQueue, QueueItem } from '@/shared/features/tracks/types/playbackTypes';
 
 type UpNext = {
 	current: QueueItem | null;

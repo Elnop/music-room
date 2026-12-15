@@ -1,4 +1,4 @@
-import type { QueueItem } from '@/shared/features/playback/types/queueTypes';
+import type { QueueItem } from '@/shared/features/tracks/types/queueTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 
 const HASH_MODULUS = 1_000_000_007;
