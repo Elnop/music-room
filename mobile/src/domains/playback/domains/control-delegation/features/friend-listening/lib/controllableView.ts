@@ -1,7 +1,7 @@
 import type {
 	ControllableIds,
 	ControllableView,
-} from '@/domains/playback/shared/features/control-delegation-types/controlDelegationTypes';
+} from '@/domains/playback/domains/control-delegation/features/friend-listening/friendListeningTypes';
 
 const NO_IDS: string[] = [];
 

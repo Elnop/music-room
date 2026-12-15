@@ -58,7 +58,3 @@ export type DevicePickerOwner = {
 export type DevicePickerResponse = {
 	owners: DevicePickerOwner[];
 };
-
-export type ControlRevokedPayload = {
-	ownerId: string;
-};

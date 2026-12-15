@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSocketState } from '@/shared/features/backend/hooks/useSocketState';
 import { subscribeListening } from '@/domains/playback/domains/control-delegation/features/friend-listening/lib/subscribeListening';
-import type { ListeningState } from '@/domains/playback/shared/features/control-delegation-types/controlDelegationTypes';
+import type { ListeningState } from '@/domains/playback/domains/control-delegation/features/friend-listening/friendListeningTypes';
 
 export function useListeningStatuses(targetUserId: string | null, canControl: boolean) {
 	const socket = useSocketState((state) => state.socket);

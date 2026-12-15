@@ -9,8 +9,10 @@ import {
 } from '@/domains/playback/shared/features/listening-rooms/listeningRooms';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
 import type { UserListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
-import type { ControlRevokedPayload } from '@/domains/playback/domains/control-delegation/shared/features/delegation/types/deviceTypes';
-import type { RemoteDevice } from '@/domains/playback/features/audio-engine/types/playbackEngineTypes';
+import type {
+	ControlRevokedPayload,
+	RemoteDevice,
+} from '@/domains/playback/features/audio-engine/types/playbackEngineTypes';
 
 function applyListeningStatus(device: RemoteDevice, status: UserListeningStatus): void {
 	if (status.ownerId !== device.ownerId) return;

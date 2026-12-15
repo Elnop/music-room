@@ -1,10 +1,8 @@
-import type { usePlaybackControls } from '@/domains/playback/shared/features/player/hooks/usePlaybackControls';
+import type { PlaybackControls } from '@/domains/playback/shared/features/player/types/playerTypes';
 import type {
 	PlayerTransportActions,
 	PlayerTransportState,
 } from '@/domains/playback/features/player-modal/playerModalTypes';
-
-type PlaybackControls = ReturnType<typeof usePlaybackControls>;
 
 export function playerTransport(controls: PlaybackControls): PlayerTransportState {
 	return {

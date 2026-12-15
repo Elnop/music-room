@@ -176,7 +176,7 @@ mobile/src/
 │       ├── domains/control-delegation/  # IV.2.2, members my-devices, device-picker, friend-listening; shared/features/delegation
 │       ├── features/           # audio-engine (PlayerProvider, audio hooks, control commands; sub-feature media-session), mini-player, player-bar,
 │       │                       # player-modal, now-playing-panel, queue-modal, queue-sync, player-shortcuts, playlist-playback
-│       └── shared/features/    # player (playerStore, queueStore, connectStore), seek-bar, panel, volume, control-delegation-types…
+│       └── shared/features/    # player (playerStore, queueStore, connectStore), seek-bar, panel, volume…
 ├── features/
 │   ├── events/                 # bonus V.2: features/ nearby, detail, event-form; shared/features/ events, beacon, event-dates
 │   ├── subscription/           # bonus V.3: usePlan, PlanContainer

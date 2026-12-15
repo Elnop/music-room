@@ -4,12 +4,13 @@ import { largeArtwork } from '@/domains/playback/shared/features/artwork/largeAr
 import { useModalOpen } from '@/domains/playback/features/player-modal/hooks/useModalOpen';
 import { usePlayerColors } from '@/domains/playback/features/player-modal/hooks/usePlayerColors';
 import { usePlayerSheets } from '@/domains/playback/features/player-modal/hooks/usePlayerSheets';
+import type { PlayerModalState } from '@/domains/playback/features/player-modal/playerModalTypes';
 import {
 	playerTransport,
 	playerTransportActions,
 } from '@/domains/playback/features/player-modal/lib/playerTransport';
 
-export function usePlayerModal() {
+export function usePlayerModal(): PlayerModalState {
 	const { error } = usePlayer();
 	const open = useModalOpen();
 	const controls = usePlaybackControls();

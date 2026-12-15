@@ -1,7 +1,7 @@
 import type { Dispatch, RefObject, SetStateAction } from 'react';
 import { musicControlApi } from '@/domains/playback/domains/control-delegation/shared/features/delegation/musicControlApi';
 import { logger } from '@/shared/features/logging/logger';
-import type { ControllableIds } from '@/domains/playback/shared/features/control-delegation-types/controlDelegationTypes';
+import type { ControllableIds } from '@/domains/playback/domains/control-delegation/features/friend-listening/friendListeningTypes';
 
 export function fetchControllable(
 	targetUserId: string,

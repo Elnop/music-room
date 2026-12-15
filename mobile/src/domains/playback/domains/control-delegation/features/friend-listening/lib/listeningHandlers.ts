@@ -1,6 +1,6 @@
 import { logger } from '@/shared/features/logging/logger';
 import type { UserListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
-import type { SetListening } from '@/domains/playback/shared/features/control-delegation-types/controlDelegationTypes';
+import type { SetListening } from '@/domains/playback/domains/control-delegation/features/friend-listening/friendListeningTypes';
 
 export function listeningHandlers(targetUserId: string, setListening: SetListening) {
 	return {

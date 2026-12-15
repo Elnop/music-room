@@ -1,8 +1,11 @@
-import type { SharedValue } from 'react-native-reanimated';
-import type { PanGesture } from 'react-native-gesture-handler';
+import type { AnimatedStyle, SharedValue } from 'react-native-reanimated';
+import type { StyleProp, ViewStyle } from 'react-native';
+import type { NativeGesture, PanGesture } from 'react-native-gesture-handler';
 import type { SeekPosition } from '@/domains/playback/shared/features/seek-bar/seekBarTypes';
-import type { usePlayerModal } from '@/domains/playback/features/player-modal/hooks/usePlayerModal';
-import type { usePlayerModalGestures } from '@/domains/playback/features/player-modal/hooks/usePlayerModalGestures';
+import type {
+	NowPlayingTrack,
+	PlaybackControls,
+} from '@/domains/playback/shared/features/player/types/playerTypes';
 
 export type CarouselSlot = {
 	key: string;
@@ -67,11 +70,31 @@ export type ScreenInsets = {
 	bottom: number;
 };
 
-export type PlayerModalState = ReturnType<typeof usePlayerModal>;
+export type PlayerModalState = {
+	isModalOpen: boolean;
+	closeModal: () => void;
+	sheets: PlayerSheetsState;
+	colors: PlayerColors;
+	backgroundStyle: AnimatedStyle<StyleProp<ViewStyle>>;
+	track: NowPlayingTrack | null;
+	artworkUrl: string | null;
+	error: string | null;
+	isRemote: boolean;
+	deviceLabel: string | null;
+	transport: PlayerTransportState;
+	transportActions: PlayerTransportActions;
+	controls: PlaybackControls;
+};
+
+export type PlayerModalGestures = {
+	panGesture: PanGesture;
+	sliderGesture: NativeGesture;
+	animatedStyle: AnimatedStyle<StyleProp<ViewStyle>>;
+};
 
 export type PlayerModalParts = {
 	modal: PlayerModalState;
-	gestures: ReturnType<typeof usePlayerModalGestures>;
+	gestures: PlayerModalGestures;
 	seek: SeekPosition;
 	carousel: ArtworkCarousel;
 };

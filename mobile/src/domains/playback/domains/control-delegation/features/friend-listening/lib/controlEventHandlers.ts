@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 import { logger } from '@/shared/features/logging/logger';
 import type { ControlError } from '@/shared/features/control-error/controlErrorTypes';
-import type { ControlEventHandlers } from '@/domains/playback/shared/features/control-delegation-types/controlDelegationTypes';
+import type { ControlEventHandlers } from '@/domains/playback/domains/control-delegation/features/friend-listening/friendListeningTypes';
 
 export function controlEventHandlers(
 	targetUserId: string,
