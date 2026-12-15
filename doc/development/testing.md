@@ -132,7 +132,7 @@ The rules are `unit-test-own-source`, `value-kinds-are-leaves`, `test-support-no
 ## Writing a test
 
 - Test behavior through the public function, route or store action, not private helpers.
-- One file per module under test, named after it: `playlist.permissions.ts` → `playlist.permissions.test.ts`. On the mobile, the test sits in `mobile/test/unit/` at the path of its source (`src/shared/features/tracks/lib/moveTarget.ts` → `test/unit/shared/features/tracks/lib/moveTarget.test.ts`): `npx check-tree src` reports a test that has no source at its mirrored path, and `npx check-tree src --fix` makes the moves.
+- One file per module under test, named after it: `playlist.permissions.ts` → `playlist.permissions.test.ts`. On the mobile, the test sits in `mobile/test/unit/` at the path of its source (`src/shared/features/list-reorder/afterIndexForDrop.ts` → `test/unit/shared/features/list-reorder/afterIndexForDrop.test.ts`): `npx check-tree src` reports a test that has no source at its mirrored path, and `npx check-tree src --fix` makes the moves.
 - Route tests mount the router on an Express app listening on port 0 of `127.0.0.1` (closed in `afterAll`) and call it with `fetch`, as a user that a mocked `authMiddleware` sets (unit) or a user created in the local stack (integration).
 - A bug fix comes with the test that would have caught it.
 - No test may depend on another test's order or state; reset mocks in `beforeEach`.

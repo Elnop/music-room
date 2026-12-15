@@ -1,5 +1,7 @@
-import type { OwnerQueue } from '@/shared/features/tracks/types/playbackTypes';
-import type { ConnectTarget } from '@/domains/playback/shared/features/player/types/queueTypes';
+import type {
+	OwnerQueue,
+	ConnectTarget,
+} from '@/domains/playback/shared/features/player/types/queueTypes';
 
 export const FETCH_TIMEOUT_MS = 8000;
 

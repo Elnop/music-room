@@ -19,7 +19,7 @@ import type {
 	SoundCloudTrack,
 	StreamUrlResponse,
 } from '@/shared/features/tracks/types/soundcloudTypes';
-import type { QueueItem } from '@/shared/features/tracks/types/queueTypes';
+import type { QueueItem } from '@/domains/playback/shared/features/player/types/queueTypes';
 import type { UserProfile } from '@/shared/features/users/userTypes';
 import { noop } from '@test-support/noop';
 import { flushAct } from '@test-support/flushAct';

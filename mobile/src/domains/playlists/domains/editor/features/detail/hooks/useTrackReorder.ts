@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import { logger } from '@/shared/features/logging/logger';
-import { afterRankForDrop } from '@/shared/features/tracks/lib/moveTarget';
+import { afterRankForDrop } from '@/domains/playlists/domains/editor/features/detail/lib/afterRankForDrop';
 import { showError } from '@/shared/features/theme/lib/toast';
 import { useMoveTrack } from '@/domains/playlists/domains/editor/shared/features/track-edits/useTrackEdits';
 import { isOnScreen } from '@/domains/playlists/shared/features/playlist/lib/playlistCache';

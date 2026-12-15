@@ -5,7 +5,7 @@ import {
 	selectHasNext,
 	selectHasPrevious,
 } from '@/domains/playback/shared/features/player/lib/queueNavigation';
-import type { QueueItem } from '@/shared/features/tracks/types/queueTypes';
+import type { QueueItem } from '@/domains/playback/shared/features/player/types/queueTypes';
 
 function mockItem(id: string): QueueItem {
 	return {

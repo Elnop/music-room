@@ -1,4 +1,4 @@
-import type { LastTrackEntry } from '@/shared/features/tracks/types/playbackTypes';
+import type { LastTrackEntry } from '@/domains/playback/shared/features/player/types/queueTypes';
 import { isLocalTarget } from '@/domains/playback/features/audio-engine/lib/isLocalTarget';
 import { queueTrackToSoundCloud } from '@/domains/playback/shared/features/player/lib/trackToSoundCloud';
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';

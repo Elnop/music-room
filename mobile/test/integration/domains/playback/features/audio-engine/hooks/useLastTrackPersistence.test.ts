@@ -8,7 +8,7 @@ import {
 	LAST_TRACK_PLAY_SAVE_DELAY_MS,
 	LAST_TRACK_SAVE_INTERVAL_MS,
 } from '@/domains/playback/features/audio-engine/lastTrackConfig';
-import type { LastTrackEntry } from '@/shared/features/tracks/types/playbackTypes';
+import type { LastTrackEntry } from '@/domains/playback/shared/features/player/types/queueTypes';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
 import { connectStore } from '@/domains/playback/shared/features/player/stores/connectStore';
@@ -89,8 +89,6 @@ registerAuthSession({
 });
 
 async function mockLogout() {
-	const user = testSessionStore.getState().user;
-	if (user) await AsyncStorage.removeItem(`zumik:lastTrack:${user.id}`);
 	testSessionStore.setState({ user: null, accessToken: null, isAuthenticated: false });
 	notifySessionEnd();
 }
@@ -333,9 +331,30 @@ describe('useLastTrackPersistence save', () => {
 describe('logout (#312)', () => {
 	it('deletes the saved entry', async () => {
 		await saveEntry('me', saved);
-		await mockLogout();
+		await mount();
+		await act(async () => mockLogout());
+		await flush();
 
 		expect(await loadEntry('me')).toBeNull();
+	});
+
+	it('deletes the saved entry on a session end without logout', async () => {
+		await saveEntry('me', saved);
+		await mount();
+		await act(async () => notifySessionEnd());
+		await flush();
+
+		expect(await loadEntry('me')).toBeNull();
+	});
+
+	it('deletes nothing when no user was signed in', async () => {
+		await saveEntry('me', saved);
+		testSessionStore.setState({ user: null, accessToken: null, isAuthenticated: false });
+		await mount();
+		await act(async () => notifySessionEnd());
+		await flush();
+
+		expect(await loadEntry('me')).not.toBeNull();
 	});
 
 	it("restores the next user's entry, never saving the previous user's track for them", async () => {
