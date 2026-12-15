@@ -2,10 +2,8 @@ import type {
 	EventDraft,
 	EventFormInput,
 } from '@/domains/events/features/event-form/types/eventFormTypes';
-import type {
-	Coordinates,
-	EventInput,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+import type { EventInput } from '@/domains/events/shared/features/events/eventTypes';
+import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
 
 function orNull(text: string) {
 	return text.trim() || null;

@@ -3,10 +3,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import * as eventsApi from '@/domains/events/shared/features/events/lib/eventsApi';
 import { removeEvent, upsertEvent } from '@/domains/events/shared/features/events/lib/eventCache';
-import type {
-	EventInput,
-	MusicEvent,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+import type { EventInput, MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 
 function storeEvent(client: QueryClient, event: MusicEvent): void {
 	client.setQueryData(queryKeys.events.detail(event.id), event);

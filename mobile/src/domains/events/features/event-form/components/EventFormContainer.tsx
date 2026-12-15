@@ -1,6 +1,6 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
-import type { EventStackParamList } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { EventStackParamList } from '@/domains/events/shared/features/events/eventTypes';
 import { useEventForm } from '@/domains/events/features/event-form/hooks/useEventForm';
 import { EventFormView } from '@/domains/events/features/event-form/components/presenters/EventFormView';
 

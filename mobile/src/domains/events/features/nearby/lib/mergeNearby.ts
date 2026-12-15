@@ -3,10 +3,8 @@ import { formatDistance } from '@/domains/events/features/nearby/lib/geo';
 import { nearbyByGps } from '@/domains/events/features/nearby/lib/nearbyByGps';
 import { estimateDistance } from '@/domains/events/features/nearby/lib/beaconDistance';
 import type { BeaconSighting, NearbyItem } from '@/domains/events/features/nearby/nearbyTypes';
-import type {
-	Coordinates,
-	MusicEvent,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
+import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
 
 export function mergeNearby(
 	events: MusicEvent[],

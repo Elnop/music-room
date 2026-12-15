@@ -1,5 +1,5 @@
 import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
-import type { PlaylistChoice } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { PlaylistChoice } from '@/domains/events/shared/features/events/eventTypes';
 
 type OwnPlaylist = {
 	id: string;

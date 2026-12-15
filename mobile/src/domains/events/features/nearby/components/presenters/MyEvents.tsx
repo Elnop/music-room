@@ -3,7 +3,7 @@ import { KeyButton } from '@/shared/features/theme/components/KeyButton';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { EventRow } from '@/domains/events/features/nearby/components/presenters/EventRow';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 import PlusSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/plus-solid.svg';
 
 type MyEventsProps = {

@@ -7,7 +7,7 @@ import {
 import { geocodeAddress } from '@/domains/events/shared/features/location/lib/geocoder';
 import { GEOCODER_NEEDS_LOCATION_PERMISSION } from '@/domains/events/features/event-form/eventFormConfig';
 import type { Located } from '@/domains/events/features/event-form/types/eventFormTypes';
-import type { Coordinates } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
 
 const POSITION_PERMISSION_NEEDED =
 	"Autorisez la localisation pour utiliser votre position : Zumik ne l'envoie jamais au serveur";

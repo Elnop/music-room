@@ -2,7 +2,7 @@ import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import type {
 	EventDeletedPayload,
 	MusicEvent,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+} from '@/domains/events/shared/features/events/eventTypes';
 
 export const eventSocketKeys = {
 	updatedDetail: (event: MusicEvent) => queryKeys.events.detail(event.id),

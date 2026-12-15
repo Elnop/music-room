@@ -19,7 +19,7 @@ import type {
 import type {
 	EventStackParamList,
 	MusicEvent,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+} from '@/domains/events/shared/features/events/eventTypes';
 
 function useEventLists() {
 	const userId = useSession((session) => session.user?.id);

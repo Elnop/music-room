@@ -10,7 +10,7 @@ import {
 	formatEventDate,
 	isOngoing,
 } from '@/domains/events/shared/features/event-dates/eventDates';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 import WifiSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/wifi-solid.svg';
 
 type EventRowProps = {

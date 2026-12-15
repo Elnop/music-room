@@ -6,7 +6,7 @@ import {
 	useUpdateEvent,
 } from '@/domains/events/shared/features/events/hooks/useEventMutations';
 import type { EventFormNavigation } from '@/domains/events/features/event-form/types/eventFormTypes';
-import type { EventInput } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { EventInput } from '@/domains/events/shared/features/events/eventTypes';
 
 export function useSaveEvent(navigation: EventFormNavigation, eventId: string | undefined) {
 	const create = useCreateEvent();

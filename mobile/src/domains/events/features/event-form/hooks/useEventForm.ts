@@ -9,7 +9,7 @@ import type {
 	EventForm,
 	EventFormNavigation,
 } from '@/domains/events/features/event-form/types/eventFormTypes';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 
 function useEditedEvent(eventId: string | undefined): MusicEvent | undefined {
 	const client = useQueryClient();

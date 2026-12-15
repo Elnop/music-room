@@ -4,7 +4,7 @@ import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { formatEventDate } from '@/domains/events/shared/features/event-dates/eventDates';
 import { InfoRow } from '@/domains/events/features/detail/components/presenters/InfoRow';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 import ClockSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/clock-solid.svg';
 import LoginSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/login-solid.svg';
 import WifiSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/wifi-solid.svg';

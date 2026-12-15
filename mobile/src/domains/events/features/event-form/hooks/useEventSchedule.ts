@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { defaultSchedule } from '@/domains/events/shared/features/event-dates/eventDates';
 import { pickDateTime } from '@/domains/events/features/event-form/lib/pickDateTime';
 import type { EventSchedule } from '@/domains/events/features/event-form/types/eventFormTypes';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 
 export function useEventSchedule(edited: MusicEvent | undefined): EventSchedule {
 	const [schedule] = useState(defaultSchedule);

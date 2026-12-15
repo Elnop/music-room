@@ -1,8 +1,5 @@
 import { apiRequest } from '@/shared/features/backend/lib/apiRequest';
-import type {
-	EventInput,
-	MusicEvent,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+import type { EventInput, MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 
 export async function fetchEvents(): Promise<MusicEvent[]> {
 	const data = await apiRequest<{ events: MusicEvent[] }>('/api/events');

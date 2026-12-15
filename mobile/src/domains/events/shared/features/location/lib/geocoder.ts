@@ -1,7 +1,7 @@
 import * as Location from 'expo-location';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
 
-type Point = Pick<MusicEvent, 'latitude' | 'longitude'>;
+type Point = Coordinates;
 
 function formatPlace(place: Location.LocationGeocodedAddress): string | null {
 	const street = [place.streetNumber, place.street].filter(Boolean).join(' ');

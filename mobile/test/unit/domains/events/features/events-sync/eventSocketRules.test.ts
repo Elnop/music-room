@@ -1,6 +1,6 @@
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 import { musicEvent } from '@test-support/musicEvent';
 import { eventSocketRules } from '@/domains/events/features/events-sync/eventSocketRules';
 

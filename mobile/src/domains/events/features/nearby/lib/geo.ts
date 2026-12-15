@@ -1,4 +1,4 @@
-import type { Coordinates } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
 
 const EARTH_RADIUS_M = 6_371_000;
 function toRadians(degrees: number) {

@@ -31,17 +31,6 @@ export type MusicEvent = {
 	updatedAt: string;
 };
 
-export type Coordinates = {
-	latitude: number;
-	longitude: number;
-};
-
-export type GeocodedPlace = {
-	latitude: number;
-	longitude: number;
-	displayName: string;
-};
-
 export type EventInput = {
 	name: string;
 	description: string | null;

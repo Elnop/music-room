@@ -1,6 +1,6 @@
 import * as Location from 'expo-location';
 import { placeName } from '@/domains/events/shared/features/location/lib/geocoder';
-import type { Coordinates } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
 
 export async function requestLocationPermission(): Promise<boolean> {
 	const { status } = await Location.requestForegroundPermissionsAsync();

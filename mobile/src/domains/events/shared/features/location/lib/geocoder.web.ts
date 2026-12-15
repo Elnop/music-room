@@ -1,7 +1,7 @@
 import { geocode } from '@/domains/events/shared/features/location/lib/geocode';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
 
-type Point = Pick<MusicEvent, 'latitude' | 'longitude'>;
+type Point = Coordinates;
 
 export async function geocodeAddress(address: string): Promise<Point | null> {
 	const place = await geocode(address);
