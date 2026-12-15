@@ -280,8 +280,8 @@ describe('PlaylistDetailContainer tracks (#307)', () => {
 		routes.routes[`DELETE /api/playlists/${ID}/tracks/Other`] = ok({ tracksVersion: 2 });
 		await renderScreen({ tracks });
 		await act(async () => rowProps('Other').handlers.onDelete('Other'));
-		await waitFor(() => expect(showSuccess).toHaveBeenCalledWith('Titre supprimé'));
-		expect(screen.queryByLabelText('Other')).toBeNull();
+		await waitFor(() => expect(screen.queryByLabelText('Other')).toBeNull());
+		expect(showSuccess).toHaveBeenCalledWith('Titre supprimé');
 	});
 
 	it('moves a track with the displayed version', async () => {
