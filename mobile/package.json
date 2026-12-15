@@ -200,10 +200,9 @@
 	},
 	"check-exceptions": {
 		"newRules": {
-			"dependency-cruiser unit-test-own-source": 5,
 			"gitleaks ignore": 2,
 			"oxlint-suppressions import/no-named-as-default-member": 1,
-			"oxlint-suppressions line-width/max-len": 381,
+			"oxlint-suppressions line-width/max-len": 379,
 			"oxlint-suppressions query-conventions/query-key-factory": 3
 		}
 	},

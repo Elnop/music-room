@@ -240,3 +240,92 @@ describe('useMusicControlEmitter control:command', () => {
 		unmount();
 	});
 });
+
+describe('useMusicControlEmitter remote command to socket report', () => {
+	const remoteTrack = {
+		trackUri: 'https://soundcloud.com/artist/song',
+		title: 'Song',
+		artist: 'Artist',
+		album: null,
+		albumArt: null,
+		durationMs: 180_000,
+	};
+
+	function reportedStatuses() {
+		return mockSocket.emit.mock.calls
+			.filter(([event]) => event === 'listening:update')
+			.map(([, status]) => status as { track: { title: string } | null; isPlaying: boolean });
+	}
+
+	async function receive(handle: (data: unknown) => void, command: object) {
+		await act(async () => handle(command));
+		await act(async () => {
+			jest.advanceTimersByTime(500);
+		});
+	}
+
+	async function emitterHandler() {
+		const rendered = renderHook(() => useMusicControlEmitter());
+		await act(async () => {
+			await Promise.resolve();
+		});
+		const calls = mockSocket.on.mock.calls.filter((call) => call[0] === 'control:command');
+		const handle = calls[calls.length - 1][1] as (data: unknown) => void;
+		mockSocket.emit.mockClear();
+		return { ...rendered, handle };
+	}
+
+	beforeEach(() => {
+		mockPlayTrack.mockImplementation((track) =>
+			playerStore.setState({ currentTrack: track, isPlaying: true }),
+		);
+		mockPause.mockImplementation(() => playerStore.setState({ isPlaying: false }));
+		mockResume.mockImplementation(() => playerStore.setState({ isPlaying: true }));
+		playerStore.setState({ isPlaying: false });
+	});
+
+	it('reports the track a friend plays, then the pause and the resume', async () => {
+		const { handle, unmount } = await emitterHandler();
+
+		await receive(handle, { action: 'play-track', fromUserId: 'friend', track: remoteTrack });
+		expect(reportedStatuses().at(-1)).toMatchObject({
+			track: { title: 'Song' },
+			isPlaying: true,
+		});
+
+		await receive(handle, { action: 'pause', fromUserId: 'friend' });
+		expect(reportedStatuses().at(-1)).toMatchObject({ isPlaying: false });
+
+		await receive(handle, { action: 'play', fromUserId: 'friend' });
+		expect(reportedStatuses().at(-1)).toMatchObject({
+			track: { title: 'Song' },
+			isPlaying: true,
+		});
+		unmount();
+	});
+
+	it('never reports a refused playback, then reports it after the click', async () => {
+		const { handle, unmount } = await emitterHandler();
+
+		await act(async () => {
+			handle({ action: 'play-track', fromUserId: 'friend', track: remoteTrack });
+			playerStore.getState().pause();
+		});
+		await act(async () => {
+			jest.advanceTimersByTime(500);
+		});
+
+		expect(reportedStatuses().some((status) => status.isPlaying)).toBe(false);
+		expect(reportedStatuses().at(-1)).toMatchObject({
+			track: { title: 'Song' },
+			isPlaying: false,
+		});
+
+		await act(async () => playerStore.getState().resume());
+		await act(async () => {
+			jest.advanceTimersByTime(500);
+		});
+		expect(reportedStatuses().at(-1)).toMatchObject({ isPlaying: true });
+		unmount();
+	});
+});

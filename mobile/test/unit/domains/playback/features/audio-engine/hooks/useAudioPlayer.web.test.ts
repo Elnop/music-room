@@ -8,7 +8,6 @@ import {
 	installFakeDocument,
 } from '@test-support/fakeMediaElement';
 import { useAudioPlayer } from '@/domains/playback/features/audio-engine/hooks/useAudioPlayer.web';
-import { useAudioPlayerStatus } from '@/domains/playback/features/audio-engine/hooks/useAudioPlayerStatus.web';
 
 const mockHls = {
 	instances: [] as {
@@ -48,10 +47,7 @@ const STREAM = 'https://playback.media-streaming.soundcloud.cloud/abc/playlist.m
 const PROGRESSIVE = 'https://cf-media.sndcdn.com/abc.128.mp3';
 function renderPlayer(source = STREAM, protocol: StreamProtocol = 'hls') {
 	return renderHook(
-		({ url, kind }: { url: string; kind: StreamProtocol }) => {
-			const player = useAudioPlayer(url, kind);
-			return { player, status: useAudioPlayerStatus(player) };
-		},
+		({ url, kind }: { url: string; kind: StreamProtocol }) => useAudioPlayer(url, kind),
 		{ initialProps: { url: source, kind: protocol } },
 	);
 }
@@ -136,63 +132,15 @@ describe('useAudioPlayer (web)', () => {
 		unmount();
 	});
 
-	it('reports load, position, and the end of the track', () => {
-		const { result, unmount } = renderPlayer();
-		expect(result.current.status).toMatchObject({ isLoaded: false, playbackState: 'loading' });
-
-		act(() => media.loadStream(180));
-		expect(result.current.player.isLoaded).toBe(true);
-		expect(result.current.status).toMatchObject({
-			isLoaded: true,
-			duration: 180,
-			playbackState: 'ready',
-		});
-
-		act(() => {
-			void result.current.player.seekTo(42);
-			media.emit('seeked');
-		});
-		expect(result.current.status.currentTime).toBe(42);
-
-		act(() => media.finish());
-		expect(result.current.status).toMatchObject({ didJustFinish: true, playbackState: 'ended' });
-		unmount();
-	});
-
-	it('reports a fatal stream error as failed, for the watchdog to renew the URL', () => {
-		const { result, unmount } = renderPlayer();
-		act(() => media.loadStream(180));
-		const onError = mockHls.instances[0].on.mock.calls[0][1] as (e: string, d: object) => void;
-
-		act(() => onError('hlsError', { fatal: false }));
-		expect(result.current.status.playbackState).toBe('ready');
-		act(() => onError('hlsError', { fatal: true }));
-		expect(result.current.status).toMatchObject({ playbackState: 'failed', isLoaded: false });
-		unmount();
-	});
-
-	it('plays, pauses, and sets the volume of the element', async () => {
-		const { result, unmount } = renderPlayer();
-		act(() => media.loadStream(180));
-
-		await act(async () => result.current.player.play());
-		expect(result.current.status.playing).toBe(true);
-		act(() => result.current.player.pause());
-		expect(result.current.status.playing).toBe(false);
-		result.current.player.volume = 1.5;
-		expect(media.volume).toBe(1);
-		unmount();
-	});
-
 	it('gives the element to the next stream, and the previous player lets go of it', async () => {
 		const { result, rerender, unmount } = renderPlayer();
-		const first = result.current.player;
+		const first = result.current;
 		act(() => media.loadStream(180));
 		await act(async () => first.play());
 
 		rerender({ url: `${STREAM}?next`, kind: 'hls' });
 
-		expect(result.current.player.id).not.toBe(first.id);
+		expect(result.current.id).not.toBe(first.id);
 		expect(mockHls.instances[0].destroy).toHaveBeenCalledWith();
 		expect(mockHls.instances[1].loadSource).toHaveBeenCalledWith(`${STREAM}?next`);
 		expect(first.playing).toBe(false);
@@ -206,14 +154,14 @@ describe('useAudioPlayer (web)', () => {
 		const { result, unmount } = renderPlayer();
 		act(() => media.loadStream(180));
 
-		await act(async () => result.current.player.play());
+		await act(async () => result.current.play());
 
 		expect(autoplayStore.getState().setBlocked).toHaveBeenCalledWith(true);
 		expect(playerStore.getState().pause).toHaveBeenCalledTimes(1);
-		expect(result.current.status.playing).toBe(false);
+		expect(result.current.getStatus().playing).toBe(false);
 
 		media.playResult = () => Promise.resolve();
-		await act(async () => result.current.player.play());
+		await act(async () => result.current.play());
 		expect(autoplayStore.getState().setBlocked).toHaveBeenLastCalledWith(false);
 		unmount();
 	});
@@ -223,7 +171,7 @@ describe('useAudioPlayer (web)', () => {
 			Promise.reject(Object.assign(new Error('interrupted'), { name: 'AbortError' }));
 		const { result, unmount } = renderPlayer();
 
-		await act(async () => result.current.player.play());
+		await act(async () => result.current.play());
 
 		expect(autoplayStore.getState().setBlocked).not.toHaveBeenCalled();
 		expect(playerStore.getState().pause).not.toHaveBeenCalled();

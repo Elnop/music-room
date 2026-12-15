@@ -37,6 +37,8 @@ type MockPlayer = {
 	play: jest.Mock;
 	pause: jest.Mock;
 	seekTo: jest.Mock;
+	currentStatus: MockStatus;
+	addListener: jest.Mock;
 };
 
 type MockStatus = {
@@ -52,6 +54,8 @@ type MockStatus = {
 
 const mockPlayers = new Map<string, MockPlayer>();
 const mockStatuses = new Map<number, MockStatus>();
+const mockStatusListeners = new Map<number, Set<(status: MockStatus) => void>>();
+
 let mockNextId = 1;
 
 function mockPlayerFor(url: string): MockPlayer {
@@ -73,6 +77,23 @@ function mockPlayerFor(url: string): MockPlayer {
 			seekTo: jest.fn((seconds: number) => {
 				created.currentTime = seconds;
 				return Promise.resolve();
+			}),
+			get currentStatus() {
+				return (
+					mockStatuses.get(created.id) ?? {
+						id: created.id,
+						playbackState: 'idle',
+						isLoaded: false,
+						currentTime: 0,
+						didJustFinish: false,
+					}
+				);
+			},
+			addListener: jest.fn((_event: string, listener: (status: MockStatus) => void) => {
+				const listeners = mockStatusListeners.get(created.id) ?? new Set();
+				listeners.add(listener);
+				mockStatusListeners.set(created.id, listeners);
+				return { remove: () => listeners.delete(listener) };
 			}),
 		};
 		mockPlayers.set(url, created);
@@ -98,14 +119,6 @@ jest.mock('@/shared/features/backend/lib/authSession', () =>
 
 jest.mock('expo-audio', () => ({
 	useAudioPlayer: (url: string) => mockPlayerFor(url),
-	useAudioPlayerStatus: (player: { id: number }) =>
-		mockStatuses.get(player.id) ?? {
-			id: player.id,
-			playbackState: 'idle',
-			isLoaded: false,
-			currentTime: 0,
-			didJustFinish: false,
-		},
 	setAudioModeAsync: jest.fn(() => Promise.resolve()),
 }));
 
@@ -177,6 +190,10 @@ function setStatus(player: MockPlayer, status: Partial<MockStatus>) {
 		...mockStatuses.get(player.id),
 		...status,
 	});
+	act(() => {
+		const next = mockStatuses.get(player.id);
+		for (const listener of mockStatusListeners.get(player.id) ?? []) listener(next!);
+	});
 }
 
 async function rerender(view: ReturnType<typeof render>) {
@@ -194,6 +211,7 @@ async function startPlaying(expiresAt: string) {
 beforeEach(() => {
 	mockPlayers.clear();
 	mockStatuses.clear();
+	mockStatusListeners.clear();
 	mockApiRequest.mockReset();
 	seekRef = null;
 	playerStore.setState(initialPlayerState, true);

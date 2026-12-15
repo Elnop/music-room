@@ -10,6 +10,8 @@ export type AudioPlayer = {
 	play: () => void;
 	pause: () => void;
 	seekTo: (seconds: number) => Promise<void>;
+	subscribe: (listener: () => void) => () => void;
+	getStatus: () => AudioPlayerStatus;
 };
 
 export type AudioPlayerStatus = {
