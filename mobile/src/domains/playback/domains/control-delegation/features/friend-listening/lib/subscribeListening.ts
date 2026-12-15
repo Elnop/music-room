@@ -4,7 +4,7 @@ import {
 	releaseListening,
 } from '@/domains/playback/shared/features/listening-rooms/listeningRooms';
 import { listeningHandlers } from '@/domains/playback/domains/control-delegation/features/friend-listening/lib/listeningHandlers';
-import type { SetListening } from '@/domains/playback/shared/features/control-delegation-types/controlDelegationTypes';
+import type { SetListening } from '@/domains/playback/domains/control-delegation/features/friend-listening/friendListeningTypes';
 
 export function subscribeListening(
 	socket: Socket,

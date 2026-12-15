@@ -1,7 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
 import type { ControlError } from '@/shared/features/control-error/controlErrorTypes';
 import type { ListeningStatus } from '@/domains/playback/shared/features/player/types/listeningTypes';
-import type { DeviceCommand } from '@/shared/features/playback/types/queueTypes';
 
 export type PermissionChangedEvent = {
 	ownerId: string;
@@ -33,5 +32,3 @@ export type ListeningState = {
 };
 
 export type SetListening = Dispatch<SetStateAction<ListeningState>>;
-
-export type ControlCommand = DeviceCommand | { action: 'play'; fromUserId: string };

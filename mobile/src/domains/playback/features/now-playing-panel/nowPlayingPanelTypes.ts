@@ -6,13 +6,15 @@ import type {
 	TrackActionsStart,
 } from '@/shared/features/playback/types/trackActionsSheetTypes';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
-import type { toTrackInput } from '@/shared/features/tracks/lib/toTrackInput';
+import type { QueueTrack } from '@/shared/features/playback/types/queueTypes';
+import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
+import type { Track } from '@/shared/features/tracks/types/trackTypes';
 
 export type PanelSheetComponents = PlayerSheets & {
 	TrackActionsSheet: TrackActionsSheetComponent;
 };
 
-export type PanelTrackSource = Parameters<typeof toTrackInput>[0];
+export type PanelTrackSource = SoundCloudTrack | Track | QueueTrack;
 
 export type PanelUpNext = {
 	items: QueueItem[];

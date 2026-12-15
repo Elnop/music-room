@@ -81,3 +81,18 @@ export type StreamLoadWatch = {
 	poll: ReturnType<typeof setInterval> | null;
 	timeout: ReturnType<typeof setTimeout> | null;
 };
+
+export type PlaybackControls = {
+	nowPlaying: NowPlaying;
+	currentTime: number;
+	duration: number | null;
+	playDisabled: boolean;
+	canGoPrevious: boolean;
+	canGoNext: boolean;
+	handlePlayPause: () => void;
+	handlePrevious: () => void;
+	handleNext: () => void;
+	sliderDisabled: boolean;
+	handleSeek: (value: number) => void;
+	handleSliderAction: (actionName: string) => void;
+};

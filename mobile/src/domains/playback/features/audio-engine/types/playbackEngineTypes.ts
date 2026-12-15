@@ -1,3 +1,5 @@
+import type { DeviceCommand } from '@/shared/features/playback/types/queueTypes';
+
 export type RemoteDevice = {
 	ownerId: string;
 	deviceId: string;
@@ -23,4 +25,10 @@ export type NextQueueItem = {
 	permalink: string | null;
 	key: string | null;
 	stepping: boolean;
+};
+
+export type ControlCommand = DeviceCommand | { action: 'play'; fromUserId: string };
+
+export type ControlRevokedPayload = {
+	ownerId: string;
 };
