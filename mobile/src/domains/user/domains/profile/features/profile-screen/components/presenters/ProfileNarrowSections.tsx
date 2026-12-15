@@ -6,7 +6,7 @@ import { ProfilePreferencesSection } from '@/domains/user/domains/profile/featur
 import type {
 	ProfileActions,
 	ProfileContent,
-} from '@/domains/user/domains/profile/features/profile-screen/profileScreenTypes';
+} from '@/domains/user/domains/profile/features/profile-screen/types/profileScreenTypes';
 import type { UserProfile } from '@/shared/features/users/userTypes';
 
 type ProfileNarrowSectionsProps = {

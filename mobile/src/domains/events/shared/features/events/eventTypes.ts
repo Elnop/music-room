@@ -52,9 +52,3 @@ export type PlaylistChoice = {
 export type EventDeletedPayload = {
 	eventId: string;
 };
-
-export type EventStackParamList = {
-	EventDetail: { id: string };
-	EventForm: { eventId?: string } | undefined;
-	PlaylistDetail: { id: string };
-};

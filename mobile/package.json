@@ -200,8 +200,6 @@
 	},
 	"check-exceptions": {
 		"newRules": {
-			"dependency-cruiser domain-shared-private": 9,
-			"dependency-cruiser domain-shared-private-level-2": 4,
 			"dependency-cruiser no-cross-shared": 4,
 			"dependency-cruiser unit-test-own-source": 5,
 			"gitleaks ignore": 2,

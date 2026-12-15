@@ -1,11 +1,11 @@
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
-import type { EventStackParamList } from '@/domains/events/shared/features/events/eventTypes';
 import { useEventDetailScreen } from '@/domains/events/features/detail/hooks/useEventDetailScreen';
 import { useBeaconBroadcast } from '@/domains/events/features/detail/hooks/useBeaconBroadcast';
 import { EventDetailView } from '@/domains/events/features/detail/components/presenters/EventDetailView';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-type EventDetailOrchestratorProps = NativeStackScreenProps<EventStackParamList, 'EventDetail'>;
+type EventDetailOrchestratorProps = NativeStackScreenProps<AppRoutes, 'EventDetail'>;
 
 export function EventDetailContainer({ navigation, route }: EventDetailOrchestratorProps) {
 	const screen = useEventDetailScreen(navigation, route.params.id);

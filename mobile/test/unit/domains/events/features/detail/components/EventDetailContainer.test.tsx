@@ -4,7 +4,6 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { EventDetailContainer } from '@/domains/events/features/detail/components/EventDetailContainer';
 import { showInfo, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type { EventStackParamList } from '@/domains/events/shared/features/events/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
@@ -16,6 +15,7 @@ import {
 } from '@test-support/mocks/domains/events/features/detail/lib/beaconAdvertiser';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -39,7 +39,7 @@ function pressDestructive(_title: string, _message?: string, buttons?: AlertButt
 	buttons?.find((button) => button.style === 'destructive')?.onPress?.();
 }
 
-type Props = NativeStackScreenProps<EventStackParamList, 'EventDetail'>;
+type Props = NativeStackScreenProps<AppRoutes, 'EventDetail'>;
 
 const navigation = { navigate: jest.fn(), goBack: jest.fn() };
 let routes: ReturnType<typeof mockFetchRoutes>;

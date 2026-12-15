@@ -1,8 +1,6 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type {
-	EventStackParamList,
-	MusicEvent,
-} from '@/domains/events/shared/features/events/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 export type AdvertiseFailure = 'unsupported' | 'bluetooth-off' | 'permission-denied' | 'failed';
 
@@ -13,7 +11,7 @@ export type BeaconBroadcast = {
 	toggle: (on: boolean) => void;
 };
 
-export type EventDetailNavigation = NativeStackNavigationProp<EventStackParamList, 'EventDetail'>;
+export type EventDetailNavigation = NativeStackNavigationProp<AppRoutes, 'EventDetail'>;
 
 export type EventDetailScreen = {
 	event: MusicEvent | undefined;
@@ -25,3 +23,5 @@ export type EventDetailScreen = {
 	edit: () => void;
 	remove: () => void;
 };
+
+export type EventDetailParams = { id: string };

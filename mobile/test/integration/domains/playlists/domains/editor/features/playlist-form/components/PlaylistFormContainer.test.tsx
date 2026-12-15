@@ -5,10 +5,7 @@ import { PlaylistFormContainer } from '@/domains/playlists/domains/editor/featur
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { showError, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type {
-	Playlist,
-	PlaylistStackParamList,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
@@ -16,6 +13,7 @@ import { signIn } from '@test-support/signIn';
 import { playlistWithTracks } from '@test-support/playlistFixtures';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -36,7 +34,7 @@ jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
 
-type Props = NativeStackScreenProps<PlaylistStackParamList, 'CreatePlaylist'>;
+type Props = NativeStackScreenProps<AppRoutes, 'CreatePlaylist'>;
 
 const mockNavigation = { goBack: jest.fn(), replace: jest.fn() };
 let routes: ReturnType<typeof mockFetchRoutes>;

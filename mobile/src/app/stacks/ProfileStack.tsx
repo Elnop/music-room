@@ -7,10 +7,10 @@ import { LinkedAccountsContainer } from '@/domains/user/domains/auth/features/li
 import { MusicPreferencesContainer } from '@/domains/user/domains/profile/features/music-preferences/components/MusicPreferencesContainer';
 import { MyDevicesContainer } from '@/domains/playback/domains/control-delegation/features/my-devices/components/orchestrators/MyDevicesContainer';
 import { PrivacyPolicyContainer } from '@/features/legal/components/PrivacyPolicyContainer';
-import type { ProfileStackParamList } from '@/domains/user/shared/features/profile-types/profileTypes';
 import { screenLayout } from '@/features/shell/screenLayout';
 import { useStackOptions } from '@/features/shell/hooks/useStackOptions';
 import { useShellLayout } from '@/features/shell/hooks/useShellLayout';
+import type { ProfileStackParamList } from '@/app/navigationTypes';
 
 const ProfileStack = createNativeStackNavigator<ProfileStackParamList>();
 const layout = screenLayout(true);

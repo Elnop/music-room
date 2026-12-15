@@ -7,7 +7,6 @@ import { showWarning } from '@/shared/features/theme/lib/toast';
 import { logger } from '@/shared/features/logging/logger';
 import { loginSchema } from '@/domains/user/domains/auth/shared/features/sign-in/authSchemas';
 import type { LoginInput } from '@/domains/user/domains/auth/shared/features/sign-in/types/authInputTypes';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { useLoginMutation } from '@/domains/user/domains/auth/shared/features/sign-in/hooks/useSignInMutations';
 import { useFieldBinding } from '@/domains/user/domains/auth/shared/features/field-binding/useFieldBinding';
 import { useFocusedErrorToast } from '@/domains/user/domains/auth/features/login/hooks/useFocusedErrorToast';
@@ -15,10 +14,11 @@ import type {
 	EmailVerificationParams,
 	LoginForm,
 } from '@/domains/user/domains/auth/features/login/loginTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 const REDIRECT_DELAY_MS = 1500;
 
-type LoginNavigation = NativeStackNavigationProp<AuthStackParamList, 'Login'>;
+type LoginNavigation = NativeStackNavigationProp<AppRoutes, 'Login'>;
 
 function unverifiedEmail(error: unknown): EmailVerificationParams | null {
 	const details =

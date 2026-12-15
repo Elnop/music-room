@@ -1,14 +1,14 @@
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { ProfileStackParamList } from '@/domains/user/shared/features/profile-types/profileTypes';
 import { useBottomPadding } from '@/shared/features/theme/hooks/useBottomPadding';
 import type { PlanState } from '@/shared/features/subscription/subscriptionTypes';
 import { apiErrorMessage } from '@/shared/features/backend/lib/apiErrorMessage';
 import { showError } from '@/shared/features/theme/lib/toast';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 export function useSettingsScreen(subscription: PlanState) {
 	const bottomPadding = useBottomPadding();
-	const navigation = useNavigation<NativeStackNavigationProp<ProfileStackParamList>>();
+	const navigation = useNavigation<NativeStackNavigationProp<AppRoutes>>();
 
 	function handleTogglePremium(premium: boolean) {
 		subscription.changePlan(premium ? 'premium' : 'free', (error) =>

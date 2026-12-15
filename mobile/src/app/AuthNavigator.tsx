@@ -1,5 +1,4 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { WelcomeScreen } from '@/app/screens/WelcomeScreen';
 import { LoginContainer } from '@/domains/user/domains/auth/features/login/components/LoginContainer';
 import { RegisterContainer } from '@/domains/user/domains/auth/features/register/components/RegisterContainer';
@@ -9,6 +8,7 @@ import { ResetPasswordContainer } from '@/domains/user/domains/auth/features/res
 import { PrivacyPolicyContainer } from '@/features/legal/components/PrivacyPolicyContainer';
 import { screenLayout } from '@/features/shell/screenLayout';
 import { useStackOptions } from '@/features/shell/hooks/useStackOptions';
+import type { AuthStackParamList } from '@/app/navigationTypes';
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 const layout = screenLayout(false);

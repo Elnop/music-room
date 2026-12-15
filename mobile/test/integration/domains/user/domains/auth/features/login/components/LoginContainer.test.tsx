@@ -6,12 +6,12 @@ import { LoginContainer } from '@/domains/user/domains/auth/features/login/compo
 import { authStore } from '@/domains/user/domains/auth/shared/features/sign-in/authStore';
 import { signInWithGoogle } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/googleSignIn';
 import { signInWithFacebook } from '@test-support/mocks/domains/user/domains/auth/shared/features/sign-in/lib/facebookSignIn';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { showError, showWarning } from '@test-support/mocks/shared/features/theme/lib/toast';
 import { renderWithQuery } from '@test-support/renderWithQuery';
 import { fail, ok } from '@test-support/fetchResponses';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
 	jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
@@ -34,7 +34,7 @@ jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 
 beforeEach(provideTheme);
 
-type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
+type Props = NativeStackScreenProps<AppRoutes, 'Login'>;
 
 const fetchMock = jest.fn();
 const navigate = jest.fn();

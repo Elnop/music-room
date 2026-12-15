@@ -6,7 +6,6 @@ import { EventFormContainer } from '@/domains/events/features/event-form/compone
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type { EventStackParamList } from '@/domains/events/shared/features/events/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { ok } from '@test-support/fetchResponses';
@@ -14,6 +13,7 @@ import { signIn } from '@test-support/signIn';
 import { musicEvent } from '@test-support/musicEvent';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -40,7 +40,7 @@ jest.mock('@react-native-community/datetimepicker', () => ({
 	DateTimePickerAndroid: { open: jest.fn() },
 }));
 
-type Props = NativeStackScreenProps<EventStackParamList, 'EventForm'>;
+type Props = NativeStackScreenProps<AppRoutes, 'EventForm'>;
 
 const location = jest.mocked(Location);
 const navigation = { goBack: jest.fn(), replace: jest.fn() };

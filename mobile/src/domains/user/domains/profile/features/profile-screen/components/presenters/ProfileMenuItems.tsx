@@ -1,7 +1,7 @@
 import { ProfileLogoutButton } from '@/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileLogoutButton';
 import { ProfileNavigationItem } from '@/domains/user/domains/profile/features/profile-screen/components/presenters/ProfileNavigationItem';
 import { PROFILE_MENU_ENTRIES } from '@/domains/user/domains/profile/features/profile-screen/profileMenuConfig';
-import type { ProfileActions } from '@/domains/user/domains/profile/features/profile-screen/profileScreenTypes';
+import type { ProfileActions } from '@/domains/user/domains/profile/features/profile-screen/types/profileScreenTypes';
 
 type ProfileMenuItemsProps = {
 	wide?: boolean;

@@ -7,7 +7,7 @@ import { ProfileWideHeader } from '@/domains/user/domains/profile/features/profi
 import type {
 	ProfileActions,
 	ProfileContent,
-} from '@/domains/user/domains/profile/features/profile-screen/profileScreenTypes';
+} from '@/domains/user/domains/profile/features/profile-screen/types/profileScreenTypes';
 import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import { Text } from '@/shared/features/theme/components/Text';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';

@@ -18,3 +18,5 @@ export type VerificationRequest = {
 	code: CodeInputState;
 	reportError: (message: string | null) => void;
 };
+
+export type EmailVerificationParams = { userId: string; email: string };

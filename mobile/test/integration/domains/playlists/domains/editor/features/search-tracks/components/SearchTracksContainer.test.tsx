@@ -5,7 +5,6 @@ import { SearchTracksContainer } from '@/domains/playlists/domains/editor/featur
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type { PlaylistStackParamList } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { deferred } from '@test-support/deferred';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
@@ -15,6 +14,7 @@ import { playlistTrack, playlistWithTracks } from '@test-support/playlistFixture
 import { testPlayback } from '@test-support/testPlaybackConfig';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -38,7 +38,7 @@ jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
 
-type Props = NativeStackScreenProps<PlaylistStackParamList, 'SearchTracks'>;
+type Props = NativeStackScreenProps<AppRoutes, 'SearchTracks'>;
 
 const song = {
 	id: 42,

@@ -1,12 +1,10 @@
 import { useCallback } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
 import { useFriendsListScreen } from '@/domains/user/domains/friends/features/friends-list/hooks/useFriendsListScreen';
 import { FriendsListView } from '@/domains/user/domains/friends/features/friends-list/components/presenters/FriendsListView';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-type FriendsOrchestratorProps = Partial<
-	NativeStackScreenProps<FriendsStackParamList, 'Friends'>
-> & {
+type FriendsOrchestratorProps = Partial<NativeStackScreenProps<AppRoutes, 'Friends'>> & {
 	onNavigateToProfile?: (userId: string) => void;
 };
 

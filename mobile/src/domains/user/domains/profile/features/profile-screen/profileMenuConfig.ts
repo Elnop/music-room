@@ -1,4 +1,4 @@
-import type { ProfileMenuEntry } from '@/domains/user/domains/profile/features/profile-screen/profileScreenTypes';
+import type { ProfileMenuEntry } from '@/domains/user/domains/profile/features/profile-screen/types/profileScreenTypes';
 import LinkSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/link-solid.svg';
 import LockSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/lock-solid.svg';
 import PhoneRingingLowSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/phone-ringing-low-solid.svg';

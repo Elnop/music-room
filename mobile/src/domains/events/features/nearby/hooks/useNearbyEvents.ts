@@ -16,10 +16,8 @@ import type {
 	NearbyItem,
 	PositionState,
 } from '@/domains/events/features/nearby/nearbyTypes';
-import type {
-	EventStackParamList,
-	MusicEvent,
-} from '@/domains/events/shared/features/events/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 function useEventLists() {
 	const userId = useSession((session) => session.user?.id);
@@ -47,7 +45,7 @@ function useNearbyItems(
 }
 
 export function useNearbyEvents(): NearbyEvents {
-	const navigation = useNavigation<NativeStackNavigationProp<EventStackParamList>>();
+	const navigation = useNavigation<NativeStackNavigationProp<AppRoutes>>();
 	const lists = useEventLists();
 	const position = useForegroundPosition();
 	const beacons = useBeaconScan();

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import type { ProfileActions } from '@/domains/user/domains/profile/features/profile-screen/profileScreenTypes';
+import type { ProfileActions } from '@/domains/user/domains/profile/features/profile-screen/types/profileScreenTypes';
 import { Button } from '@/shared/features/theme/components/Button';
 import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';

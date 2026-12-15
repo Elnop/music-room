@@ -51,10 +51,3 @@ export type FriendListeningDevice = {
 	isPlaying: boolean;
 	controllable: boolean;
 };
-
-export type FriendsStackParamList = {
-	Friends: undefined;
-	UserProfile: { userId: string };
-	PlaylistDetail: { id: string };
-	SearchTracks: { playlistId: string };
-};

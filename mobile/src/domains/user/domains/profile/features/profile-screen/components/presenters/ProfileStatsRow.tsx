@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { ProfileStat } from '@/domains/user/shared/features/profile-stat/ProfileStat';
-import type { UserStats } from '@/domains/user/shared/features/profile-types/profileTypes';
+import type { UserStats } from '@/domains/user/domains/profile/features/profile-screen/types/profileTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 

@@ -1,10 +1,10 @@
 import { Linking, View } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { WelcomeContainer } from '@/domains/user/domains/auth/features/welcome/components/WelcomeContainer';
 import * as platformConfig from '@test-support/mocks/shared/features/platform/platformConfig';
 import { provideTheme } from '@test-support/provideTheme';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 jest.mock('@/shared/features/theme/hooks/useTheme', () =>
 	require('@test-support/mocks/shared/features/theme/hooks/useTheme'),
@@ -30,7 +30,7 @@ jest.mock('@/shared/features/platform/platformConfig', () =>
 	require('@test-support/mocks/shared/features/platform/platformConfig'),
 );
 
-type Props = NativeStackScreenProps<AuthStackParamList, 'Welcome'>;
+type Props = NativeStackScreenProps<AppRoutes, 'Welcome'>;
 
 const navigate = jest.fn();
 

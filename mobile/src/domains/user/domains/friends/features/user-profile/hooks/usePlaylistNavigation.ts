@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { FriendsStackParamList } from '@/domains/user/domains/friends/shared/features/follows/friendsTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 export function usePlaylistNavigation(
-	navigation: NativeStackNavigationProp<FriendsStackParamList, 'UserProfile'> | undefined,
+	navigation: NativeStackNavigationProp<AppRoutes, 'UserProfile'> | undefined,
 	onNavigateToPlaylist: ((playlistId: string) => void) | undefined,
 ) {
 	return useCallback(

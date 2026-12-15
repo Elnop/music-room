@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import type { AuthStackParamList } from '@/domains/user/domains/auth/shared/features/sign-in/types/authTypes';
 import { getBuildLabel } from '@/shared/features/backend/deviceService';
 import { openExternalUrl } from '@/shared/features/external-links/openExternalUrl';
 import { showError } from '@/shared/features/theme/lib/toast';
 import { useFloatingIcons } from '@/domains/user/domains/auth/features/welcome/useFloatingIcons';
 import { WelcomeView } from '@/domains/user/domains/auth/features/welcome/components/presenters/WelcomeView';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-type WelcomeOrchestratorProps = NativeStackScreenProps<AuthStackParamList, 'Welcome'> & {
+type WelcomeOrchestratorProps = NativeStackScreenProps<AppRoutes, 'Welcome'> & {
 	backendUrlField: React.ReactNode;
 };
 

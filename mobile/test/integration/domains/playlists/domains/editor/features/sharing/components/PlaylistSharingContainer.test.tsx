@@ -7,10 +7,7 @@ import {
 	showSuccess,
 	showWarning,
 } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type {
-	PlaylistStackParamList,
-	PlaylistWithTracks,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
@@ -18,6 +15,7 @@ import { signIn } from '@test-support/signIn';
 import { playlistWithTracks } from '@test-support/playlistFixtures';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),
@@ -41,7 +39,7 @@ jest.mock('@react-navigation/native', () => {
 jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
-type Props = NativeStackScreenProps<PlaylistStackParamList, 'PlaylistSharing'>;
+type Props = NativeStackScreenProps<AppRoutes, 'PlaylistSharing'>;
 
 const PLAYLIST = 'GET /api/playlists/p1';
 const SERVER_ERROR = 'Le serveur a rencontré un problème. Réessayez plus tard.';

@@ -1,5 +1,5 @@
 import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
-import type { UserStats } from '@/domains/user/shared/features/profile-types/profileTypes';
+import type { UserStats } from '@/domains/user/domains/profile/features/profile-screen/types/profileTypes';
 import type { MusicGenre } from '@/shared/features/users/userTypes';
 
 export type ProfileActions = {

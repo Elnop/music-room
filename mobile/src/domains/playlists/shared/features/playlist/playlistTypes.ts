@@ -93,12 +93,3 @@ export type FriendPlaylists = {
 	friend: UserSummary;
 	playlists: Playlist[];
 };
-
-export type PlaylistStackParamList = {
-	Home: undefined;
-	Playlists: undefined;
-	PlaylistDetail: { id: string };
-	CreatePlaylist: { playlistId?: string } | undefined;
-	SearchTracks: { playlistId: string };
-	PlaylistSharing: { playlistId: string };
-};

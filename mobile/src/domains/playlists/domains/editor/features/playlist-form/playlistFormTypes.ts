@@ -1,15 +1,10 @@
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { CappedField } from '@/shared/features/theme/types/cappedFieldTypes';
 import type { PlaylistInput } from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/types/playlistFormTypes';
-import type {
-	Playlist,
-	PlaylistStackParamList,
-} from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { Playlist } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
 
-export type PlaylistFormNavigation = NativeStackNavigationProp<
-	PlaylistStackParamList,
-	'CreatePlaylist'
->;
+export type PlaylistFormNavigation = NativeStackNavigationProp<AppRoutes, 'CreatePlaylist'>;
 
 export type PlaylistSettings = {
 	isPrivate: boolean;
@@ -37,3 +32,5 @@ export type PlaylistCreation = {
 	create: (input: PlaylistInput) => Promise<Playlist>;
 	settings: Pick<PlaylistSettings, 'isPrivate' | 'isEditRestricted'>;
 };
+
+export type PlaylistFormParams = { playlistId?: string } | undefined;

@@ -7,7 +7,7 @@ import type {
 	ProfileActions,
 	ProfileContent,
 	ProfileRefresh,
-} from '@/domains/user/domains/profile/features/profile-screen/profileScreenTypes';
+} from '@/domains/user/domains/profile/features/profile-screen/types/profileScreenTypes';
 import { useBreakpoint } from '@/shared/features/theme/hooks/useBreakpoint';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
