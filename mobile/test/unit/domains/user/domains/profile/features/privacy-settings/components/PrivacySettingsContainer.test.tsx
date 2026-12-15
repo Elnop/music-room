@@ -1,3 +1,4 @@
+import { TEST_CACHE } from '@test-support/QueryConfig';
 import { Alert } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -62,7 +63,10 @@ function pressBack(): void {
 
 function renderLoaded(): Promise<void> {
 	const client = new QueryClient({
-		defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+		defaultOptions: {
+			queries: { retry: false, ...TEST_CACHE },
+			mutations: { retry: false, ...TEST_CACHE },
+		},
 	});
 	render(
 		<QueryClientProvider client={client}>

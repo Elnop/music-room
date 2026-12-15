@@ -1,3 +1,4 @@
+import { TEST_CACHE } from '@test-support/QueryConfig';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MusicPreferencesContainer } from '@/domains/user/domains/profile/features/music-preferences/components/MusicPreferencesContainer';
@@ -31,7 +32,10 @@ jest.mock('@react-navigation/native', () => ({
 
 function renderLoaded(): Promise<void> {
 	const client = new QueryClient({
-		defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+		defaultOptions: {
+			queries: { retry: false, ...TEST_CACHE },
+			mutations: { retry: false, ...TEST_CACHE },
+		},
 	});
 	render(
 		<QueryClientProvider client={client}>

@@ -21,6 +21,7 @@ import type {
 } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { QueueItem } from '@/domains/playback/shared/features/player/types/queueTypes';
 import { noop } from '@test-support/noop';
+import { deferred } from '@test-support/deferred';
 import { flushAct } from '@test-support/flushAct';
 import { inMinutes } from '@test-support/inMinutes';
 import { SeekProbe } from '@test-support/SeekProbe';
@@ -782,13 +783,15 @@ describe('PlayerProvider next track prefetch (#314)', () => {
 		mockApiRequest.mockReturnValueOnce(new Promise((resolve) => (answer = resolve)));
 		await reach(view, player, 185);
 
-		mockApiRequest.mockReturnValueOnce(new Promise(() => undefined));
+		const staleFetch = deferred<{ streamUrl: string; expiresAt: string }>();
+		mockApiRequest.mockReturnValueOnce(staleFetch.promise);
 		setQueue('qa', [A, C, B]);
 		await rerender(view);
 		await act(async () => answer({ streamUrl: 'u-qb', expiresAt: inMinutes(30) }));
 		await flushAct();
 
 		expect(streamPrefetch.peek()).toBeNull();
+		staleFetch.resolve({ streamUrl: 'u-stale', expiresAt: inMinutes(30) });
 	});
 
 	it('fetches another item played meanwhile normally', async () => {

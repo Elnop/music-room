@@ -1,3 +1,4 @@
+import { TEST_CACHE } from '@test-support/QueryConfig';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SearchContainer } from '@/features/search/components/SearchContainer';
@@ -65,7 +66,7 @@ beforeEach(() => {
 	jest.clearAllMocks();
 	queryClient = new QueryClient({
 		defaultOptions: {
-			queries: { retry: false },
+			queries: { retry: false, ...TEST_CACHE },
 		},
 	});
 	jest.mocked(searchApi.searchTracks).mockResolvedValue([]);
