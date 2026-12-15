@@ -1,4 +1,4 @@
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 
 function byStart(a: MusicEvent, b: MusicEvent) {
 	return Date.parse(a.startsAt) - Date.parse(b.startsAt);

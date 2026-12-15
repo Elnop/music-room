@@ -2,7 +2,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type {
 	EventStackParamList,
 	MusicEvent,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+} from '@/domains/events/shared/features/events/eventTypes';
 
 export type AdvertiseFailure = 'unsupported' | 'bluetooth-off' | 'permission-denied' | 'failed';
 

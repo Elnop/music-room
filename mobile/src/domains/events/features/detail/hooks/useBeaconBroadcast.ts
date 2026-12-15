@@ -7,7 +7,7 @@ import type {
 	AdvertiseFailure,
 	BeaconBroadcast,
 } from '@/domains/events/features/detail/eventDetailTypes';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 
 const FAILURES: Record<AdvertiseFailure, string> = {
 	'permission-denied':

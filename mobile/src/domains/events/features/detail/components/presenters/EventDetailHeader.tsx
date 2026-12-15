@@ -5,7 +5,7 @@ import { Text } from '@/shared/features/theme/components/Text';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { isOngoing } from '@/domains/events/shared/features/event-dates/eventDates';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 
 type EventDetailHeaderProps = {
 	event: MusicEvent;

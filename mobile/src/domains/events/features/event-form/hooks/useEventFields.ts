@@ -5,7 +5,7 @@ import { useEventPlace } from '@/domains/events/features/event-form/hooks/useEve
 import { EVENT_LIMITS } from '@/domains/events/features/event-form/eventFormConfig';
 import { eventFormSchema } from '@/domains/events/features/event-form/eventFormSchemas';
 import type { EventFormInput } from '@/domains/events/features/event-form/types/eventFormTypes';
-import type { MusicEvent } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
 
 export function useEventFields(edited: MusicEvent | undefined) {
 	const form = useForm<EventFormInput>({

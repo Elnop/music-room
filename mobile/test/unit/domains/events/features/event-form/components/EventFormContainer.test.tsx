@@ -6,7 +6,7 @@ import { EventFormContainer } from '@/domains/events/features/event-form/compone
 import { createTestQueryClient } from '@test-support/createTestQueryClient';
 import { queryKeys } from '@/shared/features/query-keys/queryKeys';
 import { showError } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type { EventStackParamList } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { EventStackParamList } from '@/domains/events/shared/features/events/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { ok } from '@test-support/fetchResponses';

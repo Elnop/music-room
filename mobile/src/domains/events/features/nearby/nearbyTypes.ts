@@ -1,7 +1,5 @@
-import type {
-	Coordinates,
-	MusicEvent,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+import type { MusicEvent } from '@/domains/events/shared/features/events/eventTypes';
+import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
 
 export type BeaconSighting = {
 	rssi: number;

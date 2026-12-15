@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
-import type { PlaylistChoice } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { PlaylistChoice } from '@/domains/events/shared/features/events/eventTypes';
 import { FieldLabel } from '@/domains/events/features/event-form/components/presenters/FieldLabel';
 import { PlaylistOption } from '@/domains/events/features/event-form/components/presenters/PlaylistOption';
 import { Text } from '@/shared/features/theme/components/Text';

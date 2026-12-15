@@ -4,10 +4,10 @@ import type { CappedField } from '@/shared/features/theme/types/cappedFieldTypes
 import type { MusicGenre } from '@/shared/features/users/userTypes';
 import type { eventFormSchema } from '@/domains/events/features/event-form/eventFormSchemas';
 import type {
-	Coordinates,
 	EventStackParamList,
 	PlaylistChoice,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+} from '@/domains/events/shared/features/events/eventTypes';
+import type { Coordinates } from '@/domains/events/shared/features/location/locationTypes';
 
 export type EventFormInput = z.infer<typeof eventFormSchema>;
 

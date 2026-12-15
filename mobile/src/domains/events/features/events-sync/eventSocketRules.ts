@@ -5,7 +5,7 @@ import { removeEvent, upsertEvent } from '@/domains/events/shared/features/event
 import type {
 	EventDeletedPayload,
 	MusicEvent,
-} from '@/domains/events/shared/features/event-types/eventTypes';
+} from '@/domains/events/shared/features/events/eventTypes';
 
 function listUpsert(event: 'event:created' | 'event:updated') {
 	return socketCacheRule<MusicEvent, MusicEvent[]>({

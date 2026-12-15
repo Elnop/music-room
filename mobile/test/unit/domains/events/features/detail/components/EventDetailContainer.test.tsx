@@ -4,7 +4,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { EventDetailContainer } from '@/domains/events/features/detail/components/EventDetailContainer';
 import { showInfo, showSuccess } from '@test-support/mocks/shared/features/theme/lib/toast';
-import type { EventStackParamList } from '@/domains/events/shared/features/event-types/eventTypes';
+import type { EventStackParamList } from '@/domains/events/shared/features/events/eventTypes';
 import { renderWithClient } from '@test-support/renderWithClient';
 import { mockFetchRoutes } from '@test-support/mockFetchRoutes';
 import { fail, ok } from '@test-support/fetchResponses';
