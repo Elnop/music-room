@@ -43,8 +43,8 @@ describe('AlignedHeader', () => {
 		);
 
 		const [row, column] = screen.UNSAFE_getAllByType(View);
-		expect(StyleSheet.flatten(row.props.style).backgroundColor).toBe('transparent');
-		expect(StyleSheet.flatten(column.props.style).maxWidth).toBe(600);
+		expect(StyleSheet.flatten(row.props['style']).backgroundColor).toBe('transparent');
+		expect(StyleSheet.flatten(column.props['style']).maxWidth).toBe(600);
 		expect(lastHeader().title).toBe('Titre');
 	});
 
@@ -52,7 +52,7 @@ describe('AlignedHeader', () => {
 		render(<AlignedHeader {...headerProps('Welcome')} />);
 
 		const [, column] = screen.UNSAFE_getAllByType(View);
-		expect(StyleSheet.flatten(column.props.style).maxWidth).toBeUndefined();
+		expect(StyleSheet.flatten(column.props['style']).maxWidth).toBeUndefined();
 	});
 
 	it('draws a back button that goes back, and keeps a screen-set left button', () => {

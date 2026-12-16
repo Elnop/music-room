@@ -19,5 +19,5 @@ export function nearbyByGps(
 		.filter((event) => isOngoing(event, now))
 		.map((event) => ({ event, distance: distanceMeters(position, event) }))
 		.filter((nearby) => nearby.distance <= radius)
-		.toSorted((a, b) => a.distance - b.distance);
+		.sort((a, b) => a.distance - b.distance);
 }

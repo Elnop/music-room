@@ -25,7 +25,7 @@ describe('ConnectionBanner', () => {
 		render(<ConnectionBanner status="offline" topInset={24} onRetry={retry} />);
 		expect(screen.getByText('Hors ligne')).toBeTruthy();
 		expect(screen.queryByText('Réessayer')).toBeNull();
-		expect(screen.getByTestId('connection-banner').props.accessibilityRole).toBe('alert');
+		expect(screen.getByTestId('connection-banner').props['accessibilityRole']).toBe('alert');
 	});
 
 	it('shows « Reconnexion… » while reconnecting, without a retry button', () => {

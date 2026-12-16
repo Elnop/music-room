@@ -9,7 +9,7 @@ import type { AudioPlayer } from '@/domains/playback/shared/features/player/type
 
 export function useAudioInterruption(player: AudioPlayer): void {
 	const status = useAudioPlayerStatus(player);
-	const lastRef = useRef<{ id: number; playing: boolean } | null>(null);
+	const lastRef = useRef<{ id: number | string; playing: boolean } | null>(null);
 	const statusId = status?.id;
 	const nativePlaying = status?.playing === true;
 	const settled = isSettled(status);

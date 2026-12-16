@@ -8,13 +8,13 @@ describe('PixelIcon', () => {
 		render(<PixelIcon icon={PlaySolid} color={INK} size={18} />);
 		const svg = screen.getByTestId('svg-icon');
 
-		expect(svg.props.style).toStrictEqual({ width: 18, height: 18 });
-		expect(svg.props.accessibilityHint).toBe(INK);
+		expect(svg.props['style']).toStrictEqual({ width: 18, height: 18 });
+		expect(svg.props['accessibilityHint']).toBe(INK);
 	});
 
 	it('is hidden from screen readers unless labelled', () => {
 		render(<PixelIcon icon={PlaySolid} color={INK} testID="icon" />);
 
-		expect(screen.getByTestId('icon').props.importantForAccessibility).toBe('no');
+		expect(screen.getByTestId('icon').props['importantForAccessibility']).toBe('no');
 	});
 });

@@ -20,7 +20,7 @@ export function mergeNearby(
 				? [{ event, meters: estimateDistance(sighting.rssi, sighting.measuredPower) }]
 				: [];
 		})
-		.toSorted((a, b) => a.meters - b.meters)
+		.sort((a, b) => a.meters - b.meters)
 		.map(({ event }) => ({ event, proximity: 'Tout près' }));
 	const heardIds = new Set(heard.map((item) => item.event.id));
 	const located = position

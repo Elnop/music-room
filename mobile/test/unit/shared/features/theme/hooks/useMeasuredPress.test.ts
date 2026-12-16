@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react-native';
 import { useWindowDimensions } from 'react-native';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { useMeasuredPress } from '@/shared/features/theme/hooks/useMeasuredPress';
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
@@ -18,7 +18,7 @@ function buttonAt(x: number, y: number) {
 	return {
 		current: {
 			measureInWindow: (callback: (...rect: number[]) => void) => callback(x, y, 32, 32),
-		} as unknown as View,
+		} as unknown as ViewInstance,
 	};
 }
 

@@ -33,7 +33,9 @@ export function SearchTracksResults({ screen, bottomPadding }: SearchTracksResul
 			)}
 			contentContainerStyle={styles.list}
 			showsVerticalScrollIndicator={false}
-			ListEmptyComponent={typed && screen.isLoading ? null : <SearchTracksEmpty typed={typed} />}
+			ListEmptyComponent={
+				typed && screen.isLoading ? undefined : <SearchTracksEmpty typed={typed} />
+			}
 		/>
 	);
 }

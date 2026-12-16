@@ -20,7 +20,9 @@ beforeEach(() => jest.restoreAllMocks());
 
 describe('ShareLinkButton', () => {
 	it('opens the share sheet with the link and the title', async () => {
-		const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
+		const share = jest
+			.spyOn(Share, 'share')
+			.mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
 		render(<ShareLinkButton url={LINK} title="Chill" />);
 
 		fireEvent.press(screen.getByRole('button', { name: 'Partager' }));
@@ -32,7 +34,9 @@ describe('ShareLinkButton', () => {
 	});
 
 	it('shares the link alone without a title', async () => {
-		const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
+		const share = jest
+			.spyOn(Share, 'share')
+			.mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
 		render(<ShareLinkButton url={LINK} />);
 
 		fireEvent.press(screen.getByText('Partager'));

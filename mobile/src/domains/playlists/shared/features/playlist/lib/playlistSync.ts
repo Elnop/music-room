@@ -11,7 +11,7 @@ function compareRank(a: TrackInPlaylist, b: TrackInPlaylist): number {
 }
 
 export function sortByRank(tracks: TrackInPlaylist[]): TrackInPlaylist[] {
-	return tracks.toSorted(compareRank);
+	return [...tracks].sort(compareRank);
 }
 
 export function applyPlaylistEvent(

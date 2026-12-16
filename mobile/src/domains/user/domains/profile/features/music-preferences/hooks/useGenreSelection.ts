@@ -35,7 +35,7 @@ function toggledGenres(selectedGenres: MusicGenre[], genre: MusicGenre): MusicGe
 function genresChanged(initialGenres: MusicGenre[], customGenres: MusicGenre[] | null): boolean {
 	if (customGenres === null) return false;
 	if (initialGenres.length !== customGenres.length) return true;
-	const sortedInitial = initialGenres.toSorted();
-	const sortedSelected = customGenres.toSorted();
+	const sortedInitial = [...initialGenres].sort();
+	const sortedSelected = [...customGenres].sort();
 	return !sortedInitial.every((g, i) => g === sortedSelected[i]);
 }

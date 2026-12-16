@@ -1,11 +1,13 @@
 import type { AnimatedStyle, SharedValue } from 'react-native-reanimated';
 import type { StyleProp, ViewStyle } from 'react-native';
-import type { NativeGesture, PanGesture } from 'react-native-gesture-handler';
+import type { Gesture, LegacyPanGesture } from 'react-native-gesture-handler';
 import type { SeekPosition } from '@/domains/playback/shared/features/seek-bar/seekBarTypes';
 import type {
 	NowPlayingTrack,
 	PlaybackControls,
 } from '@/domains/playback/shared/features/player/types/playerTypes';
+
+export type SliderNativeGesture = ReturnType<typeof Gesture.Native>;
 
 export type CarouselSlot = {
 	key: string;
@@ -27,7 +29,7 @@ export type ArtworkCarousel = {
 	drag: SharedValue<number>;
 	hasPrevious: boolean;
 	hasNext: boolean;
-	panGesture: PanGesture;
+	panGesture: LegacyPanGesture;
 	artworkSize: number;
 	artworkStep: number;
 };
@@ -87,8 +89,8 @@ export type PlayerModalState = {
 };
 
 export type PlayerModalGestures = {
-	panGesture: PanGesture;
-	sliderGesture: NativeGesture;
+	panGesture: LegacyPanGesture;
+	sliderGesture: SliderNativeGesture;
 	animatedStyle: AnimatedStyle<StyleProp<ViewStyle>>;
 };
 

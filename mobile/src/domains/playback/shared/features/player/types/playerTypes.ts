@@ -1,7 +1,7 @@
 import type { StreamProtocol } from '@/shared/features/tracks/types/soundcloudTypes';
 
 export type AudioPlayer = {
-	readonly id: number;
+	readonly id: number | string;
 	readonly playing: boolean;
 	readonly isLoaded: boolean;
 	readonly duration: number;
@@ -15,7 +15,7 @@ export type AudioPlayer = {
 };
 
 export type AudioPlayerStatus = {
-	id: number;
+	id: number | string;
 	playing: boolean;
 	isLoaded: boolean;
 	isBuffering: boolean;

@@ -142,7 +142,7 @@ describe('LibraryContainer', () => {
 		expect(routes.calls().length).toBeGreaterThan(before);
 
 		routes.routes['GET /api/playlists'] = fail(500, 'INTERNAL');
-		const refresh = screen.UNSAFE_getByProps({ refreshing: false }).props.onRefresh;
+		const refresh = screen.UNSAFE_getByProps({ refreshing: false }).props['onRefresh'];
 		await act(async () => refresh());
 		expect(showError).toHaveBeenCalledTimes(1);
 		expect(screen.getByText('Mine')).toBeTruthy();

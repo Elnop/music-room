@@ -18,6 +18,10 @@ function browserEvent(fields: object) {
 	};
 }
 
+function keyEvent(key: string, shiftKey: boolean) {
+	return browserEvent({ nativeEvent: { key, shiftKey } });
+}
+
 function handlers(onOpen: (() => void) | undefined) {
 	return renderHook(() => useContextMenu(onOpen)).result.current as {
 		onContextMenu?: Handler;
@@ -46,11 +50,11 @@ describe('useContextMenu (web)', () => {
 	});
 
 	it.each([
-		['the Menu key', { key: 'ContextMenu', shiftKey: false }],
-		['Shift+F10', { key: 'F10', shiftKey: true }],
-	])('opens the menu under the focused row with %s', (_name, key) => {
+		['the Menu key', 'ContextMenu', false],
+		['Shift+F10', 'F10', true],
+	])('opens the menu under the focused row with %s', (_name, key, shiftKey) => {
 		const onOpen = jest.fn();
-		const event = browserEvent(key);
+		const event = keyEvent(key, shiftKey);
 		handlers(onOpen).onKeyDown?.(event);
 		expect(onOpen).toHaveBeenCalledTimes(1);
 		expect(event.preventDefault).toHaveBeenCalledWith();
@@ -65,7 +69,7 @@ describe('useContextMenu (web)', () => {
 
 	it('leaves the other keys alone', () => {
 		const onOpen = jest.fn();
-		const event = browserEvent({ key: 'F10', shiftKey: false });
+		const event = keyEvent('F10', false);
 		handlers(onOpen).onKeyDown?.(event);
 		expect(onOpen).not.toHaveBeenCalled();
 		expect(event.preventDefault).not.toHaveBeenCalled();

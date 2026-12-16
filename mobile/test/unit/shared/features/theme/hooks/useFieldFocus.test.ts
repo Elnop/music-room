@@ -1,9 +1,9 @@
 import { act, renderHook } from '@testing-library/react-native';
 import { Platform } from 'react-native';
-import type { NativeSyntheticEvent, TextInputFocusEventData } from 'react-native';
+import type { TextInputFocusEvent } from 'react-native';
 import { useFieldFocus } from '@/shared/features/theme/hooks/useFieldFocus';
 
-const event = {} as NativeSyntheticEvent<TextInputFocusEventData>;
+const event = {} as TextInputFocusEvent;
 
 describe('useFieldFocus', () => {
 	it('follows the focus on the web and chains the caller handlers', () => {

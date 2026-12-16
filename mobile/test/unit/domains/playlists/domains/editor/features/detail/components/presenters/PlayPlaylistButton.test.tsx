@@ -41,6 +41,6 @@ describe('PlayPlaylistButton (#277)', () => {
 
 	it('is busy while its track loads', () => {
 		renderButton({ loading: true });
-		expect(screen.getByLabelText('Lire la playlist').props.accessibilityState.busy).toBe(true);
+		expect(screen.getByLabelText('Lire la playlist').props['accessibilityState'].busy).toBe(true);
 	});
 });

@@ -9,7 +9,7 @@ import { connectStore } from '@/domains/playback/shared/features/player/stores/c
 import type { OwnerQueue } from '@/domains/playback/shared/features/player/types/queueTypes';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { State } from 'react-native-gesture-handler';
-import type { PanGesture } from 'react-native-gesture-handler';
+import type { LegacyPanGesture } from 'react-native-gesture-handler';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import { hapticTap } from '@test-support/mocks/shared/features/theme/lib/haptics';
 import {
@@ -155,19 +155,19 @@ describe('PlayerModalContainer without a track', () => {
 		render(<PlayerModalContainer {...sheets} />);
 		expect(screen.getByText('Rien en lecture')).toBeTruthy();
 		expect(screen.getByText('Choisissez un titre pour commencer')).toBeTruthy();
-		expect(screen.getByTestId('seek-slider', { includeHiddenElements: true }).props.disabled).toBe(
-			true,
-		);
+		expect(
+			screen.getByTestId('seek-slider', { includeHiddenElements: true }).props['disabled'],
+		).toBe(true);
 		for (const label of ['Piste précédente', 'Lecture', 'Piste suivante']) {
 			expect(screen.getByLabelText(label)).toBeDisabled();
-			expect(screen.getByLabelText(label).props.accessibilityRole).toBe('button');
+			expect(screen.getByLabelText(label).props['accessibilityRole']).toBe('button');
 		}
 	});
 
 	it('closes from the labelled close button', () => {
 		render(<PlayerModalContainer {...sheets} />);
 		const close = screen.getByLabelText('Fermer le lecteur');
-		expect(close.props.accessibilityRole).toBe('button');
+		expect(close.props['accessibilityRole']).toBe('button');
 		fireEvent.press(close);
 		expect(playerStore.getState().isModalOpen).toBe(false);
 	});
@@ -205,7 +205,7 @@ describe('PlayerModalContainer without a track', () => {
 describe('PlayerModalContainer swipe down', () => {
 	function swipe(translationY: number, velocityY = 0) {
 		return act(() =>
-			fireGestureHandler<PanGesture>(getByGestureTestId('player-modal-pan'), [
+			fireGestureHandler<LegacyPanGesture>(getByGestureTestId('player-modal-pan'), [
 				{ state: State.BEGAN, translationY: 0 },
 				{ state: State.ACTIVE, translationY: translationY / 2 },
 				{ state: State.ACTIVE, translationY },
@@ -239,7 +239,7 @@ describe('PlayerModalContainer swipe down', () => {
 
 	it('starts on a downward drag only and gives way to horizontal moves', () => {
 		render(<PlayerModalContainer {...sheets} />);
-		const { config } = getByGestureTestId('player-modal-pan') as PanGesture;
+		const { config } = getByGestureTestId('player-modal-pan') as LegacyPanGesture;
 		expect(config).toMatchObject({
 			activeOffsetYEnd: 10,
 			failOffsetXStart: -15,
@@ -294,12 +294,13 @@ describe('PlayerModalContainer slider for a screen reader', () => {
 
 	it('announces the position over the length', () => {
 		render(<PlayerModalContainer {...sheets} />);
-		expect(seekControl().props.testID).not.toBe('seek-slider');
+		expect(seekControl().props['testID']).not.toBe('seek-slider');
 		expect(
-			screen.getByTestId('seek-slider', { includeHiddenElements: true }).props
-				.importantForAccessibility,
+			screen.getByTestId('seek-slider', { includeHiddenElements: true }).props[
+				'importantForAccessibility'
+			],
 		).toBe('no-hide-descendants');
-		expect(seekControl().props.accessibilityValue).toStrictEqual({
+		expect(seekControl().props['accessibilityValue']).toStrictEqual({
 			text: '0:30 sur 3:20',
 		});
 	});
@@ -310,19 +311,19 @@ describe('PlayerModalContainer slider for a screen reader', () => {
 
 	it('follows the finger while sliding, then holds the released position', () => {
 		render(<PlayerModalContainer {...sheets} />);
-		act(() => slider().props.onSlidingStart(30));
-		act(() => slider().props.onValueChange(120));
-		expect(slider().props.value).toBe(120);
+		act(() => slider().props['onSlidingStart'](30));
+		act(() => slider().props['onValueChange'](120));
+		expect(slider().props['value']).toBe(120);
 		expect(screen.getByText('2:00')).toBeTruthy();
 
-		act(() => slider().props.onSlidingComplete(120));
+		act(() => slider().props['onSlidingComplete'](120));
 		expect(mockSeekTo).toHaveBeenCalledWith(120);
-		expect(slider().props.value).toBe(120);
+		expect(slider().props['value']).toBe(120);
 	});
 
 	it('keeps the dismiss pan off the seek bar', () => {
 		render(<PlayerModalContainer {...sheets} />);
-		const pan = getByGestureTestId('player-modal-pan') as PanGesture;
+		const pan = getByGestureTestId('player-modal-pan') as LegacyPanGesture;
 		expect(pan.config.requireToFail).toContain(getByGestureTestId('player-seek-native'));
 	});
 
@@ -387,7 +388,7 @@ describe('PlayerModalContainer slider for a screen reader', () => {
 			],
 		});
 		render(<PlayerModalContainer {...sheets} />);
-		expect(seekControl().props.accessibilityState).toMatchObject({
+		expect(seekControl().props['accessibilityState']).toMatchObject({
 			disabled: true,
 		});
 		action('increment');
@@ -537,9 +538,9 @@ describe('PlayerModalContainer in remote mode', () => {
 
 		expect(screen.getByText('Remote song')).toBeTruthy();
 		expect(screen.getByText('Sur Tablette de Léa')).toBeTruthy();
-		expect(screen.getByTestId('seek-slider', { includeHiddenElements: true }).props.disabled).toBe(
-			true,
-		);
+		expect(
+			screen.getByTestId('seek-slider', { includeHiddenElements: true }).props['disabled'],
+		).toBe(true);
 		expect(screen.getByText('3:00')).toBeTruthy();
 		expect(screen.getByLabelText('Pause')).not.toBeDisabled();
 	});
@@ -582,7 +583,7 @@ describe('PlayerModalContainer artwork swipe', () => {
 	}
 	function swipe(translationX: number, velocityX = 0) {
 		return act(() =>
-			fireGestureHandler<PanGesture>(getByGestureTestId('player-artwork-pan'), [
+			fireGestureHandler<LegacyPanGesture>(getByGestureTestId('player-artwork-pan'), [
 				{ state: State.BEGAN, translationX: 0, translationY: 0 },
 				{ state: State.ACTIVE, translationX: translationX / 2, translationY: 0 },
 				{ state: State.END, translationX, translationY: 0, velocityX },
@@ -590,7 +591,7 @@ describe('PlayerModalContainer artwork swipe', () => {
 		);
 	}
 	function artworks() {
-		return screen.getAllByTestId('artwork-image').map((image) => image.props.source.uri);
+		return screen.getAllByTestId('artwork-image').map((image) => image.props['source'].uri);
 	}
 
 	beforeEach(() => {
@@ -659,7 +660,7 @@ describe('PlayerModalContainer artwork swipe', () => {
 
 	it('starts on a horizontal drag and gives way to the vertical dismiss', () => {
 		render(<PlayerModalContainer {...sheets} />);
-		const { config } = getByGestureTestId('player-artwork-pan') as PanGesture;
+		const { config } = getByGestureTestId('player-artwork-pan') as LegacyPanGesture;
 		expect(config).toMatchObject({
 			activeOffsetXStart: -15,
 			activeOffsetXEnd: 15,

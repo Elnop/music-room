@@ -1,5 +1,5 @@
 import type { useAnimatedStyle } from 'react-native-reanimated';
-import type { PanGesture } from 'react-native-gesture-handler';
+import type { LegacyPanGesture } from 'react-native-gesture-handler';
 import type {
 	NowPlaying,
 	NowPlayingTrack,
@@ -18,7 +18,7 @@ export type MiniPlayerData = {
 	onTogglePlay: () => void;
 	onNext: () => void;
 	infoStyle: ReturnType<typeof useAnimatedStyle>;
-	panGesture: PanGesture;
+	panGesture: LegacyPanGesture;
 };
 
 export type MiniPlayerControls = {

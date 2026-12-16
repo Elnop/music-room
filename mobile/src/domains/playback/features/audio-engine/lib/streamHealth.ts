@@ -4,7 +4,7 @@ import { playerStore } from '@/domains/playback/shared/features/player/stores/pl
 import type { StreamWatch } from '@/domains/playback/features/audio-engine/types/playbackEngineTypes';
 
 type HealthySample = {
-	statusId: number;
+	statusId: number | string;
 	positionMs: number;
 	isPlaying: boolean;
 };
@@ -21,7 +21,7 @@ export function noteHealthyPosition(watch: StreamWatch, sample: HealthySample): 
 
 export function recoverFailedStream(
 	watch: StreamWatch,
-	statusId: number,
+	statusId: number | string,
 	isPlaying: boolean,
 ): void {
 	if (!isPlaying || watch.loadedId !== statusId) return;

@@ -94,10 +94,10 @@ describe('PlaylistActionsSheet (#342)', () => {
 		expect(onClose).toHaveBeenCalledTimes(1);
 		expect(onDelete).not.toHaveBeenCalled();
 
-		act(() => screen.UNSAFE_getByType(Modal).props.onDismiss());
+		act(() => screen.UNSAFE_getByType(Modal).props['onDismiss']());
 		expect(onDelete).toHaveBeenCalledTimes(1);
 
-		act(() => screen.UNSAFE_getByType(Modal).props.onDismiss());
+		act(() => screen.UNSAFE_getByType(Modal).props['onDismiss']());
 		expect(onDelete).toHaveBeenCalledTimes(1);
 	});
 

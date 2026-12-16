@@ -17,7 +17,7 @@ export class ExpoAudioPlayer implements AudioPlayer {
 		this.status = player.currentStatus;
 	}
 
-	get id(): number {
+	get id(): string {
 		return this.player.id;
 	}
 

@@ -35,14 +35,14 @@ describe('FullScreenSheet', () => {
 		renderSheet();
 		expect(screen.getByTestId('queue')).toBeTruthy();
 		expect(screen.queryByLabelText('Fermer')).toBeNull();
-		expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('slide');
+		expect(screen.UNSAFE_getByType(Modal).props['animationType']).toBe('slide');
 	});
 
 	it('centres a dialog on desktop, which its backdrop closes', () => {
 		mockWidth(1440);
 		const onClose = renderSheet();
 		expect(screen.getByTestId('queue')).toBeTruthy();
-		expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('fade');
+		expect(screen.UNSAFE_getByType(Modal).props['animationType']).toBe('fade');
 		fireEvent.press(screen.getByLabelText('Fermer'));
 		expect(onClose).toHaveBeenCalledTimes(1);
 	});
@@ -50,7 +50,7 @@ describe('FullScreenSheet', () => {
 	it('closes on the platform back request (Escape in a browser)', () => {
 		mockWidth(1440);
 		const onClose = renderSheet();
-		screen.UNSAFE_getByType(Modal).props.onRequestClose();
+		screen.UNSAFE_getByType(Modal).props['onRequestClose']();
 		expect(onClose).toHaveBeenCalledTimes(1);
 	});
 });

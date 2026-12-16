@@ -1,12 +1,8 @@
+import type { ViewProps } from 'react-native';
 import { menuAnchorActions } from '@/shared/features/theme/menuAnchorStore';
 import type { ContextMenuProps, MenuAnchor } from '@/shared/features/theme/types/menuTypes';
 
-type BrowserElement = {
-	getBoundingClientRect: () => { left: number; top: number; width: number; height: number };
-};
-
 type BrowserEvent = {
-	currentTarget: BrowserElement;
 	preventDefault: () => void;
 	stopPropagation: () => void;
 };
@@ -16,13 +12,10 @@ type BrowserMouseEvent = BrowserEvent & {
 	clientY: number;
 };
 
-type BrowserKeyEvent = BrowserEvent & {
-	key: string;
-	shiftKey: boolean;
-};
+type KeyDownEvent = Parameters<NonNullable<ViewProps['onKeyDown']>>[0];
 
-function isMenuKey(event: BrowserKeyEvent) {
-	return event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey);
+function isMenuKey({ key, shiftKey }: KeyDownEvent['nativeEvent']) {
+	return key === 'ContextMenu' || (key === 'F10' && shiftKey);
 }
 
 const NONE: ContextMenuProps = {};
@@ -41,8 +34,8 @@ export function useContextMenu(onOpen: (() => void) | undefined): ContextMenuPro
 	return {
 		onContextMenu: (event: BrowserMouseEvent) =>
 			open(event, { x: event.clientX, y: event.clientY, width: 0, height: 0 }),
-		onKeyDown: (event: BrowserKeyEvent) => {
-			if (!isMenuKey(event)) return;
+		onKeyDown: (event: KeyDownEvent) => {
+			if (!isMenuKey(event.nativeEvent) || typeof event.currentTarget === 'number') return;
 			const rect = event.currentTarget.getBoundingClientRect();
 			open(event, { x: rect.left, y: rect.top, width: rect.width, height: rect.height });
 		},

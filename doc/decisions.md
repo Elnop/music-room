@@ -66,7 +66,7 @@ Each decision is weighed against the alternatives considered, with the technical
 
 ### 1.5 Mobile framework: Expo React Native (native Android build)
 
-- **Decision**: Expo SDK 52 / React Native 0.76 compiled as a native Android build (`npx expo run:android`), never through Expo Go.
+- **Decision**: Expo SDK 58 / React Native 0.88 compiled as a native Android build (`npx expo run:android`), never through Expo Go.
 - **Why**:
   - **Full native access**: the native build includes the native modules the app needs (native Google Sign-In, Facebook SDK, artwork palette extraction with `react-native-image-colors`).
   - **Modern Expo tooling**: assets, configuration (`app.json`), config plugins (`plugins/`) and Android manifest generation handled in one place, without maintaining Gradle projects by hand.

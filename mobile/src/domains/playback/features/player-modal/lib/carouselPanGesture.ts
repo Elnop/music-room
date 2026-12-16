@@ -1,7 +1,7 @@
 import { Gesture } from 'react-native-gesture-handler';
 import type {
 	GestureStateChangeEvent,
-	PanGesture,
+	LegacyPanGesture,
 	PanGestureHandlerEventPayload,
 } from 'react-native-gesture-handler';
 import { runOnJS, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
@@ -54,7 +54,7 @@ export function carouselPanGesture(
 	motion: CarouselMotion,
 	bounds: CarouselBounds,
 	onStep: SwipeStep,
-): PanGesture {
+): LegacyPanGesture {
 	const { drag } = motion;
 	const { hasPrevious, hasNext } = bounds;
 	return Gesture.Pan()

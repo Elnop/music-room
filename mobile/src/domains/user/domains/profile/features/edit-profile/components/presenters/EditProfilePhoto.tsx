@@ -42,7 +42,7 @@ function createStyles(theme: Theme) {
 			marginBottom: theme.spacing.xl,
 		},
 		photoSpinner: {
-			...StyleSheet.absoluteFillObject,
+			...StyleSheet.absoluteFill,
 			alignItems: 'center',
 			justifyContent: 'center',
 			backgroundColor: theme.colors.backdrop,

@@ -75,9 +75,7 @@ module.exports = {
 				'expo-build-properties',
 				{
 					android: {
-						compileSdkVersion: 35,
 						targetSdkVersion: 34,
-						buildToolsVersion: '35.0.0',
 					},
 				},
 			],

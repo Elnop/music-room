@@ -6,7 +6,7 @@ How it fits with the rest of the system: [doc/architecture/overview.md](../doc/a
 
 ## Tech stack
 
-- **Framework**: React Native 0.81 with Expo SDK 54
+- **Framework**: React Native 0.88 with Expo SDK 58
 - **Language**: TypeScript (strict mode)
 - **Navigation**: React Navigation v7
 - **State**: TanStack Query v5 (server data, cache, invalidation) and Zustand v5 (local client state: session, preferences, UI, player)
@@ -20,7 +20,7 @@ The app's interface is in French only (#341).
 
 ## Requirements
 
-- Node.js 22 (`.nvmrc`)
+- Node.js 22.13 or later (`.nvmrc`, Expo SDK 58 requires 22.13+)
 - The Zumik backend running on `http://localhost:3000`
 - Android SDK (Android Studio), or Xcode on macOS, to build the debug build
 

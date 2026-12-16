@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react-native';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { renderGoogleButton } from '@test-support/mocks/domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn.web';
 import { preloadFacebookSdk } from '@test-support/mocks/domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn.web';
 import { useProviderButtons } from '@/domains/user/domains/auth/shared/features/auth-client/hooks/useProviderButtons.web';
@@ -12,7 +12,7 @@ jest.mock('@/domains/user/domains/auth/shared/features/auth-client/lib/facebookS
 	require('@test-support/mocks/domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn.web'),
 );
 
-const node = { offsetWidth: 320 } as unknown as View;
+const node = { offsetWidth: 320 } as unknown as ViewInstance;
 const render = jest.mocked(renderGoogleButton);
 
 function attach(slot: ReturnType<typeof useProviderButtons>): (() => void) | void {

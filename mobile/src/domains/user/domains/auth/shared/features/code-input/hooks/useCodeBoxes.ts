@@ -1,12 +1,12 @@
 import { useCallback, useRef } from 'react';
-import type { TextInput } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import type { CodeBoxes } from '@/domains/user/domains/auth/shared/features/code-input/codeInputTypes';
 
 export function useCodeBoxes(): CodeBoxes {
-	const boxes = useRef<(TextInput | null)[]>([]);
+	const boxes = useRef<(TextInputInstance | null)[]>([]);
 
 	const setBoxRef = useCallback(
-		(index: number) => (input: TextInput | null) => {
+		(index: number) => (input: TextInputInstance | null) => {
 			boxes.current[index] = input;
 		},
 		[],

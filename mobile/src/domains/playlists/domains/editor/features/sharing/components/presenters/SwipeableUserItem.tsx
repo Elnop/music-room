@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import { Swipeable } from 'react-native-gesture-handler';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import { useSeparatorColor } from '@/shared/features/theme/hooks/useSeparatorColor';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
@@ -8,6 +8,8 @@ import { Avatar } from '@/shared/features/theme/components/Avatar';
 import { UserIdentity } from '@/domains/playlists/domains/editor/features/sharing/components/presenters/UserIdentity';
 import { UserRemoveAction } from '@/domains/playlists/domains/editor/features/sharing/components/presenters/UserRemoveAction';
 import { UserRoleBadge } from '@/domains/playlists/domains/editor/features/sharing/components/presenters/UserRoleBadge';
+
+const SWIPE_PROPS = { overshootRight: false, friction: 2 };
 
 type SwipeableUserItemProps = {
 	user: {
@@ -30,7 +32,7 @@ export function SwipeableUserItem({ user, role, onRemove }: SwipeableUserItemPro
 	}
 
 	return (
-		<Swipeable renderRightActions={renderRightActions} overshootRight={false} friction={2}>
+		<ReanimatedSwipeable renderRightActions={renderRightActions} {...SWIPE_PROPS}>
 			<View style={styles.userContainer}>
 				<Avatar
 					uri={user.avatar_url || undefined}
@@ -41,7 +43,7 @@ export function SwipeableUserItem({ user, role, onRemove }: SwipeableUserItemPro
 				<UserIdentity username={user.username} displayName={user.display_name} />
 				<UserRoleBadge role={role} />
 			</View>
-		</Swipeable>
+		</ReanimatedSwipeable>
 	);
 }
 

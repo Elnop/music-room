@@ -1,3 +1,5 @@
+import type { ViewProps } from 'react-native';
+
 export type MenuAnchor = {
 	x: number;
 	y: number;
@@ -8,5 +10,5 @@ export type MenuAnchor = {
 
 export type ContextMenuProps = {
 	onContextMenu?: unknown;
-	onKeyDown?: unknown;
+	onKeyDown?: ViewProps['onKeyDown'];
 };

@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react-native';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { useIconTooltip } from '@/shared/features/theme/hooks/useIconTooltip.web';
 
 function fakeElement(textContent: string) {
@@ -19,7 +19,7 @@ function renderOn(element: ReturnType<typeof fakeElement>, label: string | undef
 			initialProps: { text: label },
 		},
 	);
-	result.current.current = element as unknown as View;
+	result.current.current = element as unknown as ViewInstance;
 	rerender({ text: label });
 	return rerender;
 }

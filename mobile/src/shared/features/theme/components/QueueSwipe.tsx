@@ -1,5 +1,6 @@
-import React from 'react';
-import { Swipeable } from 'react-native-gesture-handler';
+import React, { useRef } from 'react';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import type { SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { QueueSwipeAction } from '@/shared/features/theme/components/QueueSwipeAction';
 
 type QueueSwipeProps = {
@@ -13,14 +14,17 @@ function renderQueueAction() {
 }
 
 export function QueueSwipe({ children, onAddToQueue, rightActions }: QueueSwipeProps) {
-	function handleOpen(direction: 'left' | 'right', swipeable: Swipeable) {
+	const swipeableRef = useRef<SwipeableMethods>(null);
+
+	function handleOpen(direction: 'left' | 'right') {
 		if (direction !== 'left') return;
-		swipeable.close();
+		swipeableRef.current?.close();
 		onAddToQueue?.();
 	}
 
 	return (
-		<Swipeable
+		<ReanimatedSwipeable
+			ref={swipeableRef}
 			{...(onAddToQueue && { renderLeftActions: renderQueueAction })}
 			{...(rightActions && { renderRightActions: () => rightActions })}
 			onSwipeableOpen={handleOpen}
@@ -30,6 +34,6 @@ export function QueueSwipe({ children, onAddToQueue, rightActions }: QueueSwipeP
 			enabled={Boolean(onAddToQueue) || Boolean(rightActions)}
 		>
 			{children}
-		</Swipeable>
+		</ReanimatedSwipeable>
 	);
 }

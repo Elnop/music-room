@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { ShareLinkButton } from '@/shared/features/theme/components/ShareLinkButton';
@@ -19,7 +20,7 @@ type PanelTrackActionsProps = {
 
 export function PanelTrackActions({ title, shareUrl, data }: PanelTrackActionsProps) {
 	const { styles, theme } = useThemedStyles(createStyles);
-	const addButton = useRef<View>(null);
+	const addButton = useRef<ViewInstance>(null);
 	const pressAdd = useMeasuredPress(addButton, data.onAddToPlaylist);
 
 	return (

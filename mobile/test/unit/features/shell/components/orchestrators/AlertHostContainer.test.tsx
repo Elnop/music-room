@@ -55,7 +55,7 @@ describe('AlertHostContainer', () => {
 		expect(cancel).toHaveBeenCalledTimes(1);
 
 		push([{ text: 'Annuler', style: 'cancel', onPress: cancel }, { text: 'Supprimer' }]);
-		act(() => screen.UNSAFE_getByType(Modal).props.onRequestClose());
+		act(() => screen.UNSAFE_getByType(Modal).props['onRequestClose']());
 		expect(cancel).toHaveBeenCalledTimes(2);
 		expect(screen.toJSON()).toBeNull();
 	});

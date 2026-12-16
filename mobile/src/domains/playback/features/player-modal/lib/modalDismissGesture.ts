@@ -1,12 +1,12 @@
 import { Gesture } from 'react-native-gesture-handler';
 import type {
 	GestureStateChangeEvent,
-	NativeGesture,
-	PanGesture,
+	LegacyPanGesture,
 	PanGestureHandlerEventPayload,
 } from 'react-native-gesture-handler';
 import { Easing, runOnJS, withTiming } from 'react-native-reanimated';
 import type { SharedValue } from 'react-native-reanimated';
+import type { SliderNativeGesture } from '@/domains/playback/features/player-modal/playerModalTypes';
 import {
 	DISMISS_THRESHOLD,
 	SCREEN_HEIGHT,
@@ -31,15 +31,15 @@ function settleDismiss(translateY: SharedValue<number>, event: PanEnd, onClose: 
 	}
 }
 
-export function sliderNativeGesture(): NativeGesture {
+export function sliderNativeGesture(): SliderNativeGesture {
 	return Gesture.Native().withTestId('player-seek-native');
 }
 
 export function modalDismissGesture(
 	translateY: SharedValue<number>,
-	sliderGesture: NativeGesture,
+	sliderGesture: SliderNativeGesture,
 	onClose: () => void,
-): PanGesture {
+): LegacyPanGesture {
 	return Gesture.Pan()
 		.withTestId('player-modal-pan')
 		.requireExternalGestureToFail(sliderGesture)

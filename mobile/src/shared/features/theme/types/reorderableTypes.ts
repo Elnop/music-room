@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import type { PanGesture } from 'react-native-gesture-handler';
+import type { LegacyPanGesture } from 'react-native-gesture-handler';
 import type { SharedValue } from 'react-native-reanimated';
 
 export type ReorderableRenderItemInfo<T> = {
@@ -17,5 +17,5 @@ export type ReorderHandler = (from: number, to: number) => void | Promise<unknow
 
 export type DragDecision = {
 	dragRequested: SharedValue<boolean>;
-	panGesture: PanGesture;
+	panGesture: LegacyPanGesture;
 };

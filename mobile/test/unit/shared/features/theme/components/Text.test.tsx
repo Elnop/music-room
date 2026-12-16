@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
 });
 
 function fontOf(testID: string) {
-	return StyleSheet.flatten(screen.getByTestId(testID).props.style)?.fontFamily;
+	return StyleSheet.flatten(screen.getByTestId(testID).props['style'])?.fontFamily;
 }
 
 describe('Text', () => {

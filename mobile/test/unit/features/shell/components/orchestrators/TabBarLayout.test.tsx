@@ -56,7 +56,7 @@ function setWidth(width: number) {
 }
 
 function slots() {
-	return screen.getAllByTestId(/.+/u).map((node) => node.props.testID);
+	return screen.getAllByTestId(/.+/u).map((node) => node.props['testID']);
 }
 
 describe('TabBarLayout', () => {

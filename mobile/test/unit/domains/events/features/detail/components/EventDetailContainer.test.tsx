@@ -35,7 +35,11 @@ jest.mock('@/shared/features/theme/lib/toast', () =>
 	require('@test-support/mocks/shared/features/theme/lib/toast'),
 );
 
-function pressDestructive(_title: string, _message?: string, buttons?: AlertButton[]) {
+function pressDestructive(
+	_title: string | null | undefined,
+	_message?: string | null,
+	buttons?: AlertButton[],
+) {
 	buttons?.find((button) => button.style === 'destructive')?.onPress?.();
 }
 
@@ -142,7 +146,7 @@ describe('EventDetailContainer', () => {
 		});
 		await renderDetail();
 		expect(screen.getByText("Disponible pendant l'événement")).toBeTruthy();
-		expect(screen.getByLabelText('Diffuser la balise').props.disabled).toBe(true);
+		expect(screen.getByLabelText('Diffuser la balise').props['disabled']).toBe(true);
 	});
 
 	it('leaves an event deleted elsewhere', async () => {

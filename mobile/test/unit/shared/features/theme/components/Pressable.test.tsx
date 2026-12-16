@@ -66,7 +66,7 @@ describe('Pressable', () => {
 			<Pressable accessibilityLabel="Hold" onPress={jest.fn()} style={styles.spaced} />,
 		);
 		function style() {
-			return StyleSheet.flatten(screen.getByRole('button').props.style);
+			return StyleSheet.flatten(screen.getByRole('button').props['style']);
 		}
 		expect(style().opacity).toBeUndefined();
 

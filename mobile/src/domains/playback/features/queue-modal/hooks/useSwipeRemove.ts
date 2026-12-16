@@ -1,8 +1,8 @@
 import { useRef } from 'react';
-import type { Swipeable } from 'react-native-gesture-handler';
+import type { SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 export function useSwipeRemove(remove: () => Promise<boolean>) {
-	const swipeableRef = useRef<Swipeable>(null);
+	const swipeableRef = useRef<SwipeableMethods>(null);
 
 	async function handleRemove() {
 		const removed = await remove();

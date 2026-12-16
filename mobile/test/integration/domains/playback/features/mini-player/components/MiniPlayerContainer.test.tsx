@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { State } from 'react-native-gesture-handler';
-import type { PanGesture } from 'react-native-gesture-handler';
+import type { LegacyPanGesture } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { MiniPlayerContainer } from '@/domains/playback/features/mini-player/components/MiniPlayerContainer';
 import { playerStore } from '@/domains/playback/shared/features/player/stores/playerStore';
@@ -74,7 +74,7 @@ function queueOf(currentItemId: string, ids: string[]) {
 
 function swipe(translationX: number, translationY = 0, velocityX = 0) {
 	return act(() =>
-		fireGestureHandler<PanGesture>(getByGestureTestId('mini-player-pan'), [
+		fireGestureHandler<LegacyPanGesture>(getByGestureTestId('mini-player-pan'), [
 			{ state: State.BEGAN, translationX: 0, translationY: 0 },
 			{ state: State.ACTIVE, translationX: translationX / 2, translationY: translationY / 2 },
 			{ state: State.ACTIVE, translationX, translationY },
@@ -127,7 +127,7 @@ describe('MiniPlayerContainer', () => {
 		playerStore.setState({ currentTrack: track, playbackState: 'paused' });
 		render(<MiniPlayerContainer />);
 		const info = screen.getByLabelText('Ouvrir le lecteur, Tapped, x');
-		expect(info.props.accessibilityRole).toBe('button');
+		expect(info.props['accessibilityRole']).toBe('button');
 		fireEvent.press(info);
 		expect(playerStore.getState().isModalOpen).toBe(true);
 	});
@@ -135,7 +135,7 @@ describe('MiniPlayerContainer', () => {
 	it('wraps its buttons in a frame that is no button, so the web nests no <button>', () => {
 		render(<MiniPlayerContainer />);
 		const frame = screen.getByLabelText('Mini-lecteur', { includeHiddenElements: true });
-		expect(frame.props.accessibilityRole).toBe('none');
+		expect(frame.props['accessibilityRole']).toBe('none');
 	});
 
 	it('shows the track, then the empty state again after stop', () => {
@@ -310,7 +310,7 @@ describe('MiniPlayerContainer', () => {
 
 		it('only activates on a real drag, so taps reach the buttons', () => {
 			render(<MiniPlayerContainer />);
-			const { config } = getByGestureTestId('mini-player-pan') as PanGesture;
+			const { config } = getByGestureTestId('mini-player-pan') as LegacyPanGesture;
 			expect(config).toMatchObject({
 				activeOffsetXStart: -15,
 				activeOffsetXEnd: 15,

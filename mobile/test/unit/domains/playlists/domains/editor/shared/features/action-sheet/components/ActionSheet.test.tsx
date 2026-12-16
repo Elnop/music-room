@@ -42,8 +42,8 @@ describe('ActionSheet', () => {
 		mockWidth(1440);
 		const onClose = renderSheet({ anchor });
 		const menu = screen.UNSAFE_getByProps({ accessibilityRole: 'menu' });
-		expect(StyleSheet.flatten(menu.props.style)).toMatchObject({ top: 60, left: 1016 });
-		expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('none');
+		expect(StyleSheet.flatten(menu.props['style'])).toMatchObject({ top: 60, left: 1016 });
+		expect(screen.UNSAFE_getByType(Modal).props['animationType']).toBe('none');
 		fireEvent.press(screen.getByLabelText('Fermer'));
 		expect(onClose).toHaveBeenCalledTimes(1);
 	});
@@ -52,14 +52,14 @@ describe('ActionSheet', () => {
 		mockWidth(1440);
 		renderSheet({ anchor: null });
 		expect(screen.UNSAFE_queryAllByProps({ accessibilityRole: 'menu' })).toHaveLength(0);
-		expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('fade');
+		expect(screen.UNSAFE_getByType(Modal).props['animationType']).toBe('fade');
 	});
 
 	it('stays a bottom sheet on the phone', () => {
 		mockWidth(390);
 		renderSheet({ anchor });
 		expect(screen.UNSAFE_queryAllByProps({ accessibilityRole: 'menu' })).toHaveLength(0);
-		expect(screen.UNSAFE_getByType(Modal).props.animationType).toBe('slide');
+		expect(screen.UNSAFE_getByType(Modal).props['animationType']).toBe('slide');
 		expect(screen.getByLabelText('Modifier')).toBeTruthy();
 	});
 });

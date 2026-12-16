@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
 });
 
 function fontOf(testID: string) {
-	return StyleSheet.flatten(screen.getByTestId(testID).props.style)?.fontFamily;
+	return StyleSheet.flatten(screen.getByTestId(testID).props['style'])?.fontFamily;
 }
 
 describe('TextInput', () => {
@@ -19,7 +19,7 @@ describe('TextInput', () => {
 		render(<TextInput testID="input" style={styles.input} />);
 
 		expect(fontOf('input')).toBe(FONT_FAMILIES.regular);
-		const { fontSize } = StyleSheet.flatten(screen.getByTestId('input').props.style);
+		const { fontSize } = StyleSheet.flatten(screen.getByTestId('input').props['style']);
 		expect(fontSize).toBe(INPUT_SIZE);
 	});
 });

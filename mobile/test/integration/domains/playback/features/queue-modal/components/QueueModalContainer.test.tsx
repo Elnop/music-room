@@ -92,7 +92,7 @@ function setQueue(state: Pick<QueueState, 'currentItemId' | 'items'>, ownerId = 
 }
 
 function titles() {
-	return screen.queryAllByText(/^Title /u).map((node) => node.props.children);
+	return screen.queryAllByText(/^Title /u).map((node) => node.props['children']);
 }
 
 async function renderModal() {
@@ -114,7 +114,7 @@ describe('QueueModalContainer', () => {
 		await renderModal();
 
 		expect(titles()).toStrictEqual(['Title b', 'Title c', 'Title d']);
-		expect(screen.getByLabelText('Lire Title b').props.accessibilityState).toMatchObject({
+		expect(screen.getByLabelText('Lire Title b').props['accessibilityState']).toMatchObject({
 			selected: true,
 		});
 		expect(screen.getAllByText('1:01')).toHaveLength(3);

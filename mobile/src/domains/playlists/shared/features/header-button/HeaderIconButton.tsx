@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
 import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
@@ -11,7 +12,7 @@ type HeaderIconButtonProps = {
 	size: number;
 	onPress: () => void;
 	accessibilityLabel: string;
-	ref?: React.Ref<View>;
+	ref?: React.Ref<ViewInstance>;
 };
 
 export function HeaderIconButton({

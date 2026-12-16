@@ -171,7 +171,7 @@ describe('HomeContainer', () => {
 
 	it('opens on the nearby events, above the playlists', async () => {
 		await renderScreen(<View accessibilityLabel="nearby events" />);
-		expect(screen.getAllByLabelText(/./u)[0].props.accessibilityLabel).toBe('nearby events');
+		expect(screen.getAllByLabelText(/./u)[0].props['accessibilityLabel']).toBe('nearby events');
 	});
 
 	it('folds the public playlists', async () => {
@@ -193,7 +193,7 @@ describe('HomeContainer', () => {
 		expect(routes.calls().length).toBeGreaterThan(before);
 
 		routes.routes['GET /api/playlists/public'] = fail(500, 'INTERNAL');
-		const refresh = screen.UNSAFE_getByProps({ refreshing: false }).props.onRefresh;
+		const refresh = screen.UNSAFE_getByProps({ refreshing: false }).props['onRefresh'];
 		await act(async () => refresh());
 		expect(showError).toHaveBeenCalledTimes(1);
 		expect(screen.getByText('Open')).toBeTruthy();

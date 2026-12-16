@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
-import type { AppStateStatus } from 'react-native';
 
-function isActive(state: AppStateStatus | null) {
+function isActive(state: string | null | undefined) {
 	return state !== 'background' && state !== 'inactive';
 }
 

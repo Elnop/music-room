@@ -13,7 +13,7 @@ beforeEach(provideTheme);
 describe('SearchBar', () => {
 	it('shows the value and the default placeholder', () => {
 		render(<SearchBar value="daft" onChangeText={jest.fn()} />);
-		expect(screen.getByPlaceholderText('Rechercher…').props.value).toBe('daft');
+		expect(screen.getByPlaceholderText('Rechercher…').props['value']).toBe('daft');
 	});
 
 	it('uses a custom placeholder', () => {
@@ -61,8 +61,8 @@ describe('SearchBar clear and loading (#307)', () => {
 		const input = screen.getByPlaceholderText('Rechercher…');
 		function frame() {
 			let node = input.parent;
-			while (node && StyleSheet.flatten(node.props.style)?.height !== 44) node = node.parent;
-			return StyleSheet.flatten(node?.props.style);
+			while (node && StyleSheet.flatten(node.props['style'])?.height !== 44) node = node.parent;
+			return StyleSheet.flatten(node?.props['style']);
 		}
 
 		fireEvent(input, 'focus');
