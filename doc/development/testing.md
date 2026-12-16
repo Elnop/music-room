@@ -42,7 +42,7 @@ Unit tests are the default. Write an integration test only for behavior that liv
 | Mail (`features/mail/services/mail.service.ts`) | Mock the service and assert the call (recipient, template). | Mocked as well; no email is ever sent. |
 | Google / Facebook sign-in | Mock the token verification (`google-auth-library`, Graph API call). | Mocked as well. |
 
-Mobile tests never reach the network. `mobile/src/shared/services/api.ts`, the socket store and Expo modules are mocked; the jest-expo preset covers the native ones.
+Mobile tests never reach the network. `mobile/src/shared/features/backend/lib/apiRequest.ts`, the socket store and Expo modules are mocked; the jest-expo preset covers the native ones. The helpers several tests share (fixtures, fake `fetch` responses, `renderWithQuery`) live in `mobile/test/support/` and are imported through `@test-support/`; production code never imports them.
 
 ## Integration database: local Supabase stack
 
@@ -79,19 +79,19 @@ npx vitest run -t "canViewPlaylist"                   # tests whose name matches
 
 # mobile/
 npm test                                              # all tests
-npx jest src/shared/utils/formatters.test.ts                 # one file
+npx jest test/unit/shared/features/formatting/formatDuration.test.ts           # one file
 npx jest -t "formatDuration"                          # tests whose name matches
 ```
 
-Mobile tests run with a 15 s timeout (`testTimeout` in `mobile/package.json`) instead of Jest's 5 s. On a cold transform cache (fresh clone, CI, `npx jest --clearCache`), the first test of a suite pays for Babel transforming the modules its first render loads on demand (react-native's lazy getters, UI primitives): about 2.4 s for `PlaylistSharingOrchestrator.test.tsx` alone, against 0.8 s once they are transformed and 0.05 s for the next tests. Under `npm run check`, which runs Jest alongside tsc and ESLint, that first test went past 5 s (#389). The cost cannot be removed, only moved; preloading all of react-native in a setup file would slow every suite.
+Mobile tests run with a 15 s timeout (`testTimeout` in `mobile/package.json`) instead of Jest's 5 s. On a cold transform cache (fresh clone, CI, `npx jest --clearCache`), the first test of a suite pays for Babel transforming the modules its first render loads on demand (react-native's lazy getters, UI primitives): about 2.4 s for `PlaylistSharingContainer.test.tsx` alone, against 0.8 s once they are transformed and 0.05 s for the next tests. Under `npm run check`, which runs Jest alongside tsc and ESLint, that first test went past 5 s (#389). The cost cannot be removed, only moved; preloading all of react-native in a setup file would slow every suite.
 
 Jest uses half the cores (`maxWorkers: "50%"` in `mobile/package.json`) instead of all but one: each worker holds about 0.5 GB, and with every core busy `npm run check` went past 4 GB and froze a 16 GB WSL2 machine. With half the cores the check peaks at 2.9 GB and runs faster, as it no longer swaps.
 
-`npm run check` in `backend/` or `mobile/` runs the unit tests together with every other guardrail (type-check, lint, knip, dependency-cruiser, jscpd, semgrep, ast-grep, gitleaks, exception lists); the pre-commit hook runs it on the projects a commit touches. What each check does and how to fix a failure: `.agents/rules/guardrails.md`.
+`npm run check` in `backend/` runs the unit tests together with every other guardrail; in `mobile/` it runs the guardrails only, and the unit tests stay in `npm test` and the CI job `test`. The guardrails are type-check, lint, knip, dependency-cruiser, jscpd, gitleaks and the exception lists, plus semgrep and ast-grep on the backend, and prettier and check-tree on mobile; the pre-commit hook runs the check on the projects a commit touches. What each check does and how to fix a failure: `.agents/rules/guardrails.md`.
 
 ## Coverage
 
-`npm run test:coverage` (backend: `vitest run --coverage`, v8; mobile: `jest --coverage`) measures every source file of `src/` (mobile: plus `App.tsx`), tests and generated types excluded, and writes `coverage/` (git-ignored). Floor measured at the start of epic #362 (2026-10-22), which no story may go below:
+`npm run test:coverage` (backend: `vitest run --coverage`, v8; mobile: `jest --coverage`) measures every source file of `src/`, tests and generated types excluded, and writes `coverage/` (git-ignored). Floor measured at the start of epic #362 (2026-10-22), which no story may go below:
 
 | | Lines | Branches | Functions | Statements |
 | --- | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ Jest uses half the cores (`maxWorkers: "50%"` in `mobile/package.json`) instead 
 
 ## Load tests (HTTP and real time)
 
-Subject IV.7 asks how many users the API supports. `make perf-test` creates or refreshes load test users in the Supabase project of `backend/.env` (`backend/src/test/perf-fixtures.ts`), then runs the Artillery scenarios of `tests/performance/scenarios/` (Docker image `artilleryio/artillery:2.0.34`) against `PERF_TARGET` (default `http://localhost:3000`), then the Socket.io scenario `backend/src/test/perf-socket.ts` (clients join `perf-shared`, edit it over HTTP and send control commands to `perf_0`'s device; connections and event latencies), and writes `tests/performance/results/<timestamp>/summary.md` (req/s, latencies, status codes, run conditions).
+Subject IV.7 asks how many users the API supports. `make perf-test` creates or refreshes load test users in the Supabase project of `backend/.env` (`backend/src/test/perf-fixtures.ts`), then runs the Artillery scenarios of `backend/tests/performance/scenarios/` (Docker image `artilleryio/artillery:2.0.34`) against `PERF_TARGET` (default `http://localhost:3000`), then the Socket.io scenario `backend/src/test/perf-socket.ts` (clients join `perf-shared`, edit it over HTTP and send control commands to `perf_0`'s device; connections and event latencies), and writes `backend/tests/performance/results/<timestamp>/summary.md` (req/s, latencies, status codes, run conditions).
 
 | Variable | Default | Effect |
 | --- | --- | --- |
@@ -110,13 +110,29 @@ Subject IV.7 asks how many users the API supports. `make perf-test` creates or r
 | `PERF_SOCKET_CLIENTS` | fixture user count | Socket.io clients of the real-time scenario, users reused round-robin |
 | `PERF_SOCKET_DURATION` | `30` | Seconds of real-time load |
 
-The backend's global auth limiter (20 `/api/auth` requests per 15 minutes per IP) throttles a second login run within 15 minutes unless `RATE_LIMIT_ENABLED=false` or the client IP is in `RATE_LIMIT_WHITELIST_IPS`; Supabase Auth caps password sign-ins per IP; Artillery uses host networking (Linux). Details: `tests/performance/README.md`. Load tests are not part of `make test` or the CI.
+The backend's global auth limiter (20 `/api/auth` requests per 15 minutes per IP) throttles a second login run within 15 minutes unless `RATE_LIMIT_ENABLED=false` or the client IP is in `RATE_LIMIT_WHITELIST_IPS`; Supabase Auth caps password sign-ins per IP; Artillery uses host networking (Linux). Details: `backend/tests/performance/README.md`. Load tests are not part of `make test` or the CI.
 
+
+## Mobile test model
+
+Mobile tests live in `mobile/test/` in three kinds, plus shared helpers:
+
+| Folder | What it is | Rule |
+| --- | --- | --- |
+| `test/unit/` | one source file, at its mirrored path; the rest of `src/` is replaced by doubles | imports its own source, a platform variant, value kinds (`xConfig`, `xTypes`, `xKeys`, `xError`) and `.json` |
+| `test/integration/` | one entry file driven with its real direct dependencies (a hook with its real store) | imports the entry and the files the entry imports directly |
+| `test/e2e/` | the app driven from outside | not used yet |
+| `test/support/` | fixtures and probes tests share | imports from `src/` only types, value kinds and `.json` |
+| `test/support/mocks/` | doubles: the fake of `src/<p>` is `test/support/mocks/<p>` | imports from `src/` only types, value kinds and `.json` |
+
+A test mocks a `src/` module only through its double: `jest.mock('@/x', () => require('@test-support/mocks/x'))`, never an automock, an inline factory or a partial double (`jest.requireActual` of a `src/` path). For a thin adapter, mock what it wraps (`expo-haptics`, `fetch`, `console`) rather than the adapter. A double starts with `import type * as Real from '@/x'` and types each export against the real one, so a changed signature breaks `tsc`; the format is `export const x = jest.fn<typeof Real.x>()`, driven by each test with `jest.mocked(x)` imported from `@test-support/mocks/<p>` (brutalway#195); `clearMocks: true` empties the calls before each test and keeps the implementations, so a value set by one test stays for the next and a test configures the mocks it uses in `beforeEach` or in the test, and `jest.setup.ts` restores the React Native mocks (native component registry, `AccessibilityInfo`, `AppState`) that the preset builds with an implementation. `jest` runs two projects over `test/unit/` and `test/integration/`: `native`, and `web` for the `*.web.test.*` files, which maps each `@/` import to its `.web` file first (the babel alias is off under `NODE_ENV=test` so that the mapper applies), and knip treats `test/support/mocks/**` as entries.
+
+The rules are `unit-test-own-source`, `value-kinds-are-leaves`, `test-support-no-src-runtime` and `test-imports-src-and-test-only` (dependency-cruiser), `testing/*` (oxlint) and the check-tree rules on `test/`. Tests that predate them are known violations, counted under `check-exceptions.newRules` and shrunk by later stories: see [architecture.md](../../.agents/rules/architecture.md#test-model) and [guardrails.md](../../.agents/rules/guardrails.md#oxlint-testing).
 
 ## Writing a test
 
 - Test behavior through the public function, route or store action, not private helpers.
-- One file per module under test, named after it: `playlist.permissions.ts` → `playlist.permissions.test.ts`.
+- One file per module under test, named after it: `playlist.permissions.ts` → `playlist.permissions.test.ts`. On the mobile, the test sits in `mobile/test/unit/` at the path of its source (`src/shared/features/list-reorder/afterIndexForDrop.ts` → `test/unit/shared/features/list-reorder/afterIndexForDrop.test.ts`): `npx check-tree src` reports a test that has no source at its mirrored path, and `npx check-tree src --fix` makes the moves.
 - Route tests mount the router on an Express app listening on port 0 of `127.0.0.1` (closed in `afterAll`) and call it with `fetch`, as a user that a mocked `authMiddleware` sets (unit) or a user created in the local stack (integration).
 - A bug fix comes with the test that would have caught it.
 - No test may depend on another test's order or state; reset mocks in `beforeEach`.
@@ -130,9 +146,9 @@ The backend's global auth limiter (20 `/api/auth` requests per 15 minutes per IP
 | `lint` | `npm run lint` | backend, mobile |
 | `type-check` | `npm run type-check` | backend, mobile |
 | `test` | `npm test` | backend, mobile |
-| `check` | `npm run check`: every guardrail, including lint, type-check and test again (`.agents/rules/guardrails.md`). Runs on `ubuntu-24.04` because semgrep and gitleaks are Docker images, and checks out the full history so the exception lists can be compared with `origin/develop`. | backend, mobile |
+| `check` | `npm run check`: every guardrail, including lint and type-check again, and the unit tests on the backend (`.agents/rules/guardrails.md`). Runs on `ubuntu-24.04` because the backend's semgrep and gitleaks are Docker images, and checks out the full history so the exception lists can be compared with `origin/develop`. | backend, mobile |
 | `test-int` | `scripts/test-db.sh up` (Supabase stack + Redis), then `npm run test:int`. The stack's Docker images are cached between runs (`actions/cache`, keyed on the Supabase CLI and Postgres versions and the Redis image): ECR Public's anonymous quota is shared by every runner. A PR reuses the cache saved on `develop` (GitHub scopes caches by branch), so a new image set reaches other PRs once it is on `develop`. | backend |
 
 A failing job marks the pull request red. Lint warnings do not fail it; errors do.
 
-`lint` and `type-check` run on `ubuntu-slim` (1 vCPU container, 15-minute cap, no Docker); `test-int` and `check` need Docker and run on `ubuntu-24.04`, and so does `test`, whose mobile suite took 450–570 s on a single vCPU, at the edge of its 10-minute cap (#419). Actions are pinned to commit SHAs and bumped by Dependabot (`.github/dependabot.yml`).
+`lint` and `type-check` run on `ubuntu-slim` (1 vCPU container, 15-minute cap, no Docker), except the mobile `lint`, which is oxlint and needs a full VM: it cannot reserve the memory of its JS plugins in the slim container; `test-int` and `check` need Docker and run on `ubuntu-24.04`, and so does `test`, whose mobile suite took 450–570 s on a single vCPU, at the edge of its 10-minute cap (#419). Actions are pinned to commit SHAs and bumped by Dependabot (`.github/dependabot.yml`).

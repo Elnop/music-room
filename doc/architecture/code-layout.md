@@ -5,7 +5,7 @@ How the code of `backend/` and `mobile/` is organized, and why. This layout come
 ## Principles shared by both projects
 
 - **One direction of dependencies**, checked by dependency-cruiser, without cycles ([architecture.md](../../.agents/rules/architecture.md#layers)).
-- **No import from one feature into another**: what several features share moves up into `shared/` ([no-cross-feature-imports](../../.agents/rules/architecture.md#no-cross-feature-imports)).
+- **No import from one feature into another**: what several features share moves up into `shared/` (mobile: `shared/features/`) ([no-cross-feature-imports](../../.agents/rules/architecture.md#no-cross-feature-imports)).
 - **`@/` for every import that leaves the current folder**, never `../`.
 - **No `index.ts` barrel** under `src/`: import the file that holds the code ([no-index-files](../../.agents/rules/structure.md#no-index-files)).
 - **150 lines at most per hand-written source file** (tests, generated types, migrations and config excluded): split by use case rather than grow a file.
@@ -46,30 +46,27 @@ backend/src/
 
 ```
 mobile/src/
-├── navigation/               React Navigation; a screen only imports an orchestrator
-├── providers/                AppProviders: QueryClient, theme, gestures, safe area…
-├── features/<feature>/
-│   ├── hooks/ services/ stores/ utils/ types.ts validators.ts …   shared by the feature's subjects
-│   ├── context/                                                   React providers
-│   └── <subject>/
-│       ├── components/orchestrators/   wire hooks and stores, pick the presenter
-│       ├── components/presenters/      props in, JSX out; no state, effect or store
-│       ├── hooks/                      logic and state; never JSX
-│       └── utils/                      optional: the subject's own helpers, no JSX
-└── shared/
-    ├── components/ui/          primitives: Pressable, Button, Input, Card, Skeleton…
-    ├── components/<subject>/   blocks shared by features (feedback, form, lists, media…)
-    ├── services/               API client (api.ts), backend URL, storage
-    ├── query/                  QueryClient, key factory, cache profiles, socket cache
-    ├── stores/                 cross-cutting Zustand stores (socketStore)
-    └── hooks/ · utils/ · constants/ · theme/
+├── app/                      React Navigation: navigators, stacks, screens joining several features; imports only features/
+├── domains/
+│   ├── user/                 IV.1: domains/ auth, profile, friends; features/ settings
+│   ├── playlists/            domains/ browse (home, library), editor (IV.2.3: detail, playlist-form, search-tracks, sharing, track-actions, card-menu)
+│   └── playback/             player and queue; features/ audio-engine (with media-session), mini-player, player-bar, player-modal, now-playing-panel,
+│                             queue-modal, queue-sync, player-shortcuts, playlist-playback; domains/ control-delegation (IV.2.2: my-devices, device-picker, friend-listening, remote-device)
+├── features/
+│   ├── events/               bonus iBeacon: features/ nearby, detail, event-form
+│   ├── subscription/         bonus: the plan, PlanContainer
+│   ├── search/ · legal/
+│   └── shell/                the app's frame: providers, layout, tab bar, startup, linking; what app/ needs from shared/
+└── shared/features/          leaf shared features: theme (design system), backend (API client, session, socket), playback, tracks, users,
+                              alerts, logging, formatting, query-keys…
 ```
 
-- Features: auth, playlists, player, queue (with Connect and playback transfer), friends, profile, music-control, search. A subject folder always exists, even for a single-subject feature.
-- **Component roles** are enforced by an in-house ESLint plugin, without exception: screens import only orchestrators, presenters are pure, hooks contain no JSX, one component per file, components live in their role folder ([components.md](../../.agents/rules/components.md)).
+Inside a feature, the same shape repeats: kind folders (`components/`, `hooks/`, `lib/`, `stores/`) for its own files, its sub-features in `features/`, and what they share in `shared/features/`. A sub-feature never imports a sibling or its feature's root files; two features never import each other. What crosses features goes through `app/` as props: the plan from `PlanContainer`, a friend's listening state from `FriendListeningContainer`, the playback actions, the track actions sheet. These rules are the `layers` preset of [brutalway](https://brutalway.elnop.dev/), checked by dependency-cruiser and check-tree ([architecture.md](../../.agents/rules/architecture.md#mobile-layers), [structure.md](../../.agents/rules/structure.md#check-tree)).
+
+- **Component roles** are read from the name (`XContainer` is an orchestrator, any other component a presenter) and checked by dependency-cruiser (presenters reach no store or query and render no orchestrator, `src/app/` imports only orchestrators, an orchestrator imports no API client) and oxlint (hooks contain no JSX) ([components.md](../../.agents/rules/components.md)).
 - **Server data lives in TanStack Query**; Zustand only keeps client state (session, player, preferences, UI). A Socket.io event updates the cache (`setQueryData`) or invalidates it through the key factory ([state.md](../../.agents/rules/state.md)).
-- A feature's stores stay in the feature (a deliberate difference from VibeAppTemplate, which puts every store in `shared/stores/`), because `queueStore` or `connectStore` hold business logic.
-- **Primitives and theme**: every touchable is a `Pressable` or `Button` from `shared/components/ui/` (required `accessibilityLabel`), and every colour comes from the theme tokens ([ui-primitives, theme-tokens](../../.agents/rules/structure.md#ui-primitives)).
+- A feature's stores stay in the feature (a deliberate difference from VibeAppTemplate, which puts every store in a `shared/stores/` folder), because `queueStore` or `connectStore` hold business logic.
+- **Primitives and theme**: every touchable is a `Pressable` or `Button` from `shared/features/theme/components/` (required `accessibilityLabel`), and every colour comes from the theme tokens ([ui-primitives, theme-tokens](../../.agents/rules/structure.md#ui-primitives)).
 - Full placement rule: [placement](../../.agents/rules/structure.md#placement).
 
 ## Why

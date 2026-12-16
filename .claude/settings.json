@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "hook=\"$CLAUDE_PROJECT_DIR/mobile/node_modules/.bin/brutal-agent-hook\"; [ -x \"$hook\" ] || exit 0; exec \"$hook\" --root \"$CLAUDE_PROJECT_DIR/mobile\" --tree src",
+            "timeout": 60,
+            "statusMessage": "checks on the edited file"
+          }
+        ]
+      }
+    ]
+  }
+}

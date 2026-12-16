@@ -1,0 +1,28 @@
+import React from 'react';
+import { View } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+
+type SkeletonListProps = {
+	count?: number;
+	row: React.ComponentType;
+	header?: React.ReactNode;
+	style?: StyleProp<ViewStyle>;
+};
+
+export function SkeletonList({ count = 6, row: Row, header, style }: SkeletonListProps) {
+	return (
+		<View
+			testID="skeleton-list"
+			accessible
+			accessibilityRole="progressbar"
+			accessibilityLabel="Chargement"
+			accessibilityState={{ busy: true }}
+			style={style}
+		>
+			{header}
+			{Array.from({ length: count }, (_, index) => (
+				<Row key={index} />
+			))}
+		</View>
+	);
+}

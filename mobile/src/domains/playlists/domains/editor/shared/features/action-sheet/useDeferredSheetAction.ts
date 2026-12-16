@@ -1,0 +1,28 @@
+import { useRef } from 'react';
+import { Platform } from 'react-native';
+
+type DeferredSheetAction = {
+	run: (action: () => void) => () => void;
+	onDismiss: () => void;
+};
+
+export function useDeferredSheetAction(onClose: () => void): DeferredSheetAction {
+	const pendingRef = useRef<(() => void) | null>(null);
+
+	return {
+		run: (action) => () => {
+			if (Platform.OS === 'ios') {
+				pendingRef.current = action;
+				onClose();
+				return;
+			}
+			onClose();
+			action();
+		},
+		onDismiss: () => {
+			const action = pendingRef.current;
+			pendingRef.current = null;
+			action?.();
+		},
+	};
+}

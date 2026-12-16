@@ -1,0 +1,31 @@
+import { StyleSheet, View } from 'react-native';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import type { ViewedProfile } from '@/domains/user/domains/friends/features/user-profile/userProfileTypes';
+import { UserProfileInfo } from '@/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileInfo';
+import { UserProfileActions } from '@/domains/user/domains/friends/features/user-profile/components/presenters/UserProfileActions';
+
+type UserProfileHeaderProps = {
+	viewed: ViewedProfile;
+};
+
+export function UserProfileHeader({ viewed }: UserProfileHeaderProps) {
+	const { styles } = useThemedStyles(createStyles);
+
+	return (
+		<View style={styles.header}>
+			<UserProfileInfo viewed={viewed} />
+			<UserProfileActions viewed={viewed} />
+		</View>
+	);
+}
+
+function createStyles(theme: Theme) {
+	const styles = StyleSheet.create({
+		header: {
+			paddingHorizontal: theme.spacing.lg,
+			paddingTop: theme.spacing.md,
+		},
+	});
+	return styles;
+}

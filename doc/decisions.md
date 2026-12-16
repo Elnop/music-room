@@ -66,7 +66,7 @@ Each decision is weighed against the alternatives considered, with the technical
 
 ### 1.5 Mobile framework: Expo React Native (native Android build)
 
-- **Decision**: Expo SDK 52 / React Native 0.76 compiled as a native Android build (`npx expo run:android`), never through Expo Go.
+- **Decision**: Expo SDK 58 / React Native 0.88 compiled as a native Android build (`npx expo run:android`), never through Expo Go.
 - **Why**:
   - **Full native access**: the native build includes the native modules the app needs (native Google Sign-In, Facebook SDK, artwork palette extraction with `react-native-image-colors`).
   - **Modern Expo tooling**: assets, configuration (`app.json`), config plugins (`plugins/`) and Android manifest generation handled in one place, without maintaining Gradle projects by hand.
@@ -108,7 +108,7 @@ Each decision is weighed against the alternatives considered, with the technical
 
 ### 2.2 Styling: StyleSheet and theme tokens
 
-- **Decision**: React Native `StyleSheet.create` with strict tokens (`theme.colors.*`, `theme.typography.*`, `theme.spacing.*`) defined in `src/shared/theme/`, enforced by the ESLint rule `guardrails/theme-tokens`.
+- **Decision**: React Native `StyleSheet.create` with strict tokens (`theme.colors.*`, `theme.typography.*`, `theme.spacing.*`) defined in `src/shared/features/theme/`, enforced by the oxlint rules `theme-colors` and `theme-styles` of the brutalway preset.
 - **Why**:
   - **Several themes**: the app has 4 complete themes, switchable instantly without a restart.
   - **Native performance**: `StyleSheet` hands styles straight to the native side with no CSS computation at runtime.
@@ -158,11 +158,11 @@ Each decision is weighed against the alternatives considered, with the technical
 
 - **Decision**: one `npm run check` command in each project (backend and mobile), run at pre-commit by Husky and in GitHub Actions CI, built on these parallel checkers:
   1. `type-check` (`tsc --noEmit`): strict type checking.
-  2. `lint` (ESLint 9 flat config + the in-house `components` plugin): component roles, no `console.*`, no parent relative imports (`@/` required), one component per file.
+  2. `lint` (ESLint 9 flat config on the backend, oxlint with the brutalway presets on mobile): no `console.*`, no parent relative imports (`@/` required), and on mobile component roles, theme tokens and file placement.
   3. `check:dead-code` (`knip`): finds and removes dead code (orphan files, exports, types and dependencies).
   4. `check:deps` (`dependency-cruiser`): no cycles, logical layers respected, features kept apart.
   5. `check:duplication` (`jscpd`): strict duplication control (zero clones tolerated).
-  6. `check:semgrep` and `check:ast-grep`: anti-pattern detection (e.g. no direct `fetch` call or AsyncStorage access outside the allowed modules).
+  6. `check:semgrep` and `check:ast-grep` (backend): anti-pattern detection (e.g. `eval`, `process.env.X!`). On mobile oxlint covers these patterns (`fetch` and AsyncStorage outside their modules, `@ts-ignore`).
   7. `check:secrets` (`gitleaks` through Docker): blocks any leaked token, API key or secret.
   8. `test` (Vitest on the backend, jest-expo on mobile): runs every unit and integration test suite.
   9. `check:exceptions`: checks that the exception lists never grow and trend towards zero.
@@ -195,7 +195,7 @@ Taken in #475; the result is described in [features/web-client.md](features/web-
 
 ### 3.2 Hosting: GitHub Pages
 
-- **Decision**: the static build is published on GitHub Pages at the root of the project site, `https://elnop.github.io/music-room/` (under `/app/` until #558), by `.github/workflows/pages.yml` on every push to `main`, with the static pages of `site/` next to it (`privacy.html`, `404.html`). `site/404.html` sends a direct link back to the app, and an old `/app/` link to the same path without it. The app calls the hosted backend over HTTPS, whose `ALLOWED_ORIGINS` includes `https://elnop.github.io`.
+- **Decision**: the static build is published on GitHub Pages at the root of the project site, `https://elnop.github.io/music-room/` (under `/app/` until #558), by `.github/workflows/pages.yml` on every push to `main`, with the static pages of `mobile/site/` next to it (`privacy.html`, `404.html`). `mobile/site/404.html` sends a direct link back to the app, and an old `/app/` link to the same path without it. The app calls the hosted backend over HTTPS, whose `ALLOWED_ORIGINS` includes `https://elnop.github.io`.
 - **Why**:
   - **Free, HTTPS and already used**: the project site is there already; HTTPS is required by the browser's geolocation and by Facebook's JavaScript SDK outside `localhost`.
   - **Static is enough**: the web app is a client of the backend; it needs no server of its own.
@@ -238,4 +238,4 @@ One line each, with the issue that holds the discussion. Decisions that shape a 
 - **Expired stream URLs are renewed by the player** (#313): the backend returns `expiresAt`; the app renews before play or seek, and once after a failure, at the same position. Stream URLs are never stored.
 - **One language in the app: French** (#341), formal register; the repository (code, docs, commits) is in English.
 - **Release APK built by GitHub Actions on every push to `main`** (#264), signed with the committed debug keystore and published as a GitHub Release.
-- **iBeacon broadcast through a local Expo module** (2026-10-26, #507): `mobile/modules/beacon-advertiser` (Kotlin, `BluetoothLeAdvertiser`) only advertises the manufacturer data it receives; the iBeacon frame (Zumik UUID, fixed major, the event's `beaconMinor` as minor, measured power) is built in TypeScript (`features/events/utils/ibeacon.ts`), so the subject's work stays in project code. Rejected: `react-native-beacon-broadcast` and similar libraries (unmaintained, old architecture, and they build the frame themselves), and `react-native-ble-advertiser` (abandoned, no Expo plugin). Android only, like the app.
+- **iBeacon broadcast through a local Expo module** (2026-10-26, #507): `mobile/modules/beacon-advertiser` (Kotlin, `BluetoothLeAdvertiser`) only advertises the manufacturer data it receives; the iBeacon frame (Zumik UUID, fixed major, the event's `beaconMinor` as minor, measured power) is built in TypeScript (`domains/events/shared/features/beacon/ibeacon.ts`), so the subject's work stays in project code. Rejected: `react-native-beacon-broadcast` and similar libraries (unmaintained, old architecture, and they build the frame themselves), and `react-native-ble-advertiser` (abandoned, no Expo plugin). Android only, like the app.

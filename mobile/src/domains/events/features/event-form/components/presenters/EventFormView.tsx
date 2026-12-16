@@ -1,0 +1,43 @@
+import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import type { ViewStyle } from 'react-native';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import { Button } from '@/shared/features/theme/components/Button';
+import type { EventForm } from '@/domains/events/features/event-form/types/eventFormTypes';
+import { createEventScreenStyles } from '@/domains/events/shared/features/event-screen/createEventScreenStyles';
+import { EventChoiceFields } from '@/domains/events/features/event-form/components/presenters/EventChoiceFields';
+import { EventTextFields } from '@/domains/events/features/event-form/components/presenters/EventTextFields';
+
+type EventFormViewProps = {
+	form: EventForm;
+	bottomPadding: number;
+};
+
+function bottomPaddingStyle(paddingBottom: number): ViewStyle {
+	return { paddingBottom };
+}
+
+export function EventFormView({ form, bottomPadding }: EventFormViewProps) {
+	const { styles } = useThemedStyles(createEventScreenStyles);
+
+	return (
+		<KeyboardAvoidingView
+			style={styles.screen}
+			behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+		>
+			<ScrollView
+				contentContainerStyle={[styles.body, bottomPaddingStyle(bottomPadding)]}
+				keyboardShouldPersistTaps="handled"
+			>
+				<EventTextFields form={form} />
+				<EventChoiceFields form={form} />
+				<Button
+					title={form.isEditing ? 'Enregistrer' : "Créer l'événement"}
+					onPress={form.submit}
+					loading={form.isSubmitting}
+					fullWidth
+					variant="primary"
+				/>
+			</ScrollView>
+		</KeyboardAvoidingView>
+	);
+}

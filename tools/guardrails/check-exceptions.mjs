@@ -8,7 +8,7 @@
 // (merge-base of HEAD and $GUARDRAILS_BASE, default origin/develop) and with
 // HEAD, so both a branch and uncommitted changes are caught. A file that does
 // not exist in a reference yet is not compared with it. Inline escapes
-// (eslint-disable, nosemgrep, ast-grep-ignore, jscpd:ignore-start) may not
+// (eslint-disable, oxlint-disable, nosemgrep, ast-grep-ignore, jscpd:ignore-start) may not
 // grow in any file under <project>/src/; a new file starts at 0.
 //
 // Two changes are not growth:
@@ -18,7 +18,8 @@
 //   entry in the reference, may land with up to the recorded number of
 //   entries (guardrails.md#exception-lists). Any other rule only shrinks.
 //
-// Usage: node tools/guardrails/check-exceptions.mjs [backend] [mobile]
+// Usage: node tools/guardrails/check-exceptions.mjs [backend]
+// The mobile runs @brutalway/check-exceptions instead (guardrails.md#exception-lists).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -27,11 +28,11 @@ import { followRenames, parseRenames } from './renames.mjs';
 
 const root = resolve(fileURLToPath(import.meta.url), '../../..');
 const args = process.argv.slice(2);
-const projects = args.length > 0 ? args : ['backend', 'mobile'];
+const projects = args.length > 0 ? args : ['backend'];
 
 for (const project of projects) {
-  if (!['backend', 'mobile'].includes(project)) {
-    console.error('usage: check-exceptions.mjs [backend] [mobile]');
+  if (project !== 'backend') {
+    console.error('usage: check-exceptions.mjs [backend]');
     process.exit(2);
   }
 }
@@ -39,17 +40,6 @@ for (const project of projects) {
 // --- readers: file content -> { counts?: { key: number }, entries?: Set } ---
 // `counts` may not grow per key. Every string of `entries` must already exist
 // in the reference, so an entry can be neither added nor widened.
-
-function readEslint(text) {
-  const counts = {};
-  for (const rules of Object.values(JSON.parse(text))) {
-    for (const [rule, { count }] of Object.entries(rules)) {
-      counts[`${rule} (files)`] = (counts[`${rule} (files)`] ?? 0) + 1;
-      counts[`${rule} (occurrences)`] = (counts[`${rule} (occurrences)`] ?? 0) + count;
-    }
-  }
-  return { counts };
-}
 
 function readDepcruise(text) {
   const counts = {};
@@ -159,16 +149,15 @@ function readGitleaks(text) {
 
 const lists = [
   ...projects.flatMap((project) => [
-    { project, path: `${project}/eslint-suppressions.json`, read: readEslint },
-    { project, path: `${project}/.dependency-cruiser-known-violations.json`, read: readDepcruise },
     { project, path: `${project}/.jscpd.json`, read: readJscpd },
+    { project, path: `${project}/.dependency-cruiser-known-violations.json`, read: readDepcruise },
   ]),
   { path: 'tools/semgrep/rules.yml', read: readSemgrep },
   { path: '.gitleaks.toml', read: readGitleaks },
 ];
 
 // Inline escapes that bypass the lists, counted per file under <project>/src/.
-const DIRECTIVES = 'eslint-disable|nosemgrep|ast-grep-ignore|jscpd:ignore-start';
+const DIRECTIVES = 'eslint-disable|oxlint-disable|nosemgrep|ast-grep-ignore|jscpd:ignore-start';
 
 // --- references --------------------------------------------------------------
 
@@ -197,6 +186,12 @@ if (forkPoint) {
       'Run `git fetch origin develop` for the full check.'
   );
 }
+const landedBaselines = JSON.parse(
+  (forkPoint && git('show', `${forkPoint}:tools/guardrails/new-rule-baselines.json`)) || '{}'
+);
+const isLanded = (project, rule) => landedBaselines[project]?.[rule] !== undefined;
+const baselineFor = (project, rule) =>
+  isLanded(project, rule) ? undefined : newRuleBaselines[project]?.[rule];
 const head = git('rev-parse', 'HEAD')?.trim();
 if (head && head !== forkPoint) references.push({ label: 'HEAD', rev: head });
 
@@ -220,6 +215,18 @@ const newRuleBaselines = JSON.parse(
 const newRules = new Set();
 
 const growths = [];
+const REMOVED_BASELINES = projects.map((project) => `${project}/eslint-suppressions.json`);
+for (const path of REMOVED_BASELINES.filter((p) => existsSync(join(root, p)))) {
+  growths.push(`${path}: this baseline was removed once empty; fix the violations instead of recording them`);
+}
+for (const [project, rules] of Object.entries(newRuleBaselines)) {
+  if (project === 'allowedPaths') continue;
+  for (const rule of Object.keys(rules).filter((r) => isLanded(project, r))) {
+    growths.push(
+      `tools/guardrails/new-rule-baselines.json: ${project} ${rule} is already on ${base}; remove it, a baseline only serves the ticket that adds its rule`
+    );
+  }
+}
 for (const list of lists) {
   const file = join(root, list.path);
   if (!existsSync(file)) {
@@ -235,7 +242,24 @@ for (const list of lists) {
   }
   for (const reference of references) {
     const before = git('show', `${reference.rev}:${list.path}`);
-    if (before === null) continue;
+    if (before === null) {
+      if (list.newRule) {
+        const max = baselineFor(list.project, list.newRule) ?? 0;
+        const count = current.entries
+          ? current.entries.size
+          : Object.entries(current.counts ?? {})
+              .filter(([key]) => key.endsWith('(occurrences)'))
+              .reduce((sum, [, value]) => sum + value, 0);
+        if (count > max) {
+          growths.push(
+            `${list.path}: ${count} entries for new rule ${list.newRule}, ${max} recorded in new-rule-baselines.json (vs ${reference.label})`
+          );
+        } else {
+          newRules.add(`${list.path}: ${list.newRule} (vs ${reference.label})`);
+        }
+      }
+      continue;
+    }
     let previous;
     try {
       previous = list.read(before);
@@ -244,12 +268,15 @@ for (const list of lists) {
     }
     const renames = renamesSince(reference.rev);
     const previousEntries = new Set(
-      [...(previous.entries ?? [])].map((entry) => followRenames(entry, renames, list.project))
+      [...(previous.entries ?? [])].flatMap((entry) => [
+        entry,
+        followRenames(entry, renames, list.project),
+      ])
     );
     for (const [key, value] of Object.entries(current.counts ?? {})) {
       const was = previous.counts?.[key] ?? 0;
       const rule = ruleOf(key);
-      const max = newRuleBaselines[list.project]?.[rule];
+      const max = baselineFor(list.project, rule);
       if (!(key in (previous.counts ?? {})) && max !== undefined && value <= max) {
         newRules.add(`${list.path}: ${rule} (vs ${reference.label})`);
         continue;
@@ -259,9 +286,8 @@ for (const list of lists) {
       }
     }
     for (const entry of current.entries ?? []) {
-      if (!previousEntries.has(entry)) {
-        growths.push(`${list.path}: new or changed entry ${entry} (vs ${reference.label})`);
-      }
+      if (previousEntries.has(entry)) continue;
+      growths.push(`${list.path}: new or changed entry ${entry} (vs ${reference.label})`);
     }
     // A rule's allowed-paths may grow only through new-rule-baselines.json.
     for (const entry of current.allowed ?? []) {

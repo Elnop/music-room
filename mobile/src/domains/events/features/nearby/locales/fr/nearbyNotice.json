@@ -1,0 +1,11 @@
+{
+	"privacyWeb": "Votre position reste dans votre navigateur.",
+	"privacyNative": "Votre position reste sur votre téléphone.",
+	"deniedWeb": "La localisation est refusée : autorisez-la dans les paramètres du site, depuis la barre d'adresse du navigateur.",
+	"deniedNative": "La localisation est refusée : autorisez-la dans les réglages pour voir les événements autour de vous.",
+	"needsPermission": "Autorisez la localisation pour voir les événements autour de vous.",
+	"disabled": "Activez la localisation (GPS) pour voir les événements autour de vous.",
+	"timedOut": "Position introuvable : votre navigateur n'a pas pu vous localiser. Vérifiez que la localisation de l'appareil est activée.",
+	"checking": "Recherche de votre position…",
+	"located": "Aucun événement à proximité"
+}

@@ -24,9 +24,9 @@ Install these before `make install`; `make check-setup` checks them.
 | --- | --- | --- |
 | Node.js | 22 (`.nvmrc`) | `nvm install && nvm use`. Its npm 10 writes the lockfiles: with npm 11, run `npx -y npm@10 install --package-lock-only` after a dependency change, or `npm ci` fails in the CI. |
 | make, bash, curl | any | The Makefiles run their recipes with `/bin/bash` and wait for services with `curl`: `sudo apt install make curl`. |
-| Docker | Engine or Docker Desktop | Redis, the local Supabase stack, and the semgrep and gitleaks checks of `npm run check`. |
+| Docker | Engine or Docker Desktop | Redis, the local Supabase stack, and the semgrep and gitleaks checks of the backend's `npm run check`. |
 | JDK | 17 | Native Android build. `JAVA_HOME` set. |
-| Android SDK | platform 35, build-tools 35.0.0, platform-tools | Android Studio, or the command-line tools: `sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"`. `ANDROID_HOME` set. |
+| Android SDK | platform 37, build-tools 37.0.0, platform-tools | Android Studio, or the command-line tools: `sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"`. `ANDROID_HOME` set. |
 | GitHub CLI (`gh`) | any | Issues, project board and pull requests (see [Contributing](#contributing)). |
 
 On Windows, work in WSL2: [wsl2.md](doc/development/wsl2.md) covers JDK 17 on Debian 13, the Windows adb for a USB phone, and memory limits.
@@ -74,7 +74,7 @@ The latest release APK is in the [GitHub Releases](https://github.com/Elnop/musi
 |---|---|
 | **Backend** | Node.js 22, Express 5, TypeScript, Zod, Socket.io 4 |
 | **Data** | Supabase (PostgreSQL, Auth, Storage), Redis 7 |
-| **Mobile** | React Native 0.81, Expo SDK 54, React Navigation 7, TanStack Query 5, Zustand 5, expo-audio |
+| **Mobile** | React Native 0.88, Expo SDK 58, React Navigation 7, TanStack Query 5, Zustand 5, expo-audio |
 | **Music** | SoundCloud API |
 | **Tooling** | Docker (`docker run` from the make targets), ngrok tunnel, GitHub Actions |
 

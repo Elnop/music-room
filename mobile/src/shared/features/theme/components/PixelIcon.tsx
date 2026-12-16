@@ -1,0 +1,36 @@
+import { View } from 'react-native';
+import type { StyleProp, ViewStyle } from 'react-native';
+import { squareStyle } from '@/shared/features/theme/lib/squareStyle';
+import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTypes';
+
+type PixelIconProps = {
+	icon: PixelIconSource;
+	color: string;
+	size?: number;
+	style?: StyleProp<ViewStyle>;
+	accessibilityLabel?: string;
+	testID?: string;
+};
+
+export function PixelIcon({
+	icon: Icon,
+	color,
+	size = 24,
+	style,
+	accessibilityLabel,
+	testID,
+}: PixelIconProps) {
+	return (
+		<View
+			style={[squareStyle(size), style]}
+			pointerEvents="none"
+			testID={testID}
+			accessible={Boolean(accessibilityLabel)}
+			accessibilityRole={accessibilityLabel ? 'image' : undefined}
+			accessibilityLabel={accessibilityLabel}
+			importantForAccessibility={accessibilityLabel ? 'yes' : 'no'}
+		>
+			<Icon width={size} height={size} fill={color} />
+		</View>
+	);
+}
