@@ -39,7 +39,6 @@ function createStyles(theme: Theme) {
 		hiddenText: {
 			fontSize: theme.typography.sizes.md,
 			color: theme.colors.textSecondary,
-			fontStyle: 'italic',
 		},
 	});
 	return styles;

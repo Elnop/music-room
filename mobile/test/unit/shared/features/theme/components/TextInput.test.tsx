@@ -22,4 +22,11 @@ describe('TextInput', () => {
 		const { fontSize } = StyleSheet.flatten(screen.getByTestId('input').props['style']);
 		expect(fontSize).toBe(INPUT_SIZE);
 	});
+
+	it('turns the brand font ligatures off', () => {
+		render(<TextInput testID="input" />);
+
+		const { fontVariant } = StyleSheet.flatten(screen.getByTestId('input').props['style']);
+		expect(fontVariant).toStrictEqual(['no-common-ligatures']);
+	});
 });

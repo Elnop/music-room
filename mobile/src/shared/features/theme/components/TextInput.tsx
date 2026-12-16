@@ -4,7 +4,10 @@ import type { StyleProp, TextStyle } from 'react-native';
 import { FONT_FAMILIES } from '@/shared/features/theme/configs/fontsConfig';
 import { useFieldFocus } from '@/shared/features/theme/hooks/useFieldFocus';
 
-const BASE_FONT = { fontFamily: FONT_FAMILIES.regular };
+const BASE_FONT = {
+	fontFamily: FONT_FAMILIES.regular,
+	fontVariant: ['no-common-ligatures' as const],
+};
 
 type TextInputProps = React.ComponentPropsWithRef<typeof NativeTextInput> & {
 	focusedStyle?: StyleProp<TextStyle> | undefined;

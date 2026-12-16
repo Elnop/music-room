@@ -47,7 +47,6 @@ function createStyles(theme: Theme) {
 		infoText: {
 			fontSize: theme.typography.sizes.sm,
 			color: theme.colors.textSecondary,
-			fontStyle: 'italic',
 			marginTop: theme.spacing.md,
 			marginBottom: theme.spacing.lg,
 		},
