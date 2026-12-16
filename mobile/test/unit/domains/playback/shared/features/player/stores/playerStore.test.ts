@@ -149,7 +149,7 @@ describe('playerStore state machine', () => {
 		expect(playerStore.getState().isPlaying).toBe(true);
 	});
 
-	it.each<PlaybackState>(['idle', 'loading', 'playing'])('play is a no-op from %s', (from) => {
+	it.each<PlaybackState>(['idle', 'playing'])('play is a no-op from %s', (from) => {
 		withState(from);
 		playerStore.getState().play();
 		expect(playerStore.getState().playbackState).toBe(from);
@@ -162,14 +162,11 @@ describe('playerStore state machine', () => {
 		expect(playerStore.getState().isPlaying).toBe(false);
 	});
 
-	it.each<PlaybackState>(['idle', 'loading', 'ready', 'paused'])(
-		'pause is a no-op from %s',
-		(from) => {
-			withState(from);
-			playerStore.getState().pause();
-			expect(playerStore.getState().playbackState).toBe(from);
-		},
-	);
+	it.each<PlaybackState>(['idle', 'ready', 'paused'])('pause is a no-op from %s', (from) => {
+		withState(from);
+		playerStore.getState().pause();
+		expect(playerStore.getState().playbackState).toBe(from);
+	});
 
 	it('resume moves paused to playing', () => {
 		withState('paused');
@@ -178,14 +175,37 @@ describe('playerStore state machine', () => {
 		expect(playerStore.getState().isPlaying).toBe(true);
 	});
 
-	it.each<PlaybackState>(['idle', 'loading', 'ready', 'playing'])(
-		'resume is a no-op from %s',
-		(from) => {
-			withState(from);
-			playerStore.getState().resume();
-			expect(playerStore.getState().playbackState).toBe(from);
-		},
-	);
+	it.each<PlaybackState>(['idle', 'ready', 'playing'])('resume is a no-op from %s', (from) => {
+		withState(from);
+		playerStore.getState().resume();
+		expect(playerStore.getState().playbackState).toBe(from);
+	});
+});
+
+describe('transport commands received while loading (#803)', () => {
+	beforeEach(() => {
+		playerStore.getState().playTrack(makeTrack(7));
+	});
+
+	it('pause during loading keeps the track from starting once loaded', () => {
+		playerStore.getState().pause();
+
+		const loading = playerStore.getState();
+		expect(loading.playbackState).toBe('loading');
+		expect(loading.resumeAfterLoad).toBe(false);
+
+		playerStore.getState().setPlaybackReady();
+
+		expect(playerStore.getState().playbackState).toBe('paused');
+		expect(playerStore.getState().isPlaying).toBe(false);
+	});
+
+	it.each(['play', 'resume'] as const)('%s during loading undoes an earlier pause', (action) => {
+		playerStore.getState().pause();
+		playerStore.getState()[action]();
+
+		expect(playerStore.getState().resumeAfterLoad).toBe(true);
+	});
 });
 
 describe('playerStore errors and stop', () => {

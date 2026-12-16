@@ -22,6 +22,10 @@ function resetFailure(resetError: Error | null, forgotError: Error | null): stri
 	return null;
 }
 
+function clearFailures(...mutations: { reset: () => void }[]): void {
+	for (const mutation of mutations) mutation.reset();
+}
+
 function backToLogin(navigation: ResetPasswordNavigation): void {
 	showSuccess('Mot de passe réinitialisé avec succès');
 	setTimeout(() => navigation.navigate('Login'), BACK_TO_LOGIN_DELAY_MS);
@@ -49,5 +53,6 @@ export function useResetSubmission(request: ResetRequest): ResetSubmission {
 		error: resetFailure(reset.error, forgot.error),
 		resend: () => void resendCode.resend(),
 		cooldown: resendCode.cooldown,
+		clearError: () => clearFailures(reset, forgot),
 	};
 }

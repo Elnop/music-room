@@ -9,6 +9,7 @@ type VerifyCode = {
 	verify: (fullCode?: string) => void;
 	isVerifying: boolean;
 	codeError: string | null;
+	setCodeError: (message: string | null) => void;
 };
 
 export function useVerifyCode({ userId, code, reportError }: VerificationRequest): VerifyCode {
@@ -34,5 +35,5 @@ export function useVerifyCode({ userId, code, reportError }: VerificationRequest
 		);
 	}
 
-	return { verify, isVerifying: mutation.isPending, codeError };
+	return { verify, isVerifying: mutation.isPending, codeError, setCodeError };
 }

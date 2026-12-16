@@ -20,13 +20,24 @@ function loadRestored(set: PlayerSet, state: PlayerState): boolean {
 	return true;
 }
 
+function decideLoadOutcome(set: PlayerSet, get: PlayerGet, resumeAfterLoad: boolean): boolean {
+	if (get().playbackState !== 'loading') return false;
+	set({ resumeAfterLoad, isPlaying: false });
+	return true;
+}
+
+function startsLater(set: PlayerSet, get: PlayerGet): boolean {
+	return loadRestored(set, get()) || decideLoadOutcome(set, get, true);
+}
+
 export function playerTransportActions(set: PlayerSet, get: PlayerGet): PlayerTransportActions {
 	return {
 		play: () => {
-			if (loadRestored(set, get()) || !RESUMABLE_STATES.has(get().playbackState)) return;
+			if (startsLater(set, get) || !RESUMABLE_STATES.has(get().playbackState)) return;
 			set({ playbackState: 'playing', isPlaying: true, pausedBySystem: false });
 		},
 		pause: () => {
+			if (decideLoadOutcome(set, get, false)) return;
 			if (get().playbackState === 'playing') {
 				set({ playbackState: 'paused', isPlaying: false, pausedBySystem: false });
 			} else if (get().pausedBySystem) {
@@ -38,7 +49,7 @@ export function playerTransportActions(set: PlayerSet, get: PlayerGet): PlayerTr
 			set({ playbackState: 'paused', isPlaying: false, pausedBySystem: true });
 		},
 		resume: () => {
-			if (loadRestored(set, get()) || get().playbackState !== 'paused') return;
+			if (startsLater(set, get) || get().playbackState !== 'paused') return;
 			set({ playbackState: 'playing', isPlaying: true, pausedBySystem: false });
 		},
 		stop: () => set({ ...initialPlayerState, loadCounter: get().loadCounter }),
