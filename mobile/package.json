@@ -106,7 +106,7 @@
 		"@brutalway/check-tree": "0.21.0",
 		"@brutalway/dependency-cruiser-config": "0.18.4",
 		"@brutalway/oxlint-config-react-hook-form": "0.2.4",
-		"@brutalway/oxlint-config-react-native": "0.4.7",
+		"@brutalway/oxlint-config-react-native": "0.5.0",
 		"@brutalway/oxlint-config-tanstack-query": "0.2.4",
 		"@brutalway/oxlint-config-testing": "0.3.2",
 		"@brutalway/oxlint-config-typescript": "0.16.0",
