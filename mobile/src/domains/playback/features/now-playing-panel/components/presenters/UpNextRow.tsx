@@ -41,7 +41,7 @@ function createStyles(theme: Theme) {
 		rowText: { flex: 1, minWidth: 0 },
 		rowTitle: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		caption: { fontSize: theme.typography.sizes.sm, color: theme.colors.textSecondary },

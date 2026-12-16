@@ -42,7 +42,7 @@ function createStyles(theme: Theme) {
 		infoValue: {
 			fontSize: theme.typography.sizes.mlg,
 			color: theme.colors.text,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 		},
 		divider: {
 			height: theme.borders.hairline,

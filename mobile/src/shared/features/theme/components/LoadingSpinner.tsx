@@ -43,7 +43,7 @@ function createStyles(theme: Theme) {
 			marginTop: theme.spacing.md,
 			fontSize: theme.typography.sizes.sm,
 			color: theme.colors.textSecondary,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

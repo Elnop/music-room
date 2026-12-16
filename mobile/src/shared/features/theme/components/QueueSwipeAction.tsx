@@ -29,7 +29,7 @@ function createStyles(theme: Theme) {
 		queueText: {
 			color: theme.colors.onColor,
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			marginTop: theme.spacing.xs,
 		},
 	});

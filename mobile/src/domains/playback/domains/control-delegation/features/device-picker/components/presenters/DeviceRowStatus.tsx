@@ -12,7 +12,7 @@ function createStyles(theme: Theme) {
 	const styles = StyleSheet.create({
 		activeBadge: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.primary,
 		},
 	});

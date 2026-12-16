@@ -21,7 +21,7 @@ export function createCarouselTextStyles(theme: Theme) {
 		artist: {
 			fontSize: theme.typography.sizes.lxl,
 			lineHeight: ARTIST_LINE_HEIGHT,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			textAlign: 'center',
 		},
 	});

@@ -20,7 +20,7 @@ function createStyles(theme: Theme) {
 		badge: {
 			alignSelf: 'flex-start',
 			fontSize: theme.typography.sizes.xs,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.warning,
 			borderWidth: theme.borders.hairline,
 			borderColor: theme.colors.warning,

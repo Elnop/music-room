@@ -41,7 +41,7 @@ function createStyles(theme: Theme) {
 		},
 		text: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.textSecondary,
 			marginLeft: theme.spacing.md,
 		},

@@ -44,7 +44,7 @@ function createStyles(theme: Theme) {
 		},
 		buttonText: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

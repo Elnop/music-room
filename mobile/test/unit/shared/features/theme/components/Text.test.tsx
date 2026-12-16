@@ -4,8 +4,8 @@ import { FONT_FAMILIES } from '@/shared/features/theme/configs/fontsConfig';
 import { Text } from '@/shared/features/theme/components/Text';
 
 const styles = StyleSheet.create({
-	bold: { fontFamily: FONT_FAMILIES.bold },
-	semibold: { fontFamily: FONT_FAMILIES.semibold },
+	display: { fontFamily: FONT_FAMILIES.display },
+	mono: { fontFamily: FONT_FAMILIES.mono },
 });
 
 function fontOf(testID: string) {
@@ -17,10 +17,10 @@ function variantOf(testID: string) {
 }
 
 describe('Text', () => {
-	it('turns the brand font ligatures off so fi is drawn as f then i', () => {
+	it('sets no font variant, Tiny5 having no fi ligature to turn off', () => {
 		render(<Text testID="plain">Modifier</Text>);
 
-		expect(variantOf('plain')).toStrictEqual(['no-common-ligatures']);
+		expect(variantOf('plain')).toBeUndefined();
 	});
 
 	it('sets the regular brand family on an unstyled text', () => {
@@ -29,19 +29,19 @@ describe('Text', () => {
 		expect(fontOf('plain')).toBe(FONT_FAMILIES.regular);
 	});
 
-	it('lets the style pick another weight', () => {
+	it('lets the style pick another family', () => {
 		render(
-			<Text testID="title" style={styles.bold}>
+			<Text testID="title" style={styles.display}>
 				Title
 			</Text>,
 		);
 
-		expect(fontOf('title')).toBe(FONT_FAMILIES.bold);
+		expect(fontOf('title')).toBe(FONT_FAMILIES.display);
 	});
 
 	it('leaves a nested text to inherit its parent family', () => {
 		render(
-			<Text style={styles.semibold}>
+			<Text style={styles.mono}>
 				Hello <Text testID="nested">Bob</Text>
 			</Text>,
 		);

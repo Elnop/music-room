@@ -41,7 +41,7 @@ function createStyles(theme: Theme) {
 		caption: { fontSize: theme.typography.sizes.sm, color: theme.colors.textSecondary },
 		deviceName: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		remoteName: { color: theme.colors.primary },

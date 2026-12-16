@@ -31,7 +31,7 @@ function createStyles(theme: Theme) {
 	const styles = StyleSheet.create({
 		username: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		displayName: {

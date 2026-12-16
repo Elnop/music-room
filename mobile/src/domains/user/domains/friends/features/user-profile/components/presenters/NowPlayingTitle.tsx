@@ -41,7 +41,7 @@ function createStyles(theme: Theme) {
 		title: {
 			flex: 1,
 			fontSize: theme.typography.sizes.smd,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 	});

@@ -34,7 +34,7 @@ function createStyles(theme: Theme) {
 		text: {
 			fontSize: theme.typography.sizes.sm,
 			color: theme.colors.error,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

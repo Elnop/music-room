@@ -36,14 +36,14 @@ function createStyles(theme: Theme) {
 		},
 		label: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginBottom: theme.spacing.xs,
 		},
 		error: {
 			fontSize: theme.typography.sizes.xs,
 			color: theme.colors.error,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			marginTop: theme.spacing.xs,
 			marginLeft: theme.spacing.xs,
 		},

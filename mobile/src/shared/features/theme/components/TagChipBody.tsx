@@ -61,8 +61,8 @@ function createStyles(theme: Theme) {
 			backgroundColor: theme.colors.surfaceAlt,
 		},
 		disabled: { opacity: 0.5 },
-		label: { color: theme.colors.text, fontFamily: theme.typography.families.medium },
-		labelSelected: { color: theme.colors.onColor, fontFamily: theme.typography.families.semibold },
+		label: { color: theme.colors.text, fontFamily: theme.typography.families.regular },
+		labelSelected: { color: theme.colors.onColor, fontFamily: theme.typography.families.regular },
 	});
 	return styles;
 }

@@ -49,7 +49,7 @@ function createStyles(theme: Theme) {
 		wideSection: { marginTop: theme.spacing.md },
 		wideHeading: {
 			fontSize: theme.typography.sizes.lg,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginHorizontal: theme.spacing.lg,
 			marginTop: theme.spacing.lg,

@@ -42,7 +42,7 @@ function createStyles(theme: Theme) {
 		},
 		username: {
 			fontSize: theme.typography.sizes.lg,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		displayName: {

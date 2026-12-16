@@ -22,7 +22,7 @@ function createStyles(theme: Theme) {
 	const styles = StyleSheet.create({
 		regular: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.textSecondary,
 		},
 		small: {

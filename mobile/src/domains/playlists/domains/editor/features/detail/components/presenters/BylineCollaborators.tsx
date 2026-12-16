@@ -31,7 +31,7 @@ function createStyles(theme: Theme) {
 		collaborators: {
 			fontSize: theme.typography.sizes.sm,
 			color: theme.colors.primary,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

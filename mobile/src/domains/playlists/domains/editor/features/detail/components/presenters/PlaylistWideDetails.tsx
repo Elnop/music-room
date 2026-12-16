@@ -44,7 +44,7 @@ function createStyles(theme: Theme) {
 		details: { flex: 1, minWidth: 0 },
 		kind: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		name: { ...displayText(theme, 40), color: theme.colors.text, marginTop: theme.spacing.xs },

@@ -36,7 +36,7 @@ function createStyles(theme: Theme) {
 		trackMeta: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.xs },
 		trackTitle: {
 			fontSize: theme.typography.sizes.mlg,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginBottom: theme.spacing.xxsm,
 		},

@@ -6,7 +6,6 @@ import { useFieldFocus } from '@/shared/features/theme/hooks/useFieldFocus';
 
 const BASE_FONT = {
 	fontFamily: FONT_FAMILIES.regular,
-	fontVariant: ['no-common-ligatures' as const],
 };
 
 type TextInputProps = React.ComponentPropsWithRef<typeof NativeTextInput> & {

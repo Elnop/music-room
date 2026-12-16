@@ -36,12 +36,12 @@ function createStyles(theme: Theme) {
 		},
 		tabText: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.textSecondary,
 		},
 		tabTextActive: {
 			color: theme.colors.surface,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

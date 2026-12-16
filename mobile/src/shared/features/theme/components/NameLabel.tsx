@@ -28,7 +28,7 @@ function createStyles(theme: Theme) {
 		card: {
 			marginTop: theme.spacing.sm,
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 	});

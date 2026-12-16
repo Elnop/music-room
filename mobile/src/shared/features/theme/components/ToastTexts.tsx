@@ -27,7 +27,7 @@ function createStyles(theme: Theme) {
 		text1: {
 			color: theme.colors.text,
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 		text2: {
 			color: theme.colors.textSecondary,

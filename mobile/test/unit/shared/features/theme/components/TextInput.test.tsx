@@ -23,10 +23,10 @@ describe('TextInput', () => {
 		expect(fontSize).toBe(INPUT_SIZE);
 	});
 
-	it('turns the brand font ligatures off', () => {
+	it('sets no font variant, Tiny5 having no fi ligature to turn off', () => {
 		render(<TextInput testID="input" />);
 
 		const { fontVariant } = StyleSheet.flatten(screen.getByTestId('input').props['style']);
-		expect(fontVariant).toStrictEqual(['no-common-ligatures']);
+		expect(fontVariant).toBeUndefined();
 	});
 });

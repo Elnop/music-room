@@ -36,7 +36,7 @@ function createStyles(theme: Theme, insets: ScreenInsets) {
 		},
 		loadingText: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

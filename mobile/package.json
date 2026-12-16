@@ -42,8 +42,8 @@
 	},
 	"dependencies": {
 		"@expo-google-fonts/jersey-10": "0.4.1",
-		"@expo-google-fonts/pixelify-sans": "0.4.2",
 		"@expo-google-fonts/silkscreen": "0.4.2",
+		"@expo-google-fonts/tiny5": "0.4.1",
 		"@expo/config-plugins": "58.0.0",
 		"@hackernoon/pixel-icon-library": "1.1.0",
 		"@hookform/resolvers": "5.2.2",

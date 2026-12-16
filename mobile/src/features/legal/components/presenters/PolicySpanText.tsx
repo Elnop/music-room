@@ -24,8 +24,8 @@ export function PolicySpanText({ span, onOpenLink }: PolicySpanTextProps) {
 
 function createStyles(theme: Theme) {
 	const styles = StyleSheet.create({
-		bold: { fontFamily: theme.typography.families.semibold },
-		code: { fontFamily: theme.typography.families.medium },
+		bold: { fontFamily: theme.typography.families.regular },
+		code: { fontFamily: theme.typography.families.regular },
 		link: { color: theme.colors.primary, textDecorationLine: 'underline' },
 	});
 	return styles;

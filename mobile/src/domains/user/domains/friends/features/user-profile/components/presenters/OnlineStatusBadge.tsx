@@ -37,7 +37,7 @@ function createStyles(theme: Theme) {
 		statusText: {
 			fontSize: theme.typography.sizes.xsm,
 			color: theme.colors.textSecondary,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 		},
 		statusTextOnline: {
 			color: theme.colors.success,

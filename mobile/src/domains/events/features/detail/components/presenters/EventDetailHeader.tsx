@@ -41,7 +41,7 @@ function createStyles(theme: Theme) {
 		live: {
 			alignSelf: 'flex-start',
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.onColor,
 			backgroundColor: theme.colors.success,
 			paddingHorizontal: theme.spacing.sm,
@@ -50,7 +50,7 @@ function createStyles(theme: Theme) {
 		},
 		title: {
 			fontSize: theme.typography.sizes.xxl,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		organizer: { flexDirection: 'row', alignItems: 'center', gap: theme.spacing.sm },

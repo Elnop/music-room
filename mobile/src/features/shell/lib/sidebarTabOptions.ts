@@ -7,7 +7,7 @@ function sidebarLabelStyle(isTablet: boolean, theme: Theme): TextStyle {
 	if (isTablet) return { fontSize: theme.typography.sizes.sm, marginTop: theme.spacing.xs };
 	return {
 		fontSize: theme.typography.sizes.md,
-		fontFamily: theme.typography.families.semibold,
+		fontFamily: theme.typography.families.regular,
 		marginStart: theme.spacing.md,
 	};
 }

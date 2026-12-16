@@ -39,7 +39,7 @@ function createStyles(theme: Theme) {
 		},
 		title: {
 			fontSize: theme.typography.sizes.xxxl,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			marginBottom: theme.spacing.smd,
 			color: theme.colors.text,
 		},
@@ -49,7 +49,7 @@ function createStyles(theme: Theme) {
 			color: theme.colors.textSecondary,
 		},
 		emphasis: {
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

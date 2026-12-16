@@ -33,7 +33,7 @@ function createStyles(theme: Theme) {
 		},
 		trackTitle: {
 			fontSize: theme.typography.sizes.mlg,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginBottom: theme.spacing.xs,
 		},

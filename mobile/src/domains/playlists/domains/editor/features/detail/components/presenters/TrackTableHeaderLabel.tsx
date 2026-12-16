@@ -23,7 +23,7 @@ function createStyles(theme: Theme) {
 	const styles = StyleSheet.create({
 		label: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.textSecondary,
 		},
 	});
