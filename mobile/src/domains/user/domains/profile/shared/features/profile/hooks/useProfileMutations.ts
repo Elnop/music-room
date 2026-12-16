@@ -34,6 +34,7 @@ export function useUpdateMusicPreferencesMutation() {
 		mutationFn: (data: UpdateMusicPreferencesData) => privacyApi.updateMusicPreferences(data),
 		onSuccess: (data) => {
 			queryClient.setQueryData(queryKeys.profile.musicPreferences(), data);
+			void queryClient.invalidateQueries({ queryKey: queryKeys.friends.recommendations() });
 		},
 	});
 }
