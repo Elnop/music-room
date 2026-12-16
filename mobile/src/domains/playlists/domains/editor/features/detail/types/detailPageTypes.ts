@@ -10,12 +10,17 @@ import type { PlayPlaylist } from '@/domains/playlists/domains/editor/features/d
 
 export type GradientColors = readonly [string, string, ...string[]];
 
+export type CoverGradient = {
+	colors: GradientColors;
+	titleColor: string;
+};
+
 export type DetailPage = {
 	screen: PlaylistDetailScreen;
 	tracks: PlaylistTracks;
 	owner: OwnerActions;
 	play: PlayPlaylist;
-	gradient: GradientColors;
+	gradient: CoverGradient;
 	cover: CoverActions;
 };
 

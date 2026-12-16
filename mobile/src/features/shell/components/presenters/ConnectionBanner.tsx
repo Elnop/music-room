@@ -7,7 +7,7 @@ import type { PixelIconSource } from '@/shared/features/theme/types/pixelIconTyp
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { ConnectionStatus } from '@/features/shell/types/connectionTypes';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
-import { textColorOn } from '@/features/shell/lib/textContrast';
+import { textColorOn } from '@/shared/features/theme/lib/textContrast';
 import { Text } from '@/shared/features/theme/components/Text';
 import { ConnectionRetryButton } from '@/features/shell/components/presenters/ConnectionRetryButton';
 

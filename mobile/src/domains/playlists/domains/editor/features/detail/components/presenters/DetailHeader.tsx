@@ -6,7 +6,7 @@ import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/pla
 import type { DetailPage } from '@/domains/playlists/domains/editor/features/detail/types/detailPageTypes';
 
 type DetailHeaderProps = {
-	page: Pick<DetailPage, 'tracks' | 'play'>;
+	page: Pick<DetailPage, 'tracks' | 'play' | 'gradient'>;
 	playlist: PlaylistWithTracks;
 	onAddTrack: () => void;
 };
@@ -17,6 +17,7 @@ export function DetailHeader({ page, playlist, onAddTrack }: DetailHeaderProps) 
 	return (
 		<Header
 			playlist={playlist}
+			titleColor={page.gradient.titleColor}
 			canEdit={page.tracks.canEdit}
 			onAddTrack={onAddTrack}
 			playButton={<PlayPlaylistButton play={page.play} />}

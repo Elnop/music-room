@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useTheme } from '@/shared/features/theme/hooks/useTheme';
-import { isDarkBackground } from '@/features/shell/lib/textContrast';
+import { isDarkBackground } from '@/shared/features/theme/lib/textContrast';
 import { useFocusRing } from '@/features/shell/hooks/useFocusRing';
 
 export function ThemedSystemUi() {

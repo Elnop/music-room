@@ -28,7 +28,7 @@ export function PlaylistDetailView({ page, playlist, header }: PlaylistDetailVie
 
 	return (
 		<View style={styles.container}>
-			<CoverBand color={page.gradient[0]} />
+			<CoverBand color={page.gradient.colors[0]} />
 			<DetailTrackList
 				page={page}
 				playlist={playlist}

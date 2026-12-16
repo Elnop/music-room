@@ -67,6 +67,8 @@ export const FIXED_COLORS = {
 	onColor: INK,
 	inkDark: INK,
 	inkLight: '#FFF3DC',
+	pureBlack: '#000000',
+	pureWhite: '#FFFFFF',
 	backdrop: 'rgba(7, 6, 11, 0.7)',
 	shadow: INK,
 } as const;
