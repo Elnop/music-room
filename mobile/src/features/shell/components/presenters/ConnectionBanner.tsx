@@ -74,7 +74,7 @@ function createStyles(theme: Theme) {
 		},
 		text: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

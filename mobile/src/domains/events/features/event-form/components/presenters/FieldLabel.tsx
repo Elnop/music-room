@@ -16,7 +16,7 @@ function createStyles(theme: Theme) {
 	const styles = StyleSheet.create({
 		label: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginBottom: theme.spacing.sm,
 		},

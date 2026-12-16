@@ -56,7 +56,7 @@ function createStyles(theme: Theme) {
 		},
 		controlTextActive: {
 			color: theme.colors.primary,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

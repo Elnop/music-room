@@ -47,12 +47,12 @@ function createStyles(theme: Theme) {
 		},
 		cardTitle: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		link: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.textSecondary,
 		},
 	});

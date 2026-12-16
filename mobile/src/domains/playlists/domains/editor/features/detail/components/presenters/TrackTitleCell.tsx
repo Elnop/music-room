@@ -48,7 +48,7 @@ function createStyles(theme: Theme) {
 		title: {
 			flex: 1,
 			fontSize: theme.typography.sizes.mlg,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		titleCurrent: { color: theme.colors.primary },

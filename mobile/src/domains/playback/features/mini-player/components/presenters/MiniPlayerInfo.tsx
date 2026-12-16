@@ -44,7 +44,7 @@ function createStyles(theme: Theme) {
 		info: { flex: 1, marginRight: theme.spacing.sm },
 		title: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginBottom: theme.spacing.xxs,
 		},

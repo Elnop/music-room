@@ -5,7 +5,7 @@ export function createSharingStyles(theme: Theme) {
 	const styles = StyleSheet.create({
 		sectionTitle: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.textSecondary,
 			marginBottom: theme.spacing.sm,
 			textTransform: 'uppercase',

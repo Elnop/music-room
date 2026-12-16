@@ -16,7 +16,7 @@ export function providerButtonFrame(theme: Theme, background: string, border: st
 export function providerMark(theme: Theme, color: string): TextStyle {
 	return {
 		fontSize: theme.typography.sizes.xl,
-		fontFamily: theme.typography.families.bold,
+		fontFamily: theme.typography.families.regular,
 		color,
 		marginRight: theme.spacing.smd,
 	};
@@ -25,7 +25,7 @@ export function providerMark(theme: Theme, color: string): TextStyle {
 export function providerLabel(theme: Theme, color: string): TextStyle {
 	return {
 		fontSize: theme.typography.sizes.lg,
-		fontFamily: theme.typography.families.medium,
+		fontFamily: theme.typography.families.regular,
 		color,
 	};
 }

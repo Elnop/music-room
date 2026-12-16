@@ -34,13 +34,13 @@ function createStyles(theme: Theme) {
 		info: { flexShrink: 1, minWidth: 0 },
 		title: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		artist: { fontSize: theme.typography.sizes.sm, color: theme.colors.textSecondary },
 		device: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.primary,
 		},
 	});

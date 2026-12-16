@@ -44,7 +44,7 @@ function createStyles(theme: Theme) {
 		resendText: { fontSize: theme.typography.sizes.md, color: theme.colors.textSecondary },
 		resendLink: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.primary,
 		},
 		resendLinkDisabled: { color: theme.colors.textSecondary },

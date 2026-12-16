@@ -71,12 +71,12 @@ function createHeaderStyles(theme: Theme) {
 		title: pixelCaption(theme),
 		prominentTitle: {
 			fontSize: theme.typography.sizes.lg,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		action: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.primary,
 		},
 	});

@@ -35,7 +35,7 @@ function createStyles(theme: Theme) {
 			flex: 1,
 		},
 		title: {
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		regular: {

@@ -29,7 +29,7 @@ function createStyles(theme: Theme) {
 			textTransform: 'uppercase',
 			letterSpacing: theme.typography.letterSpacings.caption,
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 		name: {
 			marginTop: theme.spacing.xs,

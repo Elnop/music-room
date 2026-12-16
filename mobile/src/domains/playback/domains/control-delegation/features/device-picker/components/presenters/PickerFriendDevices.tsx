@@ -20,7 +20,7 @@ function createStyles(theme: Theme) {
 			paddingTop: theme.spacing.sm,
 			paddingBottom: theme.spacing.xs,
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 	});

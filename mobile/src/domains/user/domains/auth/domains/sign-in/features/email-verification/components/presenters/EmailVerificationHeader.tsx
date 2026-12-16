@@ -25,7 +25,7 @@ function createStyles(theme: Theme) {
 	const styles = StyleSheet.create({
 		title: {
 			fontSize: theme.typography.sizes.xxlg,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			marginBottom: theme.spacing.smd,
 			textAlign: 'center',
 			color: theme.colors.text,

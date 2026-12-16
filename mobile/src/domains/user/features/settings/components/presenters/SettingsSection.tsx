@@ -32,7 +32,7 @@ function createStyles(theme: Theme) {
 		},
 		sectionTitle: {
 			fontSize: theme.typography.sizes.xl,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginBottom: theme.spacing.md,
 		},

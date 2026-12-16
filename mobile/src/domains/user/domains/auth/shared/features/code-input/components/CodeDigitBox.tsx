@@ -48,7 +48,7 @@ function createStyles(theme: Theme) {
 	const box: TextStyle = {
 		borderWidth: theme.borders.double,
 		fontSize: theme.typography.sizes.xxl,
-		fontFamily: theme.typography.families.bold,
+		fontFamily: theme.typography.families.regular,
 		textAlign: 'center',
 		backgroundColor: theme.colors.surface,
 		color: theme.colors.text,

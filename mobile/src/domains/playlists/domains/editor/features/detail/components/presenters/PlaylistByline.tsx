@@ -40,7 +40,7 @@ function createStyles(theme: Theme) {
 		owner: {
 			fontSize: theme.typography.sizes.sm,
 			color: theme.colors.text,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			marginLeft: theme.spacing.xs,
 			flexShrink: 1,
 		},

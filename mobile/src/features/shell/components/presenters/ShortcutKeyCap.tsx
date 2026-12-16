@@ -23,7 +23,7 @@ function createStyles(theme: Theme) {
 			backgroundColor: theme.colors.surfaceAlt,
 			textAlign: 'center',
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 	});

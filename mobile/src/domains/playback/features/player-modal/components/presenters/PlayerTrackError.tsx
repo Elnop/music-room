@@ -42,7 +42,7 @@ function createStyles(theme: Theme) {
 		},
 		errorText: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

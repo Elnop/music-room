@@ -40,7 +40,7 @@ function createStyles(theme: Theme) {
 		},
 		title: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginBottom: theme.spacing.xxs,
 		},

@@ -37,7 +37,7 @@ function createStyles(theme: Theme) {
 		deviceText: {
 			flexShrink: 1,
 			fontSize: theme.typography.sizes.mlg,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.info,
 		},
 	});

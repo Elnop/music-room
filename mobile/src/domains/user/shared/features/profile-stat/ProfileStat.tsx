@@ -49,7 +49,7 @@ function createValueStyles(theme: Theme) {
 	const valueStyles = StyleSheet.create({
 		ownValue: {
 			fontSize: theme.typography.sizes.lgxl,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		visitedValue: {

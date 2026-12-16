@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
 	},
 	stackTitle: {
 		fontSize: originalTheme.typography.sizes.md,
-		fontFamily: FONT_FAMILIES.bold,
+		fontFamily: FONT_FAMILIES.regular,
 		color: originalTheme.colors.success,
 		marginBottom: originalTheme.spacing.sm,
 	},

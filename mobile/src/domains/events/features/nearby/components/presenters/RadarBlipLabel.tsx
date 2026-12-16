@@ -34,7 +34,7 @@ function createStyles(theme: Theme) {
 		},
 		name: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.textInverse,
 		},
 		distance: {

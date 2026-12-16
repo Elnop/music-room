@@ -53,7 +53,7 @@ function createStyles(theme: Theme) {
 		},
 		optionLabel: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.textSecondary,
 		},
 		optionLabelSelected: {

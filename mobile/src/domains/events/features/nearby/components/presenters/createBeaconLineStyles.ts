@@ -13,7 +13,7 @@ export function createBeaconLineStyles(theme: Theme) {
 		text: { fontSize: theme.typography.sizes.sm, color: theme.colors.textSecondary },
 		link: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.primary,
 		},
 	});

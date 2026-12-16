@@ -27,7 +27,7 @@ function createStyles(theme: Theme) {
 		backButton: { marginTop: theme.spacing.sm },
 		backText: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.textSecondary,
 		},
 	});

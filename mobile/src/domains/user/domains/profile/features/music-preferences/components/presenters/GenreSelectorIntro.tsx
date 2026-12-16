@@ -37,7 +37,7 @@ function createStyles(theme: Theme) {
 		counter: {
 			fontSize: theme.typography.sizes.md,
 			color: theme.colors.primary,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 		},
 		description: {
 			fontSize: theme.typography.sizes.md,

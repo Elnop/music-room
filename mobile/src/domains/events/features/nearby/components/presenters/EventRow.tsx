@@ -54,7 +54,7 @@ function createStyles(theme: Theme) {
 		name: {
 			flex: 1,
 			fontSize: theme.typography.sizes.lg,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		when: {

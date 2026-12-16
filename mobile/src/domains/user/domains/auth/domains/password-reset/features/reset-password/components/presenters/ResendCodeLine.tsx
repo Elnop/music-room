@@ -39,7 +39,7 @@ function createStyles(theme: Theme) {
 		resendText: { ...text, color: theme.colors.textSecondary },
 		resendLink: {
 			...text,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.primary,
 		},
 		resendCooldown: { ...text, color: theme.colors.textSecondary },

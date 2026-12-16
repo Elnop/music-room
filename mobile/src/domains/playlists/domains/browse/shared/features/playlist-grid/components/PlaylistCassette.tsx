@@ -40,7 +40,7 @@ function createStyles(theme: Theme) {
 		cover: { ...pixelFrame(theme), backgroundColor: theme.colors.surfaceAlt },
 		name: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			lineHeight: theme.typography.lineHeights.xs,
 			height: theme.typography.lineHeights.xs * 2,

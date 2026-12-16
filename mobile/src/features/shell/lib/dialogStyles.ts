@@ -6,7 +6,7 @@ export function dialogStyles(theme: Theme): { body: ViewStyle; title: TextStyle 
 		body: { padding: theme.spacing.lg },
 		title: {
 			fontSize: theme.typography.sizes.xl,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 	};

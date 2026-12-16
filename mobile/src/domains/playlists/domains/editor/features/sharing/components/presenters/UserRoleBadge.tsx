@@ -32,7 +32,7 @@ function createStyles(theme: Theme) {
 		},
 		roleText: {
 			fontSize: theme.typography.sizes.xsm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 	});

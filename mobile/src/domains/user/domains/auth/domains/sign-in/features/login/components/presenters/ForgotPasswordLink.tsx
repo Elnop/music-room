@@ -32,7 +32,7 @@ function createStyles(theme: Theme) {
 		forgotPasswordText: {
 			fontSize: theme.typography.sizes.md,
 			color: theme.colors.primary,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

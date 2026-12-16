@@ -56,7 +56,7 @@ function createStyles(theme: Theme) {
 		},
 		rowName: {
 			fontSize: theme.typography.sizes.md,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginBottom: theme.spacing.xxs,
 		},

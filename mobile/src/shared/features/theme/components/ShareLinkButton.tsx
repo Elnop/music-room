@@ -43,7 +43,7 @@ function createStyles(theme: Theme) {
 		},
 		label: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 	});

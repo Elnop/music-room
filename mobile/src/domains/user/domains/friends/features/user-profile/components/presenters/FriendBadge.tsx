@@ -24,7 +24,7 @@ function createStyles(theme: Theme) {
 		},
 		friendBadgeText: {
 			color: theme.colors.surface,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			fontSize: theme.typography.sizes.md,
 		},
 	});

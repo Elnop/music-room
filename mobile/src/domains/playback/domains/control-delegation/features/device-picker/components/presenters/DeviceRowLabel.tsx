@@ -14,7 +14,7 @@ function createStyles(theme: Theme) {
 		rowText: { flex: 1 },
 		deviceName: {
 			fontSize: theme.typography.sizes.lg,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		activeText: { color: theme.colors.primary },

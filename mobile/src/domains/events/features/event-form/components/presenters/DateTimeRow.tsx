@@ -42,7 +42,7 @@ function createStyles(theme: Theme) {
 		label: { fontSize: theme.typography.sizes.sm, color: theme.colors.textSecondary },
 		value: {
 			fontSize: theme.typography.sizes.lg,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginTop: theme.spacing.xxs,
 		},

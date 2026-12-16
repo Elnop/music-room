@@ -45,7 +45,7 @@ function createStyles(theme: Theme) {
 			fontSize: theme.typography.sizes.md,
 			color: theme.colors.textSecondary,
 			textAlign: 'center',
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

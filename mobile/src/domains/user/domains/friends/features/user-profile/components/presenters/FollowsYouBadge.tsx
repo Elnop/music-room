@@ -25,7 +25,7 @@ function createStyles(theme: Theme) {
 		followsYouText: {
 			fontSize: theme.typography.sizes.xsm,
 			color: theme.colors.textSecondary,
-			fontFamily: theme.typography.families.medium,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
 	},
 	title: {
 		fontSize: originalTheme.typography.sizes.xxl,
-		fontFamily: FONT_FAMILIES.bold,
+		fontFamily: FONT_FAMILIES.regular,
 		color: originalTheme.colors.error,
 		marginBottom: originalTheme.spacing.md,
 	},
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
 	},
 	buttonText: {
 		fontSize: originalTheme.typography.sizes.lg,
-		fontFamily: FONT_FAMILIES.bold,
+		fontFamily: FONT_FAMILIES.regular,
 		color: originalTheme.colors.onColor,
 	},
 });

@@ -15,7 +15,7 @@ export function createBeaconCardStyles(theme: Theme) {
 		info: { flex: 1 },
 		label: {
 			fontSize: theme.typography.sizes.lg,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 		description: {

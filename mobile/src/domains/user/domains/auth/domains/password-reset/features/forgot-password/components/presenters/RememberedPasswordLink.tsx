@@ -34,7 +34,7 @@ function createStyles(theme: Theme) {
 		},
 		footerLink: {
 			color: theme.colors.primary,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

@@ -25,7 +25,7 @@ function createStyles(theme: Theme) {
 		},
 		retryText: {
 			color: theme.colors.textInverse,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 		},
 	});
 	return styles;

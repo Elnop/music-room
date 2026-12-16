@@ -16,7 +16,7 @@ function createStyles(theme: Theme) {
 		titleRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap' },
 		deviceName: {
 			fontSize: theme.typography.sizes.lg,
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 			marginRight: theme.spacing.sm,
 		},
@@ -38,7 +38,7 @@ function createBadgeStyles(theme: Theme) {
 		},
 		badgeText: {
 			fontSize: theme.typography.sizes.sm,
-			fontFamily: theme.typography.families.semibold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.primary,
 		},
 	});

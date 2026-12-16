@@ -35,7 +35,7 @@ function createStyles(theme: Theme) {
 			color: theme.colors.textSecondary,
 		},
 		statValue: {
-			fontFamily: theme.typography.families.bold,
+			fontFamily: theme.typography.families.regular,
 			color: theme.colors.text,
 		},
 	});

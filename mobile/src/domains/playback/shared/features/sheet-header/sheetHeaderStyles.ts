@@ -34,7 +34,7 @@ export function sheetHeaderStyles(theme: Theme, insets: { top: number }, separat
 			marginRight: 40,
 			textAlign: 'center' as const,
 			fontSize: theme.typography.sizes.lgxl,
-			fontFamily: FONT_FAMILIES.bold,
+			fontFamily: FONT_FAMILIES.regular,
 			color: theme.colors.text,
 		},
 	};
