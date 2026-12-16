@@ -44,7 +44,7 @@ function renderWelcome() {
 }
 
 beforeEach(() => {
-	jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+	jest.spyOn(Linking, 'openURL').mockResolvedValue();
 });
 
 describe('WelcomeContainer', () => {
@@ -69,7 +69,7 @@ describe('WelcomeContainer', () => {
 
 		fireEvent.press(screen.getByLabelText('Serveur'));
 		expect(screen.getByLabelText('backend-url-field')).toBeTruthy();
-		expect(screen.getByLabelText('Serveur').props.accessibilityState.expanded).toBe(true);
+		expect(screen.getByLabelText('Serveur').props['accessibilityState'].expanded).toBe(true);
 
 		fireEvent.press(screen.getByLabelText('Serveur'));
 		expect(screen.queryByLabelText('backend-url-field')).toBeNull();

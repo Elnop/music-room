@@ -168,7 +168,7 @@ describe('TrackActionsSheetContainer', () => {
 	it('shares the SoundCloud permalink without a toast', async () => {
 		const shareSpy = jest
 			.spyOn(Share, 'share')
-			.mockResolvedValue({ action: Share.sharedAction, activityType: null });
+			.mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
 		renderSheet();
 		fireEvent.press(screen.getByText('Partager'));
 		expect(onClose).toHaveBeenCalledWith();
@@ -193,7 +193,9 @@ describe('TrackActionsSheetContainer', () => {
 	});
 
 	it('does nothing more when sharing is cancelled', async () => {
-		jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.dismissedAction });
+		jest
+			.spyOn(Share, 'share')
+			.mockResolvedValue({ action: Share.dismissedAction, activityType: undefined });
 		renderSheet();
 		fireEvent.press(screen.getByText('Partager'));
 		await waitFor(() =>

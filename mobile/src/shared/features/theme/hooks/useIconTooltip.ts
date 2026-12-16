@@ -1,6 +1,8 @@
 import type { RefObject } from 'react';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 
-export function useIconTooltip(_label: string | undefined): RefObject<View | null> | undefined {
+export function useIconTooltip(
+	_label: string | undefined,
+): RefObject<ViewInstance | null> | undefined {
 	return undefined;
 }

@@ -1,5 +1,5 @@
 import type { Ref } from 'react';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import type { CoverActions } from '@/domains/playlists/domains/editor/shared/features/playlist-mutations/types/coverActionsTypes';
 import type {
 	OwnerActions,
@@ -21,6 +21,6 @@ export type DetailPage = {
 
 export type HeaderSheetButton = {
 	visible: boolean;
-	buttonRef: Ref<View>;
+	buttonRef: Ref<ViewInstance>;
 	onPress: () => void;
 };

@@ -98,7 +98,7 @@ describe('SettingsContainer', () => {
 		expect(subscriptionApi.changePlan).toHaveBeenCalledWith('premium');
 
 		jest.mocked(subscriptionApi.changePlan).mockResolvedValueOnce(FREE);
-		await waitFor(() => expect(screen.getByLabelText('Premium').props.disabled).toBeFalsy());
+		await waitFor(() => expect(screen.getByLabelText('Premium').props['disabled']).toBeFalsy());
 		fireEvent(screen.getByLabelText('Premium'), 'valueChange', false);
 		expect(await screen.findByText('Offre actuelle : Gratuite')).toBeTruthy();
 		expect(subscriptionApi.changePlan).toHaveBeenLastCalledWith('free');
@@ -113,13 +113,13 @@ describe('SettingsContainer', () => {
 
 		await waitFor(() => expect(showError).toHaveBeenCalledWith("Impossible de changer d'offre"));
 		expect(screen.getByText('Offre actuelle : Gratuite')).toBeTruthy();
-		expect(screen.getByLabelText('Premium').props.value).toBe(false);
+		expect(screen.getByLabelText('Premium').props['value']).toBe(false);
 	});
 
 	it('leaves breathing room under its last section', () => {
 		renderSettings();
 		expect(
-			StyleSheet.flatten(screen.UNSAFE_getByType(ScrollView).props.contentContainerStyle),
+			StyleSheet.flatten(screen.UNSAFE_getByType(ScrollView).props['contentContainerStyle']),
 		).toStrictEqual({ paddingBottom: testTheme.spacing.xl });
 	});
 

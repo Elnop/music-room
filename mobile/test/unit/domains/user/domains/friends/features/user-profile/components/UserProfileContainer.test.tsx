@@ -124,7 +124,9 @@ describe('UserProfileContainer', () => {
 	});
 
 	it('shares the https link of the profile', async () => {
-		const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
+		const share = jest
+			.spyOn(Share, 'share')
+			.mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
 		renderScreen();
 
 		fireEvent.press(await screen.findByRole('button', { name: 'Partager' }));
@@ -220,7 +222,9 @@ describe('UserProfileContainer on wide screens', () => {
 	});
 
 	it('offers following and sharing as buttons of its header', async () => {
-		const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
+		const share = jest
+			.spyOn(Share, 'share')
+			.mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
 		renderScreen();
 
 		fireEvent.press(await screen.findByRole('button', { name: 'Suivre' }));

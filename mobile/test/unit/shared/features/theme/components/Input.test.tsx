@@ -41,9 +41,9 @@ describe('Input', () => {
 		);
 
 		const input = screen.getByTestId('password-input');
-		expect(input.props.placeholder).toBe('Password');
-		expect(input.props.secureTextEntry).toBe(true);
-		expect(input.props.value).toBe('secret');
+		expect(input.props['placeholder']).toBe('Password');
+		expect(input.props['secureTextEntry']).toBe(true);
+		expect(input.props['value']).toBe('secret');
 	});
 
 	it('shows and hides a password with the eye button', () => {
@@ -58,10 +58,10 @@ describe('Input', () => {
 		);
 
 		fireEvent.press(screen.getByLabelText('Afficher le mot de passe'));
-		expect(screen.getByTestId('password-input').props.secureTextEntry).toBe(false);
+		expect(screen.getByTestId('password-input').props['secureTextEntry']).toBe(false);
 
 		fireEvent.press(screen.getByLabelText('Masquer le mot de passe'));
-		expect(screen.getByTestId('password-input').props.secureTextEntry).toBe(true);
+		expect(screen.getByTestId('password-input').props['secureTextEntry']).toBe(true);
 	});
 
 	it('has no eye button on a plain field', () => {

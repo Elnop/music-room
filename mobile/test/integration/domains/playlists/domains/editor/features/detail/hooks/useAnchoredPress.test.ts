@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react-native';
 import { useWindowDimensions } from 'react-native';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { menuAnchorStore } from '@/shared/features/theme/menuAnchorStore';
 import { useAnchoredPress } from '@/domains/playlists/domains/editor/features/detail/hooks/useAnchoredPress';
 
@@ -19,7 +19,7 @@ function buttonAt(x: number, y: number) {
 	return {
 		current: {
 			measureInWindow: (callback: (...rect: number[]) => void) => callback(x, y, 32, 32),
-		} as unknown as View,
+		} as unknown as ViewInstance,
 	};
 }
 

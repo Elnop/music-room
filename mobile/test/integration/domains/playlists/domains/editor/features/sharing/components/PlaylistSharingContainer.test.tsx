@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import { Switch } from 'react-native';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -16,6 +17,12 @@ import { playlistWithTracks } from '@test-support/playlistFixtures';
 import { noop } from '@test-support/noop';
 import { provideTheme } from '@test-support/provideTheme';
 import type { AppRoutes } from '@/shared/features/navigation-routes/routeTypes';
+import { OpenSwipeable as mockOpenSwipeable } from '@test-support/fixtures/OpenSwipeable';
+
+jest.mock('react-native-gesture-handler/ReanimatedSwipeable', () => ({
+	__esModule: true,
+	default: (props: ComponentProps<typeof mockOpenSwipeable>) => mockOpenSwipeable(props),
+}));
 
 jest.mock('@/shared/features/backend/lib/authSession', () =>
 	require('@test-support/mocks/shared/features/backend/lib/authSession'),

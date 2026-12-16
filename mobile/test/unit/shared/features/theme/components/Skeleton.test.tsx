@@ -37,8 +37,8 @@ describe('SkeletonList', () => {
 		await act(async () => {});
 		const announcements = screen.getAllByLabelText('Chargement');
 		expect(announcements).toHaveLength(1);
-		expect(announcements[0].props.accessibilityRole).toBe('progressbar');
-		expect(announcements[0].props.accessibilityState).toStrictEqual({ busy: true });
+		expect(announcements[0].props['accessibilityRole']).toBe('progressbar');
+		expect(announcements[0].props['accessibilityState']).toStrictEqual({ busy: true });
 	});
 
 	it('hides every block from screen readers', async () => {
@@ -47,8 +47,8 @@ describe('SkeletonList', () => {
 		await act(async () => {});
 		expect(screen.queryAllByTestId('skeleton-block')).toHaveLength(0);
 		for (const block of screen.getAllByTestId('skeleton-block', { includeHiddenElements: true })) {
-			expect(block.props.accessibilityElementsHidden).toBe(true);
-			expect(block.props.importantForAccessibility).toBe('no-hide-descendants');
+			expect(block.props['accessibilityElementsHidden']).toBe(true);
+			expect(block.props['importantForAccessibility']).toBe('no-hide-descendants');
 		}
 	});
 });

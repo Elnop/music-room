@@ -57,7 +57,7 @@ describe('SocialSignInButtons', () => {
 		);
 
 		expect(
-			StyleSheet.flatten(screen.getByLabelText('Continuer avec Facebook').props.style),
+			StyleSheet.flatten(screen.getByLabelText('Continuer avec Facebook').props['style']),
 		).toMatchObject({ height: 40, maxWidth: 400, borderRadius: 4 });
 	});
 });

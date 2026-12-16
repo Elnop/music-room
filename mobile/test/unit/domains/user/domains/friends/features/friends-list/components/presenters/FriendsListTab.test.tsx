@@ -63,7 +63,7 @@ describe('FriendsListTab', () => {
 		const onToggleControl = renderTab();
 		await act(async () => {});
 		expect(screen.getAllByText('Peut contrôler ma musique sur tous mes appareils')).toHaveLength(2);
-		expect(screen.UNSAFE_getByType(FlatList).props.numColumns).toBe(2);
+		expect(screen.UNSAFE_getByType(FlatList).props['numColumns']).toBe(2);
 		fireEvent(
 			screen.getByLabelText('sandy peut contrôler ma musique sur tous mes appareils'),
 			'valueChange',

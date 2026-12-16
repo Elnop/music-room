@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import type { TextInput } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import type { SoundCloudTrack } from '@/shared/features/tracks/types/soundcloudTypes';
 import type { AddQueueItemBody } from '@/shared/features/tracks/types/playbackTypes';
 import type { MenuAnchor } from '@/shared/features/theme/types/menuTypes';
@@ -11,7 +11,7 @@ export type SearchQueryState = {
 };
 
 export type SearchField = {
-	inputRef: RefObject<TextInput | null>;
+	inputRef: RefObject<TextInputInstance | null>;
 	searchQuery: string;
 	onSearchChange: (text: string) => void;
 };

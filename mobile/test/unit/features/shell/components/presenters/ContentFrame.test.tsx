@@ -46,7 +46,10 @@ describe('ContentFrame', () => {
 		);
 		expect(screen.getByTestId('width-960')).toBeTruthy();
 		const inner = screen.UNSAFE_getAllByType(View)[1];
-		expect(StyleSheet.flatten(inner.props.style)).toMatchObject({ maxWidth: 960, width: '100%' });
+		expect(StyleSheet.flatten(inner.props['style'])).toMatchObject({
+			maxWidth: 960,
+			width: '100%',
+		});
 	});
 
 	it('leaves the sidebar its share of a tablet window', () => {
@@ -89,7 +92,7 @@ describe('ContentFrame', () => {
 			</ContentFrame>,
 		);
 		const inner = screen.UNSAFE_getAllByType(View)[1];
-		expect(StyleSheet.flatten(inner.props.style).maxWidth).toBeUndefined();
+		expect(StyleSheet.flatten(inner.props['style']).maxWidth).toBeUndefined();
 		expect(screen.getByTestId('column-960')).toBeTruthy();
 	});
 

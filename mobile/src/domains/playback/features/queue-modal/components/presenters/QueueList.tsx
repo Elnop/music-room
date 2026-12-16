@@ -17,7 +17,9 @@ type QueueListProps = {
 export function QueueList({ list, rowActions }: QueueListProps) {
 	const styles = useQueueModalStyles();
 	const { current, isMoving } = list;
-	const header = current ? <QueueCurrentSection current={current} rowActions={rowActions} /> : null;
+	const header = current ? (
+		<QueueCurrentSection current={current} rowActions={rowActions} />
+	) : undefined;
 
 	return (
 		<ReorderableList<QueueItem>

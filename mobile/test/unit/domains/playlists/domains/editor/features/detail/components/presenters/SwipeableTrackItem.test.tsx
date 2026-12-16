@@ -1,6 +1,7 @@
+import type { ComponentProps } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
-import { Swipeable } from 'react-native-gesture-handler';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { SwipeableTrackItem } from '@/domains/playlists/domains/editor/features/detail/components/presenters/SwipeableTrackItem';
 import type { Track } from '@/shared/features/tracks/types/trackTypes';
 import type {
@@ -8,6 +9,13 @@ import type {
 	TrackItemState,
 } from '@/domains/playlists/domains/editor/features/detail/types/trackRowTypes';
 import { provideTheme } from '@test-support/provideTheme';
+import { swipeableMethods } from '@test-support/swipeableMethods';
+import { OpenSwipeable as mockOpenSwipeable } from '@test-support/fixtures/OpenSwipeable';
+
+jest.mock('react-native-gesture-handler/ReanimatedSwipeable', () => ({
+	__esModule: true,
+	default: (props: ComponentProps<typeof mockOpenSwipeable>) => mockOpenSwipeable(props),
+}));
 
 jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
 	__esModule: true,
@@ -84,7 +92,7 @@ describe('SwipeableTrackItem', () => {
 	it('names the row after the track for a screen reader', async () => {
 		render(<TrackItem track={track} onDelete={onDelete} onShowActions={jest.fn()} />);
 		await act(async () => {});
-		expect(screen.getByLabelText('Song, Artist').props.accessibilityHint).toBe(
+		expect(screen.getByLabelText('Song, Artist').props['accessibilityHint']).toBe(
 			'Appui long pour les actions du titre',
 		);
 	});
@@ -121,9 +129,9 @@ describe('SwipeableTrackItem', () => {
 	it('offers the queue swipe but no delete to a viewer who cannot edit', async () => {
 		render(<TrackItem track={track} onDelete={onDelete} onAddToQueue={jest.fn()} disabled />);
 		await act(async () => {});
-		const swipeable = screen.UNSAFE_getByType(Swipeable);
-		expect(swipeable.props.enabled).toBe(true);
-		expect(swipeable.props.renderRightActions).toBeUndefined();
+		const swipeable = screen.UNSAFE_getByType(ReanimatedSwipeable);
+		expect(swipeable.props['enabled']).toBe(true);
+		expect(swipeable.props['renderRightActions']).toBeUndefined();
 		expect(screen.getByLabelText("Ajouter à la file d'attente")).toBeTruthy();
 		expect(screen.queryByText('Supprimer')).toBeNull();
 	});
@@ -140,27 +148,26 @@ describe('SwipeableTrackItem', () => {
 		const onAddToQueue = jest.fn();
 		render(<TrackItem track={track} onDelete={onDelete} onAddToQueue={onAddToQueue} />);
 		await act(async () => {});
-		const swipeable = screen.UNSAFE_getByType(Swipeable);
-		const close = jest.fn();
+		const swipeable = screen.UNSAFE_getByType(ReanimatedSwipeable);
 
-		act(() => swipeable.props.onSwipeableOpen('right', { close }));
+		act(() => swipeable.props['onSwipeableOpen']('right'));
 		expect(onAddToQueue).not.toHaveBeenCalled();
 
-		act(() => swipeable.props.onSwipeableOpen('left', { close }));
+		act(() => swipeable.props['onSwipeableOpen']('left'));
 		expect(onAddToQueue).toHaveBeenCalledTimes(1);
-		expect(close).toHaveBeenCalledTimes(1);
+		expect(swipeableMethods.close).toHaveBeenCalledTimes(1);
 	});
 
 	it('disables every swipe for a viewer without a queue action', async () => {
 		render(<TrackItem track={track} onDelete={onDelete} disabled />);
 		await act(async () => {});
-		expect(screen.UNSAFE_getByType(Swipeable).props.enabled).toBe(false);
+		expect(screen.UNSAFE_getByType(ReanimatedSwipeable).props['enabled']).toBe(false);
 	});
 
 	it('highlights the track playing now with a speaker icon (#307)', async () => {
 		render(<TrackItem track={track} onDelete={onDelete} isCurrent />);
 		await act(async () => {});
-		expect(screen.getByLabelText('Song, Artist').props.accessibilityState).toMatchObject({
+		expect(screen.getByLabelText('Song, Artist').props['accessibilityState']).toMatchObject({
 			selected: true,
 		});
 		expect(screen.getByLabelText('En cours de lecture')).toBeTruthy();
@@ -240,7 +247,7 @@ function renderRow(props: Partial<TrackItemProps> = {}) {
 }
 
 function handleOpacity() {
-	return StyleSheet.flatten(screen.getByLabelText('Réordonner').props.style).opacity;
+	return StyleSheet.flatten(screen.getByLabelText('Réordonner').props['style']).opacity;
 }
 
 describe('SwipeableTrackItem as a table row', () => {

@@ -164,15 +164,17 @@ describe('DevicePickerSheetContainer', () => {
 
 	it('marks this phone as active in local mode', async () => {
 		await renderSheet();
-		expect(screen.getByLabelText('Mon téléphone').props.accessibilityState.selected).toBe(true);
+		expect(screen.getByLabelText('Mon téléphone').props['accessibilityState'].selected).toBe(true);
 		expect(screen.getByText('En cours')).toBeTruthy();
 	});
 
 	it('marks the remote target as active in remote mode', async () => {
 		connectStore.setState({ target: { kind: 'remote', ownerId: 'lea', deviceId: 'lea-tab' } });
 		await renderSheet();
-		expect(screen.getByLabelText('Tablette de Léa').props.accessibilityState.selected).toBe(true);
-		expect(screen.getByLabelText('Mon téléphone').props.accessibilityState.selected).toBe(false);
+		expect(screen.getByLabelText('Tablette de Léa').props['accessibilityState'].selected).toBe(
+			true,
+		);
+		expect(screen.getByLabelText('Mon téléphone').props['accessibilityState'].selected).toBe(false);
 	});
 
 	it('ignores a tap on the active device', async () => {

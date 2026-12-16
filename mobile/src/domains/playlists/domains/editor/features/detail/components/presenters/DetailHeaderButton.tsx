@@ -1,5 +1,6 @@
 import type { Ref } from 'react';
 import { StyleSheet, View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { HeaderIconButton } from '@/domains/playlists/shared/features/header-button/HeaderIconButton';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
@@ -7,7 +8,7 @@ import EllipsesHorizontalSolid from '@hackernoon/pixel-icon-library/icons/SVG/so
 
 type DetailHeaderButtonProps = {
 	visible: boolean;
-	buttonRef: Ref<View>;
+	buttonRef: Ref<ViewInstance>;
 	onPress: () => void;
 };
 

@@ -15,7 +15,7 @@ export function AvatarPhoto({ uri, size, onLoad, onError }: AvatarPhotoProps) {
 
 const styles = StyleSheet.create({
 	image: {
-		...StyleSheet.absoluteFillObject,
+		...StyleSheet.absoluteFill,
 		resizeMode: 'cover',
 	},
 });

@@ -1,11 +1,11 @@
 export type StreamWatch = {
-	loadedId: number | null;
-	handledId: number | null;
+	loadedId: number | string | null;
+	handledId: number | string | null;
 	lastPositionMs: number;
 };
 
 export type WatchedStatus = {
-	id: number | undefined;
+	id: number | string | undefined;
 	playbackState: string | undefined;
 	isLoaded: boolean;
 	currentTime: number;

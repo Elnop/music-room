@@ -8,7 +8,7 @@ export function playerBarSliderStyles(theme: Theme) {
 		progressContainer: { justifyContent: 'center' },
 		slider: { height: theme.controls.slider, marginHorizontal: TIME_WIDTH },
 		timeContainer: {
-			...StyleSheet.absoluteFillObject,
+			...StyleSheet.absoluteFill,
 			flexDirection: 'row',
 			alignItems: 'center',
 			justifyContent: 'space-between',

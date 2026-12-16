@@ -11,7 +11,7 @@ describe('pressableStyle', () => {
 	it('lightens under the mouse pointer, unless disabled or pressed', () => {
 		function opacity(pressed: boolean, hovered: boolean, disabled = false) {
 			return StyleSheet.flatten(pressableStyle(styles.spaced, { pressed, hovered }, disabled))
-				.opacity;
+				?.opacity;
 		}
 
 		expect(opacity(false, true)).toBe(HOVERED_OPACITY);

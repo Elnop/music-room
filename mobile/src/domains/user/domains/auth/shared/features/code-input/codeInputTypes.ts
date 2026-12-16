@@ -1,9 +1,9 @@
-import type { TextInput } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 
 export type CodeInputState = {
 	digits: string[];
 	isComplete: boolean;
-	setBoxRef: (index: number) => (input: TextInput | null) => void;
+	setBoxRef: (index: number) => (input: TextInputInstance | null) => void;
 	changeDigit: (index: number, text: string) => string | null;
 	pressKey: (index: number, key: string) => void;
 	focusFirst: () => void;
@@ -17,7 +17,7 @@ export type CodeBoxOptions = {
 };
 
 export type CodeBoxes = {
-	setBoxRef: (index: number) => (input: TextInput | null) => void;
+	setBoxRef: (index: number) => (input: TextInputInstance | null) => void;
 	focus: (index: number) => void;
 	focusFirst: () => void;
 };

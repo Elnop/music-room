@@ -105,29 +105,29 @@ describe('PlayerBarContainer', () => {
 
 	it('seeks where the progress bar is clicked', () => {
 		render(<PlayerBarContainer {...sheets} />);
-		act(() => seekSlider().props.onSlidingComplete(120));
+		act(() => seekSlider().props['onSlidingComplete'](120));
 		expect(mockSeekTo).toHaveBeenCalledWith(120);
 	});
 
 	it('never seeks nor sets the volume of a remote device', () => {
 		jest.mocked(useNowPlaying).mockReturnValue(playing({ isRemote: true, deviceLabel: 'Pixel' }));
 		render(<PlayerBarContainer {...sheets} />);
-		expect(seekSlider().props.disabled).toBe(true);
-		expect(volumeSlider().props.disabled).toBe(true);
+		expect(seekSlider().props['disabled']).toBe(true);
+		expect(volumeSlider().props['disabled']).toBe(true);
 		expect(screen.getByText('Sur Pixel')).toBeTruthy();
-		act(() => seekSlider().props.onSlidingComplete(120));
+		act(() => seekSlider().props['onSlidingComplete'](120));
 		expect(mockSeekTo).not.toHaveBeenCalled();
 	});
 
 	it('sets, mutes and restores the volume', () => {
 		render(<PlayerBarContainer {...sheets} />);
-		act(() => volumeSlider().props.onValueChange(0.4));
+		act(() => volumeSlider().props['onValueChange'](0.4));
 		expect(volumeStore.getState().volume).toBe(0.4);
 
 		fireEvent.press(screen.getByLabelText('Couper le son'));
-		expect(volumeSlider().props.value).toBe(0);
+		expect(volumeSlider().props['value']).toBe(0);
 		fireEvent.press(screen.getByLabelText('Activer le son'));
-		expect(volumeSlider().props.value).toBe(0.4);
+		expect(volumeSlider().props['value']).toBe(0.4);
 	});
 
 	it('opens the queue and the device picker', () => {

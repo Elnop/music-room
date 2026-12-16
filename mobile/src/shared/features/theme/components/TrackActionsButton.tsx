@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { PixelIcon } from '@/shared/features/theme/components/PixelIcon';
 import { Pressable } from '@/shared/features/theme/components/Pressable';
 import { useMeasuredPress } from '@/shared/features/theme/hooks/useMeasuredPress';
@@ -14,7 +15,7 @@ type TrackActionsButtonProps = {
 
 export function TrackActionsButton({ onPress }: TrackActionsButtonProps) {
 	const { styles, theme } = useThemedStyles(createStyles);
-	const button = useRef<View>(null);
+	const button = useRef<ViewInstance>(null);
 	const press = useMeasuredPress(button, onPress);
 	return (
 		<View ref={button} collapsable={false}>

@@ -34,7 +34,9 @@ const playlist = {
 
 describe('PlaylistHeader', () => {
 	it('shares the https link of the playlist', async () => {
-		const share = jest.spyOn(Share, 'share').mockResolvedValue({ action: Share.sharedAction });
+		const share = jest
+			.spyOn(Share, 'share')
+			.mockResolvedValue({ action: Share.sharedAction, activityType: undefined });
 		render(
 			<PlaylistHeader
 				playlist={playlist}

@@ -1,7 +1,7 @@
 import type { Ref } from 'react';
-import type { TextInput } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 
 export type SearchBarInput = {
-	inputRef?: Ref<TextInput>;
+	inputRef?: Ref<TextInputInstance>;
 	autoFocus?: boolean;
 };

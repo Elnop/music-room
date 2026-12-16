@@ -1,6 +1,6 @@
 import type { SessionUser } from '@/shared/features/backend/types/sessionTypes';
 import type { RefCallback } from 'react';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 
 export type OAuthProvider = 'google' | 'facebook';
 
@@ -12,7 +12,7 @@ export type LinkedProvider = {
 
 export type GoogleButtonVariant = 'form' | 'row';
 
-export type GoogleButtonSlot = RefCallback<View>;
+export type GoogleButtonSlot = RefCallback<ViewInstance>;
 
 export type LinkedProvidersResponse = {
 	providers: LinkedProvider[];

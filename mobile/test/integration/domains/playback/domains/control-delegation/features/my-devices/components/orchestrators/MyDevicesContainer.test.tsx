@@ -171,10 +171,10 @@ describe('MyDevicesScreen', () => {
 		expect(screen.getByTestId('device-device-2')).not.toHaveTextContent(/Cet appareil/u);
 		expect(screen.getByTestId('device-device-1')).toHaveTextContent(/Pixel 8/u);
 
-		expect(toggle('alice sur Phone').props.value).toBe(true);
-		expect(toggle('alice sur Tablet').props.value).toBe(false);
-		expect(toggle('Bob sur Phone').props.value).toBe(false);
-		expect(toggle('Bob sur Tablet').props.value).toBe(false);
+		expect(toggle('alice sur Phone').props['value']).toBe(true);
+		expect(toggle('alice sur Tablet').props['value']).toBe(false);
+		expect(toggle('Bob sur Phone').props['value']).toBe(false);
+		expect(toggle('Bob sur Tablet').props['value']).toBe(false);
 		expect(toggle('Bob sur Tablet')).toBeEnabled();
 	});
 
@@ -229,8 +229,8 @@ describe('MyDevicesScreen', () => {
 		expect(requests()[1].url).toMatch(
 			/\/api\/music-control\/devices\/device-2\/licenses\/user-b$/u,
 		);
-		expect(toggle('Bob sur Tablet').props.value).toBe(true);
-		expect(toggle('Bob sur Phone').props.value).toBe(false);
+		expect(toggle('Bob sur Tablet').props['value']).toBe(true);
+		expect(toggle('Bob sur Phone').props['value']).toBe(false);
 	});
 
 	it('puts the switch back off and shows a French message when granting fails', async () => {
@@ -244,7 +244,7 @@ describe('MyDevicesScreen', () => {
 				"Seuls vos amis peuvent recevoir l'accès à vos appareils",
 			),
 		);
-		expect(toggle('Bob sur Tablet').props.value).toBe(false);
+		expect(toggle('Bob sur Tablet').props['value']).toBe(false);
 		expect(toggle('Bob sur Tablet')).toBeEnabled();
 		expect(showSuccess).not.toHaveBeenCalled();
 	});
@@ -260,7 +260,7 @@ describe('MyDevicesScreen', () => {
 		expect(requests()[1].url).toMatch(
 			/\/api\/music-control\/devices\/device-1\/licenses\/user-a$/u,
 		);
-		expect(toggle('alice sur Phone').props.value).toBe(false);
+		expect(toggle('alice sur Phone').props['value']).toBe(false);
 	});
 
 	it('puts the switch back on and shows a French message when revoking fails', async () => {
@@ -270,7 +270,7 @@ describe('MyDevicesScreen', () => {
 		fireEvent(toggle('alice sur Phone'), 'valueChange', false);
 
 		await waitFor(() => expect(showError).toHaveBeenCalledWith("Cet appareil n'existe plus"));
-		expect(toggle('alice sur Phone').props.value).toBe(true);
+		expect(toggle('alice sur Phone').props['value']).toBe(true);
 	});
 
 	it('disables only the pending switch while a toggle runs', async () => {
@@ -290,14 +290,14 @@ describe('MyDevicesScreen', () => {
 
 		answer(ok({ deviceId: 'device-2', license: phone.licenses[0] }));
 		await waitFor(() => expect(toggle('Bob sur Tablet')).toBeEnabled());
-		expect(toggle('Bob sur Tablet').props.value).toBe(true);
+		expect(toggle('Bob sur Tablet').props['value']).toBe(true);
 	});
 
 	it('shows a friend with "all my devices" on and disabled on every device', async () => {
 		await renderLoaded([phone, tablet], [alice, carol], ['user-c']);
 
 		for (const label of ['carol sur Phone', 'carol sur Tablet']) {
-			expect(toggle(label).props.value).toBe(true);
+			expect(toggle(label).props['value']).toBe(true);
 			expect(toggle(label)).toBeDisabled();
 		}
 		expect(screen.getAllByText('Contrôle tous mes appareils')).toHaveLength(2);
@@ -322,7 +322,7 @@ describe('MyDevicesScreen', () => {
 		await renderLoaded([phone], [alice]);
 
 		expect(screen.getByTestId('device-device-1')).not.toHaveTextContent(/Cet appareil/u);
-		expect(toggle('alice sur Phone').props.value).toBe(true);
+		expect(toggle('alice sur Phone').props['value']).toBe(true);
 	});
 
 	it('shows skeletons, not a spinner, while the first load runs', async () => {
@@ -348,9 +348,11 @@ describe('MyDevicesScreen', () => {
 		expect(getFriends).toHaveBeenCalledTimes(2);
 		expect(getPermissions).toHaveBeenCalledTimes(2);
 		expect(screen.getByTestId('device-device-2')).toBeTruthy();
-		expect(toggle('Bob sur Tablet').props.value).toBe(false);
+		expect(toggle('Bob sur Tablet').props['value']).toBe(false);
 		expect(screen.queryByTestId('skeleton-list')).toBeNull();
-		expect(screen.UNSAFE_getByType(ScrollView).props.refreshControl.props.refreshing).toBe(false);
+		expect(screen.UNSAFE_getByType(ScrollView).props['refreshControl'].props.refreshing).toBe(
+			false,
+		);
 	});
 
 	it('keeps the list and shows a toast when a refresh fails', async () => {
@@ -362,7 +364,9 @@ describe('MyDevicesScreen', () => {
 		expect(showError).toHaveBeenCalledTimes(1);
 		expect(screen.getByTestId('device-device-1')).toBeTruthy();
 		expect(screen.queryByText('Impossible de charger vos appareils')).toBeNull();
-		expect(screen.UNSAFE_getByType(ScrollView).props.refreshControl.props.refreshing).toBe(false);
+		expect(screen.UNSAFE_getByType(ScrollView).props['refreshControl'].props.refreshing).toBe(
+			false,
+		);
 	});
 });
 

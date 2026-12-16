@@ -19,7 +19,7 @@ export function createFrameStyles(theme: Theme, insets: ScreenInsets) {
 			borderWidth: theme.borders.hairline,
 			borderColor: theme.colors.borderSubtle,
 		},
-		dialogBackdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: theme.colors.backdrop },
+		dialogBackdrop: { ...StyleSheet.absoluteFill, backgroundColor: theme.colors.backdrop },
 		bottomSpacer: { height: insets.bottom + theme.spacing.mdl },
 	});
 	return styles;

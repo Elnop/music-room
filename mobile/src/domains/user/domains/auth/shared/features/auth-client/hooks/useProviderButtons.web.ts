@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { mountGoogleButton } from '@/domains/user/domains/auth/shared/features/auth-client/lib/mountGoogleButton';
 import { preloadFacebookSdk } from '@/domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn.web';
 import type { GoogleButtonTarget } from '@/domains/user/domains/auth/shared/features/auth-client/types/googleButtonTypes';
@@ -21,7 +21,7 @@ export function useProviderButtons(
 	useEffect(() => preloadFacebookSdk(), []);
 
 	const slot = useCallback(
-		(node: View | null) => {
+		(node: ViewInstance | null) => {
 			if (!node) return;
 			return mountGoogleButton(node as unknown as GoogleButtonTarget, variant, {
 				onCredential: () => onCredential.current(),

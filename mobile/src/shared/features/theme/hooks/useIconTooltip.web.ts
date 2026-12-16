@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
-import type { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 
 type TooltipElement = {
 	textContent: string | null;
@@ -11,8 +11,8 @@ type TooltipElement = {
 
 const ICON_GLYPHS = /[-]/gu;
 
-export function useIconTooltip(label: string | undefined): RefObject<View | null> {
-	const ref = useRef<View>(null);
+export function useIconTooltip(label: string | undefined): RefObject<ViewInstance | null> {
+	const ref = useRef<ViewInstance>(null);
 
 	useEffect(() => {
 		const element = ref.current as unknown as TooltipElement | null;

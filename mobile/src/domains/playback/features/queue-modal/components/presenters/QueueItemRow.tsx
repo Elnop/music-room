@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Swipeable } from 'react-native-gesture-handler';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { useContextMenu } from '@/shared/features/theme/hooks/useContextMenu';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { useSwipeRemove } from '@/domains/playback/features/queue-modal/hooks/useSwipeRemove';
@@ -28,7 +28,7 @@ export function QueueItemRow({ item, isCurrent = false, actions, drag }: QueueIt
 	const contextMenu = useContextMenu(() => actions.onShowActions(item));
 
 	return (
-		<Swipeable
+		<ReanimatedSwipeable
 			ref={swipeableRef}
 			renderRightActions={() => (
 				<TrackDeleteAction title={item.track.title} actionLabel="Retirer" onDelete={handleRemove} />
@@ -44,7 +44,7 @@ export function QueueItemRow({ item, isCurrent = false, actions, drag }: QueueIt
 				<TrackActionsButton onPress={(anchor) => actions.onShowActions(item, anchor)} />
 				{drag?.onDragStart && <TrackDragHandle onDragStart={drag.onDragStart} />}
 			</View>
-		</Swipeable>
+		</ReanimatedSwipeable>
 	);
 }
 
