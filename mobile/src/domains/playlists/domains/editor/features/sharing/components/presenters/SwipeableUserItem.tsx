@@ -1,10 +1,11 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
-import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import { SwipeRow } from '@/shared/features/theme/components/SwipeRow';
 import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import { useSeparatorColor } from '@/shared/features/theme/hooks/useSeparatorColor';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { SwipeActionSlot } from '@/shared/features/theme/components/SwipeActionSlot';
+import type { SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 import type { SharedValue } from 'react-native-reanimated';
 import { Avatar } from '@/shared/features/theme/components/Avatar';
 import { UserIdentity } from '@/domains/playlists/domains/editor/features/sharing/components/presenters/UserIdentity';
@@ -34,11 +35,14 @@ function renderRemoveAction(onRemove: () => void) {
 
 export function SwipeableUserItem({ user, role, onRemove }: SwipeableUserItemProps) {
 	const { theme } = useTheme();
+	const swipeableRef = React.useRef<SwipeableMethods>(null);
 	const separator = useSeparatorColor();
 	const styles = React.useMemo(() => createStyles(theme, separator), [theme, separator]);
 
 	return (
-		<ReanimatedSwipeable
+		<SwipeRow
+			key={user.id}
+			swipeableRef={swipeableRef}
 			renderRightActions={renderRemoveAction(() => onRemove(user.id))}
 			{...SWIPE_PROPS}
 		>
@@ -52,7 +56,7 @@ export function SwipeableUserItem({ user, role, onRemove }: SwipeableUserItemPro
 				<UserIdentity username={user.username} displayName={user.display_name} />
 				<UserRoleBadge role={role} />
 			</View>
-		</ReanimatedSwipeable>
+		</SwipeRow>
 	);
 }
 

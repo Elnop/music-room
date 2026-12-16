@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { LoadingSpinner } from '@/shared/features/theme/components/LoadingSpinner';
+import { useSwipeListClose } from '@/shared/features/theme/hooks/useSwipeListClose';
 import { useTheme } from '@/shared/features/theme/hooks/useTheme';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import { SharingBody } from '@/domains/playlists/domains/editor/features/sharing/components/presenters/SharingBody';
@@ -13,6 +14,7 @@ type SharingViewProps = {
 
 export function SharingView({ sharing }: SharingViewProps) {
 	const { theme } = useTheme();
+	const swipeClose = useSwipeListClose();
 	const { bottomPadding } = sharing;
 	const styles = React.useMemo(() => createStyles(theme, bottomPadding), [theme, bottomPadding]);
 
@@ -20,7 +22,7 @@ export function SharingView({ sharing }: SharingViewProps) {
 
 	return (
 		<View style={styles.container}>
-			<ScrollView style={styles.container} contentContainerStyle={styles.scroll}>
+			<ScrollView {...swipeClose} style={styles.container} contentContainerStyle={styles.scroll}>
 				<SharingHeader mode={sharing.mode} />
 				<SharingBody sharing={sharing} />
 			</ScrollView>
