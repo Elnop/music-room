@@ -12,7 +12,17 @@ function fontOf(testID: string) {
 	return StyleSheet.flatten(screen.getByTestId(testID).props['style'])?.fontFamily;
 }
 
+function variantOf(testID: string) {
+	return StyleSheet.flatten(screen.getByTestId(testID).props['style'])?.fontVariant;
+}
+
 describe('Text', () => {
+	it('turns the brand font ligatures off so fi is drawn as f then i', () => {
+		render(<Text testID="plain">Modifier</Text>);
+
+		expect(variantOf('plain')).toStrictEqual(['no-common-ligatures']);
+	});
+
 	it('sets the regular brand family on an unstyled text', () => {
 		render(<Text testID="plain">Hello</Text>);
 

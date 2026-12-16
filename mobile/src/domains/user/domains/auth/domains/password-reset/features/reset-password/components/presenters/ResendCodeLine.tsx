@@ -42,7 +42,7 @@ function createStyles(theme: Theme) {
 			fontFamily: theme.typography.families.semibold,
 			color: theme.colors.primary,
 		},
-		resendCooldown: { ...text, fontStyle: 'italic', color: theme.colors.textSecondary },
+		resendCooldown: { ...text, color: theme.colors.textSecondary },
 	});
 	return styles;
 }

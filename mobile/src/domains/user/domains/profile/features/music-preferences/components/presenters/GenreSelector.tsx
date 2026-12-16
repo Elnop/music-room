@@ -38,7 +38,6 @@ function createStyles(theme: Theme) {
 			fontSize: theme.typography.sizes.sm,
 			color: theme.colors.warning,
 			marginTop: theme.spacing.md,
-			fontStyle: 'italic',
 		},
 	});
 	return styles;

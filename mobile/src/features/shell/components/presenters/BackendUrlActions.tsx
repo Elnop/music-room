@@ -37,11 +37,10 @@ export function BackendUrlActions({ field, onSave, onReset }: BackendUrlActionsP
 function createStyles(theme: Theme) {
 	const styles = StyleSheet.create({
 		actions: {
-			flexDirection: 'row',
 			gap: theme.spacing.sm,
 		},
 		action: {
-			flex: 1,
+			width: '100%',
 		},
 	});
 	return styles;
