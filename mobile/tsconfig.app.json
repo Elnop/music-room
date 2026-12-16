@@ -1,0 +1,16 @@
+{
+	"extends": "@brutalway/tsconfig/base.json",
+	"compilerOptions": {
+		"lib": ["ES2024"],
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"customConditions": ["react-native"],
+		"jsx": "react-jsx",
+		"resolveJsonModule": true,
+		"types": ["react-native"],
+		"paths": {
+			"@/*": ["./src/*"]
+		}
+	},
+	"include": ["src", "main.ts"]
+}

@@ -20,25 +20,29 @@ export const addTrackSchema = z.object({
 export type TrackUpsertInput = z.input<typeof addTrackSchema>;
 
 export async function upsertTrack(track: TrackUpsertInput): Promise<Tables<'tracks'>> {
+	const { error: insertError } = await supabaseAdmin.from('tracks').upsert(
+		{
+			track_uri: track.trackUri,
+			title: track.title,
+			artist: track.artist,
+			album: track.album,
+			album_art: track.albumArt,
+			duration_ms: track.durationMs,
+			preview_url: track.previewUrl,
+		},
+		{ onConflict: 'track_uri', ignoreDuplicates: true }
+	);
+	if (insertError) return failTrackAdd(insertError, track.trackUri);
 	const { data, error } = await supabaseAdmin
 		.from('tracks')
-		.upsert(
-			{
-				track_uri: track.trackUri,
-				title: track.title,
-				artist: track.artist,
-				album: track.album,
-				album_art: track.albumArt,
-				duration_ms: track.durationMs,
-				preview_url: track.previewUrl,
-			},
-			{ onConflict: 'track_uri' }
-		)
 		.select()
+		.eq('track_uri', track.trackUri)
 		.single();
-	if (error) {
-		logger.error('Failed to upsert track', { error, trackUri: track.trackUri });
-		throw new AppError(500, 'Failed to add track', 'TRACK_ADD_ERROR');
-	}
+	if (error) return failTrackAdd(error, track.trackUri);
 	return data;
+}
+
+function failTrackAdd(error: unknown, trackUri: string): never {
+	logger.error('Failed to upsert track', { error, trackUri });
+	throw new AppError(500, 'Failed to add track', 'TRACK_ADD_ERROR');
 }

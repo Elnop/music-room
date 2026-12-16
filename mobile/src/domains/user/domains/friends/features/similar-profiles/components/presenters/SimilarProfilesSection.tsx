@@ -1,0 +1,22 @@
+import { View } from 'react-native';
+import { SectionHeader } from '@/shared/features/theme/components/SectionHeader';
+import type { SimilarProfilesSection as Section } from '@/domains/user/domains/friends/features/similar-profiles/similarProfilesTypes';
+import { SimilarProfilesBody } from '@/domains/user/domains/friends/features/similar-profiles/components/presenters/SimilarProfilesBody';
+import MusicSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/music-solid.svg';
+
+type SimilarProfilesSectionProps = {
+	section: Section;
+};
+
+export function SimilarProfilesSection({ section }: SimilarProfilesSectionProps) {
+	return (
+		<View>
+			<SectionHeader
+				icon={MusicSolid}
+				title="Profils aux goûts proches"
+				count={section.profiles.length}
+			/>
+			<SimilarProfilesBody section={section} />
+		</View>
+	);
+}

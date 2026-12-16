@@ -6,11 +6,11 @@ How it fits with the rest of the system: [doc/architecture/overview.md](../doc/a
 
 ## Tech stack
 
-- **Framework**: React Native 0.81 with Expo SDK 54
+- **Framework**: React Native 0.88 with Expo SDK 58
 - **Language**: TypeScript (strict mode)
 - **Navigation**: React Navigation v7
 - **State**: TanStack Query v5 (server data, cache, invalidation) and Zustand v5 (local client state: session, preferences, UI, player)
-- **HTTP client**: shared API client (`src/shared/services/api.ts`) on top of `fetch`, which adds the telemetry headers (`X-Platform`, `X-Device-Model`, `X-App-Version`) and refreshes the token transparently
+- **HTTP client**: shared API client (`src/shared/features/backend/lib/apiRequest.ts`) on top of `fetch`, which adds the telemetry headers (`X-Platform`, `X-Device-Model`, `X-App-Version`) and refreshes the token transparently
 - **Auth**: the backend API (`/api/auth/*`); the app ships no Supabase client
 - **Real time**: socket.io-client v4.8
 - **Validation**: Zod v4
@@ -20,7 +20,7 @@ The app's interface is in French only (#341).
 
 ## Requirements
 
-- Node.js 22 (`.nvmrc`)
+- Node.js 22.13 or later (`.nvmrc`, Expo SDK 58 requires 22.13+)
 - The Zumik backend running on `http://localhost:3000`
 - Android SDK (Android Studio), or Xcode on macOS, to build the debug build
 
@@ -40,9 +40,9 @@ From the repository root, `make install` installs both projects.
 
 ### Environment variables
 
-`make dev-docker` and `make dev-local` force `EXPO_PUBLIC_API_URL=http://<local IP>:3000` and `EXPO_PUBLIC_WS_URL=ws://<local IP>:3000` (variables `DEV_API_URL` and `DEV_WS_URL` in `make/config.mk`), whatever the value in `.env`. `make dev-tunnel` uses the ngrok tunnel URL. The values in `.env` are only used by an `npx expo start` run by hand. A tester can also change the backend address inside the app, without rebuilding (`BackendUrlField`, `shared/services/backendUrl.ts`).
+`make dev-docker` and `make dev-local` force `EXPO_PUBLIC_API_URL=http://<local IP>:3000` and `EXPO_PUBLIC_WS_URL=ws://<local IP>:3000` (variables `DEV_API_URL` and `DEV_WS_URL` in `make/config.mk`), whatever the value in `.env`. `make dev-tunnel` uses the ngrok tunnel URL. The values in `.env` are only used by an `npx expo start` run by hand. A tester can also change the backend address inside the app, without rebuilding (`BackendUrlField`, `shared/features/backend/lib/backendUrl.ts`).
 
-The app never talks to Supabase: sign-in, sign-up, email verification, password reset, refresh and logout all go through the backend API (calls in `src/features/auth/services/`, through the `src/shared/services/api.ts` client), which logs them. The session (backend tokens) lives in `src/features/auth/stores/authStore.ts`, persisted in AsyncStorage by `features/auth/services/sessionStorage.ts`; it is refreshed through `/api/auth/refresh` (before a request when the token expires soon, at startup, and after a 401), and a refused refresh (401) clears the storage and goes back to the sign-in screen.
+The app never talks to Supabase: sign-in, sign-up, email verification, password reset, refresh and logout all go through the backend API (calls in `src/domains/user/domains/auth/shared/features/auth-client/lib/`, `auth/domains/sign-in/shared/features/sign-in/lib/` and `auth/domains/password-reset/shared/features/password-reset/lib/`, through the `src/shared/features/backend/lib/apiRequest.ts` client), which logs them. The session (backend tokens) lives in `src/domains/user/domains/auth/shared/features/auth-client/authStore.ts`, persisted in AsyncStorage by `domains/user/domains/auth/shared/features/auth-client/lib/sessionStorage.ts`; it is refreshed through `/api/auth/refresh` (before a request when the token expires soon, at startup, and after a 401), and a refused refresh (401) clears the storage and goes back to the sign-in screen.
 
 ```env
 # Backend API (ignored by make dev-docker, dev-local and dev-tunnel)
@@ -95,11 +95,11 @@ From the root: `make dev-phone` (USB phone, any network), `make dev-docker` (Doc
 
 ### Web app
 
-`make dev-web` (backend in Docker) or `make dev-web-local` (no Docker) serves the app in a browser on `http://localhost:8081`, the web origin in the backend's `ALLOWED_ORIGINS`; it calls the backend on `http://localhost:3000` and has no backend address to pick. A service that wraps a native module has a `.web.ts` variant next to it, which Metro picks for the web bundle (`googleSignIn.web.ts`, `beaconScanner.web.ts`, `useImageColors.web.ts`, …); what the browser cannot do is hidden (`shared/constants/platform.ts`).
+`make dev-web` (backend in Docker) or `make dev-web-local` (no Docker) serves the app in a browser on `http://localhost:8081`, the web origin in the backend's `ALLOWED_ORIGINS`; it calls the backend on `http://localhost:3000` and has no backend address to pick. A service that wraps a native module has a `.web.ts` variant next to it, which Metro picks for the web bundle (`googleSignIn.web.ts`, `beaconScanner.web.ts`, `useImageColors.web.ts`, …); what the browser cannot do is hidden (`shared/features/platform/platform.ts`).
 
-The player hooks reach the audio through `features/player/services/audioPlayer.ts` (expo-audio). Its browser variant `audioPlayer.web.ts` plays the SoundCloud HLS stream in one `<audio>` element for the page: natively when the browser reads HLS (Safari), through `hls.js` otherwise, which only feeds the element; the queue, auto-advance, prefetch and the expired-URL watchdog stay the shared hooks. `useMediaSession.web.ts` drives the media keys and the browser's media notification through the Media Session API. A playback the browser refuses before any click on the page (a friend's remote command, typically) leaves the player paused, so the controller never sees it playing, and asks "Cliquer pour activer le son" (`hooks/useAutoplayPrompt.ts`).
+The player hooks reach the audio through `domains/playback/features/audio-engine/hooks/useAudioPlayer.ts` and `useAudioPlayerStatus.ts`. The `AudioPlayer` port (`shared/features/player/types/playerTypes.ts`) exposes `subscribe` and `getStatus`, which `useAudioPlayerStatus` reads with `useSyncExternalStore`; `lib/ExpoAudioPlayer.ts` adapts expo-audio to it and `lib/HtmlAudioPlayer.ts` implements it on the browser's `<audio>` element. The browser variant of `useAudioPlayer` (`.web.ts`) plays the SoundCloud HLS stream in one `<audio>` element for the page: natively when the browser reads HLS (Safari), through `hls.js` otherwise, which only feeds the element; the queue, auto-advance, prefetch and the expired-URL watchdog stay the shared hooks. `useMediaSession.web.ts` drives the media keys and the browser's media notification through the Media Session API. A playback the browser refuses before any click on the page (a friend's remote command, typically) leaves the player paused, so the controller never sees it playing, and asks "Cliquer pour activer le son" (`hooks/useAutoplayPrompt.ts`).
 
-To test the responsive layout, resize the browser window (or use the browser's device toolbar) across the breakpoints of `shared/constants/layout.ts`: under 768 px the phone layout, which is Android's; from 768 px a left icon rail; from 1024 px the desktop side bar. The layout follows the window live, no reload. `npx expo export -p web --clear` builds the static site into `dist/` (`--clear`: the Metro cache can hold another checkout's paths); the backend address is the `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_WS_URL` of the build. Everything the web client changes or lacks, and the demo scenario: [web-client.md](../doc/features/web-client.md).
+To test the responsive layout, resize the browser window (or use the browser's device toolbar) across the breakpoints of `shared/features/theme/configs/layoutConfig.ts`: under 768 px the phone layout, which is Android's; from 768 px a left icon rail; from 1024 px the desktop side bar. The layout follows the window live, no reload. `npx expo export -p web --clear` builds the static site into `dist/` (`--clear`: the Metro cache can hold another checkout's paths); the backend address is the `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_WS_URL` of the build. Everything the web client changes or lacks, and the demo scenario: [web-client.md](../doc/features/web-client.md).
 
 ## Scripts
 
@@ -116,13 +116,10 @@ To test the responsive layout, resize the browser window (or use the browser's d
 
 ### Code quality
 
-- `npm run check` - Every guardrail in parallel (types, lint, dead code, dependencies, duplication, patterns, secrets, tests), also run at pre-commit: see [quality-and-ci.md](../doc/development/quality-and-ci.md)
-- `npm run fix` - Format and fix everything automatically
-- `npm run check-all` - Full check (types + lint + format)
-- `npm run lint` - Lint the code
-- `npm run lint:fix` - Fix ESLint errors
+- `npm run check` - Every guardrail in parallel through `brutal-check` (format, types, lint, dead code, dependencies, folder layout, duplication, secrets, exception lists), also run at pre-commit: see [quality-and-ci.md](../doc/development/quality-and-ci.md)
+- `npm run lint` - Lint the code with oxlint
 - `npm run format` - Format with Prettier
-- `npm run type-check` - Check the TypeScript types only
+- `npm run typecheck` - Check the TypeScript types only: `tsc -p tsconfig.app.json` (production code) then `tsc -p tsconfig.test.json` (tests and `oxlint.config.ts`)
 
 ### Maintenance and diagnosis
 
@@ -138,9 +135,9 @@ To test the responsive layout, resize the browser window (or use the browser's d
 - `npm run prebuild` - Generate the native Android/iOS folders
 - `npm run build:local` - Local Android build (needs Android Studio)
 
-The production APK (backend `https://zumik.cluzhub.com`) is built by `.github/workflows/release-apk.yml` on every push to `main` and published in the [GitHub Releases](https://github.com/Elnop/music-room/releases/latest). It reads `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_FACEBOOK_APP_ID` and `EXPO_PUBLIC_FACEBOOK_CLIENT_TOKEN` from the repository's Actions secrets. Run by hand (`gh workflow run release-apk.yml --ref <branch>`) outside `main`, it uploads the APK as a run artifact without creating a release.
+The production APK (backend `https://zumik.cluzhub.com`) is built by `../.github/workflows/release-apk.yml` on every push to `main` and published in the [GitHub Releases](https://github.com/Elnop/music-room/releases/latest). It reads `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`, `EXPO_PUBLIC_FACEBOOK_APP_ID` and `EXPO_PUBLIC_FACEBOOK_CLIENT_TOKEN` from the repository's Actions secrets. Run by hand (`gh workflow run release-apk.yml --ref <branch>`) outside `main`, it uploads the APK as a run artifact without creating a release.
 
-The web client is published at `https://elnop.github.io/music-room/` by `.github/workflows/pages.yml` on every push to `main` touching `site/` or `mobile/`, next to the static privacy policy and 404 page of `site/`. Its `index.html` comes from the template `public/index.html`, whose `<noscript>` describes the app and links to `privacy.html` for robots that do not run JavaScript. It is built with `WEB_BASE_URL=/music-room` (`experiments.baseUrl` in `app.config.js`, unset by `make dev-web`), against the hosted backend, and reads `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` and `EXPO_PUBLIC_FACEBOOK_APP_ID` from the Actions secrets; the Facebook client token stays out of the web bundle. GitHub Pages knows none of the app's routes: `site/404.html` sends `/music-room/<path>` back to the app with the path in `?redirect=`, which `navigation/webBasePath.ts` puts back in the address bar before the navigation reads it, so a shared `…/playlist/<id>` opens; an old `/music-room/app/<path>` link loses its `/app` on the way, and `site/privacy.html` relays the same way to `/privacy`. The hosted backend must list `https://elnop.github.io` in `ALLOWED_ORIGINS` (set by hand in Coolify), or the browser blocks its API and Socket.io calls.
+The web client is published at `https://elnop.github.io/music-room/` by `../.github/workflows/pages.yml` on every push to `main` touching `mobile/`, next to the static privacy policy and 404 page of `site/`. Its `index.html` comes from the template `public/index.html`, whose `<noscript>` describes the app and links to `privacy.html` for robots that do not run JavaScript. It is built with `WEB_BASE_URL=/music-room` (`experiments.baseUrl` in `app.config.js`, unset by `make dev-web`), against the hosted backend, and reads `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` and `EXPO_PUBLIC_FACEBOOK_APP_ID` from the Actions secrets; the Facebook client token stays out of the web bundle. GitHub Pages knows none of the app's routes: `site/404.html` sends `/music-room/<path>` back to the app with the path in `?redirect=`, which `features/shell/lib/webBasePath.ts` puts back in the address bar before the navigation reads it, so a shared `…/playlist/<id>` opens; an old `/music-room/app/<path>` link loses its `/app` on the way, and `site/privacy.html` relays the same way to `/privacy`. The hosted backend must list `https://elnop.github.io` in `ALLOWED_ORIGINS` (set by hand in Coolify), or the browser blocks its API and Socket.io calls.
 
 ### Backend
 
@@ -149,148 +146,99 @@ The web client is published at `https://elnop.github.io/music-room/` by `.github
 ## Most useful commands
 
 1. **`npm run android`** - Install the debug build (it also starts its own Metro: stop it, or use `npx expo run:android --app-id com.zumik.app.dev --no-bundler`), then `make dev-docker` for Metro
-2. **`npm run fix`** - Fix the code automatically
+2. **`npm run format`** - Format the code
 3. **`npm run check`** - Check before a commit
 4. **`npm run reset`** - Solve strange bugs
 5. **`npm run doctor`** - Diagnose problems
 
 ## Architecture
 
-From epic #362: `src/shared/`, `src/providers/`, `src/navigation/` and `src/features/<feature>/`. Every feature was fully migrated (#378–#385) to the orchestrators / presenters / hooks pattern, and every component rule is enforced by the ESLint plugin without any exception. Each feature has one layout: what its subjects share (`hooks/`, `services/`, `stores/`, `utils/`, `types.ts`…) at its root, its React providers in `context/`, and one folder per subject, even when there is only one, holding `components/orchestrators/`, `components/presenters/`, `hooks/` and, when needed, `utils/`. More in [code-layout.md](../doc/architecture/code-layout.md).
+The code follows the layers of [brutalway](https://brutalway.elnop.dev/) (epic #616): `src/app/` composes the features, `src/features/` holds one folder per area of the subject, `src/domains/` holds the domains that group features around a private `shared/` (`src/domains/user/` with the nested domains `auth`, `friends` and `profile` and the member `settings`; `src/domains/playlists/` with the nested domains `browse` and `editor`; `src/domains/playback/` with the nested domain `control-delegation`), and `src/shared/features/` holds leaf shared features. A feature has kind folders for its own files, its sub-features in `features/` and the shared features they share in `shared/features/`; two features never import each other, and what one passes to another goes through `app/` as props. dependency-cruiser, check-tree, oxlint and ESLint check these rules. More in [code-layout.md](../doc/architecture/code-layout.md).
 
 ```
 mobile/src/
-├── shared/                 # Code common to every feature; imports neither features/ nor navigation/
-│   ├── components/
-│   │   ├── ui/             # Primitives: Pressable, Button, Input, Card, Skeleton, ThemedSwitch, LoadingSpinner
-│   │   ├── feedback/       # AppToast, ConnectionBanner, EmptyState, ErrorBoundary, FormError
-│   │   ├── form/           # SearchBar, BackendUrlField
-│   │   ├── lists/          # ReorderableList, SwipeableTrackItem, SwipeableUserItem, QueueSwipe
-│   │   ├── media/          # Artwork, Avatar
-│   │   ├── sharing/        # ShareLinkButton
-│   │   └── theme/          # ThemedSystemUI
-│   ├── services/           # api.ts (HTTP client), authSession (session contract), playbackBridge
-│   │                       # (playback contract), backendUrl, lastTrackStorage
-│   ├── query/              # TanStack Query: queryClient (STALE profiles), keys (key factory), socketCache
-│   ├── stores/             # socketStore (Socket.io connection)
-│   ├── hooks/              # useConnectionStatus, useImageColors, usePlan (subscription plan)
-│   ├── theme/              # ThemeContext, original theme, tokens
-│   ├── constants/app.ts    # API config, spacing
-│   └── utils/              # logger, toast, haptics, apiErrorMessage, debounce, moveTarget, shareLinks...
-├── providers/              # AppProviders: gestures, ErrorBoundary, QueryClient, theme, safe area
-├── navigation/             # RootNavigator, AuthNavigator, AppNavigator (tabs) + stacks/ + screens/ (screens composing several features)
-├── features/               # One feature per folder (#378–#385)
-│   ├── auth/               # Sign-in, sign-up, email code, forgotten password, linked accounts
-│   │   ├── <subject>/      # welcome, login, register, emailVerification, forgotPassword, resetPassword,
-│   │   │                   # code, form, social: components/{orchestrators,presenters} + hooks/
-│   │   ├── hooks/          # TanStack queries and mutations (linked accounts, sign-in, password)
-│   │   ├── services/       # authApi, passwordApi, providersApi, signIn, googleSignIn, facebookSignIn, sessionStorage
-│   │   ├── stores/         # authStore (session) and its actions
-│   │   ├── utils/          # codeDigits, passwordRules
-│   │   └── types.ts · validators.ts
-│   ├── playlists/          # Home, my playlists, detail, create/edit, adding tracks, visibility and rights
-│   │   ├── <subject>/      # home, library, detail, form, searchTracks, sharing, trackActions, actionSheet, header
-│   │   ├── hooks/          # TanStack queries and mutations, Socket.io room (usePlaylistRoom)
-│   │   ├── services/       # playlistApi, tracksApi, membersApi, usersApi, trackSearchApi
-│   │   ├── stores/         # pendingMovesStore (moves in flight)
-│   │   ├── utils/          # Cache (playlistCache, trackEdits, trackMoves), playlistSync, socket rules, rights
-│   │   └── types.ts · validators.ts
-│   ├── player/             # Audio playback, mini player, player modal, system media controls (#380)
-│   │   ├── miniPlayer/ · modal/ · mediaSession/   # components/{orchestrators,presenters} + hooks/
-│   │   ├── context/        # PlayerContext (player lifecycle)
-│   │   ├── hooks/ · services/ · stores/           # playerStore
-│   │   └── constants.ts · types.ts
-│   ├── queue/              # Play queue, synchronization and Connect (#381)
-│   │   ├── queueModal/     # components/{orchestrators,presenters} + hooks/
-│   │   ├── devicePicker/   # components/{orchestrators,presenters} + hooks/
-│   │   ├── hooks/          # useQueueSync, useRemoteTarget
-│   │   ├── services/       # transferPlayback
-│   │   ├── stores/         # queueStore, connectStore
-│   │   └── types.ts
-│   ├── friends/            # Friends list, user search, friend profile and permissions (#382)
-│   │   ├── friendsList/    # components/{orchestrators,presenters} + hooks/
-│   │   ├── userProfile/    # components/{orchestrators,presenters} + hooks/
-│   │   ├── hooks/          # useFriendsQueries, useFriendsMutations
-│   │   ├── services/       # friendsApi
-│   │   └── types.ts
-│   ├── profile/            # Profile, edit, privacy, music preferences, linked accounts, settings (#383)
-│   │   ├── profileScreen/ · editProfile/ · privacySettings/ · musicPreferences/ · linkedAccounts/ · settings/ · common/
-│   │   ├── hooks/ · services/ · utils/
-│   │   └── types.ts
-│   ├── music-control/      # Delegated control, device management, listening permissions (#384)
-│   │   ├── myDevices/      # components/{orchestrators,presenters} + hooks/ + utils/
-│   │   ├── hooks/          # useMusicControl, useFriendListening, useControllableDevices...
-│   │   ├── services/       # musicControlApi
-│   │   └── types.ts
-│   ├── events/             # Physical events near the user (bonus V.2)
-│   │   ├── nearby/         # The home's "Événements à proximité" section, my events, create button
-│   │   ├── detail/ · form/ # Event page (how to get in, genres, linked playlist), create/edit form
-│   │   ├── hooks/          # TanStack queries and mutations, useEventsSync (event:* socket events)
-│   │   ├── services/       # eventsApi, beaconAdvertiser (native module wrapper), beaconScanner (react-native-ble-plx)
-│   │   ├── stores/         # beaconStore (the beacon this phone broadcasts)
-│   │   └── utils/          # eventCache, eventSocketRules, eventDates, eventLocation (expo-location), pickDateTime, geo, nearbyEvents, ibeacon, beaconDistance, base64
-│   └── search/             # SoundCloud track search (#385)
-│       ├── searchScreen/   # components/{orchestrators,presenters} + hooks/
-│       ├── hooks/          # useSoundCloudSearch (TanStack Query)
-│       ├── services/       # searchApi
-│       └── types.ts
-├── services/               # api-clients.test.ts (tests of the API clients)
-└── types/                  # Types matching the backend's responses
+├── app/                        # RootNavigator, AuthNavigator, AppNavigator (tabs), stacks/, screens/ (HomeScreen, PlaylistDetailScreen),
+│                               # QueueSheet, TrackActionsSheet, KeyboardShortcuts; imports only features/
+├── domains/
+│   ├── user/                   # IV.1
+│   │   ├── domains/auth/       # members welcome, linked-accounts, session; nested domains sign-in (login, register, email-verification) and password-reset (forgot-password, reset-password);
+│   │   │                       # shared/features/auth-client (authStore, session, Google and Facebook SDKs), code-input…
+│   │   ├── domains/profile/    # profile-screen, edit-profile, music-preferences, privacy-settings
+│   │   ├── domains/friends/    # friends-list, user-profile, similar-profiles; shared/features/follows
+│   │   ├── features/settings/
+│   │   └── shared/features/    # profile-layout, profile-section, profile-info-rows, member-since, wide-profile-header, profile-types
+│   ├── playlists/
+│   │   ├── domains/browse/     # members home, library; shared/features/playlist-grid, manual-refresh
+│   │   ├── domains/editor/     # IV.2.3, members detail, playlist-form, search-tracks, sharing, track-actions, card-menu;
+│   │   │                       # shared/features/track-edits, action-sheet, playlist-mutations, permissions…
+│   │   └── shared/features/    # playlist (API, cache, real-time sync, types), header-button, refetch-on-focus
+│   └── playback/
+│       ├── domains/control-delegation/  # IV.2.2, members my-devices, device-picker, friend-listening, remote-device; shared/features/delegation, listening-rooms
+│       ├── features/           # audio-engine (PlayerProvider, audio hooks; sub-feature media-session), mini-player, player-bar,
+│       │                       # player-modal, now-playing-panel, queue-modal, queue-sync, player-shortcuts, playlist-playback
+│       └── shared/features/    # player (playerStore, queueStore, connectStore), seek-bar, panel, volume…
+├── features/
+│   ├── events/                 # bonus V.2: features/ nearby, detail, event-form; shared/features/ events, beacon, event-dates
+│   ├── subscription/           # bonus V.3: usePlan, PlanContainer
+│   ├── search/ · legal/
+│   └── shell/                  # AppProvidersContainer, AppFrameLayout, TabBarLayout, NavigationRootLayout, startup, linking,
+│                               # alert host, keyboard shortcuts help
+└── shared/features/            # theme (design system), backend (apiRequest.ts, apiClient.ts, session, socketStore, queryClient), query-keys,
+                                # playback, tracks (a track and its actions; the queue is in domains/playback), list-reorder, genres, alerts, logging, formatting, platform, share-links…
 ```
 
 ## Navigation
 
-- **RootNavigator** switches between `AuthNavigator` and `AppNavigator` depending on the auth state (persisted by `features/auth/stores/authStore.ts`).
-- **AuthNavigator**: Welcome, Login, Register, EmailVerification, ForgotPassword, ResetPassword; each screen is the orchestrator of `features/auth/<subject>/`.
+- **RootNavigator** switches between `AuthNavigator` and `AppNavigator` depending on the auth state (persisted by `domains/user/domains/auth/shared/features/auth-client/authStore.ts`).
+- **AuthNavigator**: Welcome, Login, Register, EmailVerification, ForgotPassword, ResetPassword; each screen is the orchestrator of `domains/user/domains/auth/features/<screen>/` (Welcome) or of a member of the nested domains `auth/domains/sign-in/features/` (Login, Register, EmailVerification) and `auth/domains/password-reset/features/` (ForgotPassword, ResetPassword).
 - **AppNavigator** (tabs):
-  - Home and Playlists mount the same stack (`stacks/PlaylistsStack.tsx`): Home, Playlists, PlaylistDetail, CreatePlaylist, SearchTracks, PlaylistSharing, EventDetail, EventForm (the orchestrators of `features/playlists/<subject>/`). Home opens on `Home` (`navigation/screens/HomeScreen.tsx`: friends' and public playlists from `playlists/home`, plus the nearby events section of `features/events/`, passed in since features never import each other); Playlists opens on `Playlists` (`playlists/library`: the playlists I own or that are shared with me, and the create button). A `zumik://playlist/<id>` link opens in the Playlists tab.
-  - Search → Search (the orchestrator of `features/search/searchScreen/components/orchestrators`)
+  - Home and Playlists mount the same stack (`stacks/PlaylistsStack.tsx`): Home, Playlists, PlaylistDetail, CreatePlaylist, SearchTracks, PlaylistSharing, EventDetail, EventForm (the orchestrators of `domains/playlists/domains/<browse|editor>/features/<subject>/`). Home opens on `Home` (`app/screens/HomeScreen.tsx`: friends' and public playlists from `playlists/home`, plus the nearby events section of `domains/events/`, passed in since features never import each other); Playlists opens on `Playlists` (`playlists/library`: the playlists I own or that are shared with me, and the create button). A `zumik://playlist/<id>` link opens in the Playlists tab.
+  - Search → Search (`features/search/components/SearchContainer.tsx`)
   - Friends → Friends, UserProfile, PlaylistDetail, SearchTracks
-  - Profile → Profile, EditProfile, PrivacySettings, MusicPreferences, LinkedAccounts, MyDevices, Settings (the orchestrators of `features/profile/<subject>/` and `features/music-control/myDevices/components/orchestrators`)
+  - Profile → Profile, EditProfile, PrivacySettings, MusicPreferences, LinkedAccounts, MyDevices, Settings (the containers of `domains/user/domains/profile/features/<screen>/` and `domains/playback/domains/control-delegation/features/my-devices/`; Settings gets the plan from `features/subscription/PlanContainer.tsx`)
 
 ## State, real time and playback
 
-- **HTTP calls**: always through `shared/services/api.ts`, which adds the token and the `X-Platform`, `X-Device-Model`, `X-App-Version` headers the backend logs.
-- **Server data**: TanStack Query (`AppProviders` provides the client). A query key is built with `queryKeys` (`shared/query/keys.ts`), freshness is chosen among the `STALE` profiles (`shared/query/queryClient.ts`), and a Socket.io event updates the cache (`setQueryData`) or invalidates it through `useSocketCache` (`shared/query/socketCache.ts`). Zustand only keeps client state. Rules: `.agents/rules/state.md`.
-- **Session and shared layer**: `shared/` does not import auth; the session store registers itself in `shared/services/authSession.ts` (token, refresh) and announces each session end there (`onSessionEnd`), on which the socket closes and the player empties.
-- **Real time**: `shared/stores/socketStore.ts` manages the Socket.io connection; `features/playlists/hooks/usePlaylistRoom.ts` joins a playlist's room, whose events update the cache (`utils/playlistSocketRules.ts`); `useMusicControl` handles friends' listening and delegated control commands.
-- **Playback contract**: playlists start and display playback through `shared/services/playbackBridge.ts`, which `navigation/playbackBridge.ts` wires to `playerStore` and `queueStore` when `AppNavigator` loads; no feature imports the player or the queue.
+- **HTTP calls**: always through `shared/features/backend/lib/apiRequest.ts`, which adds the token and the `X-Platform`, `X-Device-Model`, `X-App-Version` headers the backend logs.
+- **Server data**: TanStack Query (`AppProvidersContainer` provides the client). A query key is built with `queryKeys` (`shared/features/query-keys/queryKeys.ts`), freshness is chosen among the `STALE` profiles (`shared/features/query-cache/staleQueryConfig.ts`), and a Socket.io event updates the cache (`setQueryData`) or invalidates it through `useSocketCache` (`shared/features/backend/hooks/useSocketCache.ts`). Zustand only keeps client state. Rules: `.agents/rules/state.md`.
+- **Session and shared layer**: `shared/` does not import auth; the session store registers itself in `shared/features/backend/lib/authSession.ts` (token, refresh) and announces each session end there (`onSessionEnd`), on which the socket closes and the player empties.
+- **Real time**: `shared/features/backend/socketStore.ts` manages the Socket.io connection; `domains/playlists/domains/editor/features/detail/hooks/usePlaylistRoom.ts` joins a playlist's room, whose events update the cache (`lib/playlistSocketRules.ts` next to it); `domains/playback/domains/control-delegation/features/friend-listening/hooks/` handles friends' listening and `domains/playback/domains/control-delegation/features/remote-device/hooks/useMusicControlEmitter.ts` the delegated control commands.
+- **Playback contract**: playlists and search start playback through the `PlaybackActions` they receive as a prop (`domains/playback/features/playlist-playback/playbackActions.ts`), and the playlist screen gets what it plays from `domains/playback/features/playlist-playback/PlaylistPlaybackContainer.tsx`; the navigation passes both, so no feature imports the player or the queue.
 - **Audio playback**: expo-audio plays the SoundCloud HLS stream; `PlayerContext` manages the player's lifecycle, `playerStore` its state (current track, play/pause, modal), `MiniPlayer` and `PlayerModal` the display.
-- **Background playback (Android)**: React Native pauses JS timers once the app is in the background, and `fetch` resolves through `setTimeout`, so the next track's requests would wait for the app to come back. The local Expo module `modules/js-keep-alive/` runs a headless JS task while this device plays or loads a track (`features/player/hooks/useBackgroundKeepAlive.ts`), which keeps the timers firing. Native code: reinstall the debug build (`npx expo prebuild --clean -p android`, then `npx expo run:android --app-id com.zumik.app.dev --no-bundler`) after pulling it.
+- **Background playback (Android)**: React Native pauses JS timers once the app is in the background, and `fetch` resolves through `setTimeout`, so the next track's requests would wait for the app to come back. The local Expo module `modules/js-keep-alive/` runs a headless JS task while this device plays or loads a track (`domains/playback/features/audio-engine/hooks/useBackgroundKeepAlive.ts`), which keeps the timers firing. Native code: reinstall the debug build (`npx expo prebuild --clean -p android`, then `npx expo run:android --app-id com.zumik.app.dev --no-bundler`) after pulling it.
 - **Events and location**: `expo-location` (address to coordinates, current position) and `@react-native-community/datetimepicker` (Android date and time dialogs) are native modules: after pulling them, rebuild the debug build (`npx expo prebuild --clean -p android`, then `npx expo run:android --app-id com.zumik.app.dev --no-bundler`). The location permission is foreground only and asked when a position is needed; Android's geocoder needs it even to place a typed address. The position never leaves the phone: the backend gets the event's coordinates, never the user's.
-- **Beacon broadcast (Android)**: the organiser of an ongoing event can broadcast its iBeacon frame from the event page (`features/events/stores/beaconStore.ts`, which stops it when the event ends). The frame is built in `features/events/utils/ibeacon.ts`; the local Expo module `modules/beacon-advertiser/` only advertises those bytes with `BluetoothLeAdvertiser` and declares `BLUETOOTH_ADVERTISE` (asked at activation, Android 12+). Native code: rebuild the debug build after pulling it.
-- **Beacon scan (Android)**: while the home is shown and the app in the foreground, `react-native-ble-plx` reports BLE advertisements (`features/events/services/beaconScanner.ts`); the project decodes the iBeacon frame (`utils/ibeacon.ts`), keeps Zumik's UUID only, matches the minor with `beaconMinor`, estimates the distance from the RSSI (log-distance model, smoothed, `utils/beaconDistance.ts`) and merges with the GPS (`utils/nearbyEvents.ts`: a beacon wins and shows « Tout près »). A beacon unheard for 8 s is dropped. `BLUETOOTH_SCAN` is declared **without** `neverForLocation`: with it, Android filters iBeacon frames out of the results; the scan therefore also needs the location permission and the location setting on. Native code: rebuild the debug build after pulling it.
-- **OAuth**: `features/auth/services/googleSignIn.ts` and `facebookSignIn.ts` (Google Sign-In, Facebook SDK). The token obtained is verified by the backend (`/api/auth/google`, `/api/auth/facebook`). Native modules: like the rest of the app, this needs the debug build, not Expo Go. The OAuth IDs are baked into the build (Facebook's `strings.xml`, the embedded `app.config` that `googleSignIn.ts` reads first): after changing them in `.env`, rebuild the app, or Facebook reports an invalid app ID and Google `DEVELOPER_ERROR`.
+- **Beacon broadcast (Android)**: the organiser of an ongoing event can broadcast its iBeacon frame from the event page (`domains/events/features/detail/beaconStore.ts`, which stops it when the event ends). The frame is built in `domains/events/shared/features/beacon/ibeacon.ts`; the local Expo module `modules/beacon-advertiser/` only advertises those bytes with `BluetoothLeAdvertiser` and declares `BLUETOOTH_ADVERTISE` (asked at activation, Android 12+). Native code: rebuild the debug build after pulling it.
+- **Beacon scan (Android)**: while the home is shown and the app in the foreground, `react-native-ble-plx` reports BLE advertisements (`domains/events/features/nearby/lib/beaconScanner.ts`); the project decodes the iBeacon frame (`domains/events/features/nearby/lib/parseIBeacon.ts`), keeps Zumik's UUID only, matches the minor with `beaconMinor`, estimates the distance from the RSSI (log-distance model, smoothed, `utils/beaconDistance.ts`) and merges with the GPS (`utils/mergeNearby.ts`: a beacon wins and shows « Tout près »). A beacon unheard for 8 s is dropped. `BLUETOOTH_SCAN` is declared **without** `neverForLocation`: with it, Android filters iBeacon frames out of the results; the scan therefore also needs the location permission and the location setting on. Native code: rebuild the debug build after pulling it.
+- **OAuth**: `domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn.ts` and `facebookSignIn.ts` (Google Sign-In, Facebook SDK). The token obtained is verified by the backend (`/api/auth/google`, `/api/auth/facebook`). Native modules: like the rest of the app, this needs the debug build, not Expo Go. The OAuth IDs are baked into the build (Facebook's `strings.xml`, the embedded `app.config` that `googleSignIn.ts` reads first): after changing them in `.env`, rebuild the app, or Facebook reports an invalid app ID and Google `DEVELOPER_ERROR`.
 - **Android signing**: `plugins/withDebugKeystore.js` replaces, during `expo prebuild`, the Expo template's debug keystore (shared by every Expo app) with `keystores/debug.keystore`. Its SHA-1 `5D:26:8F:52:F7:A8:2D:71:3A:D9:68:BF:60:6A:79:BB:85:AA:71:C0` is the one to register, with the `com.zumik.app` (release) and `com.zumik.app.dev` (debug) packages, in the Android OAuth clients of the Google Cloud project that holds `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (one client per package; otherwise Google Sign-In returns `DEVELOPER_ERROR`). The Facebook app (`EXPO_PUBLIC_FACEBOOK_APP_ID`) declares both packages in its Android settings, class `com.zumik.app.MainActivity`, with the same keystore's key hash `XSaPUveoLXE62Wi/YGp5u4WqccA=`. For the web app, the same Google client and Facebook app declare its origins: [accounts-auth.md](../doc/features/accounts-auth.md#console-setup-by-hand-once-per-origin).
 
 ## Development
 
 ### Imports
 
-A single alias, `@/` (to `src/`), for every import that leaves the current folder; never `../` (ESLint):
+A single alias, `@/` (to `src/`), for every import that leaves the current folder; never `../` (oxlint). Tests, which live in `test/unit/` at the path of their source, also import the helpers of `test/support/` through `@test-support/`:
 
 ```typescript
-import { Button } from '@/shared/components/ui/Button';
+import { Button } from '@/shared/features/theme/components/Button';
+import { renderWithQuery } from '@test-support/renderWithQuery';
 ```
 
 ### Primitives and theme
 
-Every pressable element goes through `Pressable` or `Button` from `@/shared/components/ui/`: one press opacity, optional haptic feedback (`haptic`), `button` role by default and a required `accessibilityLabel`. `TouchableOpacity` and `Pressable` from `react-native` are forbidden elsewhere (ESLint `guardrails/ui-primitives`). Gestures (swipe, drag and drop) stay on `react-native-gesture-handler`.
+Every pressable element goes through `Pressable` or `Button` from `@/shared/features/theme/components/`: one press opacity, optional haptic feedback (`haptic`), `button` role by default and a required `accessibilityLabel`. `TouchableOpacity` and `Pressable` from `react-native` are forbidden outside `src/shared/features/theme/` (oxlint `design-system`, brutalway preset). Gestures (swipe, drag and drop) stay on `react-native-gesture-handler`.
 
-The app has a single theme, `original` (`src/shared/theme/original.theme.ts`), read through `useTheme()`; the shared tokens are in `src/shared/theme/tokens.ts`. No hard-coded color outside `src/shared/theme/` (ESLint `guardrails/theme-tokens`): read `theme.colors.*`.
+The app has a single theme, `original` (`src/features/shell/configs/originalThemeConfig.ts`), read through `useTheme()`; the shared tokens are in `src/shared/features/theme/configs/tokensThemeConfig.ts`. No hard-coded color outside the `*ThemeConfig.ts` files (oxlint `theme-colors`, brutalway preset): read `theme.colors.*`.
 
-Icons are `PixelIcon` (`src/shared/components/media/PixelIcon.tsx`), which draws an SVG of the [HackerNoon Pixel Icon Library](https://github.com/hackernoon/pixel-icon-library) with `react-native-svg`, filled with the requested colour. Each file imports the SVGs it uses straight from the npm package (`import PlaySolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/play-solid.svg'`) and passes the component: `<PixelIcon icon={PlaySolid} color={...} />`. `react-native-svg-transformer` (`metro.config.cjs`) turns each import into a component. There is no central list: only the icons a screen imports end up in the bundle.
+Icons are `PixelIcon` (`src/shared/features/theme/components/PixelIcon.tsx`), which draws an SVG of the [HackerNoon Pixel Icon Library](https://github.com/hackernoon/pixel-icon-library) with `react-native-svg`, filled with the requested colour. Each file imports the SVGs it uses straight from the npm package (`import PlaySolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/play-solid.svg'`) and passes the component: `<PixelIcon icon={PlaySolid} color={...} />`. `react-native-svg-transformer` (`metro.config.cjs`) turns each import into a component. There is no central list: only the icons a screen imports end up in the bundle.
 
-### Component roles (in-house ESLint plugin)
+### Component roles
 
 Component roles are checked automatically, without exception (#386, documentation: `.agents/rules/components.md`):
 
-- **`components/screen-orchestrator-only`**: a navigation screen only imports orchestrators from `features/`, never presenters.
-- **`components/presenter-pure`**: a presenter is a pure view (props in, JSX out): no state (`useState`), no effect (`useEffect`), no Zustand store, no TanStack query, no direct network call.
-- **`components/hook-no-jsx`**: a hook contains no JSX element or fragment (logic only).
-- **`components/one-component-per-file`**: at most one React component per source file.
-- **`components/component-role-directory`**: every component of a feature lives in `features/<feature>/<subject>/components/orchestrators/` or `.../components/presenters/`, a React provider in `features/<feature>/context/`.
-- **`components/orchestrator-no-fetch`**: an orchestrator leaves network calls to TanStack Query or service hooks, with no direct `fetch`.
+- **`app-composes-orchestrators`** (dependency-cruiser): `src/app/` only imports orchestrators from `features/`, never presenters.
+- **Roles by name** (dependency-cruiser, `@brutalway/dependency-cruiser-config`): an orchestrator is named `XContainer`; any other component is a presenter, which reaches no Zustand store and no TanStack query through any chain of imports, and renders no orchestrator.
+- **Hooks without JSX** (oxlint `hook-files`, brutalway preset): a `useX.ts` file contains no JSX element or fragment.
+- **`orchestrators-use-hooks`** (dependency-cruiser): an orchestrator leaves network calls to TanStack Query or service hooks and imports no `xClient.ts`.
 
 ### Hot reload
 
@@ -300,16 +248,16 @@ Expo supports hot reload: change any file and the app updates within 1-2 seconds
 
 Types, validators and versions match the backend:
 
-- **TypeScript types** (`src/types/`, `src/features/<feature>/types.ts`) match the backend's schemas.
-- **Zod validators** (`src/features/playlists/validators.ts`, `src/features/auth/validators.ts`) use the same rules.
+- **TypeScript types** (`src/features/<feature>/types.ts`, and the shared ones in their shared feature, such as `src/shared/features/tracks/types/trackTypes.ts`) match the backend's schemas.
+- **Zod validators** (`src/domains/playlists/domains/editor/shared/features/playlist-mutations/playlistSchemas.ts`, `src/domains/user/domains/auth/domains/sign-in/shared/features/sign-in/authSchemas.ts`) use the same rules.
 - **Versions**: Socket.io and Zod are the same as the backend's.
 
 ## Tests
 
-Unit and component tests run with jest-expo, and the ESLint plugin's rules with `node:test`:
+Unit and component tests run with jest-expo, and the tests of `tools/guardrails/` with `node:test`:
 
 ```bash
-npm test                # Runs the ESLint rule tests then the Jest suite
+npm test                # Runs the tools/guardrails tests then the Jest suite
 npm test -- <path>      # Run one test suite
 npm run test:coverage   # Jest coverage report (above the #364 floor: 69.06% lines)
 ```

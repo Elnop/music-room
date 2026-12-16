@@ -2,36 +2,36 @@
 
 Bonus V.1 (Multi-platform support): the service is also available in a browser, as a responsive web app that adapts to phone, tablet and desktop. Epic #474, stories #518 to #524.
 
-Code: the same `mobile/` app, built for the web by Expo (`react-native-web`). Every `*.web.ts` file in `mobile/src/`, `shared/hooks/useBreakpoint.ts`, `shared/constants/layout.ts` and `platform.ts`, `shared/components/layout/`, `navigation/screenLayout.tsx`; backend `GET /api/events/geocode` ([events.md](events.md)). The choice of Expo web over a separate client is in [decisions.md](../decisions.md#3-bonus-v1-web-client-epic-474).
+Code: the same `mobile/` app, built for the web by Expo (`react-native-web`). Every `*.web.ts` file in `mobile/src/`, `shared/features/theme/hooks/useBreakpoint.ts`, `shared/features/theme/configs/layoutConfig.ts`, `shared/features/platform/platformConfig.ts`, `shared/features/theme/components/` (layout and dialogs), `features/shell/screenLayout.tsx`; backend `GET /api/events/geocode` ([events.md](events.md)). The choice of Expo web over a separate client is in [decisions.md](../decisions.md#3-bonus-v1-web-client-epic-474).
 
 ## Approach
 
-The browser runs the Android app's code: the same screens, Zustand stores, TanStack Query cache, Socket.io client and API client (`shared/services/api.ts`, so the IV.6 headers are sent: `X-Platform: web`, and `X-Device-Model` read from the user agent, e.g. `Chrome on Linux`). It stays a remote control of the backend (IV.5), and the guardrails of `npm run check` cover it with no second project.
+The browser runs the Android app's code: the same screens, Zustand stores, TanStack Query cache, Socket.io client and API client (`shared/features/backend/lib/apiRequest.ts`, so the IV.6 headers are sent: `X-Platform: web`, and `X-Device-Model` read from the user agent, e.g. `Chrome on Linux`). It stays a remote control of the backend (IV.5), and the guardrails of `npm run check` cover it with no second project.
 
 Each native module was already isolated in one service or hook. That file gets a `.web.ts` variant next to it, which Metro picks for the web bundle; nothing imports a variant by name (knip treats `src/**/*.web.{ts,tsx}` as entry points). No native library reaches the web bundle, and hls.js reaches only the web one; the Google and Facebook SDKs are scripts loaded at run time.
 
 | Variant (`mobile/src/…`) | Replaces on the web |
 | --- | --- |
-| `shared/services/deviceIdentity.web.ts` | `expo-device` (empty on the web): model and name from the user agent (`Chrome on Linux`, `Chrome sur Linux` in the device list) |
-| `shared/hooks/useImageColors.web.ts` | `react-native-image-colors`: no extraction, the theme's fallback colour |
-| `shared/utils/alert.web.ts` | `Alert.alert` (a no-op in react-native-web): the alert is queued in `shared/stores/alertStore.ts` and `AlertHost` shows it as a centred dialog with every button |
-| `shared/utils/jpegFormData.web.ts` | The React Native `{ uri }` upload object: the picked image is read into a `Blob` (avatar, playlist cover) |
-| `features/auth/services/googleSignIn.web.ts` | Native Google Sign-In: Google Identity Services, Google's rendered button in popup mode |
-| `features/auth/services/facebookSignIn.web.ts` | Facebook Android SDK: Facebook JavaScript SDK, `FB.login` |
-| `features/auth/hooks/useProviderButtons.web.ts` | Loads the two SDK scripts on the sign-in, sign-up and linked-accounts screens only, and mounts Google's button |
-| `features/player/services/audioPlayer.web.ts` | `expo-audio`: one `<audio>` element for the page, fed natively or by hls.js |
-| `features/player/services/audioMode.web.ts` | The audio session setup: a tab has none (no-op) |
-| `features/player/services/jsKeepAlive.web.ts` | The Android headless task that keeps JavaScript running in the background: a tab keeps its timers (no-op) |
-| `features/player/mediaSession/hooks/useMediaSession.web.ts` | `expo-media-control`: the browser's Media Session API |
-| `features/events/utils/geocoder.web.ts` | `expo-location` `geocodeAsync`, missing on the web: the backend route `GET /api/events/geocode` |
-| `features/events/utils/pickDateTime.web.ts` | The Android date and time pickers: a modal `<dialog>` with a `datetime-local` field |
-| `features/events/services/beaconScanner.web.ts` | The BLE scan: always reports « unsupported » |
+| `shared/features/backend/lib/deviceIdentity.web.ts` | `expo-device` (empty on the web): model and name from the user agent (`Chrome on Linux`, `Chrome sur Linux` in the device list) |
+| `shared/features/image-colors/useImageColors.web.ts` | `react-native-image-colors`: no extraction, the theme's fallback colour |
+| `shared/features/alerts/showAlert.web.ts` | `Alert.alert` (a no-op in react-native-web): the alert is queued in `shared/features/alerts/alertStore.ts` and `AlertHost` shows it as a centred dialog with every button |
+| `shared/features/backend/lib/jpegFormData.web.ts` | The React Native `{ uri }` upload object: the picked image is read into a `Blob` (avatar, playlist cover) |
+| `domains/user/domains/auth/shared/features/auth-client/lib/googleSignIn.web.ts` | Native Google Sign-In: Google Identity Services, Google's rendered button in popup mode |
+| `domains/user/domains/auth/shared/features/auth-client/lib/facebookSignIn.web.ts` | Facebook Android SDK: Facebook JavaScript SDK, `FB.login` |
+| `domains/user/domains/auth/shared/features/auth-client/hooks/useProviderButtons.web.ts` | Loads the two SDK scripts on the sign-in, sign-up and linked-accounts screens only, and mounts Google's button |
+| `domains/playback/features/audio-engine/hooks/useAudioPlayer.web.ts` | `expo-audio`: one `<audio>` element for the page, fed natively or by hls.js |
+| `domains/playback/features/audio-engine/lib/configureAudioMode.web.ts` | The audio session setup: a tab has none (no-op) |
+| `domains/playback/features/audio-engine/lib/jsKeepAlive.web.ts` | The Android headless task that keeps JavaScript running in the background: a tab keeps its timers (no-op) |
+| `domains/playback/features/audio-engine/features/media-session/hooks/useMediaSession.web.ts` | `expo-media-control`: the browser's Media Session API |
+| `domains/events/shared/features/location/lib/geocoder.web.ts` | `expo-location` `geocodeAsync`, missing on the web: the backend route `GET /api/events/geocode` |
+| `domains/events/features/event-form/lib/pickDateTime.web.ts` | The Android date and time pickers: a modal `<dialog>` with a `datetime-local` field |
+| `domains/events/features/nearby/lib/beaconScanner.web.ts` | The BLE scan: always reports « unsupported » |
 
-`shared/constants/platform.ts` hides what the browser cannot do: the beacon broadcast (`BEACON_BROADCAST_AVAILABLE`). The backend address field (`BackendUrlField`) works in the browser too, on Welcome and in Settings: the address is kept in the browser's storage, and the chosen backend must list the page's origin in its `ALLOWED_ORIGINS`.
+`shared/features/platform/platformConfig.ts` hides what the browser cannot do: the beacon broadcast (`BEACON_BROADCAST_AVAILABLE`). The backend address field (`BackendUrlField`) works in the browser too, on Welcome and in Settings: the address is kept in the browser's storage, and the chosen backend must list the page's origin in its `ALLOWED_ORIGINS`.
 
 ## Responsive layout
 
-`useBreakpoint()` (`shared/hooks/useBreakpoint.ts`, from `useWindowDimensions`, so it follows a window resize live) gives three levels, set in `shared/constants/layout.ts`:
+`useBreakpoint()` (`shared/features/theme/hooks/useBreakpoint.ts`, from `useWindowDimensions`, so it follows a window resize live) gives three levels, set in `shared/features/theme/configs/layoutConfig.ts`:
 
 | Level | Window width | Layout |
 | --- | --- | --- |
@@ -42,18 +42,18 @@ Each native module was already isolated in one service or hook. That file gets a
 Every adaptation keys on `isWide` (tablet or desktop), so a phone, and Android, keep the phone layout. Above the phone level:
 
 - **Navigation**: the tabs move to the left (`tabBarPosition: 'left'`, `AppTabBar`); the mini-player leaves the tab bar and is docked in a fixed bar at the bottom of the window (`AppNavigator`).
-- **Width**: each screen is centred at a maximum width chosen per route in `navigation/screenLayout.tsx` (`ContentContainer`: form 600 px, content 960 px, wide 1280 px).
-- **Grids**: playlist tiles get their column count from the content width (`shared/utils/gridLayout.ts`); friends and events go to 2 columns on tablet and 3 on desktop (`RowGrid`).
+- **Width**: each screen is centred at a maximum width chosen per route in `features/shell/screenLayout.tsx` (`ContentFrame`: form 600 px, content 960 px, wide 1280 px).
+- **Grids**: playlist tiles get their column count from the content width (`shared/features/theme/lib/gridLayout.ts`); friends and events go to 2 columns on tablet and 3 on desktop (`RowGrid`).
 - **Dialogs**: the action sheet, the queue and the device picker become centred dialogs (`CenteredDialog`, `FullScreenSheet`), capped at 560 px.
 - **Player**: on desktop the full player is a 440 px panel docked on the right over a backdrop.
 - **Mouse and keyboard**: a `Pressable` lightens under the pointer and shows the hand cursor; Escape closes every modal; Enter submits the sign-in, sign-up, playlist, event, profile and password forms (`Input submitOnEnter`, browser only).
-- **URL**: on the web every screen has its own path (`navigation/screenPaths.ts`: `/playlists`, `/playlist/<id>/add-tracks`, `/event/<id>`, `/profile/devices`, `/login`…), and only identifiers go in it. The root `/` is the home in both sessions (the landing signed out, `/welcome` being an alias), and `/privacy` the privacy policy in both (not `/profile/privacy`, the profile visibility settings): such a path has one entry per session. Reloading reopens the screen in its canonical tab above its parent screens, after sign-in for an app screen; a signed-out path opened signed in, or an unknown path, opens the home. `/verify-email` and `/reset-password` keep the email out of the address and reload on the screen before them. Android still opens only `zumik://playlist/<id>` and `zumik://user/<id>`. Sharing a playlist or a profile sends its https path here (`shared/utils/shareLinks.ts`), since a messaging app makes only http(s) links clickable; in an Android browser, `site/404.html` offers to open it in the app (an `intent://` link to `zumik://`, falling back to the web app when the app is missing).
+- **URL**: on the web every screen has its own path (`features/shell/lib/screenPaths.ts`: `/playlists`, `/playlist/<id>/add-tracks`, `/event/<id>`, `/profile/devices`, `/login`…), and only identifiers go in it. The root `/` is the home in both sessions (the landing signed out, `/welcome` being an alias), and `/privacy` the privacy policy in both (not `/profile/privacy`, the profile visibility settings): such a path has one entry per session. Reloading reopens the screen in its canonical tab above its parent screens, after sign-in for an app screen; a signed-out path opened signed in, or an unknown path, opens the home. `/verify-email` and `/reset-password` keep the email out of the address and reload on the screen before them. Android still opens only `zumik://playlist/<id>` and `zumik://user/<id>`. Sharing a playlist or a profile sends its https path here (`shared/features/share-links/shareLinks.ts`), since a messaging app makes only http(s) links clickable; in an Android browser, `mobile/site/404.html` offers to open it in the app (an `intent://` link to `zumik://`, falling back to the web app when the app is missing).
 
 ## Audio
 
 The browser is a full player and a device like a phone: it registers at its socket connection, appears in **Mes appareils** and in the device picker, reports what it plays with `listening:update`, and obeys `control:command`.
 
-- **HLS**: the backend returns the SoundCloud HLS stream when there is one, else the progressive one (`backend/src/features/soundcloud/services/soundcloud-stream.service.ts`). `streamSource.ts` lets the `<audio>` element play it itself when the browser reads HLS (`canPlayType('application/vnd.apple.mpegurl')`, Safari); elsewhere `hls.js` feeds the element, transport only. A fatal hls.js or element error reports `failed`, and the shared `useStreamWatchdog` renews the URL, as on Android. The queue, auto-advance, next-track prefetch and the 30-minute URL renewal are the shared hooks.
+- **HLS**: the backend returns the SoundCloud HLS stream when there is one, else the progressive one (`backend/src/features/soundcloud/services/soundcloud-stream.service.ts`). `attachStream.ts` lets the `<audio>` element play it itself when the browser reads HLS (`canPlayType('application/vnd.apple.mpegurl')`, Safari); elsewhere `hls.js` feeds the element, transport only. A fatal hls.js or element error reports `failed`, and the shared `useStreamWatchdog` renews the URL, as on Android. The queue, auto-advance, next-track prefetch and the 30-minute URL renewal are the shared hooks.
 - **Progressive-only tracks**: outside Safari, every URL goes to hls.js, which reads HLS playlists only; a track SoundCloud offers only as progressive is therefore expected to fail there (not yet checked in a browser).
 - **Media Session**: `useMediaSession.web.ts` sends the title, artist, artwork, state and position to `navigator.mediaSession`, so the keyboard's media keys and the browser's media notification work; play, pause, next, previous and seek follow the native hook's rules (no seek on a remote device, no next at the end of the queue).
 - **Autoplay**: a browser refuses to play before the user interacts with the page. When `play()` is rejected (`NotAllowedError`), the player store goes back to paused, so the controller never sees « playing », and the app shows « Cliquer pour activer le son » (`hooks/useAutoplayPrompt.ts`). « Activer le son » calls `play()` inside the click, as Safari requires. It happens typically when a friend's remote command reaches a tab nobody has clicked yet.
@@ -94,7 +94,7 @@ Session tokens are kept in `localStorage` on the web (AsyncStorage's web backend
 - `make dev-web`: backend in Docker, then Expo web on `http://localhost:8081`. `make dev-web-local`: the same without Docker. Both point the app at `http://localhost:3000`; `http://localhost:8081` is already in `ALLOWED_ORIGINS` of `backend/.env.example`, and it is the only web port the backend's CORS accepts in dev. Then open `http://localhost:8081` in Chrome or Firefox.
 - Responsive: resize the browser window across 768 px and 1024 px (or the browser's device toolbar); the layout changes without a reload.
 - Build: `cd mobile && npx expo export -p web --clear` writes the static site to `mobile/dist/`. `--clear` matters when several checkouts share the Metro cache. The backend address comes from `EXPO_PUBLIC_API_URL` and `EXPO_PUBLIC_WS_URL` at build time.
-- Hosting (#523, root since #558): GitHub Pages at `https://elnop.github.io/music-room/`, built by `.github/workflows/pages.yml` on every push to `main` (with `WEB_BASE_URL=/music-room`, read by `app.config.js`) and deployed with `site/` at the same root; `site/404.html` sends a direct link back to the app, and an old `/music-room/app/...` link to the same path without `/app`. The signed-out home (the landing) is `/`, the privacy policy `/privacy` in both sessions. `site/privacy.html` keeps the full English policy for the Google OAuth consent screen and the Play Store, and sends a browser running JavaScript to `/privacy`; the export's `index.html` comes from the template `mobile/public/index.html`, whose `<noscript>` holds a description of the app and a link to `privacy.html` for robots that do not run JavaScript. The app calls the hosted backend `https://zumik.cluzhub.com`, whose `ALLOWED_ORIGINS` includes `https://elnop.github.io`.
+- Hosting (#523, root since #558): GitHub Pages at `https://elnop.github.io/music-room/`, built by `.github/workflows/pages.yml` on every push to `main` (with `WEB_BASE_URL=/music-room`, read by `app.config.js`) and deployed with `mobile/site/` at the same root; `mobile/site/404.html` sends a direct link back to the app, and an old `/music-room/app/...` link to the same path without `/app`. The signed-out home (the landing) is `/`, the privacy policy `/privacy` in both sessions. `mobile/site/privacy.html` keeps the full English policy for the Google OAuth consent screen and the Play Store, and sends a browser running JavaScript to `/privacy`; the export's `index.html` comes from the template `mobile/public/index.html`, whose `<noscript>` holds a description of the app and a link to `privacy.html` for robots that do not run JavaScript. The app calls the hosted backend `https://zumik.cluzhub.com`, whose `ALLOWED_ORIGINS` includes `https://elnop.github.io`.
 
 ## Demo scenario
 

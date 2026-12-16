@@ -1,0 +1,36 @@
+import { StyleSheet, View } from 'react-native';
+import { Button } from '@/shared/features/theme/components/Button';
+import type { Theme } from '@/shared/features/theme/types/themeTypes';
+import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
+import type { PlaylistForm } from '@/domains/playlists/domains/editor/features/playlist-form/playlistFormTypes';
+import { PlaylistTextFields } from '@/domains/playlists/domains/editor/features/playlist-form/components/presenters/PlaylistTextFields';
+import { PlaylistSettingsToggles } from '@/domains/playlists/domains/editor/features/playlist-form/components/presenters/PlaylistSettingsToggles';
+
+type PlaylistFormFieldsProps = {
+	form: PlaylistForm;
+};
+
+export function PlaylistFormFields({ form }: PlaylistFormFieldsProps) {
+	const { styles } = useThemedStyles(createStyles);
+
+	return (
+		<View style={styles.form}>
+			<PlaylistTextFields form={form} />
+			{!form.isEditing && <PlaylistSettingsToggles settings={form} />}
+			<Button
+				title={form.isEditing ? 'Enregistrer' : 'Créer la playlist'}
+				onPress={form.submit}
+				loading={form.isSubmitting}
+				fullWidth
+				variant="primary"
+			/>
+		</View>
+	);
+}
+
+function createStyles(theme: Theme) {
+	const styles = StyleSheet.create({
+		form: { gap: theme.spacing.md },
+	});
+	return styles;
+}

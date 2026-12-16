@@ -14,14 +14,14 @@ The subject asks for two of the three services of IV.2. Zumik delivers **Music P
 |---|---|---|
 | III.1 Architecture, dependencies, justified choices | ✅ | `make install`, [decisions.md](../decisions.md) |
 | III.2 Mobile experience | ✅ | `mobile/` (Expo React Native, native Android build) |
-| IV.1 User | ✅ | `backend/src/features/auth/`, `profile/`; [accounts-auth.md](../features/accounts-auth.md) |
-| IV.2.2 Music Control Delegation | ✅ | `backend/src/features/music-control/`; [control-delegation.md](../features/control-delegation.md) |
-| IV.2.3 Music Playlist Editor | ✅ | `backend/src/features/playlists/`; [playlist-editor.md](../features/playlist-editor.md) |
+| IV.1 User | ✅ | `backend/src/features/auth/`, `profile/`, `mobile/src/features/user/`; [accounts-auth.md](../features/accounts-auth.md) |
+| IV.2.2 Music Control Delegation | ✅ | `backend/src/features/music-control/`, `mobile/src/domains/playback/domains/control-delegation/`; [control-delegation.md](../features/control-delegation.md) |
+| IV.2.3 Music Playlist Editor | ✅ | `backend/src/features/playlists/`, `mobile/src/domains/playlists/domains/editor/`; [playlist-editor.md](../features/playlist-editor.md) |
 | IV.3 Server | ✅ | Supabase behind the backend |
 | IV.4 API | ✅ | Swagger UI `/api-docs`; [mobile-api.md](../features/mobile-api.md) |
-| IV.5 Mobile application | ✅ | `mobile/src/shared/services/api.ts`, `backendUrl.ts` |
+| IV.5 Mobile application | ✅ | `mobile/src/shared/features/backend/lib/apiRequest.ts`, `backendUrl.ts` |
 | IV.6 Security | ✅ | [threat-model.md](../security/threat-model.md) |
-| IV.7 Scaling | ⏳ | `make perf-test`, [tests/performance/README.md](../../tests/performance/README.md); reference machine and report: #103, #106 |
+| IV.7 Scaling | ⏳ | `make perf-test`, [backend/tests/performance/README.md](../../backend/tests/performance/README.md); reference machine and report: #103, #106 |
 | IV.8 Agility, quality, CI | ✅ | [quality-and-ci.md](../development/quality-and-ci.md), [testing.md](../development/testing.md) |
 
 ## Details
@@ -39,7 +39,7 @@ The subject asks for two of the three services of IV.2. Zumik delivers **Music P
 
 - Sign-up with email and password, or with Google or Facebook (`/api/auth/register`, `/google`, `/facebook`).
 - Email verification required before the first login, forgotten password by code (`/verify-email`, `/forgot-password`, `/reset-password`).
-- A signed-in user links a Google or Facebook account to their account from the app, even when its email differs, and can unlink it; unlinking the last sign-in method is refused (`POST /api/auth/providers/:provider/link`, `DELETE /api/auth/providers/:provider`, screen `features/profile/linkedAccounts/`).
+- A signed-in user links a Google or Facebook account to their account from the app, even when its email differs, and can unlink it; unlinking the last sign-in method is refused (`POST /api/auth/providers/:provider/link`, `DELETE /api/auth/providers/:provider`, screen `domains/user/domains/auth/features/linked-accounts/`).
 - Profile with public, friends-only and private fields (`profile_privacy`, applied when another user reads the profile), and music preferences.
 
 Details: [accounts-auth.md](../features/accounts-auth.md).
@@ -47,7 +47,7 @@ Details: [accounts-auth.md](../features/accounts-auth.md).
 ### IV.2.2 Music Control Delegation
 
 - A user delegates control of their music to friends, **per device**: a license on one device (`device_control_licenses`), or the "all my devices" switch (`follows.can_control_music`). Both users must be mutual friends.
-- Devices are registered at each socket connection (`devices`) and listed in the app (`features/music-control/myDevices/`).
+- Devices are registered at each socket connection (`devices`) and listed in the app (`domains/playback/domains/control-delegation/features/my-devices/`).
 - A delegate also manages the owner's play queue, and anyone can move playback to a device they control (Spotify Connect style).
 
 Details: [control-delegation.md](../features/control-delegation.md), [queue-and-connect.md](../features/queue-and-connect.md).
@@ -74,7 +74,7 @@ Details: [playlist-editor.md](../features/playlist-editor.md), [playlist-concurr
 
 - The app is a remote control of the backend: all data goes through the API.
 - Google and Facebook sign-in in the app.
-- The backend address can be changed inside the app for testing, without a rebuild (`shared/services/backendUrl.ts`, `BackendUrlField`): the next API and socket traffic goes to the new address.
+- The backend address can be changed inside the app for testing, without a rebuild (`shared/features/backend/lib/backendUrl.ts`, `BackendUrlField`): the next API and socket traffic goes to the new address.
 
 ### IV.6 Security
 
@@ -86,7 +86,7 @@ Details: [playlist-editor.md](../features/playlist-editor.md), [playlist-concurr
 
 ### IV.7 Scaling
 
-- Load tests run from the repository: `make perf-test` (Artillery HTTP scenarios and a Socket.io scenario), described in [tests/performance/README.md](../../tests/performance/README.md).
+- Load tests run from the repository: `make perf-test` (Artillery HTTP scenarios and a Socket.io scenario), described in [backend/tests/performance/README.md](../../backend/tests/performance/README.md).
 - Still open: the reference machine (#103) and the capacity report with the maximum number of simultaneous users (#106). Music Track Vote is not implemented, so it is not measured.
 
 ### IV.8 Agility, quality, continuous integration
@@ -102,7 +102,7 @@ Details: [web-client.md](../features/web-client.md); the choice of Expo web over
 | Subject | Where |
 | --- | --- |
 | Service available on another platform | The same `mobile/` app built for the browser with Expo web (`react-native-web`); each native module has a `.web.ts` variant (`mobile/src/**/*.web.ts`). Static build `npx expo export -p web`, published on GitHub Pages (`https://elnop.github.io/music-room/`, `.github/workflows/pages.yml`) |
-| Responsive web client (phone, tablet, desktop) | `shared/hooks/useBreakpoint.ts`: phone < 768 px (the Android layout), tablet, desktop ≥ 1024 px; side navigation, centred content, grids, docked player, centred dialogs, mouse and keyboard (`shared/components/layout/`, `navigation/screenLayout.tsx`) |
+| Responsive web client (phone, tablet, desktop) | `shared/features/theme/hooks/useBreakpoint.ts`: phone < 768 px (the Android layout), tablet, desktop ≥ 1024 px; side navigation, centred content, grids, docked player, centred dialogs, mouse and keyboard (`mobile/src/features/shell/`: `AppFrameLayout`, `TabBarLayout`, `screenLayout.tsx`) |
 | Same service in the browser | Playlist Editor in real time, Music Control Delegation with the browser as a device (HLS player with hls.js, Media Session), Google and Facebook sign-in (GIS, Facebook JavaScript SDK), events by browser geolocation; the backend is unchanged except `GET /api/events/geocode`, and the browser sends the IV.6 headers (`X-Platform: web`) |
 
 Assumed gaps:
@@ -120,10 +120,10 @@ Details: [events.md](../features/events.md). Music Track Vote's "event" is not r
 
 | Subject | Where |
 | --- | --- |
-| *a mechanism such as IBeacon* | The organiser's phone broadcasts an iBeacon frame (Zumik UUID, the event's minor): `mobile/src/features/events/utils/ibeacon.ts`, `mobile/modules/beacon-advertiser/`. Other phones scan and decode it in project code (`services/beaconScanner.ts`, `utils/ibeacon.ts`, `utils/beaconDistance.ts`); GPS distance as a fallback (`utils/geo.ts`) |
+| *a mechanism such as IBeacon* | The organiser's phone broadcasts an iBeacon frame (Zumik UUID, the event's minor): `mobile/src/domains/events/shared/features/beacon/ibeacon.ts`, `mobile/modules/beacon-advertiser/`. Other phones scan and decode it in project code (`mobile/src/domains/events/features/nearby/lib/beaconScanner.ts`, `mobile/src/domains/events/features/nearby/lib/parseIBeacon.ts`, `mobile/src/domains/events/features/nearby/lib/beaconDistance.ts`); GPS distance as a fallback (`mobile/src/domains/events/features/nearby/lib/geo.ts`) |
 | *a public event registered on your service* | `events` table (migration `032_events.sql`), `backend/src/features/events/`, `GET/POST/PATCH/DELETE /api/events`; every event is public |
-| *how to access it, the kind of music* | `accessInfo` and `genres` of the event, on its page (`features/events/detail/`), with its address, dates and linked playlist |
-| *automatically receive* | The event appears in « Événements à proximité » on **Accueil** with no action, and leaves on its own (`features/events/nearby/`, `utils/nearbyEvents.ts`); `event:*` Socket.io events keep the list current |
+| *how to access it, the kind of music* | `accessInfo` and `genres` of the event, on its page (`domains/events/features/detail/`), with its address, dates and linked playlist |
+| *automatically receive* | The event appears in « Événements à proximité » on **Accueil** with no action, and leaves on its own (`domains/events/features/nearby/`, `lib/mergeNearby.ts`); `event:*` Socket.io events keep the list current |
 
 Assumed gap: the information is received **in the foreground, on the home screen**, not as a notification in the background. Scanning and location stop when the home is not shown or the app is in the background, which spares the battery and needs no background location permission. Also, Android shows iBeacon scan results only with the location permission and the location setting on (see [events.md](../features/events.md#permissions-android)).
 
@@ -131,7 +131,7 @@ Demo scenario: [presentation/10-bonus-iot/scenario.md](../presentation/10-bonus-
 
 ## Bonus V.3 Free and paid subscription
 
-- Each user is on the free or the premium plan (`user_profiles.plan`); Premium unlocks a custom playlist cover. The switch is simulated, without payment: **Profile › Settings › Abonnement**. Details: [subscription.md](../features/subscription.md).
+- Each user is on the free or the premium plan (`user_profiles.plan`); Premium unlocks a custom playlist cover (`mobile/src/features/subscription/`). The switch is simulated, without payment: **Profile › Settings › Abonnement**. Details: [subscription.md](../features/subscription.md).
 - The access check is server-side (`assertPremium`, 403 `PREMIUM_REQUIRED`); the app only hides or locks the action.
 
 Demo scenario: [presentation/11-bonus-subscription/scenario.md](../presentation/11-bonus-subscription/scenario.md).

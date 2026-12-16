@@ -1,0 +1,48 @@
+import { ScrollView } from 'react-native';
+import type { ViewStyle } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { THIS_DEVICE_LABEL } from '@/shared/features/platform/platformConfig';
+import { DeviceRow } from '@/domains/playback/domains/control-delegation/features/device-picker/components/presenters/DeviceRow';
+import { PickerFriendDevices } from '@/domains/playback/domains/control-delegation/features/device-picker/components/presenters/PickerFriendDevices';
+import { PickerSection } from '@/domains/playback/domains/control-delegation/features/device-picker/components/presenters/PickerSection';
+import type {
+	PickerRow,
+	PickerSections,
+} from '@/domains/playback/domains/control-delegation/features/device-picker/devicePickerTypes';
+
+type DevicePickerListProps = {
+	sections: PickerSections;
+	onPick: (row: PickerRow) => void;
+};
+
+function bottomPadding(paddingBottom: number): ViewStyle {
+	return { paddingBottom };
+}
+
+export function DevicePickerList({ sections, onPick }: DevicePickerListProps) {
+	const { theme } = useTheme();
+	const { bottom } = useSafeAreaInsets();
+	const { phone, myOthers, friends } = sections;
+
+	return (
+		<ScrollView contentContainerStyle={bottomPadding(bottom + theme.spacing.md)}>
+			<PickerSection
+				label={THIS_DEVICE_LABEL}
+				emptyText={`${THIS_DEVICE_LABEL} n'est pas encore enregistré`}
+			>
+				{phone && <DeviceRow row={phone} onPick={onPick} />}
+			</PickerSection>
+			<PickerSection label="Mes appareils" emptyText="Aucun autre appareil">
+				{myOthers.length > 0 &&
+					myOthers.map((row) => <DeviceRow key={row.key} row={row} onPick={onPick} />)}
+			</PickerSection>
+			<PickerSection label="Appareils de mes amis" emptyText="Aucun appareil d'ami à contrôler">
+				{friends.length > 0 &&
+					friends.map((group) => (
+						<PickerFriendDevices key={group.owner.ownerId} group={group} onPick={onPick} />
+					))}
+			</PickerSection>
+		</ScrollView>
+	);
+}

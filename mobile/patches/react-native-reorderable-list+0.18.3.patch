@@ -1,0 +1,11 @@
+diff --git a/node_modules/react-native-reorderable-list/lib/typescript/types/props.d.ts b/node_modules/react-native-reorderable-list/lib/typescript/types/props.d.ts
+index 009f1a7..4e5c183 100644
+--- a/node_modules/react-native-reorderable-list/lib/typescript/types/props.d.ts
++++ b/node_modules/react-native-reorderable-list/lib/typescript/types/props.d.ts
+@@ -1,5 +1,5 @@
+ import type { FlatListProps, MatrixTransform, PerspectiveTransform, RotateTransform, RotateXTransform, RotateYTransform, RotateZTransform, ScaleTransform, ScaleXTransform, ScaleYTransform, ScrollViewProps, SkewXTransform, SkewYTransform, TranslateXTransform, TranslateYTransform, ViewStyle } from 'react-native';
+-import { PanGesture } from 'react-native-gesture-handler';
++import type { LegacyPanGesture as PanGesture } from 'react-native-gesture-handler';
+ import { SharedValue, useAnimatedScrollHandler } from 'react-native-reanimated';
+ import { ItemLayoutAnimation, MaximumOneOf, SharedValueOrType } from './misc';
+ export interface ReorderableListReorderEvent {

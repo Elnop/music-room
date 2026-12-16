@@ -1,0 +1,12 @@
+{
+  "src/domains/playback/features/audio-engine/lib/attachStream.ts": {
+    "import/no-named-as-default-member": {
+      "count": 1
+    }
+  },
+  "src/shared/features/backend/lib/socketCache.ts": {
+    "query-conventions/query-key-factory": {
+      "count": 3
+    }
+  }
+}
