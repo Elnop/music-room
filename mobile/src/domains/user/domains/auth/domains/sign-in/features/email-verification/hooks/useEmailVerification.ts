@@ -13,6 +13,8 @@ export function useEmailVerification(userId: string, email: string): EmailVerifi
 	return {
 		code,
 		changeDigit: (index, text) => {
+			setError(null);
+			verification.setCodeError(null);
 			const complete = code.changeDigit(index, text);
 			if (complete) verification.verify(complete);
 		},

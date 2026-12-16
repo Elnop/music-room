@@ -20,7 +20,13 @@ export function useResetPassword(
 
 	return {
 		...submission,
-		code,
+		code: {
+			...code,
+			changeDigit: (index, text) => {
+				submission.clearError();
+				return code.changeDigit(index, text);
+			},
+		},
 		password,
 		canSubmit: !submission.isLoading && code.isComplete && password.isFilled,
 	};

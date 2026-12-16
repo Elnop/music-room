@@ -18,6 +18,7 @@ export type ResetSubmission = {
 	error: string | null;
 	resend: () => void;
 	cooldown: number;
+	clearError: () => void;
 };
 
 export type ResetPassword = ResetSubmission & {
