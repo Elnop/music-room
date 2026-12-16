@@ -10,6 +10,7 @@ import { PlaylistWideDetails } from '@/domains/playlists/domains/editor/features
 type PlaylistWideHeaderProps = {
 	playlist: PlaylistWithTracks;
 	playButton: React.ReactNode;
+	titleColor: string;
 	canEdit: boolean;
 	onAddTrack: () => void;
 };
@@ -17,6 +18,7 @@ type PlaylistWideHeaderProps = {
 export function PlaylistWideHeader({
 	playlist,
 	playButton,
+	titleColor,
 	canEdit,
 	onAddTrack,
 }: PlaylistWideHeaderProps) {
@@ -26,7 +28,7 @@ export function PlaylistWideHeader({
 		<View style={styles.container}>
 			<View style={styles.hero}>
 				<PlaylistCover playlist={playlist} />
-				<PlaylistWideDetails playlist={playlist} playButton={playButton} />
+				<PlaylistWideDetails playlist={playlist} playButton={playButton} titleColor={titleColor} />
 			</View>
 			{canEdit && <AddTrackRow onPress={onAddTrack} />}
 		</View>

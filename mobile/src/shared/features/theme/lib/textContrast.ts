@@ -1,25 +1,23 @@
 import { FIXED_COLORS } from '@/shared/features/theme/configs/tokensThemeConfig';
+import { contrast } from '@/shared/features/theme/lib/hexContrast';
 
 const DARK_TEXT = FIXED_COLORS.inkDark;
 const LIGHT_TEXT = FIXED_COLORS.inkLight;
-
-function luminance(hex: string): number {
-	const [r, g, b] = [1, 3, 5].map((i) => {
-		const c = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
-		return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-	});
-	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function contrast(a: string, b: string) {
-	const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-	return (hi + 0.05) / (lo + 0.05);
-}
+const MIN_READABLE_CONTRAST = 4.5;
 
 export function textColorOn(background: string): string {
 	return contrast(background, DARK_TEXT) >= contrast(background, LIGHT_TEXT)
 		? DARK_TEXT
 		: LIGHT_TEXT;
+}
+
+export function readableTextOn(background: string): string {
+	const ink = textColorOn(background);
+	if (contrast(background, ink) >= MIN_READABLE_CONTRAST) return ink;
+	return contrast(background, FIXED_COLORS.pureBlack) >=
+		contrast(background, FIXED_COLORS.pureWhite)
+		? FIXED_COLORS.pureBlack
+		: FIXED_COLORS.pureWhite;
 }
 
 export function isDarkBackground(background: string): boolean {

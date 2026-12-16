@@ -2,6 +2,7 @@ import { Share } from 'react-native';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { PlaylistHeader } from '@/domains/playlists/domains/editor/features/detail/components/presenters/PlaylistHeader';
 import type { PlaylistWithTracks } from '@/domains/playlists/shared/features/playlist/playlistTypes';
+import { FIXED_COLORS } from '@/shared/features/theme/configs/tokensThemeConfig';
 import { provideTheme } from '@test-support/provideTheme';
 import type { UserSummary } from '@/shared/features/user-summary/userSummaryTypes';
 
@@ -41,6 +42,7 @@ describe('PlaylistHeader', () => {
 			<PlaylistHeader
 				playlist={playlist}
 				playButton={null}
+				titleColor={FIXED_COLORS.inkLight}
 				canEdit={false}
 				onAddTrack={jest.fn()}
 			/>,
@@ -60,6 +62,7 @@ describe('PlaylistHeader', () => {
 		render(
 			<PlaylistHeader
 				playButton={null}
+				titleColor={FIXED_COLORS.inkLight}
 				canEdit={false}
 				onAddTrack={jest.fn()}
 				playlist={{
@@ -80,6 +83,7 @@ describe('PlaylistHeader', () => {
 			<PlaylistHeader
 				playlist={playlist}
 				playButton={null}
+				titleColor={FIXED_COLORS.inkLight}
 				canEdit={false}
 				onAddTrack={onAddTrack}
 			/>,
@@ -87,7 +91,13 @@ describe('PlaylistHeader', () => {
 		expect(screen.queryByLabelText('Ajouter un titre')).toBeNull();
 
 		rerender(
-			<PlaylistHeader playlist={playlist} playButton={null} canEdit onAddTrack={onAddTrack} />,
+			<PlaylistHeader
+				playlist={playlist}
+				playButton={null}
+				titleColor={FIXED_COLORS.inkLight}
+				canEdit
+				onAddTrack={onAddTrack}
+			/>,
 		);
 		fireEvent.press(screen.getByLabelText('Ajouter un titre'));
 		expect(onAddTrack).toHaveBeenCalledWith(undefined);
@@ -102,6 +112,7 @@ describe('PlaylistHeader play button', () => {
 			<PlaylistHeader
 				playlist={playlist}
 				playButton={button}
+				titleColor={FIXED_COLORS.inkLight}
 				canEdit={false}
 				onAddTrack={jest.fn()}
 			/>,
@@ -111,6 +122,7 @@ describe('PlaylistHeader play button', () => {
 			<PlaylistHeader
 				playlist={{ ...playlist, tracks: [{ id: 't' }] } as unknown as PlaylistWithTracks}
 				playButton={button}
+				titleColor={FIXED_COLORS.inkLight}
 				canEdit={false}
 				onAddTrack={jest.fn()}
 			/>,
