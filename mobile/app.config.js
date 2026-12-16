@@ -41,7 +41,6 @@ module.exports = {
 				'android.permission.WRITE_EXTERNAL_STORAGE',
 				'android.permission.ACCESS_NETWORK_STATE',
 			],
-			edgeToEdgeEnabled: true,
 			predictiveBackGestureEnabled: false,
 			intentFilters: [
 				{
