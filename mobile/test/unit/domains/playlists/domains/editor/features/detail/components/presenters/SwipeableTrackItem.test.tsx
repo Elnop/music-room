@@ -150,10 +150,11 @@ describe('SwipeableTrackItem', () => {
 		await act(async () => {});
 		const swipeable = screen.UNSAFE_getByType(ReanimatedSwipeable);
 
-		act(() => swipeable.props['onSwipeableOpen']('right'));
-		expect(onAddToQueue).not.toHaveBeenCalled();
-
 		act(() => swipeable.props['onSwipeableOpen']('left'));
+		expect(onAddToQueue).not.toHaveBeenCalled();
+		expect(swipeableMethods.close).not.toHaveBeenCalled();
+
+		act(() => swipeable.props['onSwipeableOpen']('right'));
 		expect(onAddToQueue).toHaveBeenCalledTimes(1);
 		expect(swipeableMethods.close).toHaveBeenCalledTimes(1);
 	});

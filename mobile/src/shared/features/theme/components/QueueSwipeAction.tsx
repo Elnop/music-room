@@ -5,8 +5,6 @@ import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import type { Theme } from '@/shared/features/theme/types/themeTypes';
 import PlaylistSolid from '@hackernoon/pixel-icon-library/icons/SVG/solid/playlist-solid.svg';
 
-const QUEUE_ACTION_WIDTH = 100;
-
 export function QueueSwipeAction() {
 	const { styles, theme } = useThemedStyles(createStyles);
 	return (
@@ -23,7 +21,7 @@ function createStyles(theme: Theme) {
 			backgroundColor: theme.colors.primary,
 			justifyContent: 'center',
 			alignItems: 'center',
-			width: QUEUE_ACTION_WIDTH,
+			width: theme.controls.swipeAction,
 			height: '100%',
 		},
 		queueText: {

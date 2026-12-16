@@ -2,6 +2,8 @@ import React, { useRef } from 'react';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import type { SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { QueueSwipeAction } from '@/shared/features/theme/components/QueueSwipeAction';
+import { SwipeActionSlot } from '@/shared/features/theme/components/SwipeActionSlot';
+import type { SharedValue } from 'react-native-reanimated';
 
 type QueueSwipeProps = {
 	children: React.ReactNode;
@@ -9,15 +11,27 @@ type QueueSwipeProps = {
 	rightActions?: React.ReactNode | undefined;
 };
 
-function renderQueueAction() {
-	return <QueueSwipeAction />;
+function renderQueueAction(_progress: SharedValue<number>, translation: SharedValue<number>) {
+	return (
+		<SwipeActionSlot side="left" translation={translation}>
+			<QueueSwipeAction />
+		</SwipeActionSlot>
+	);
+}
+
+function renderRightActions(actions: React.ReactNode) {
+	return (_progress: SharedValue<number>, translation: SharedValue<number>) => (
+		<SwipeActionSlot side="right" translation={translation}>
+			{actions}
+		</SwipeActionSlot>
+	);
 }
 
 export function QueueSwipe({ children, onAddToQueue, rightActions }: QueueSwipeProps) {
 	const swipeableRef = useRef<SwipeableMethods>(null);
 
 	function handleOpen(direction: 'left' | 'right') {
-		if (direction !== 'left') return;
+		if (direction !== 'right') return;
 		swipeableRef.current?.close();
 		onAddToQueue?.();
 	}
@@ -26,7 +40,7 @@ export function QueueSwipe({ children, onAddToQueue, rightActions }: QueueSwipeP
 		<ReanimatedSwipeable
 			ref={swipeableRef}
 			{...(onAddToQueue && { renderLeftActions: renderQueueAction })}
-			{...(rightActions && { renderRightActions: () => rightActions })}
+			{...(rightActions && { renderRightActions: renderRightActions(rightActions) })}
 			onSwipeableOpen={handleOpen}
 			overshootLeft={false}
 			overshootRight={false}

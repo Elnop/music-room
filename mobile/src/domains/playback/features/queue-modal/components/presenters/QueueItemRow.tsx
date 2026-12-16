@@ -1,8 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import type { SharedValue } from 'react-native-reanimated';
 import { useContextMenu } from '@/shared/features/theme/hooks/useContextMenu';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { useSwipeRemove } from '@/domains/playback/features/queue-modal/hooks/useSwipeRemove';
+import { SwipeActionSlot } from '@/shared/features/theme/components/SwipeActionSlot';
 import { TrackActionsButton } from '@/shared/features/theme/components/TrackActionsButton';
 import { pixelRow } from '@/shared/features/theme/lib/pixelFrame';
 import { QueueRowMain } from '@/domains/playback/features/queue-modal/components/presenters/QueueRowMain';
@@ -22,6 +24,14 @@ type QueueItemRowProps = {
 	drag?: QueueRowDrag;
 };
 
+function renderRemoveAction(title: string, onDelete: () => void) {
+	return (_progress: SharedValue<number>, translation: SharedValue<number>) => (
+		<SwipeActionSlot side="right" translation={translation}>
+			<TrackDeleteAction title={title} actionLabel="Retirer" onDelete={onDelete} />
+		</SwipeActionSlot>
+	);
+}
+
 export function QueueItemRow({ item, isCurrent = false, actions, drag }: QueueItemRowProps) {
 	const { styles } = useThemedStyles(createStyles);
 	const { swipeableRef, handleRemove } = useSwipeRemove(() => actions.onRemove(item.id));
@@ -30,9 +40,7 @@ export function QueueItemRow({ item, isCurrent = false, actions, drag }: QueueIt
 	return (
 		<ReanimatedSwipeable
 			ref={swipeableRef}
-			renderRightActions={() => (
-				<TrackDeleteAction title={item.track.title} actionLabel="Retirer" onDelete={handleRemove} />
-			)}
+			renderRightActions={renderRemoveAction(item.track.title, handleRemove)}
 			overshootRight={false}
 			friction={2}
 		>
