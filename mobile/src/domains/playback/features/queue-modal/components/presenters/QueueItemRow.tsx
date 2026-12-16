@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
-import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import type { SharedValue } from 'react-native-reanimated';
 import { useContextMenu } from '@/shared/features/theme/hooks/useContextMenu';
 import { useThemedStyles } from '@/shared/features/theme/hooks/useThemedStyles';
 import { useSwipeRemove } from '@/domains/playback/features/queue-modal/hooks/useSwipeRemove';
+import { SwipeRow } from '@/shared/features/theme/components/SwipeRow';
 import { SwipeActionSlot } from '@/shared/features/theme/components/SwipeActionSlot';
 import { TrackActionsButton } from '@/shared/features/theme/components/TrackActionsButton';
 import { pixelRow } from '@/shared/features/theme/lib/pixelFrame';
@@ -38,8 +38,9 @@ export function QueueItemRow({ item, isCurrent = false, actions, drag }: QueueIt
 	const contextMenu = useContextMenu(() => actions.onShowActions(item));
 
 	return (
-		<ReanimatedSwipeable
-			ref={swipeableRef}
+		<SwipeRow
+			key={item.id}
+			swipeableRef={swipeableRef}
 			renderRightActions={renderRemoveAction(item.track.title, handleRemove)}
 			overshootRight={false}
 			friction={2}
@@ -52,7 +53,7 @@ export function QueueItemRow({ item, isCurrent = false, actions, drag }: QueueIt
 				<TrackActionsButton onPress={(anchor) => actions.onShowActions(item, anchor)} />
 				{drag?.onDragStart && <TrackDragHandle onDragStart={drag.onDragStart} />}
 			</View>
-		</ReanimatedSwipeable>
+		</SwipeRow>
 	);
 }
 

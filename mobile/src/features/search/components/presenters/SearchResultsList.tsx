@@ -1,6 +1,7 @@
 import { FlatList, RefreshControl, StyleSheet } from 'react-native';
 import type { ViewStyle } from 'react-native';
 import { useTheme } from '@/shared/features/theme/hooks/useTheme';
+import { useSwipeListClose } from '@/shared/features/theme/hooks/useSwipeListClose';
 import { useContentColumn } from '@/shared/features/content-column/useContentColumn';
 import { SoundCloudTrackItem } from '@/features/search/components/presenters/SoundCloudTrackItem';
 import { SearchEmptyState } from '@/features/search/components/presenters/SearchEmptyState';
@@ -21,9 +22,11 @@ export function SearchResultsList({
 }: SearchResultsListProps) {
 	const { theme } = useTheme();
 	const column = useContentColumn();
+	const swipeClose = useSwipeListClose();
 
 	return (
 		<FlatList
+			{...swipeClose}
 			data={results.tracks}
 			refreshControl={searchRefreshControl(results, theme.colors.primary)}
 			keyExtractor={(item) => item.id.toString()}
